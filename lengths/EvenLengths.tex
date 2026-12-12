@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{15,77,84}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{0}
+\pagestyle{myheadings}
+\markright{\textcolor{ink}{\small ERD\H OS 686\quad / \quad RATIO FOUR, VARIABLE LENGTH\hfill 12 DECEMBER 2026\qquad}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\begin{document}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hh}{\widehat h}
+\newcommand{\K}{\mathcal K}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+{\color{ink}\LARGE\bfseries The quotient four for variable block lengths\par}
+\medskip
+Put \(P_k(n)=\prod_{i=1}^k(n+i)\). We study the special case
+\[
+ P_k(m)=4P_k(n),\qquad m\ge n+k,\quad n\ge0,\quad k\ge2
+ \tag{1}
+\]
+in integers. Write \(X=2m+k+1,\ Y=2n+k+1\), and define
+\[
+ b_k=\max\{1024,\,4+k(4+\lceil\log_2 k\rceil)\}.
+\]
+\textbf{Result.} Equation (1) has no solution at any even length
+\(2\le k\le1024\). At odd lengths \(3\le k\le1023\) our computation
+excludes \(Y<2^{b_k}\) and, at all heights, the case where \(XY\) is a square. The proof gives a finite test for each
+even length, with no uniform upper bound on the length itself.
+It does not resolve the unrestricted question.
+
+\section{1. A bound for every even length}
+Suppose \(k=2h\). Define
+\[
+ F(T)=\prod_{i=1}^h(T^2-(2i-1)^2),\quad D=2^h,\quad H=(16k)^k .
+\]
+Thus \(F(X)=4F(Y)\). Let \(G\) be the polynomial part at infinity of
+\(D\sqrt{F(T)}\), with leading term \(DT^h\). We claim that
+\[
+ G\in\Z[T],\quad \norm G_1\le\sqrt H,\qquad
+ 0\ne R=G^2-D^2F,\quad d=\deg R\le h-1,\quad \norm R_1\le2H, \tag{2}
+\]
+where the norm sums absolute coefficients. Indeed, expand
+\(DT^h\prod_i(1-(2i-1)^2/T^2)^{1/2}\) through total index
+\(j\le\lfloor h/2\rfloor\). For \(l\ge1\),
+\[
+ (-1)^l\binom{1/2}{l}=-\frac{\operatorname{Cat}_{l-1}}{2^{2l-1}},
+ \qquad \operatorname{Cat}_a=\binom{2a}{a}-\binom{2a}{a+1}.
+\]
+The denominators divide \(2^{2j}\mid D\). Each binomial coefficient
+has magnitude at most one. At index \(j\) there are
+\(\binom{h+j-1}{j}\le4^h\) terms with weight at most \(k^h\).
+Hence \(\norm G_1\le2^h(h+1)4^hk^h\le(16k)^h\).
+The omitted series is \(O(T^{-1})\), giving the degree bound after
+squaring. The simple roots of \(F\) preclude \(R=0\), and
+\(D^2\norm F_1\le4^h(1+k^2)^h\le H\). This proves (2).
+
+\newpage
+\section{2. Why a small error cannot vanish}
+For real \(T\ge16H\) let \(c\ne0\) be the leading coefficient of
+\(R\). The sum of its lower terms divided by \(T^d\) is at most
+\(2H/T\) in magnitude, also when \(d=0\). Therefore
+\[
+ \tfrac78|c|T^d\le |R(T)|\le\tfrac98|c|T^d .
+\]
+Both \(G(T)\) and \(D\sqrt{F(T)}\) lie between
+\(\tfrac78 DT^h\) and \(\tfrac98 DT^h\). For the first use
+\(\norm G_1/T\le1/8\) after removing the leading term and dividing by
+\(T^h\). For the second use \(1-hk^2/T^2\le F(T)/T^k\le1\).
+Consequently the error \(E(T)=G(T)-D\sqrt{F(T)}\) satisfies
+\[
+ \frac7{18}\frac{|c|}D T^{d-h}
+ \le |E(T)|=\frac{|R(T)|}{G(T)+D\sqrt{F(T)}}
+ \le\frac9{14}\frac{|c|}D T^{d-h}<\frac14,
+\]
+since \(|c|\le2H\) and \(d-h\le-1\).
+If \(X>Y\ge16H\) satisfy (1), then \(G(X)-2G(Y)=E(X)-2E(Y)\)
+is an integer of magnitude below \(3/4\). It must vanish, whereas
+\[
+ \frac{|E(X)|}{|E(Y)|}\le\frac{81}{49}(X/Y)^{d-h}<2 .
+\]
+Thus \(Y<16H\le2^{b_k}\). At \(k=2\), one can finish immediately:
+\((2Y-X)(2Y+X)=3\) is impossible since \(2Y+X>3\).
+
+\section{3. A narrow interval at all lengths \(k\ge3\)}
+Let \(\lambda=4^{1/k}\), \(r=X/Y\), and let \(a\) run through the
+positive members of \(1-k,3-k,\ldots,k-1\). Pair opposite offsets.
+Then \(1<r<\lambda<1+2/k\), the last inequality following from
+the first three binomial terms of \((1+2/k)^k\).
+Since \(X-Y\ge2k\), we have \(Y>k^2\). Using \(\log(1+u)\le u\),
+\[
+ k\log(\lambda/r)
+ =\sum_a\log\left(1+\frac{(1-r^{-2})a^2}{Y^2-a^2}\right)
+ \le \frac{(1-r^{-2})k(k^2-1)}{6(Y^2-k^2)} .
+\]
+Here \(\sum_a a^2=k(k^2-1)/6\).
+Using \(\lambda-r\le\lambda\log(\lambda/r)\),
+\(\lambda(1-r^{-2})<\lambda-\lambda^{-1}<4/k\) and
+\(Y^2/(Y^2-k^2)<9/8\), we get
+\(0<\lambda-r<3k/(4Y^2)\).
+
+\newpage
+\section{4. Exhaustive enumeration without a coprimality assumption}
+Fix \(b=b_k,\ Q=2^{2b+4},\ A=\lceil Q\lambda\rceil,\ \beta=A/Q\).
+For any target \(Y<2^b\) we have \(0<\beta-X/Y<k/Y^2\).
+Compute convergents of \(\beta\) until the denominator reaches
+\(2^{b+1}\). The verifier checks that this happens before or at the
+last convergent. Choose consecutive denominators \(q\le2Y<q'\),
+with \(p/q\) the first of this pair and \(u/v\) its predecessor
+(initially \(1/0\)). Unimodularity gives
+\[
+ (X,Y)=i(p,q)+s(u,v),\qquad i,s\in\Z .
+\]
+The next convergent brackets \(\beta\) with \(p/q\), hence
+\[
+ |s|=|pY-qX|\le Y/q'+qY|\beta-X/Y|<1/2+kq/Y .
+\]
+If \(s=0\), test positive \(i\) with
+\(i^2\le kQ/(q|Aq-Qp|)\). Otherwise \(t=|s|\le2k\), and
+\[
+ 0<i+s v/q=Y/q<2k/(2t-1).
+\]
+Put \(L=\lfloor2k/(2t-1)\rfloor\) and
+\(z=\lfloor t\lfloor 2^{24}v/q\rfloor/2^{24}\rfloor\).
+As \(t\le2048\), \(z\le tv/q<z+2\). The following inclusive
+intervals therefore suffice:
+\[
+ \begin{array}{c|cc}
+ s&\min i&\max i\\\hline
+ t&-z-1&L-z\\
+ -t&z+1&L+2+z
+ \end{array}
+\]
+This enumeration includes unreduced fractions and may repeat pairs.
+
+\textbf{Sieve.} For each odd modulus \(M=65537,65539,65543\),
+tabulate \(P_k(j)\bmod M\) for all residues by multiplying the
+previous table by \(j+k\). Reduce \(m=(X-k-1)/2\) and \(n=(Y-k-1)/2\)
+using the inverse of two. Reject on any failure of (1) modulo \(M\).
+Check the range, parity and exact products of survivors.
+No primality assumption is used.
+
+\textbf{Controls.} When \(k=3l\), the overlapping pair
+\(n=l-1,\ m=l\) has quotient \((l+k)/l=4\).
+The verifier requires this pair to survive all three modular tests
+before the disjointness condition is applied.
+
+\newpage
+\newpage
+\section{5. Odd lengths with matching squarefree parts}
+\textbf{Additional result.} For every odd \(k=2h+1\ge3\), any
+solution of (1) with \(XY\) a square has \(Y<16(16k)^k\).
+Consequently the computation excludes this family for all odd
+\(3\le k\le1023\), without a restriction on the starting point.
+
+Write \(X=a u^2,\ Y=a v^2\) with \(a\) squarefree and \(u,v>0\).
+Now take
+\[
+ F(T)=\prod_{j=1}^h(T^2-4j^2),\qquad H=(16k)^k .
+\]
+The equation is \(XF(X)=4YF(Y)\), hence
+\(u\sqrt{F(X)}=2v\sqrt{F(Y)}\).
+Let \(G\) be the polynomial part of \(\sqrt{F(T)}\) at infinity.
+This time \(D=1\) suffices: the factor \(4^l\) clears the denominator
+of \(\binom{1/2}{l}\) at each index. The coefficient argument of
+Section 1 applies with every offset below \(k\), giving
+\(\norm G_1\le(16k)^h\), \(0\ne R=G^2-F\) of degree \(d\le h-1\),
+and \(\norm R_1\le2H\). Thus the estimates of Section 2 hold with
+\(D=1\) and \(T^{2h}\) in place of \(T^k\) in the comparison for \(F\).
+
+We need a stronger estimate after multiplying the error by \(\sqrt T\).
+For each factor in the expansion scaled by \(T=kZ\), the absolute
+coefficient sum after removing the leading term \(kZ\) (that is,
+dividing by it) is
+\[
+ \sum_{l\ge0}\left|\binom{1/2}{l}\right|(2j/k)^{2l}
+ =2-\sqrt{1-(2j/k)^2}\le2.
+\]
+Truncating the product gives \(\norm{G(kZ)}_1\le 2^h k^h\), and
+\(\norm{F(kZ)}_1\le 2^h k^{2h}\). Thus the leading coefficient \(c\)
+of \(R\) satisfies \(|c|k^d\le2\cdot4^h k^{2h}\).
+For \(T\ge16H\) and \(E=G-\sqrt F\), this yields
+\[
+ \sqrt T\,|E(T)|\le
+ \frac97\,4^h\frac{k^{h+1}}{\sqrt T}(k/T)^{h-1-d}
+ \le \frac9{28}\frac{\sqrt k}{4^{h+1}}<\frac14 .
+\]
+If \(Y\ge16H\), the integer \(uG(X)-2vG(Y)=uE(X)-2vE(Y)\)
+must vanish. But Section 2 gives
+\[
+ 0<\frac{u|E(X)|}{v|E(Y)|}\le
+ \frac{81}{49}(X/Y)^{d-h+1/2}<2 ,
+\]
+which proves the additional result.
+
+\newpage
+\section{6. Reproduction and scope}
+\textbf{Run result.} Across 1022 lengths the program visited
+\(70\,769\,521\,742\) coefficient pairs with multiplicity. Only
+\(k=974,\ X=12902663295,\ Y=12884311995\) reached the final product
+test. As a separate check, the two doubled products
+\(\prod_{j=1}^k(T+2j-k-1)\) at \(T=X,Y\) reduce to \(1039,0\)
+respectively modulo \(1049\), excluding equality with ratio four.
+
+Run \texttt{bash run.sh > replay.txt} from \texttt{lengths/} and
+compare with \texttt{counts.txt} using \texttt{diff}. The dependencies
+are Python 3 with python-flint 0.9.0, a C++17 compiler with 64-bit
+\texttt{long}, and GMP with its C++ interface. Eight processes handle
+the residue classes of \(k\) modulo eight. Each initializes its tables
+at length zero and updates them at every length, including skipped
+lengths. The output records \(k,b_k\), the number of coefficient
+pairs visited with multiplicity, and the number of exact product
+comparisons after the filters and range tests.
+
+\textbf{Root enclosures.} Python only proposes \(A\).
+The C++ verifier checks \((A-1)^k<4Q^k<A^k\) by fixed-point
+exponentiation of \((A-1)/Q\) and \(A/Q\) at scale \(2^{64}Q\).
+It rounds every multiplication upward for the former and downward
+for the latter. Positivity preserves the enclosures. Failure of a
+strict comparison aborts the run.
+
+\textbf{Integer checks.} The Euclidean algorithm starts with
+\((A,Q)\). After each step its remainder must equal
+\(|Aq-Qp|\). The program checks the determinant and the residues of
+each convergent against multiprecision integers. It aborts if the
+bound for positive multiples reaches \(10^8\). Thus in the modular
+tests \(|i|<10^8,\ |s|\le2048\) and each stored residue is below
+\(66000\). The linear combinations have magnitude below \(10^{13}\).
+Products of two residues are promoted to 64 bits before multiplication.
+The root, convergent and final product calculations use GMP.
+
+\textbf{Context.} This is a computational partial result on
+\href{https://www.erdosproblems.com/686}{Erd\H os problem 686}.
+For related bounds at lengths four, six and eight see
+Y. Yu, \href{https://aixiv.online/abs/2612.02121}{aiXiv:2612.02121}.
+For an earlier continued-fraction approach and the separate length-five
+argument see T. Julsgaard,
+\href{https://aixiv.online/abs/2612.03214}{aiXiv:2612.03214},
+\S\S3 and 7. Neither paper is needed for the proof here.
+The argument is AI-assisted and has not been independently refereed.
+No priority claim is made.
+
+\textbf{Remaining issue.} The polynomial part in Section 1 uses that
+\(k/2\) is integral. At odd lengths with \(XY\) nonsquare the leading term of the square
+root is a half-integral power, so this integer comparison is unavailable.
+At even lengths the finite bound grows with \(k\). The enumeration
+does not cover infinitely many lengths.
+\end{document}

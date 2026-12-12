@@ -2,6 +2,12 @@
 
 This repository records reproducible arithmetic calculations for the smooth projective plane curve defined by \(P(x)=4P(y)\), with \(P(t)=t(t^2-1)(t^2-4)\).
 
+## Variable block lengths
+
+The [ratio-four note](lengths/EvenLengths.pdf) ([LaTeX](lengths/EvenLengths.tex), [verifier and counts](lengths/)) treats the product equation with disjoint blocks. It excludes all even lengths from 2 through 1024 for arbitrary starting points. At odd lengths from 3 through 1023 it excludes doubled earlier centers below \(2^{1024}\) and higher length-dependent bounds, and excludes all heights when the product of the doubled centers is a square. The general ratio-four problem remains unresolved by this work.
+
+From `lengths/`, run `bash run.sh > replay.txt` and `diff counts.txt replay.txt` with GMP, g++, and Python with python-flint 0.9.0. Section 6 explains the checks. This proof is separate from the length-five Jacobian work.
+
 ## Results included
 
 - The curve \(X\) has genus 6; its quotient \(C\) by simultaneous sign change has genus 2.
