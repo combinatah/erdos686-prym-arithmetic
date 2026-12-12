@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{15,77,84}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{0}
+\pagestyle{myheadings}
+\markright{\textcolor{ink}{\small ERD\H OS 686\quad / \quad LENGTH FIVE, RATIO FOUR\hfill 12 DECEMBER 2026\qquad}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\begin{document}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hh}{\widehat h}
+\newcommand{\K}{\mathcal K}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+{\color{ink}\LARGE\bfseries A directional bound for the ratio-four equation\par}
+\medskip
+\textbf{Claim.} There are no integers \(x>y\ge3\) with
+\(P(x)=4P(y)\), where \(P(t)=t(t^2-1)(t^2-4)\).
+Julsgaard already obtains this exclusion \cite[\S7]{J}. Here we
+derive \(\log y<2^{5120}\) directly from Vogler's theorem, then
+\(y<2^{2156}\) by one integer projection. This replaces the quoted
+\(2^{5600}\) cutoff and the first projection in \cite[\S5]{S}.
+All unmarked logarithms are natural.
+
+\section{1. Arithmetic and analytic inputs}
+Put \(t=x/y,\ \alpha=4^{1/5}\). As \(P(u)/u^5\) increases for \(u\ge3\),
+\(1<t<\alpha<4/3\). Assume \(y\ge32\). Then
+\[
+ (4-t^5)y^2=5(4-t^3)-4(4-t)/y^2<20.
+\]
+Hence \(t>5/4\) and \(0<y^2(\alpha-t)<(4-t^3)/t^4<1\).
+Set \(z=5(t^3-4)+8(4-t)/y^2<0\). Substitution places
+\(R=(t,z)\) and \(Q=(\alpha,5(\alpha^3-4))\) on
+\[
+ C:\quad z^2=f(t)=9t^6+64t^5-200t^3+64t+144 .
+\]
+On the interval from \(t\) to \(\alpha\),
+\(f(s)=25(4-s^3)^2-16(4-s^5)(4-s)>64\), by \(4-s^5<20/1024\).
+Integrating on the negative branch therefore gives
+\[
+ w=\int_Q^R(1,s)^T\,ds/z,\qquad
+ 0<w_1<1/(8y^2),\qquad |w_2-\alpha w_1|<1/(8y^4).
+ \tag{1}
+\]
+The last estimate uses \(|s-\alpha|<y^{-2}\) throughout the arc.
+
+Use the basis \(G\) of \cite{S}, with base point \(\infty_+\)
+where \(z/t^3\to3\). By saturation, the rank bound of \cite[\S5]{J},
+and the pairing and point height bounds in \cite[\S5]{S},
+\[
+ [R-\infty_+]=Ga,\qquad a=Uc,\qquad
+ \norm a_\infty\le16\norm c_2\le32\sqrt{3\log_2 y+22}.
+ \tag{2}
+\]
+For the real logarithms \(g_i,g_S\) of \(G_i,S=[Q-\infty_+]\)
+and \(L=(p\ q)\) of \cite[\S7]{J}, we use
+\[
+ w=\sum_{i=1}^5a_i g_i-g_S+kp+\ell q,\qquad k,\ell\in\Z,
+ \quad \norm{L^{-1}}_\infty<16. \tag{3}
+\]
+Both \(2p,2q\) are periods. In particular we need no assertion
+that \(p,q\) themselves are periods.
+
+\newpage
+\section{2. Specializing the eight logarithms}
+Use \cite[Theorem 1.6]{V} on eight copies of \(J(C)\) over
+\(\Q(\alpha)\), of field degree five since \(\alpha^3/2=2^{1/5}\).
+Take \(E=e\). The linear form is \(2w_1\) from (3), on the first
+coordinates of \(u=(g_1,\ldots,g_5,g_S,2p,2q)\) with coefficients
+\((2a_1,\ldots,2a_5,-2,k,\ell)\). All other coefficients and the
+additive argument are zero. Nonvanishing follows from (1).
+
+We use the Flynn height comparison and entire lift of
+\cite[\S7.5, Table 4]{J}, with \(\hbar=135,\ C^+=168,\ B^+=H^-=0\),
+canonical heights below \(64\), and \(h(J)=\log200\). For the same
+lift one may take \(A^+=1024\). Indeed the Hodge matrix in that
+proof satisfies \(\mathcal H\succ(3/481)I\) by integration over the
+unit disk on both sheets. Thus the quadratic growth term
+\(2\pi u^*\mathcal H^{-1}u\) is at most
+\((2\pi\cdot481/3)|u|^2<1024|u|^2\) for \(u\ne0\).
+
+Interval integration gives the following strict Euclidean upper
+bounds. The last two columns correspond to logarithms of the origin.
+\[
+\begin{array}{c|cccccccc}
+ u_i&g_1&g_2&g_3&g_4&g_5&g_S&2p&2q\\ \hline
+ d_i\ (|u_i|<1/d_i)&2&4&4&2&1&1&1&1\\
+ h_i\ (\log V_i=2^{h_i})&9&7&7&9&11&11&11&11
+\end{array}
+\]
+Indeed \(5d_i^2\log V_i>9\cdot1024\) and
+\(\log V_i>64\). With \(N=150\cdot19!\cdot18^{16}\), we also have
+\(5\log V_i>\max(6\cdot1024/N,1192/N^2)\), as required.
+
+Set \(T=\log y,\ F=2048+\log(1+T)=\log B\). By (1)--(3),
+\(\max(|k|,|\ell|)\le16(2+5\norm a_\infty)\).
+Since \(3\log_2 y+22<64(1+T)\), all coefficients have modulus
+below \(2^{15}\sqrt{1+T}<B\). Also \(\log F\ge\log2048\) exceeds
+\(1,1/5,(\log\log V_i)/5,\log200\) and \(135/(17!\,2^{32})\).
+Thus (1) and Vogler give, using \(2\sum h_i=152\),
+\[
+ 2T<-\log|2w_1|<C F(\log F)^{17},\qquad
+ C=46\cdot10^{1447}\cdot5^{34}\cdot2^{152}.
+\]
+At \(T_0=2^{5120}\) we have \(F<6000,\ \log F<9\) and
+\(C\cdot6000\cdot9^{17}<2^{5110}\). The logarithmic derivative
+of \(F(\log F)^{17}\) with respect to \(\log T\) is
+\(\frac{T}{(1+T)F}(1+17/\log F)<1\).
+Consequently \(T<T_0\).
+
+\newpage
+\section{3. A single projection to \(y<2^{2156}\)}
+Let \(v_i=L^{-1}g_i,\ v_S=L^{-1}g_S\), and let \(\rho\) denote
+distance to the nearest integer. For the row \(r=(m,n)\) in
+\texttt{directional.txt}, write \((A,B')=rL^{-1}\). The certificate
+checks
+\[
+ \max_i\rho(rv_i)<2^{-2586},\qquad \rho(rv_S)>1/4,
+ \qquad |A+\alpha B'|<2^{4310},\qquad |B'|<2^{8618}.
+\]
+The large coefficient of \(w_2\) is permissible because
+\(Aw_1+B'w_2=(A+\alpha B')w_1+B'(w_2-\alpha w_1)\).
+By (2) and \(\log_2 y<2^{5121}\), \(\norm a_\infty<2^{2567}\).
+If \(y\ge2^{2156}\), multiplying (3) by \(rL^{-1}\) removes the
+period contribution modulo one. Equations (1)--(2) imply
+\[
+ \rho(rv_S)\le\sum_i |a_i|\rho(rv_i)+|rL^{-1}w|
+ <\frac5{2^{19}}+\frac{2^{4310}}{8\cdot2^{4312}}
+ +\frac{2^{8618}}{8\cdot2^{8624}}<\frac14,
+\]
+a contradiction. Since \(2156<3556\), both smaller rows of
+\cite[\S5]{S} apply in succession, giving \(y<512\) and then
+\(y<32\). Direct substitution for \(3\le y<32,\ y<x<2y\)
+finishes the proof.
+
+\textbf{Reproduction.} From \texttt{ratio4/} run
+\texttt{python index/global\_bound.py} with python-flint 0.9.0.
+The script uses 11400 bits for the first row. To find it, write
+\(d=L^{-1}(1,\alpha)^T\). For each of the two standard rows \(r\)
+form
+\[
+ \big((\lfloor 2^{11206}rv_i\rceil)_{i=1}^5,
+ \lfloor 2^{4310}rd\rceil,r\big),
+\]
+where brackets denote nearest integers. Adjoin \(2^{11206}e_i\)
+for \(1\le i\le5\) in dimension eight and apply LLL. Only the
+verified inequalities matter. This calculation uses higher precision
+than the earlier first row. It retains Julsgaard's rank, height,
+growth and period inputs. The numerical checks do not prove those
+inputs or Vogler's theorem. No priority claim is intended.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{J} T. Julsgaard, \emph{Erd\H os's least common multiple problem
+for block lengths five and six}, \href{https://aixiv.online/abs/2612.03214}{aiXiv:2612.03214v1} (2026).
+\bibitem{S} \emph{A saturated basis for the ratio-four Jacobian},
+companion note, \texttt{Saturation.tex}.
+\bibitem{V} J. R. Vogler, \emph{Linear Forms in Logarithms and Integer
+Points on Genus-two Curves}, \href{https://hdl.handle.net/1903/4180}{Maryland thesis} (2006), pp.~12--13.
+\end{thebibliography}
+\endgroup
+\end{document}
