@@ -8,6 +8,8 @@ The [ratio-four note](lengths/EvenLengths.pdf) ([LaTeX](lengths/EvenLengths.tex)
 
 From `lengths/`, run `bash run.sh > replay.txt` and `diff counts.txt replay.txt` with GMP, g++, and Python with python-flint 0.9.0. Section 6 explains the checks. This proof is separate from the length-five Jacobian work.
 
+The [squarefree parts theorem](lengths/SquareClasses.pdf) ([LaTeX](lengths/SquareClasses.tex), [coefficient verifier](lengths/offsets.cpp), [cross-check](lengths/check_offsets.py)) extends the odd-length result to every pair of positions. At odd lengths 3 through 1023, any representation of four must have distinct squarefree parts across all factors. For arbitrary odd lengths the note gives an explicit bound on the earlier center if a squarefree part repeats. Section 5 gives the reproduction commands.
+
 ## Results included
 
 - The curve \(X\) has genus 6; its quotient \(C\) by simultaneous sign change has genus 2.

@@ -1,0 +1,194 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{15,77,84}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{0}
+\pagestyle{myheadings}
+\markright{\textcolor{ink}{\small ERD\H OS 686\quad / \quad RATIO FOUR, VARIABLE LENGTH\hfill 12 DECEMBER 2026\qquad}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\begin{document}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hh}{\widehat h}
+\newcommand{\K}{\mathcal K}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+{\color{ink}\LARGE\bfseries Squarefree parts across the two blocks\par}
+\medskip
+Let \(P_k(n)=\prod_{i=1}^k(n+i)\). Consider integers satisfying
+\[
+ P_k(m)=4P_k(n),\qquad n\ge0,\quad m\ge n+k,\quad k=2h+1\ge3 .
+ \tag{1}
+\]
+The squarefree part of \(a>0\) is the unique squarefree \(s\) with
+\(a=su^2\) for a positive integer \(u\).
+
+\textbf{Theorem.} For \(3\le k\le1023\) odd, any solution of (1)
+has \(2k\) distinct squarefree parts among its \(2k\) factors.
+In particular, no choice of \(1\le i,j\le k\) can have
+\((m+i)(n+j)\) a square. This extends the central-pair exclusion
+of \emph{The quotient four for variable block lengths} (the companion
+note). We use its finite search but no Jacobian calculations.
+
+\textbf{All odd lengths.} Put
+\[
+ X=2m+k+1,\quad Y=2n+k+1,\quad
+ M=8^h k^{h+1},\qquad H=4\cdot64^h k^k .
+\]
+For any odd \(k\ge3\), a repeated squarefree part implies
+\[
+ Y\le \max\{144M^2,\;8kH(4H)^{k-1}\}. \tag{2}
+\]
+This weaker bound needs no computation. It still depends on \(k\).
+
+\section{1. Removing a selected factor}
+Write \(I=\{1-k,3-k,\ldots,k-1\}\),
+\(P(T)=\prod_{a\in I}(T+a)\), \(\lambda=4^{1/k}\), and \(r=X/Y\).
+Then \(P(X)=4P(Y)\). Section 3 of the companion note gives
+\[
+ Y>k^2,\qquad 1<r<\lambda,\qquad \lambda-r<k/Y^2.
+\]
+Within either block even its smallest term is at least
+\((k^2-k+1)/2\). Two distinct numbers \(su^2<sv^2\) differ by
+more than \(2\sqrt{su^2}\), hence by more than \(k-1\) here.
+It remains to consider \(X+a=gu^2,\ Y+b=gv^2\) for \(a,b\in I\),
+with the same squarefree \(g\). Doubling both factors preserves the
+condition that their product is a square.
+
+Set \(D=2^h,\ F_a(T)=P(T)/(T+a)\), and let \(G_a\) be the
+polynomial part of \(D\sqrt{F_a(T)}\) at positive infinity. Define
+\[
+ L_a(T)=(T+a)(G_a(T)^2-D^2F_a(T)).
+\]
+
+\newpage
+\section{2. An exact second equation}
+The coefficients of \(G_a\) are integers. In the product of series
+\(\prod_{j\in I\setminus\{a\}}(1+j/T)^{1/2}\),
+the term of index \(l\) of a single factor has denominator dividing
+\(2^l\), by the Catalan formula in Section 1 of the companion note
+and \(2\mid j\). The retained total indices are at most \(h\).
+The first discarded power in \(D\sqrt{F_a}\) is at most \(T^{-1}\)
+in order. Since \(F_a\) has simple roots, \(L_a\ne0\), and its degree
+\(e_a\) satisfies \(1\le e_a\le h\).
+
+For a polynomial let \(\norm{\cdot}_1\) sum absolute coefficients.
+At scale \(T=kZ\) each factor after extracting its leading power
+has absolute series sum \(2-\sqrt{1-|j|/k}\le2\) at \(|Z|=1\).
+Thus \(\norm{G_a(kZ)}_1\le 8^h k^h\). Also
+\(\norm{F_a(kZ)}_1\le(2k)^{2h}\), so
+\[
+ \norm{L_a}_1\le \norm{L_a(kZ)}_1
+ \le 2k(64^h+16^h)k^{2h}\le H .
+\]
+For \(T\ge k\) the tail gains a factor \((k/T)^{h+1}\) after
+extracting \(DT^h\). Therefore
+\[
+ |G_a(T)-D\sqrt{F_a(T)}|
+ \le DT^h 2^{2h}(k/T)^{h+1}=M/T .
+\]
+Suppose \(Y>144M^2\). By (1),
+\(u\sqrt{F_a(X)}=2v\sqrt{F_b(Y)}\). Using \(u\le\sqrt{2X}\)
+and \(v\le\sqrt{2Y}\) gives
+\[
+ |uG_a(X)-2vG_b(Y)|\le3\sqrt2 M/\sqrt Y<1 .
+\]
+This integer vanishes. Squaring, multiplying by \(g\), and subtracting
+\(D^2P(X)=4D^2P(Y)\) yields the required identity
+\[
+ \boxed{L_a(X)=4L_b(Y).} \tag{3}
+\]
+In particular the polynomials on the two sides may be different.
+The comparison does not assume that the two factors occupy the same
+position in their blocks.
+
+\newpage
+\section{3. Comparing the leading coefficients}
+Assume further that \(Y>16H\). Write \(c_a\) for the leading
+coefficient of \(L_a\). For \(T\ge Y\),
+\[
+ \big|T^{-e_a}L_a(T)-c_a\big|\le H/T,\qquad 1\le|c_a|\le H .
+\]
+If \(e_a>e_b\), (3) would give \(Y/2\le8H\) on dividing by
+\(Y^{e_b}\). If \(e_b>e_a\), then \(2Y\le4H\) on dividing by
+\(Y^{e_a}\), since \(r^h<2\). Both are impossible. Put \(e=e_a=e_b\).
+Divide (3) by \(Y^e\), and use
+\(|\lambda^e-r^e|\le2k^2/Y^2\) by the mean value theorem. This gives
+\[
+ \left|c_a\lambda^e-4c_b\right|
+ \le 6H/Y+2k^2H/Y^2<8H/Y. \tag{4}
+\]
+The number \(\lambda^e=2^{2e/k}\) is irrational because \(0<2e<k\).
+Thus \(c_a^k4^e-(4c_b)^k\) is a nonzero integer. Factoring the
+difference of powers gives
+\[
+ 1\le k(4H)^{k-1}|c_a\lambda^e-4c_b| .
+\]
+Together with (4) this proves (2), including the smaller values
+of \(Y\) set aside earlier.
+
+\section{4. The stronger comparison through length 1023}
+For each odd \(k\) in range let
+\(B=2^{\max(1024,\,4+k(4+\lceil\log_2 k\rceil))}\).
+The companion computation excludes \(Y<B\).
+The integer verifier \texttt{offsets.cpp} checks
+\[
+ 144M^2<B,\quad 2^{80}H<B,\qquad
+ \big||c_a|\,4^{e/k}-4|c_b|\big|>2^{-48}|c_a|
+ \quad(e_a=e_b=e).
+\]
+For \(Y\ge B\), the reverse triangle inequality now bounds the
+left side of (4) below by \(2^{-48}\), whereas the right side is
+below \(2^{-77}\). This completes the theorem subject to the two
+finite calculations. The next page specifies the second calculation.
+
+\newpage
+\section{5. Verification of the coefficient comparison}
+Let \(S(z)^2=\prod_{i=1}^h(1-4i^2z)\) with \(S(0)=1\).
+If \(s_j=[z^j]S\), the verifier computes them by equating
+coefficients of the square. In
+\[
+ \sqrt{F_a(T)}=T^h S(T^{-2})(1+a/T)^{-1/2}
+             =T^h\sum_{l\ge0}w_l(a)T^{-l},
+\]
+the exact formula is
+\[
+ 4^l w_l(a)=\sum_{j=0}^{\lfloor l/2\rfloor}
+  4^{2j}s_j\binom{2l-4j}{l-2j}(-a)^{l-2j}.
+\]
+For the first \(l>h\) with \(w_l(a)\ne0\), multiplication by
+\(G_a+D\sqrt{F_a}\) shows that
+\(e_a=2h+1-l,\ c_a=-2D^2w_l(a)\).
+Since \(w_l(-a)=(-1)^l w_l(a)\), absolute values require only
+\(0\le a\le k-1\) even. The program checks that one of
+\(l=h+1,h+2,h+3\) always works and that \(e_a>0\).
+The third index is needed only for \(k=7,a=0\), where
+\[
+ (T^3-28T)^2-(T^2-4)(T^2-16)(T^2-36)=2304 .
+\]
+
+Group the absolute coefficients by degree and sort each group.
+For \(q=2^{80}\) compute \(p\) with
+\(p^k<q^k4^e<(p+1)^k\). For every entry \(A\), exclude every
+\(4qC\) from the closed interval
+\([(p-2^{32})A,(p+1+2^{32})A]\), where \(C\) runs over the group.
+Both ends increase with \(A\), so a single forward scan suffices.
+The table records \(k\) and the counts at the three successive
+indices. There are 131327 nonnegative offsets over 511 lengths.
+
+\textbf{Reproduction.} First reproduce the bounded search in
+\texttt{EvenLengths.tex}, Section 6. Then from \texttt{lengths/} run
+\begin{verbatim}
+g++ -O3 -std=c++17 offsets.cpp -lgmpxx -lgmp -o offsets
+./offsets > replay.txt && diff offsets.txt replay.txt
+python3 check_offsets.py
+\end{verbatim}
+The Python cross-check constructs \(G_a\) directly by matching
+powers and compares rational endpoints through \(k=51\).
+This AI-assisted argument has not been independently refereed.
+Distinct squarefree parts allow the product of all factors to be a
+square. The theorem therefore leaves the general case open.
+\end{document}
