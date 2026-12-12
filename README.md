@@ -1,2 +1,23 @@
-# erdos686-prym-arithmetic
-Computational arithmetic geometry of Prym varieties associated with Erdős Problem #686.
+# Arithmetic of a Prym variety associated with Erdős problem 686
+
+This repository records reproducible arithmetic calculations for the smooth projective plane curve defined by \(P(x)=4P(y)\), with \(P(t)=t(t^2-1)(t^2-4)\).
+
+## Results included
+
+- The curve \(X\) has genus 6; its quotient \(C\) by simultaneous sign change has genus 2.
+- The associated Prym \(A\) has dimension 4, and \(J(X)\) is isogenous over the rationals to \(J(C)\times A\).
+- Exact finite-field computations give \(\#A(\mathbb F_7)=10942\) and \(\#A(\mathbb F_{11})=31455\).
+- These coprime orders give trivial rational torsion on \(A\).
+- A nonzero rational anti-invariant divisor class gives Mordell–Weil rank at least 1.
+
+See [mathematical notes](notes.md), [exact verification code](verify.js), and [computed Frobenius data](data/frobenius.json). Run `node verify.js` with Node.js; no external dependencies are required.
+
+## Scope and prior work
+
+No new impossibility proof for the original integer equation is claimed. For related work, see T. Julsgaard, *Erdős’s least common multiple problem for block lengths five and six*, [aiXiv:2612.03214](https://aixiv.online/abs/2612.03214), as identified in correspondence, and [Erdős problem 686](https://www.erdosproblems.com/686). This repository does not independently certify that preprint or claim priority.
+
+## Verification and provenance
+
+The finite-field computations were executed and checked before upload. The geometric arguments are provided for scrutiny; this work has not undergone independent peer review. AI-assisted research and computation used OpenAI ChatGPT, with earlier investigations also involving Anthropic Claude.
+
+No unverified higher rank bound, geometric endomorphism-ring claim, or complete rational-point classification is asserted here.
