@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\title{A quadratic-unit reduction of the ratio-four equation}
+\date{}
+\begin{document}
+\maketitle
+Let \(P(t)=t^5-5t^3+4t\). Suppose \(x>y\ge3\) are integers with
+\(P(x)=4P(y)\). Put
+\[
+ \alpha=4^{1/5},\qquad u=\frac{x+\sqrt{x^2-4}}2,\qquad
+ v=\frac{y+\sqrt{y^2-4}}2,\qquad r=u/v.
+\]
+Then the squarefree parts of \(x^2-4\) and \(y^2-4\) differ.
+Moreover, \(r\) is an algebraic integer of degree four and
+\[
+ \begin{split}
+ 0&<\alpha-r<3/y^4,\\
+ 0&=r^4-xy\,r^3+(x^2+y^2-2)r^2-xy\,r+1.
+ \end{split}
+\]
+These conclusions use no global height estimate.
+
+\paragraph{Removal of the quadratic error.}
+For \(s>2\), put \(g(s)=1-s^{-4}-s^{-6}+s^{-10}\).
+Direct expansion gives
+\[
+ P(s+s^{-1})=s^5+s^{-5}-s-s^{-1}=s^5g(s).
+\]
+The derivative \(4s^{-5}+6s^{-7}-10s^{-11}\) is positive for
+\(s>2\). Since \(u>v>2\), the equation gives \(1<r<\alpha\) and
+\[
+ 0<4-r^5=\frac{4(g(u)-g(v))}{g(u)}
+    <\frac{4(v^{-4}+v^{-6})}{g(v)}
+    <\frac{320}{59}v^{-4}.
+\]
+Here \(g(v)>59/64\). Since the derivative of \(s^5\) is at least
+five for \(s\ge1\), and \(y=v+v^{-1}<5v/4\), this implies
+\(0<\alpha-r<(625/236)y^{-4}<3/y^4\).
+
+\paragraph{Degree and minimal polynomial.}
+For an integer \(t\ge3\), \(t^2-4\) lies strictly between
+\((t-1)^2\) and \(t^2\), so \(u\) and \(v\) each generate a
+quadratic field. Both are integral units of norm one. If they
+generated the same field, \(r\) would be an algebraic integer with
+trace \(r+r^{-1}\), strictly between two and three by \(1<r<\alpha<2\).
+Thus the two fields are distinct. In their biquadratic compositum,
+the four conjugates of \(r\) are \(r,r^{-1},uv,(uv)^{-1}\).
+They are distinct because \(u>v>1\). Multiplying the four linear
+factors yields the displayed polynomial.
+
+\paragraph{Height and the remaining obstacle.}
+Let \(H(r)\) be the maximum absolute coefficient of this monic
+minimal polynomial. Since \(P(t)/t^5\) increases for \(t\ge3\),
+the original equation implies \(1<x/y<\alpha<4/3\). Therefore
+\[
+ y^2 < H(r)=x^2+y^2-2 < (25/9)y^2.
+\]
+Thus the exponent four in \(y\) amounts to exponent two in
+\(H(r)\). A lower bound with exponent greater than or equal to two
+does not by itself contradict this upper bound. A replacement for the
+global estimate needs additional information about the approximants,
+such as the fact that the two variable coefficients have the form
+\(xy\) and \(x^2+y^2-2\).
+
+\paragraph{A limit of congruence-only approaches.}
+For each positive modulus \(M\), set \(L=M+6\), \(y=1+4ML\) and
+\(x=y+ML\). Then \(x\equiv y\equiv 1\pmod M\),
+\(\gcd(x,y)=1\) and \(x-y\ge5\).
+These pairs satisfy the product congruence and have
+\(1<x/y<5/4<\alpha\). Thus finite congruence tests together with
+the coarse inequalities and coprimality leave candidates. They do
+not automatically satisfy the sharper approximation inequalities.
+\end{document}
