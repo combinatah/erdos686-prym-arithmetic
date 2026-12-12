@@ -12,6 +12,10 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 See [mathematical notes](notes.md), [exact verification code](verify.js), and [computed Frobenius data](data/frobenius.json). Run `node verify.js` with Node.js; no external dependencies are required.
 
+## Geometric endomorphisms of the Prym
+
+The two existing Frobenius polynomials certify that the Prym is absolutely simple and its geometric endomorphism ring is Z. See the [LaTeX proof](prym-endomorphisms/Prym-Endomorphisms.tex) and [field certificate](prym-endomorphisms/verify.py).
+
 ## Exact subgroup index on the genus-two quotient
 
 The [saturation note](ratio4/index/Saturation.pdf) ([LaTeX](ratio4/index/Saturation.tex), [verification code](ratio4/index/)) gives an index-one certificate for Julsgaard's enlarged subgroup and an index-two calculation for the alternative generators based at (4, −300). It lists the correction to the latter basis and classifies the 19 rational Jacobian classes of canonical Kummer height at most two in the stated normalization. The full-basis conclusion uses Julsgaard's rank upper bound. The separate application to the product equation retains his logarithmic estimate and period relation.
@@ -28,4 +32,4 @@ No new impossibility proof for the original integer equation is claimed. For rel
 
 The finite-field computations were executed and checked before upload. The geometric arguments are provided for scrutiny; this work has not undergone independent peer review. AI-assisted research and computation used OpenAI ChatGPT, with earlier investigations also involving Anthropic Claude.
 
-No unverified higher rank bound, geometric endomorphism-ring claim, or complete rational-point classification is asserted here.
+No unverified higher rank bound, complete rational-point classification is asserted here.

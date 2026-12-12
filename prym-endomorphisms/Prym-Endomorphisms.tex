@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{The geometric endomorphisms of the ratio-four Prym}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+Let \(P(t)=t(t^2-1)(t^2-4)\), let \(X\) be the smooth projective plane
+quintic given by \(P(x)=4P(y)\), and let \(i\) be simultaneous sign
+change on \(x,y\). For the four-dimensional Prym
+\(A=\operatorname{im}(1-i_*:J(X)\to J(X))\), we prove
+\[
+                  \operatorname{End}_{\overline{\mathbb Q}}(A)=\mathbb Z.
+\]
+In particular \(A\) is absolutely simple.
+
+\paragraph{Frobenius fields.}
+The good reductions and point counts are checked in the repository's
+\texttt{notes.md} and \texttt{verify.js}. At \(p=7,11\), the Frobenius
+polynomial is \(F_p(T)=T^4 H_p(T+p/T)\), with
+\[
+ H_7(T)=T^4+10T^3+27T^2+4T-34,\qquad
+ H_{11}(T)=T^4+8T^3-11T^2-130T+39.
+\]
+The coefficient of \(T^4\) in \(F_p\) is prime to \(p\) in each case.
+The Newton polygon therefore gives valuations \(0,1\) for its roots,
+with \(v_p(p)=1\). For each \(H_p\) the squarefree factor degrees at
+\(5,7\) are \((1,3),(4)\), respectively. Thus the permutation group on
+the four reciprocal pairs of roots is \(S_4\): its order is divisible
+by 12 and it contains an odd permutation. In the Galois group on all
+eight roots, a single transposition is witnessed by the squarefree
+factor degrees \((1,1,1,1,1,1,2)\) for \(F_7\bmod1259\) and
+\(F_{11}\bmod421\). Such a transposition interchanges the two members
+of a pair, since any permutation here preserves the pairing. By
+conjugation the group contains all four individual pair swaps, so it
+is the full group \((C_2)^4\rtimes S_4\).
+
+For any root \(\pi\) and its reciprocal partner \(p/\pi\), their ratio
+\(\pi^2/p\) has nonzero \(p\)-adic valuation and cannot be a root of
+unity. If \(\pi/\beta\) were a root of unity for a root in another
+pair, apply the pair swap of \(\pi\), fixing \(\beta\). Dividing the
+two roots of unity would again make \(\pi^2/p\) a root of unity.
+Thus the eight conjugates remain distinct after every positive
+power. The Frobenius \(\pi^m\) over \(\mathbb F_{p^m}\) generates the
+same degree-eight field \(K_p=\mathbb Q(\pi)\) for all \(m\).
+
+\paragraph{Specialization.}
+For any \(\ell\ne p\), the action on the rational \(\ell\)-adic
+Tate module injects the rational endomorphism algebra over
+\(\mathbb F_{p^m}\), after tensoring with \(\mathbb Q_\ell\), into
+the centralizer of \(\pi^m\). The eight distinct eigenvalues give
+centralizer dimension eight, and the subalgebra \(\mathbb Q(\pi^m)\)
+already has that dimension over \(\mathbb Q\). Every geometric
+endomorphism is defined over some finite extension, so the full
+geometric rational endomorphism algebra of the reduction is \(K_p\).
+Injectivity of specialization at good reduction then embeds the
+geometric rational endomorphism algebra of \(A\) into both fields
+\(K_7,K_{11}\). These are field embeddings, hence the algebra itself
+is a field.
+
+\paragraph{Comparison of subfields.}
+An intermediate subfield of \(K_p/\mathbb Q\) corresponds to a block
+containing \(\pi\) in the action on eight roots. If the block contains
+a root in another pair, the swap of that pair fixes \(\pi\), so the
+block contains the other member as well. Permutations of the three
+other pairs fixing \(\pi\) then put all six other roots in the block.
+The swap of \(\pi\) fixes those roots, so the block also contains
+\(p/\pi\). The only proper nontrivial block containing \(\pi\) is
+therefore its reciprocal pair. The unique proper nontrivial subfield
+is the quartic \(\mathbb Q(\pi+p/\pi)\).
+The quartics for \(p=7,11\) have polynomial discriminants
+\(2^7\cdot3863\) and \(2^4\cdot13\cdot31\cdot14537\), respectively.
+The square classes differ, so the quartic fields are nonisomorphic,
+as are the degree-eight fields by uniqueness of their quartics.
+The geometric rational endomorphism algebra must therefore be
+\(\mathbb Q\). Its integral ring equals \(\mathbb Z\) because
+endomorphisms are integral. Poincar\'e reducibility implies absolute
+simplicity, since a proper abelian subvariety would give a nontrivial
+idempotent in the rational algebra.
+
+\paragraph{Reproduction.}
+From the repository root, run \texttt{node verify.js} to verify the
+point counts and \texttt{python prym-endomorphisms/verify.py}
+with SymPy to check the field certificates. The result rules out a
+further abelian decomposition of the Prym, including elliptic
+factors. It gives no upper bound on its Mordell--Weil rank.
+Both the argument and the computational checks are AI-assisted.
+\end{document}

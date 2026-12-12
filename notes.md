@@ -55,4 +55,4 @@ Prime-to-p rational torsion injects under good reduction at p. The group orders 
 
 Let \(O=(0,0)\), which is fixed by the involution, and \(Q=(1,0)\). The class \(D=[Q-i(Q)]\) equals \((1-i_*)[Q-O]\) and belongs to \(A(\mathbb Q)\). It is nonzero: a principal divisor \(Q-i(Q)\) would yield a degree-one map from a genus-six curve to the projective line. Since the rational torsion is trivial, \(D\) has infinite order. Thus \(\operatorname{rank} A(\mathbb Q)\ge1\).
 
-No exact rank, larger rank lower bound, geometric endomorphism-ring claim or complete rational-point classification is asserted in this release.
+The [geometric endomorphism calculation](prym-endomorphisms/Prym-Endomorphisms.tex) uses the two Frobenius polynomials above. The exact rank and the full rational point set remain open here.
