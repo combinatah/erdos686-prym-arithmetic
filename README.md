@@ -12,6 +12,10 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 See [mathematical notes](notes.md), [exact verification code](verify.js), and [computed Frobenius data](data/frobenius.json). Run `node verify.js` with Node.js; no external dependencies are required.
 
+## Ratio-four reduction
+
+The [LaTeX note](ratio4/Erdos686-Ratio4.tex) and [PDF](ratio4/Erdos686-Ratio4.pdf) give a weighted Kummer height estimate and a second reduction for the ratio-four equation, using Julsgaard's original cutoff and arithmetic data. The [verification directory](ratio4/) contains the integer certificates, interval computation and a separate exhaustive search through the original cutoff. The earlier [288-bit note](ratio4/archive/Erdos686-288.tex) is archived in LaTeX.
+
 ## Scope and prior work
 
 No new impossibility proof for the original integer equation is claimed. For related work, see T. Julsgaard, *Erdős’s least common multiple problem for block lengths five and six*, [aiXiv:2612.03214](https://aixiv.online/abs/2612.03214), as identified in correspondence, and [Erdős problem 686](https://www.erdosproblems.com/686). This repository does not independently certify that preprint or claim priority.

@@ -1,0 +1,269 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,xcolor,hyperref}
+\definecolor{ink}{RGB}{15,77,84}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{0}
+\pagestyle{myheadings}
+\markright{\textcolor{ink}{\small ERD\H OS 686\quad / \quad LENGTH FIVE, RATIO FOUR\hfill 12 DECEMBER 2026\qquad}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\begin{document}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\hh}{\widehat h}
+\newcommand{\Kum}{\mathcal K}
+{\color{ink}\LARGE\bfseries A weighted Kummer height bound for the\\[3pt]
+ratio-four equation\par}
+\smallskip
+\textbf{Scope.} Put \(P(t)=t(t^2-1)(t^2-4)\). Julsgaard \cite[Props.~7.5 and 3.2(a)]{J}
+already excludes integer solutions to
+\[
+                  P(x)=4P(y),\qquad x>y\ge3.
+\]
+We give a different reduction after his upper bound. The key estimate is
+\(\log_2 H_u(\kappa(E))\le\hh(E)+103/6\) for a weighted coordinate maximum
+defined below. It yields a subgroup index below \(2^{75}\) and a second
+lattice cutoff \(y<2^{128}\). Five residue tables then suffice.
+This note treats one case of Erd\H os \#686. No equality of block least common
+multiples is required. We make no claim of priority.
+
+\section{1. Inputs and notation}
+Let \(t=x/y\), \(U=y^2\), \(\alpha=4^{1/5}\). Dividing by \(y\) gives
+\[
+ (t^5-4)U^2-5(t^3-4)U+4(t-4)=0.
+\]
+With \(z=2(t^5-4)U-5(t^3-4)\), the point \(R=(t,z)\) lies on
+\[
+ C:\quad z^2=f(t)=9t^6+64t^5-200t^3+64t+144.
+\]
+Write \(Q=(\alpha,5(\alpha^3-4))\), \(D=[R-\infty_+]\), \(S=[Q-\infty_+]\),
+where \(z/t^3\to3\) at \(\infty_+\). Write \(J\) for the Jacobian of \(C\).
+The Kummer map \(\kappa\) identifies opposite classes.
+
+\textbf{External inputs.} We use \cite[\S\S5, 7]{J}, with \(X=y,Y=x\).
+In particular, we retain the global bound \(y<2^{6138}\), which uses
+Vogler's logarithm estimate. We do not use the finite search of \cite{J}
+to derive the result. We also use the following arithmetic data.
+\begin{itemize}\tightlist
+\item \(J(\Q)\) is torsion-free of rank five. Let \(\Lambda\) be generated
+by \(G_1,\ldots,G_4\), the positive-ordinate point classes relative to
+\(\infty_+\) at \(1,-38/5,-34/5,-1\), and \(G_5=[\infty_--\infty_+]\).
+A unimodular basis change gives \(B_i\) of respective canonical heights
+below \(1,2,2,2,2\).
+\item For \(I=[J(\Q):\Lambda]\), write \(ID=\sum_i a_iG_i\).
+For \(y\ge32\), we use \(|a_i|\le32I\sqrt{3\log_2 y+22}\).
+The canonical height is the limit of the base-two logarithmic Kummer
+height under doubling, normalized by \(4^{-n}\).
+\end{itemize}
+The real period relation is stated on page 4. The global bound, rank,
+basis and period identifications remain inputs. Our certificates do
+not constitute a formal proof of those inputs.
+
+\newpage
+\section{2. Verifying the quartic formulas}
+We use the standard genus-two Kummer theorem \cite[\S\S2--4]{M}.
+In the coordinates below the image is an irreducible quartic in
+\(\mathbb P^3\), and duplication is represented by homogeneous quartics
+without a common zero on it. For a pair \((a,u),(b,v)\) of finite
+points with \(a\ne b\), subtract the two infinities. Its image is
+\[
+ \left(1:s:p:\frac{288+64s-200sp+64sp^2+18p^3-2uv}{s^2-4p}\right),
+ \qquad s=a+b,\quad p=ab.
+\]
+The file \texttt{quartics.json} contains five forms \(F_0,\ldots,F_4\)
+from \cite{J}. We check their identification with the surface and the
+duplication map independently of their derivation.
+
+\textbf{Exact evaluation.} The 17 rational points listed in
+\texttt{duplication.py} have distinct abscissae and nonzero ordinates.
+For each unordered pair take both signs of the second ordinate. This
+gives 272 evaluations. At each one \(F_0=0\). The matrix of evaluations
+of all 35 quartic monomials has rank 34 modulo 1009 after discarding
+rows with noninvertible denominators. Hence its rank over \(\Q\) is
+at least 34. The true surface equation lies in the kernel. Thus the
+nonzero \(F_0\) is proportional to it.
+
+Interpolate a polynomial \(H\) of degree at most three with
+values \(u,v\) and slopes \(f'(a)/(2u), f'(b)/(2v)\). Write
+\[
+ f(T)-H(T)^2=L(T-a)^2(T-b)^2(T^2-s'T+p').
+\]
+Skip a pair if the leading coefficient vanishes or the residual
+quadratic has a repeated root. For the 270 retained pairs, the divisor
+of \(z-H(t)\) has poles of order three at both infinities since
+\(L\ne0\). Its two residual points therefore give the negative of the
+double, with the same Kummer image. Their ordinate product is the norm
+of \(H\bmod (T^2-s'T+p')\). Rational arithmetic gives this image equal
+to \((F_1:F_2:F_3:F_4)\) in every retained case.
+
+\textbf{Why the evaluations suffice.} Every cross product of the
+candidate and true doubling coordinates has degree eight. The evaluation
+matrix for all 165 octic monomials on the retained pairs has rank 130
+modulo 1009. Its rational kernel thus has dimension at most 35. The
+35 independent multiples of \(F_0\) by quartic monomials already lie
+in that kernel. Every cross product therefore vanishes on the whole
+surface. The identities on page 3 exclude a common zero of the four
+candidates there, completing the identification everywhere.
+
+\newpage
+\section{3. A weighted bound and the subgroup index}
+For primitive integral Kummer coordinates \(k=(k_1,\ldots,k_4)\) put
+\[
+  u=(1,2,2,256),\qquad H_u(k)=\max_j |k_j|/u_j.
+\]
+List exponent tuples \(e\) of sum four in increasing lexicographic order.
+The integer matrix \(W\) in \texttt{quartics.json} has rows \((r,e)\)
+in that order within each block \(r=0,\ldots,4\). For each \(i\) the
+checker \texttt{height.py} expands all 165 coefficients of
+\[
+ d k_i^8=\sum_{r=0}^4 \sum_e W_{(r,e),i}k^e F_r(k),
+ \qquad d=148329543499776000000.
+\]
+It also checks by squaring the integer inequalities
+\[
+ A_i=\sum_{r=1}^4\sum_e |W_{(r,e),i}|u^e u_r
+   <2^{103/2}u_i^8.
+\]
+The identities imply the absence of base points on \(F_0=0\).
+Let \(g\) be the positive gcd of \(F_1(k),\ldots,F_4(k)\).
+Then \(g\mid d k_i^8\) for every \(i\), so \(g\mid d\) by primitivity.
+Set \(k'=(F_1(k),\ldots,F_4(k))/g\).
+Choose \(i\) attaining \(H_u(k)\). Taking absolute values gives
+\[
+ d\,u_i^8 H_u(k)^8
+ \le g A_i H_u(k)^4 H_u(k'),\qquad
+ \log_2 H_u(k')\ge4\log_2 H_u(k)-103/2.
+\]
+The weighted logarithm differs from the usual one by at most eight.
+Iteration, division by \(4^n\) and passage to the limit give
+\[
+              \boxed{\log_2 H_u(\kappa(E))\le\hh(E)+103/6.}
+\]
+
+\textbf{Counting cosets.} Write a class in the basis \(B_i\) over
+\(\mathbb R\). Round each coefficient independently to its adjacent
+integers with probabilities giving the correct mean. Subtract the
+rounded class. The result \(E\) stays in the same coset. Its coefficient
+errors have zero means and variances at most \(1/4\). The mixed terms
+in the height pairing have zero expectation, so
+\(\mathbb E\hh(E)\le\frac14\sum_i\hh(B_i)<9/4\).
+Every coset therefore has a representative with
+\(\log_2H_u<103/6+9/4<39/2\), hence \(H_u<742000\).
+
+Put \(m_j=2\cdot742000u_j+1\). On this box the nonzero quartic has at
+most \(4m_2m_3m_4\) zeros: the polynomial grid bound gives a fraction
+at most \(4/\min m_j\) by induction on the variables. Each image
+lifts to at most two classes. Consequently
+\[
+              I\le8m_2m_3m_4=26772685740924430720008<2^{75}.
+\]
+
+\newpage
+\section{4. A lattice using a vanishing differential}
+Assume \(y\ge2^{128}\). Since \(y<2^{6138}\), the coefficient bound
+on page 1 gives \(|a_i|<2^{88}\). On the negative real branch put
+\[
+ w=(w_1,w_2)^t=\int_Q^R(1,t)^t\,dt/z .
+\]
+The estimates of \cite[\S7]{J} give \(0<\alpha-t\le4/y^2\),
+\(|w_1|\le3/y^2\), \(|w_2|\le6/y^2\).
+The integrand \(1/z\) has fixed sign, so
+\[
+             |w_2-\alpha w_1|\le(\alpha-t)|w_1|\le12/y^4.
+\]
+We use the real logarithms \(g_i,g_S\), period columns \(p,q\), and
+period relation of \cite[\S7]{J}:
+\[
+ Iw=\sum_{i=1}^5 a_i g_i-Ig_S+k p+\ell q,\qquad k,\ell\in\Z.
+\]
+For \(H=(p\ q)\), the enclosure routines give
+\(\|H^{-1}\|_\infty<16\) and \(\|H^{-1}g_j\|_\infty<2\) including \(S\).
+Write \(L=5\cdot2^{88}+2^{75}\). Applying \(H^{-1}\) gives
+\[
+ |k|,|\ell|\le96I/y^2+2L<2^{92},\qquad
+ \sum |a_i|+I+|k|+|\ell|<2^{93}.
+\]
+
+\textbf{Matrix construction.} Index eight rows by \(g_1,\ldots,g_5,g_S,p,q\).
+Use the first six columns of the identity, and for \(v=(a,b)^t\) append
+the nearest integers to
+\[
+                2^{256}a,\qquad 2^{512}(b-\alpha a).
+\]
+The script \texttt{tangent.py} uses \cite{J}'s interval routines with a
+640-bit target. It verifies the strict half-unit tests and compares all
+entries with the stored matrix \(M\). The linear combination with
+coefficients \((a_1,\ldots,a_5,-I,k,\ell)\) is nonzero by its sixth entry.
+Before rounding, the last two coordinates have absolute values at most
+\(3I,12I\). Each rounding error is below \(2^{92}\). Every entry
+therefore has magnitude below \(2^{93}\), giving length below \(2^{95}\).
+
+\textbf{Lower bound.} The integer verifier \texttt{audit.py} checks
+\(|\det T|=1\) and the leading principal minors \(d_j\) of
+\((TM)(TM)^t\), starting with \(d_0=1\). All eight satisfy
+\(d_j\ge2^{190}d_{j-1}\). Thus the Gram--Schmidt lengths are at least
+\(2^{95}\). Project a nonzero combination of the rows of \(TM\) onto
+the orthogonal direction of its last participating row. The corresponding
+integer coefficient has absolute value at least one. This contradicts
+the upper estimate, proving \(y<2^{128}\).
+
+\newpage
+\section{5. A finite proof using five moduli}
+Monotonicity of \(P(u)/u^5\) for \(u\ge3\) gives \(1<t<\alpha<2\).
+Direct enumeration handles \(3\le y<8\). For \(y\ge8\),
+\[
+ (4-t^5)y^2=5(4-t^3)-4(4-t)/y^2<20.
+\]
+Thus \(t^5>4-20/64>(5/4)^5\). The mean value theorem yields
+\[
+ 0< y^2(\alpha-t)< (4-t^3)/t^4<1.
+\]
+Start with the interval \((a/b,c/d)=(1/1,2/1)\) containing \(\alpha\).
+Form the mediant \(p/q=(a+c)/(b+d)\), comparing fifth powers to find
+its side of \(\alpha\). Replace the endpoint on that side. Since
+\(bc-ad=1\), any interior pair \((x,y)\) is a positive integral
+combination of \((a,b),(c,d)\), with coefficients \(cy-dx,bx-ay\).
+Thus \(y\ge q\) regardless of common factors.
+
+An upper mediant cannot discard a target below \(\alpha\).
+If a lower mediant discarded a strictly smaller target, the distance
+from the target to that mediant would be at least \(1/(qy)\ge1/y^2\),
+which is impossible. Hence every solution occurs at a lower mediant
+before \(b+d\) exceeds the bound. The denominator sum increases strictly.
+
+For \(x=mp,\ y=mq\) with \(m\) a positive integer, the quadratic
+\[
+ (p^5-4q^5)m^4-5(p^3-4q^3)m^2+4(p-4q)=0
+\]
+forces \(\Delta=25(p^3-4q^3)^2-16(p^5-4q^5)(p-4q)\) to be an integer
+square. The script \texttt{sieve.py} visits 526 mediants through
+\(2^{128}\), of which 309 are lower. It checks all square residues
+including zero. The columns record the first exclusion in the given order.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Modulus & 283 & 383 & 239 & 307 & 47\\
+\midrule
+Excluded & 181 & 76 & 32 & 15 & 5\\
+Remaining & 128 & 52 & 20 & 5 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This exhausts all candidates under the stated inputs. Independently of
+the weighted reduction, \texttt{finite.py} checks the original \(2^{6138}\)
+range directly. It finds no square discriminant among 20,697 lower mediants.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{J} T. Julsgaard, \emph{Erd\H os's least common multiple problem
+for block lengths five and six}, \href{https://aixiv.online/abs/2612.03214}{aiXiv:2612.03214v1}
+(2026), \href{https://github.com/T-Julsgaard/Erdos677/tree/a81ae3e2cba9c05200dad6be2e576f235a57fd03/src/verification}{verification code}.
+\bibitem{M} J. S. M\"uller, \emph{Explicit Kummer surface formulas for
+arbitrary characteristic}, LMS J. Comput. Math. 13 (2010), 47--64.
+\href{https://doi.org/10.1112/S1461157008000156}{doi:10.1112/S1461157008000156}.
+\end{thebibliography}
+\endgroup
+\end{document}
