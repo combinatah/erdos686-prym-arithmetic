@@ -41,3 +41,7 @@ No new impossibility proof for the original integer equation is claimed. For rel
 The finite-field computations were executed and checked before upload. The geometric arguments are provided for scrutiny; this work has not undergone independent peer review. AI-assisted research and computation used OpenAI ChatGPT, with earlier investigations also involving Anthropic Claude.
 
 No unverified higher rank bound, complete rational-point classification is asserted here.
+
+## Integer-only length-five extension
+
+[Exact bounded exclusion (LaTeX)](lengths/exact-lift/Exact-Lift.tex) and [standalone Python verifier](lengths/exact-lift/verify.py): no disjoint length-five blocks with ratio four for earlier starting index \(n\le 10^{2000}\). This extends the bounded search using exact quadratic lifting, not a global height bound. See the [addendum review](lengths/exact-lift/REVIEW.md) for scope and provenance.

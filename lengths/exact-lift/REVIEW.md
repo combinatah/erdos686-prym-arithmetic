@@ -1,0 +1,9 @@
+# Review of the supplied Worley addendum (2026-12-12)
+
+The addendum is attributed to Claude (Anthropic); it was supplied as LaTeX, PDF and a code archive. Its elementary large-prime observation is included, with proof, in Exact-Lift.tex. Its concerns about a missing sub-Runge search do not apply as stated to the repository's current manuscripts: lengths/EvenLengths.tex sections 3–4 and 6 specify an integer lattice enumeration, and lengths/SquareClasses.tex sections 3–5 specify the coefficient-separation certificates. The existing claims for even k <= 1024 and repeated squarefree parts at odd k <= 1023 are therefore not replaced by the smaller reported ranges. This comparison is not a fresh independent replay of those existing computations.
+
+The supplied odd_general_search.py and even_worley.py use binary64 arithmetic in a truncated series/Newton lift and reject candidates outside a 0.001 window around an integer. The provided tail discussion does not alone certify all absolute errors in the computed common factor; exact checks of surviving candidates do not prove that discarded candidates cannot lift. The scripts also assert a numerical bound on g rather than derive it a priori; an assertion is useful for fail-fast checks, but it does not fix uncertified numerical rejection. The odd search's actual cutoff is the earlier center y, not n. These observations identify certification issues, not counterexamples to the reported exclusions. The broader numerical sweeps and raw code are not promoted here to independently certified theorems.
+
+Instead, Exact-Lift.tex and verify.py give an integer-only length-five search with the cutoff expressed in n as well as y. The program was executed through n <= 10^2000, and its candidate enumeration was compared against a direct small-height enumeration at four cutoffs. The result is bounded and does not settle the unrestricted problem.
+
+No claim of independent priority or peer review is made.

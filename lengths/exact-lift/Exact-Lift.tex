@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Ratio four at length five: an integer-only bounded exclusion}
+\author{AI-assisted research for Elijah Jasper}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{theorem}
+Let \(P(t)=t(t^2-1)(t^2-4)\). There are no integers
+\(x\ge y+5\), \(3\le y\le 10^{2000}+3\), satisfying
+\(P(x)=4P(y)\). Equivalently, disjoint blocks of length five
+with ratio four do not exist for starting index \(0\le n\le 10^{2000}\).
+This is a bounded computer-assisted result, not an unrestricted proof.
+\end{theorem}
+\section{A rational approximation}
+Put \(\alpha=4^{1/5}\), \(r=x/y\). Since
+\((1-1/t^2)(1-4/t^2)\) increases for \(t\ge3\),
+\(1<r<\alpha<4/3\). Since \(x-y\ge5\), we have \(y>15\).
+The original equation gives
+\[
+5\log(\alpha/r)=\sum_{c\in\{1,4\}}
+ \log\left(1+\frac{(1-r^{-2})c}{y^2-c}\right).
+\]
+Using \(\log(1+u)\le u\) and \(\alpha-r\le\alpha\log(\alpha/r)\)
+gives
+\[
+0<\alpha-r\le\frac{\alpha(1-r^{-2})}{y^2-4}
+<\frac{7}{12(y^2-4)}<\frac1{y^2}.
+\]
+For a positive integral cutoff \(H\), take
+\(Q=2^{2\operatorname{bitlength}(H)+4}\) and
+\(A=\lfloor(4Q^5)^{1/5}\rfloor+1\).
+The verifier checks \((A-1)^5<4Q^5<A^5\) using integers.
+Thus \(0<A/Q-\alpha<1/Q\), with \(Q>H^2\).
+Write \(x=ga,y=gb\), with \(g\ge1\) and \(\gcd(a,b)=1\).
+For any solution with \(y\le H\),
+\[
+1\le b\le H,\quad a>b,\qquad 0<(Ab-Qa)b<2Q.
+\tag{1}
+\]
+Indeed \(0<A/Q-a/b<1/y^2+1/Q<2/b^2\).
+\section{Complete enumeration of reduced fractions}
+This uses the rational continued-fraction lattice approach already
+present in \texttt{lengths/EvenLengths.tex}; it does not assume a
+numerically computed continued fraction of \(\alpha\).
+
+Let \(p/q\) be the last convergent of \(A/Q\) with \(q\le2b\),
+\(p'/q'\) the next, and \(u/v\) the preceding convergent
+(with initial predecessor \(1/0\)). The algorithm checks that
+a denominator greater than \(2H\) is reached, so such a pair exists.
+The determinant of consecutive convergents is \(\pm1\); write
+\((a,b)=i(p,q)+s(u,v)\) for integers \(i,s\).
+The convergent error bound gives
+\[
+|s|=|pb-qa|\le b|p-qA/Q|+q|bA/Q-a|
+<\frac12+\frac{2q}{b}\le\frac92.
+\]
+Consequently \(|s|\le4\). If \(s=0\), coprimality and positivity
+force \(i=1\). Otherwise,
+\(b/q<2/(|s|-1/2)\le4\).
+Since \(0\le v/q\le1\) and \(b/q=i+sv/q\), it suffices to take
+\(-8\le i\le8\).
+The verifier enumerates exactly these coefficient pairs, imposing (1)
+and \(q\le2b<q'\); coprimality is equivalent to \(\gcd(i,s)=1\).
+All tests are integer comparisons. No floating-point rejection or
+cutoff for the common factor \(g\) is used.
+
+\section{Exact lifting}
+Substitute \(x=ga,y=gb\) and divide the equation by \(g\).
+With \(z=g^2\), it becomes
+\[
+Az^2+Bz+C=0,\qquad
+ A=a^5-4b^5,\quad B=-5(a^3-4b^3),\quad C=4(a-4b).
+\]
+Here the coefficient \(A\) is distinct from the root-enclosure
+numerator in Section 1. It is nonzero by the 2-adic valuation:
+\(5v_2(a)=2+5v_2(b)\) is impossible.
+An integral \(z\) requires the discriminant
+\(B^2-4AC=(2Az+B)^2\) to be an integer square.
+The verifier rejects nonsquares modulo small primes, then tests the
+remaining discriminants with integer square roots. Both signs in the
+quadratic formula are tested for exact division by \(2A\), positivity,
+and being a perfect square. Finally it checks the original range
+and polynomial identity. These operations are exhaustive, including
+arbitrarily large common factors subject to the cutoff \(H\).
+
+\section{Reproduction}
+Run \texttt{python3 verify.py 1000} and
+\texttt{python3 verify.py 2000} in this directory, using Python 3 and
+its standard library. Observed outputs:
+\begin{verbatim}
+y <= 10^1000+3: 2846 reduced fractions; 0 solutions
+y <= 10^2000+3: 5678 reduced fractions; 0 solutions
+\end{verbatim}
+The enumeration was separately compared with direct exhaustive
+enumeration of (1) for \(H=10,50,100,500\), with exact agreement
+and no duplicate fractions. This tests the enumeration, not a
+proof of correctness for large heights; the argument above
+supplies completeness. Neither the theorem nor the implementation
+has been independently refereed.
+
+\section{Uniform large-prime restriction}
+The following elementary observation is adapted from the supplied
+Claude addendum. Let \(f_k(n)=\prod_{i=1}^k(n+i)\) and
+\(f_k(m)=4f_k(n)\), \(m\ge n+k\), \(n\ge0\), \(k\ge3\).
+Put \(d=m-n\). If a prime \(p\ge k\) divides either block,
+it is odd and occurs in at most one factor of each block.
+The valuations therefore agree, say with positive exponent \(e\),
+and \(p^e\mid d+i-j\) for the corresponding positions \(i,j\).
+In particular
+\[
+p^e\le d+k-1.
+\]
+The later block has no prime factor which is itself a whole block
+entry: such a prime would exceed every earlier entry and could
+not divide their product.
+
+For \(k\ge5\), the earlier block also contains no prime entry.
+In fact set \(X=2m+k+1,\ Y=2n+k+1\).
+Pairing opposite offsets as in the companion note gives
+\(1<X/Y<4^{1/k}<1+2/k\), the last inequality following from
+the first three binomial terms. Thus \(Y>k^2\) and \(d<Y/k\).
+For \(k\ge5\),
+\[
+Y(1/2-1/k)> (3k-3)/2
+\]
+since \(k(k-2)>3(k-1)\).
+Hence \(d+k-1<n+1=(Y-k+1)/2\).
+Any prime entry in the earlier block is at least \(n+1>k\),
+contradicting the prime-power restriction.
+
+\section{Provenance and scope}
+The supplied December 12 Claude (Anthropic) Worley addendum
+motivated this check. The rational lattice enumeration is adapted
+from the repository's existing exact search, whereas the
+length-five quadratic lift and the larger bounded computation were
+implemented for this review. No novelty relative to the literature
+is claimed. The original addendum's wider floating-point sweeps
+are not certified by this note. There is no global height bound
+from this argument, and it does not resolve the general odd case
+or the unrestricted length-five equation.
+\end{document}
