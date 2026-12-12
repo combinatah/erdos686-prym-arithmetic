@@ -1,5 +1,7 @@
 # Ratio four and five consecutive factors
 
+**Follow-up.** The [saturation calculation](index/) sharpens the index bound below to equality, identifies a second generating set of index two, and gives three direct projection tests for the product equation.
+
 [LaTeX source](Erdos686-Ratio4.tex) · [Compiled paper](Erdos686-Ratio4.pdf) · [Earlier 288-bit note in LaTeX](archive/Erdos686-288.tex)
 
 The preprint by [Thomas Julsgaard](https://aixiv.online/abs/2612.03214) already excludes this case. This note uses his bound of 2^6138, rank, generator heights and period data as inputs. It derives a weighted Kummer height estimate, an index below 2^75 and a 128-bit reduction. No statement about all of Erdős #686 or the priority of these refinements is intended. The earlier note is an archival transcription. Its former certificate files are superseded here.

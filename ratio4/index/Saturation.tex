@@ -1,0 +1,320 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,xcolor,hyperref}
+\definecolor{ink}{RGB}{15,77,84}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{0}
+\pagestyle{myheadings}
+\markright{\textcolor{ink}{\small ERD\H OS 686\quad / \quad LENGTH FIVE, RATIO FOUR\hfill 12 DECEMBER 2026\qquad}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\begin{document}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hh}{\widehat h}
+\newcommand{\K}{\mathcal K}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+{\color{ink}\LARGE\bfseries A saturated basis for the ratio-four Jacobian\par}
+\medskip
+Let \(J\) be the Jacobian of the smooth projective model of
+\[
+ C:\quad z^2=f(t)=9t^6+64t^5-200t^3+64t+144.
+\]
+Write \(\infty_\pm\) for the two points with \(z/t^3\to\pm3\).
+Let \(G_1,\ldots,G_4\) be the classes of the positive-ordinate points
+at \(1,-38/5,-34/5,-1\) relative to \(\infty_+\), in that order.
+Set \(G_5=[\infty_- -\infty_+]\). These are Julsgaard's enlarged
+generators \cite[\S7]{J}. Put \(\Lambda=\sum_i\Z G_i\).
+
+\textbf{Result.} The calculations below prove that \(\Lambda\) is a
+free rank-five subgroup saturated in \(J(\Q)\). With the rank upper
+bound of \cite[\S5]{J}, this yields \(\Lambda=J(\Q)\). We also find
+exactly 19 rational Jacobian classes of canonical height at most two
+in the base-two Kummer normalization. Neither saturation nor this
+count uses a global logarithm estimate. The separate application on
+page 5 does use one. This is a computational argument, not a claim
+of priority or formal verification.
+
+\section{1. An explicit half}
+Take \(Q_0=(4,-300)\), and in order let \(Q_1,\ldots,Q_5\) be
+\[
+ (-20,19308),\quad(-20,-19308),\quad(-2,12),\quad(-1,15),\quad(1,9).
+\]
+Write \(D_i=[Q_i-Q_0]\). The subgroup they generate has index two in
+\(\Lambda\), as verified on page 4. A direct explanation of the factor
+two is the identity
+\[
+ \boxed{D_1=2H,\qquad
+ H=[\infty_++\infty_--(1,9)-(2,36)].}
+\]
+Indeed, for \(A=-t^3+112t^2-248t+164\) one has
+\[
+ 9f(t)-A(t)^2=80(t-4)(t+20)(t-1)^2(t-2)^2.
+\]
+At \(t=-20,4,1,2\) the values of \(A/3\) are \(19308,300,9,36\).
+The function \((3z-A)/(t-4)\) therefore has divisor
+\[
+ Q_1-Q_0+2(1,9)+2(2,36)-2\infty_+-2\infty_-.
+\]
+The zero over \(4\) with positive ordinate cancels, and the leading
+terms at both infinities are nonzero. This proves the displayed
+identity independently of any rank computation.
+
+\newpage
+\section{2. Bounding the height loss at finite places}
+We use the Kummer coordinates \(\kappa\), quartic equation \(F_0\),
+duplication forms \(\delta=(F_1,\ldots,F_4)\), and the integral
+identities checked in \cite[\S\S2--3]{W}. Write \(k\) for a primitive
+integral lift of \(\kappa(E)\), \(E\in J(\Q)\), and put
+\[
+ u=(1,2,2,256),\quad H_u(k)=\max_i |k_i|/u_i,\quad
+ g=\gcd_i F_i(k)\quad (1\le i\le4).
+\]
+From the identities for \(dk_i^8\) and their weighted coefficient sums,
+\[
+ g\mid d=2^{28}3^6 5^6\cdot139\cdot349,\qquad
+ H_u(k)^4\le (g/d)2^{103/2}H_u(\delta(k)/g).
+\]
+Retaining the factor \(g/d\) is essential.
+
+\textbf{The two large primes.} The discriminant of \(f\) is
+\(2^{34}3^6 5^7\cdot139\cdot349\).
+At \(139,349\) the gcd of \(f,f'\) has degree one, with root
+\(-100,-109\), respectively. The leading coefficient is a unit.
+Hence each special fiber has just one ordinary node, with
+discriminant valuation one. By M\"uller--Stoll
+\cite[\S3 and Prop.~9.1]{MS}, the local correction is zero on
+\(J(\Q_p)\) since the component group is trivial. Its series is a sum
+of nonnegative terms, the first being \(v_p(g)/4\). Our forms fix
+\((0,0,0,1)\) as a vector, as in their normalization. The two systems
+of equal-degree base-point-free forms giving the same map on the
+projective Kummer surface differ there by a constant, fixed by this
+normalization. Thus neither prime divides \(g\). This argument is
+only used for images of rational Jacobian classes.
+
+\textbf{The remaining primes.} The script \texttt{local.py} excludes
+simultaneous vanishing of \(F_0\) and all \(F_i\) modulo
+\(2^{17},3^7,5^3\) on primitive vectors. Normalize the first unit to
+one and branch over the other three digits at each step. At a node
+\(k\bmod p^a\), reject a row already nonzero modulo \(p^a\). Also
+reject when a form has valuation \(r<\min(2a,n)\) and every free
+partial derivative times \(p^a\) is divisible by \(p^{r+1}\), where
+\(n\) is the target exponent. Taylor expansion fixes the valuation
+on that entire branch. The three trees visit \(175687,1444,4031\)
+nodes with no surviving leaf.
+
+Thus \(g\le2^{16}3^6 5^2\) and \(2^{103}g^2<30^6d^2\). Iterating
+the inequality above, using the bounded difference of the two
+logarithmic coordinate maxima, gives
+\[
+             \boxed{H_u(\kappa(E))\le30\cdot 2^{\hh(E)}.}
+\]
+
+\newpage
+\section{3. Exhaustion of the small classes}
+Let \(h(k)=\log_2\max|k_i|\) for primitive coordinates, and
+\(\hh(E)=\lim_n4^{-n}h(\kappa(2^nE))\).
+We have \(h-13\le\hh\le h+12\). The first bound follows from page 2
+and \(256\cdot30<2^{13}\). For the second, every duplication row
+has coefficient sum in absolute value below \(2^{36}\), so iterate
+\(h(2E)\le4h(E)+36\).
+
+\textbf{A small representative.} Put \(B=GU\), treating \(G,B\) as
+rows of classes, where the change of basis from \cite{J} is
+\[
+ U=\begin{pmatrix}
+ -1&0&-1&2&-6\\0&0&0&0&1\\0&1&-1&1&-1\\
+ -1&2&-4&3&-6\\1&-1&2&-2&4
+ \end{pmatrix},\qquad|\det U|=1.
+\]
+For \(B_i\) and \(B_i+B_j\), \(i<j\), let \(b\) be the bit length
+of the largest absolute primitive coordinate after six doublings.
+The height lies in \([(b-14)/4096,(b+12)/4096]\).
+Polarizing these intervals bounds every entry of the pairing matrix
+within \(20/4096\) of its midpoint. The leading minors of the midpoint
+matrix minus \((100/4096+1/4)\mathrm{Id}\) are positive by exact
+arithmetic. The error has operator norm at most \(100/4096\) by
+the row sums. Therefore the pairing exceeds \(\mathrm{Id}/4\);
+its trace is at most \(15883/2048<8\).
+
+For any class \(E\) with a nonzero multiple in \(\Lambda\), express
+its image in the real height space in the \(B_i\). Independently
+round each coefficient to an adjacent integer with unchanged mean.
+Subtract that integral combination from \(E\). The mixed terms in
+the expected height vanish, and the coefficient variances are at
+most \(1/4\). Thus the coset has a representative of height below
+\(8/4=2\). This argument allows torsion.
+
+\textbf{Enumeration.} Page 2 bounds the four absolute coordinates by
+\(120,240,240,30720\) for any class of height at most two.
+Choose the first nonzero sign positive. For each triple of first
+coordinates, \texttt{box.cpp} solves \(F_0=0\) exactly in the fourth
+coordinate, retaining primitive tuples. The all-zero triple gives
+the origin. All other triples yield a nonzero polynomial of degree
+at most two. Of 537 tuples, the successive tests
+\[
+       H_u(\kappa(2^j E))\le30\cdot 2^{2\cdot4^j},
+          \qquad j=1,2,3,4
+\]
+leave respectively \(56,22,15,10\). No rational lifting assumption
+is made in compiling this list of necessary conditions.
+
+\newpage
+\section{4. Membership and saturation}
+For each surviving nonzero tuple \(k\), the table supplies \(v\)
+such that \(\delta^2(k)\) represents \(\kappa(4Bv)\).
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr}
+\toprule
+\(k\)&\(v^t\)&\(k\)&\(v^t\)\\
+\midrule
+\((0,1,-2,40)\)&\((-1,1,1,-1,0)\)&\((1,-6,-4,-240)\)&\((-1,0,1,0,0)\)\\
+\((1,-3,2,312)\)&\(e_4^t\)&\((1,-2,0,112)\)&\(e_2^t\)\\
+\((1,-1,-2,-88)\)&\(e_3^t\)&\((1,-1,0,-136)\)&\((0,-1,0,1,0)\)\\
+\((1,0,-4,0)\)&\(e_5^t\)&\((1,0,-1,0)\)&\(e_1^t\)\\
+\((1,6,8,816)\)&\((-1,1,0,0,0)\)&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(e_i\) is a standard column. To verify the group calculations,
+\texttt{witnesses.gp} works over \(\Q(r)\), \(f(r)=0\), with
+\(l=f'(r)\). The variables \(X=l/(t-r)\), \(Y=l^2z/(t-r)^3\)
+give an odd monic model, with \(\infty_+\) mapped to
+\((0,3l^2)\). Cantor arithmetic computes \(4Bv\). Taking trace and
+norm in its quadratic Mumford algebra recovers the original symmetric
+coordinates. The nine resulting projective images are distinct.
+
+If \(k=\kappa(E)\) for a rational class, then \(4E=\pm4Bv\).
+The sextic is irreducible modulo 7. A rational nonzero 2-torsion
+class would give an invariant unordered pair of roots (even subsets
+modulo complement), impossible by transitivity. Thus \(J(\Q)[4]=0\),
+so \(E=\pm Bv\). Conversely, each \(Bv\) has height strictly between
+zero and two by the six-doubling intervals: from doubling twice onward
+the coordinates agree with the trajectory from the listed tuple.
+The nine pairs and the origin therefore give exactly 19 classes.
+Every coset considered on page 3 is trivial, proving saturation.
+
+\textbf{Original generators.} In the notation of page 1, exact
+group arithmetic gives \((D_1,\ldots,D_5)=BM\), where
+\[
+ M=\begin{pmatrix}
+ 0&1&1&0&0\\0&-2&-1&-1&-1\\-2&1&0&-1&0\\
+ 0&1&0&0&1\\2&0&1&1&1
+ \end{pmatrix},\qquad \det M=2 .
+\]
+Replacing the first column by its half gives determinant one. Thus
+\(H,D_2,D_3,D_4,D_5\) form a basis of \(\Lambda\), hence of
+\(J(\Q)\) using the rank upper bound of \cite{J}. The rank calculation
+is reproduced by the ratio-four subset of Julsgaard's descent verifier.
+
+\newpage
+\section{5. Application: three integer projections}
+For \(P(t)=t(t^2-1)(t^2-4)\), suppose \(P(x)=4P(y)\), \(x>y\ge32\).
+This application uses \cite[\S7]{J}'s input \(\log y<2^{5600}\)
+from Vogler's estimate and its period relation, but does not require
+its final lattice or search. Write \(\alpha=4^{1/5},\,t=x/y\),
+\(z=2(t^5-4)y^2-5(t^3-4)\), \(R=(t,z)\), \(Q=(\alpha,5(\alpha^3-4))\).
+Let \(w=\int_Q^R(1,t)^t\,dt/z\) on the negative branch.
+By \cite[\S5]{W}, \(0<\alpha-t<1/y^2\). On this arc,
+\[
+ f(s)=25(4-s^3)^2-16(4-s^5)(4-s)
+ \ge25(4-(4/3)^3)^2-16(20/1024)4>64 .
+\]
+Consequently \(|w_1|\le1/(8y^2)\), \(|w_2-\alpha w_1|\le1/(8y^4)\).
+
+Let \(L\) be the real period matrix of \cite{J}, with
+\(\norm{L^{-1}}_\infty<16\). Use normalized logarithms \(v_i,v_S\)
+of \(G_i,[Q-\infty_+]\). Write \(b_i=\sum_j U_{ji}v_j\).
+For \([R-\infty_+]=Bc\) we have
+\[
+ L^{-1}w\equiv\sum_i c_i b_i-v_S\pmod{\Z^2},\qquad
+ \norm c_2\le2\sqrt{3\log_2 y+22}
+\]
+by the pairing bound and \cite[\S7]{J}'s point height estimate.
+Let \(\rho\) be distance to the nearest integer.
+
+The integer row \(r\) in \texttt{large.txt} satisfies
+\(\norm r_1<2^{7100}\), \(\max_i\rho(rv_i)<2^{-2820}\),
+\(\rho(rv_S)>1/4\). Each coordinate of \(Uc\) has magnitude below
+\(2^{2807}\) since every absolute row sum of \(U\) is at most 16 and
+\(\log_2 y<2^{5601}\). If \(y\ge2^{3556}\), the period relation gives
+\(\rho(rv_S)<5/2^{13}+96/2^{12}<1/4\), impossible.
+
+For each further row \(r\), set \((a,b)=rL^{-1}\). The following
+bounds were checked by interval arithmetic at 384 bits (10100 bits
+for the first row). Here \(X\) is the current upper exponent,
+\(Y\) the proposed lower limit.
+\begin{center}\small
+\begin{tabular}{rrrlrrrr}
+\toprule
+\(X\)&\(Y\)&\(N\)&\(r\)&\(E\)&\(S\)&\(A\)&\(B'\)\\
+\midrule
+3556&512&207&\((15792459440,5546906517)\)&726&478&41121&23153893345\\
+9&32&14&\((323727,113663)\)&22296&447&161&474681\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(\norm c_2\le N\), \(\norm{(\rho(rb_i))_i}_2<E/10^6\),
+\(\rho(rv_S)>S/1000\), \(|a+\alpha b|<A\), \(|b|<B'\).
+For \(Y\le y<2^X\), Cauchy--Schwarz now gives the contradiction
+\[
+ S/1000<\rho(rv_S)\le NE/10^6+A/(8Y^2)+B'/(8Y^4)<S/1000.
+\]
+For \(3\le y<32\), direct substitution over \(y<x<2y\) finishes the check.
+
+\newpage
+\section{6. Reproduction and scope}
+The repository includes all data for these checks. Run the commands
+from \texttt{ratio4/} with Python assertions enabled. The saturation
+and height tests do not use the analytic projection calculations.
+\begin{verbatim}
+python duplication.py
+python index/check.py
+gp -fq -s 512M index/rank.gp < /dev/null
+python index/projection.py
+\end{verbatim}
+The first command identifies the quartic equation and duplication
+polynomials by the evaluation ranks of \cite{W} and checks the
+weighted polynomial identities. The second runs the local exclusions,
+enumerates the box, checks the height pairing and tests the exact
+group identities. It requires a C++17 compiler with signed 128-bit
+integers and PARI/GP. The third reproduces the rank calculation of
+\cite{J} using its class group, unit and local image checks. The last
+requires \texttt{python-flint} 0.9.0. It reuses the interval integration
+of \cite{J}. The three integer rows are witnesses. No lattice
+reduction is required to verify the three inequalities.
+
+\textbf{Checks on the enumeration.} In \texttt{box.cpp} the input is
+the coefficient list of \(F_0\), in the same order as in \cite{W}.
+The first nonzero coordinate is chosen positive. Each coefficient
+after substituting the first three coordinates has absolute value
+at most \(35\cdot120000\cdot240^4<2^{54}\), including all partial
+sums. The discriminant uses signed 128-bit arithmetic and is below
+\(5\cdot2^{108}\) in absolute value. The program uses exact binary
+search for square roots and handles linear equations separately.
+It stops on an unexpected identically zero polynomial. No floating
+point filter is used in this enumeration.
+
+\textbf{Limits.} The index and the small-height count concern the
+genus-two quotient, not the dimension-four Prym. The arithmetic
+argument uses the standard Kummer and height theory, including the
+local theorem below. The application does not independently verify
+the global analytic input. The source preprint already excludes
+the equation. Neither the full Erd\H os problem nor the rational
+point set of \(C\) is resolved here.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{J} T. Julsgaard, \emph{Erd\H os's least common multiple problem
+for block lengths five and six}, \href{https://aixiv.online/abs/2612.03214}{aiXiv:2612.03214v1}
+(2026), \href{https://github.com/T-Julsgaard/Erdos677/tree/a81ae3e2cba9c05200dad6be2e576f235a57fd03/src/verification}{verification code}.
+\bibitem{MS} J. S. M\"uller and M. Stoll, \emph{Canonical heights on
+genus two Jacobians}, \href{https://www.mathe2.uni-bayreuth.de/stoll/papers/g2heights-revision2.pdf}{revision of 2 August 2016},
+\S3 and Proposition 9.1.
+\bibitem{W} \emph{A weighted Kummer height bound for the ratio-four
+equation}, companion note, \texttt{ratio4/Erdos686-Ratio4.tex}.
+\end{thebibliography}
+\endgroup
+\end{document}

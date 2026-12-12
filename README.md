@@ -12,6 +12,10 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 See [mathematical notes](notes.md), [exact verification code](verify.js), and [computed Frobenius data](data/frobenius.json). Run `node verify.js` with Node.js; no external dependencies are required.
 
+## Exact subgroup index on the genus-two quotient
+
+The [saturation note](ratio4/index/Saturation.pdf) ([LaTeX](ratio4/index/Saturation.tex), [verification code](ratio4/index/)) gives an index-one certificate for Julsgaard's enlarged subgroup and an index-two calculation for the alternative generators based at (4, −300). It lists the correction to the latter basis and classifies the 19 rational Jacobian classes of canonical Kummer height at most two in the stated normalization. The full-basis conclusion uses Julsgaard's rank upper bound. The separate application to the product equation retains his logarithmic estimate and period relation.
+
 ## Ratio-four reduction
 
 The [LaTeX note](ratio4/Erdos686-Ratio4.tex) and [PDF](ratio4/Erdos686-Ratio4.pdf) give a weighted Kummer height estimate and a second reduction for the ratio-four equation, using Julsgaard's original cutoff and arithmetic data. The [verification directory](ratio4/) contains the integer certificates, interval computation and a separate exhaustive search through the original cutoff. The earlier [288-bit note](ratio4/archive/Erdos686-288.tex) is archived in LaTeX.
