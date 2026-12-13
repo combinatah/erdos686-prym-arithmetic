@@ -1,0 +1,25 @@
+# External GitHub and literature audit — 13 December 2026
+
+Scope: Erdős 686 with integer ratio four, equal disjoint block lengths. Distinguish a proof of a reduction from proof of its remaining hypothesis. All statuses below are snapshots, not permanent assertions. External Lean proofs were inspected in source or PR diff; they were not independently replayed here.
+
+| Source | Inspected result and status | Consequence for this project |
+|---|---|---|
+| [Formal Conjectures 686](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/686.lean), blob 276d09b51339e4ed37e76d1c38761cbfb80ae458 | Length two formally proved; length three tagged solved but upstream proof contains sorry. Full ratio-four question has sorry and is open. Ratio nine has a witness at k=3. | Match the exact statement; never infer ratio-four impossibility from a result for general square ratios. |
+| [Left to Solve PR 3562](https://github.com/lefttosolve2/open-math-agents/pull/3562), sebastianbachmaier, merged Nov 27 | Proof source for k=3, using cubic norm and finite norm-box argument. | Treat length three as externally solved; no priority claim. |
+| [PR 256054](https://github.com/lefttosolve2/open-math-agents/pull/256054), damred, merged Dec 11 | Fixed even length and square ratio admit a finite cutoff, via monic polynomial square part and degree comparison. | Part IX provides a separate quantitative cutoff with explicit dependence on k. No global k bound follows. |
+| [PR 257665](https://github.com/lefttosolve2/open-math-agents/pull/257665), damred, merged Dec 12 | Rational k-th-power ratio (u/v)^k forces vX<uY and 2uY<=u²(k-1)²+1 in doubled centers. | At ratio four and k>=2, this power hypothesis applies only at k=2. |
+| [PR 178542](https://github.com/lefttosolve2/open-math-agents/pull/178542), 0xSMW, merged Dec 13 | Read both the reduction and the proof of H1. For k>=5,d>=k, the last start n with product ratio >=4 occurs within n<=kd, has ratio in [4,5), and contains every exact solution for that gap. Divisibility at that point characterizes a solution. Proof also excludes lengths 6,8,12 using near-square identities and bounded checks. H2 remains the existence of a witness at other lengths. | Fixed-gap monotonicity and near-square structure are useful; this does not solve the variable-length problem. |
+| [PR 285655](https://github.com/lefttosolve2/open-math-agents/pull/285655), bigdegenenergy, open Dec 13 | Reduction includes square-ratio witnesses for square roots 4t+6, with m=4t²+12t+7,n=t,k=2; other roots remain as hypotheses. | Does not cover square root 2. |
+| [PR 275641](https://github.com/lefttosolve2/open-math-agents/pull/275641), open Dec 12 | Binomial-ratio inequalities inspected in diff. | Bounds rather than global exclusion. |
+| [Julsgaard Erdős 677](https://github.com/T-Julsgaard/Erdos677), [ratio-four commit](https://github.com/T-Julsgaard/Erdos677/commit/69032fa3bd46fac65d7de2ac43fbbc3c1f5dd7f9) | README reports length-five ratio-four exclusion using abelian logarithms and exact verification; preprint not independently refereed or replayed here. The repository's Lean reductions do not certify the arithmetic. | Our arithmetic note is supplementary; cite Julsgaard for the reported exclusion. |
+| [Justin Sun Prize issue 91](https://github.com/TheJustinSunPrize/awards/issues/91) | k=8 near-square proof claim, citing Barbeau's identity. | Treat as an issue claim, not official verification. |
+
+## Papers actually inspected in this pass
+
+- Yi Yu, [fixed-length square-ratio bound, Dec 1](https://doi.org/10.5281/zenodo.24733197), [TeX](https://zenodo.org/records/24733197/files/ext_erdosproblems_686_square_sc.tex?download=1). Uses the polynomial truncation and parity-dependent decay, giving Y<=A_k s^(1/nu) for square ratio s². Part IX supplies an explicit uniform A_k via positive cut-integral moments. No claim of first discovery of that method.
+- van Doorn–Tang, [arXiv:2606.19863v2](https://arxiv.org/abs/2606.19863v2), Nov 17, Theorem 1.1. Prime occurrence for problem 451 in a short prime interval near k, using Konyagin-style near-integer counting; also points to [formalization](https://github.com/Woett/ChatGPT-s-note-on-Erdos451). The theorem is not a separating-prime theorem for two blocks with the same prime support, and its lower bound cannot simply be transferred.
+- See the existing [literature register](README.md) for Yu's gap bounds, the published reciprocal-prime input and other dependencies.
+
+## Research transfer
+
+[Part IX](../lengths/part9/Positive-Runge-Tails.tex) proves an explicit parity-sensitive height cap, second-order tangent congruences and a sparse saturated diagonal restriction. Only the latter uses the earlier Matveev separation lemma. These arguments do not rely on external open PR hypotheses. No new numerical exclusion range or overall solution is claimed. When repeating this audit, inspect PR files and open hypotheses, record dates and versions, and distinguish independently proved improvements from inherited results.
