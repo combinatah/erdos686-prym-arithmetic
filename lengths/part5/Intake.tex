@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Part V: equal prime support, diagonal congruences, and reduction of the length-five curve}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope and provenance.} This note records the user's Part V research summary and proves the elementary deductions below independently. The referenced Part V PDF, LaTeX archive and computation scripts were not attached. Stronger assertions from that summary are listed separately and are not certified by this note. No impossibility or priority claim is made.
+
+\section{Exact reduction to common prime support}
+Use positive starting indices \(n,m\), set \(d=m-n\ge k\ge2\), and write
+\(f_k(t)=\prod_{j=0}^{k-1}(t+j)\). Assume \(f_k(m)=4f_k(n)\).
+(The repository's alternative convention uses starting indices one less than these.)
+\begin{proposition}
+The prime supports of the two products are identical. Every prime divisor of either product is at most \(d+k-1\). More precisely, for every prime \(p>k\) dividing either block, there are unique \(0\le i,j<k\) such that \(p\mid m+i\) and \(p\mid n+j\). The common valuation \(a=v_p(m+i)=v_p(n+j)\) satisfies
+\[
+ p^a\mid d+i-j .
+\]
+\end{proposition}
+\begin{proof}
+Every prime at most \(k\) divides both products, including 2. All odd-prime valuations of the products agree. A prime \(p>k\) divides at most one term of each block, because distinct terms differ by less than \(k\). Its valuations therefore agree termwise at the unique matching pair, and its power divides their positive difference. For primes at most \(k\), the confinement follows from \(d\ge k\).
+\end{proof}
+
+In particular
+\[
+ \operatorname{rad}(f_k(n))=\operatorname{rad}(f_k(m)),
+ \qquad
+ \operatorname{rad}(f_k(n))\mid
+ \operatorname{rad}\left(\prod_{u=1-k}^{k-1}(d+u)\right).
+\]
+Neither block can contain a prime whenever \(n>d+k-1\). This last inequality must be checked, not assumed for arbitrary small indices. The elementary comparison
+\[
+ \frac{d}{n+k-1}\le 4^{1/k}-1\le\frac{d}{n}
+\]
+shows, for large \(k\), that \(d/n\sim(\log4)/k\) uniformly under disjointness: indeed \(n\ge k/(4^{1/k}-1)-k+1\), hence \(k/n=O(1/k)\).
+
+\section{Diagonal congruences}
+\begin{proposition}
+For every integer \(|u|<k\),
+\[
+ d+u\mid 4f_k(n)-f_k(n-u).
+\]
+In particular \(d\mid3f_k(n)\).
+\end{proposition}
+\begin{proof}
+Modulo \(d+u\), \(m=n+d\equiv n-u\). Apply the integer polynomial \(f_k\) and use the assumed product identity.
+\end{proof}
+For the diagonal gcds \(g_j=\gcd(m+j,n+j)=\gcd(d,n+j)\), one obtains the precise consequence
+\[
+ d/\gcd(d,3)\mid\prod_{j=0}^{k-1}g_j.
+\]
+Indeed \(d/\gcd(d,3)\mid f_k(n)\). For each prime, the sum of the valuations of the \(g_j\) is at least the minimum of \(v_p(d)\) and \(v_p(f_k(n))\), by the inequality \(\sum_j\min(A,b_j)\ge\min(A,\sum_j b_j)\).
+No equality or matching upper bound on the product of gcds is asserted. These congruences are necessary, not sufficient, for the original equation.
+
+For a fixed prime \(p>k\), the diagonal containing its matching pair is constrained by the residue of \(d\) modulo \(p\). If \(p>2k-2\), the \(2k-1\) possible offsets are distinct modulo \(p\), so its offset is uniquely determined whenever the prime occurs. Any proposed uniform contradiction must exploit the joint constraints rather than merely count possible primes.
+
+\section{Length five: exact critical-value computation}
+For \(P(t)=t(t^2-1)(t^2-4)\), the critical-value polynomial is
+\[
+ R(T)=\operatorname{Res}_t(P'(t),T-P(t))
+ =3125T^4-47500T^2+82944.
+\]
+A second resultant gives
+\[
+ \left|\operatorname{Res}_T(R(T),R(4T))\right|
+ =2^{36}3^{12}5^{24}139^2 349^2.
+\]
+For any prime outside \(2,3,5,139,349\), an affine singular point of \(P(x)=4P(y)\) would have \(P'(x)=P'(y)=0\), and the critical value \(P(y)\) would be a common root of \(R(T)\) and \(R(4T)\), impossible by the resultant. At infinity the homogeneous leading form is \(X^5-4Y^5\); the partial derivatives in \(X,Y\) cannot both vanish there when \(p\ne2,5\). Thus the displayed plane model has smooth reduction outside the stated set, in particular at 7, 11 and 13. This verifies the good-reduction prerequisite, not new point counts or the minimal bad-reduction set of the abstract curve. The accompanying exact SymPy script reproduces the resultants.
+
+\section{Literature correction: equal radicals}
+Lebowitz-Lockard's 2025 paper \emph{On pairs of consecutive sequences with the same radicals}, \href{https://arxiv.org/abs/2507.09899}{arXiv:2507.09899}, contains the broader finiteness conjecture for unequal or equal lengths other than \((2,2)\). It cannot be treated as an open general conjecture in its literal form. Indeed for every positive integer \(t\),
+\[
+ f_2(t(t+2))=t(t+2)(t+1)^2,\qquad
+ f_2(t(t+3)/2)=f_4(t)/4.
+\]
+The first identity yields equal radicals at lengths 3 and 2. The second yields equal radicals at lengths 4 and 2 since \(24\mid f_4(t)\). For \(t\ge3\) these latter blocks are disjoint. Both identities are directly checkable. See \href{https://ryzfsu.github.io/html/equal-radicals-consecutive-products/}{Equal radicals of consecutive products}, section 5, for historical attribution to Erd\H{o}s--Straus (1977), and \href{https://aixiv.online/abs/2611.02081}{aiXiv:2611.02081} for a recent preprint claiming additional disjoint unequal-length families and counting bounds. The latter proof has not been audited here. None of these identities solves or refutes the equal-length fixed-ratio-four problem.
+
+\section{Part V claims awaiting manuscript review}
+\begin{itemize}
+\item Height balance for every pair: \(\log\gcd(m+i,n+j)=k^{-1}\log m+O(\sqrt{\log m})\). The dependence of constants on \(k\), hypotheses, proof and uniformity must be obtained before importing this statement.
+\item All but at most two cross-block gcds are claimed below \(2.3\sqrt{k(n+k)}\); the summary mentions a \(1.25k\) constant in the effective lemma.
+\item Conditional Cram\'er bound \(n>\exp(k^{1/2-\varepsilon})\), and conditional abc gcd bound with factor \(kY^{k\varepsilon}\): proofs and quantifiers not supplied. The reported random-model probability \(e^{-8}\) is a heuristic, not an exclusion theorem.
+\item Claimed sharper even-length Runge bound \(\log n\le(1/4+o(1))k\log k\): if uniform and correct, a uniform lower bound with constant \(c>1/4\) would exclude all sufficiently large even lengths. Neither bound is certified here.
+\item Both factors of the length-five Jacobian are reported simple over \(\mathbb Q\). The repository already contains a geometric simplicity certificate for the Prym. The new genus-two simplicity argument and Frobenius computations at 13 require the source and scripts; no rank upper bound follows from simplicity alone. Even a known Prym rank does not by itself classify integral points.
+\end{itemize}
+
+\section{Related problem 451: separate literature alert}
+W. van Doorn and Q. Tang, \emph{Consecutive integers free of certain prime factors}, \href{https://arxiv.org/abs/2606.19863}{arXiv:2606.19863}, version 2 dated 17 November 2026, report
+\[
+ n_k>\exp\left(\frac{(\log k)^2}{20\log\log k}\right)
+\]
+for sufficiently large \(k\), where \(n_k>2k\) is the least endpoint whose preceding \(k\) integers have no prime divisor in \((k,2k)\). This is a stronger asymptotic shape than \(\exp((\log k)^{3/2-\varepsilon})\), but concerns a different property. In our equal-support problem primes in \((k,2k)\) need not be absent from both blocks; importing this bound directly would be invalid. The suggested transfer to Erd\H{o}s--Straus question 4.1 requires its exact statement and a hypothesis check. No claim about that question is made here.
+\end{document}
