@@ -14,19 +14,38 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: lean
-          use-mathlib-cache: true
-      - name: Check proof dependencies
+      - name: Install elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies and download mathlib cache
         working-directory: lean
         shell: bash
         run: |
           set -euo pipefail
-          lake env lean Erdos686.lean | tee axioms.log
+          lake update
+          lake exe cache get
+      - name: Build and audit proofs
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build
+          lake env lean Erdos686.lean 2>&1 | tee axioms.log
           if grep -q 'sorryAx' axioms.log; then
             echo 'Unproved proof dependency detected'
             exit 1
           fi
+      - name: Archive generated manifest and proof audit
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-proof-audit
+          path: |
+            lean/lake-manifest.json
+            lean/axioms.log
