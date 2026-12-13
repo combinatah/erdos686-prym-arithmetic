@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part VI: Weighted interpolation and the prime-edge energy}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} A theoretical reduction, not a computational extension of the verified range. We use the geometric irreducibility proof in Part V's \texttt{Addendum.tex}. The sharpened even-length Runge cap remains an unaudited input; it is used only in the explicitly conditional application in Section 4. No priority or complete impossibility claim is made.
+
+Put \(f_k(t)=\prod_{i=1}^k(t+i)\) and suppose \(n\ge0\), \(m\ge n+k\), \(f_k(m)=4f_k(n)\). Set \(L=\log(n+k)\), \(Q_{ij}=(-i,-j)\), and let \(r_{ij}\) denote the part of \(\gcd(m+i,n+j)\) supported on primes greater than \(k\). Put
+\[
+ w_{ij}=\log r_{ij},\quad S=\sum_{i,j} w_{ij},\quad
+ E=\sum_{i,j}w_{ij}^2,\quad T=\#\{(i,j):r_{ij}>1\}.
+\]
+For \(p>k\) each block contains at most one multiple of \(p\), so the \(r_{ij}\) are pairwise coprime and their product is the entire \(k\)-rough part of \(f_k(n)\). Hence
+\[
+ 0\le w_{ij}\le L,\qquad S\le kL,\qquad E\le kL^2.
+\]
+
+\section{The weighted divisibility lemma}
+\begin{lemma}
+Let \(D\ge1\) and let \(a_{ij}\ge0\) be integers. Set
+\[
+ M=\binom{D+2}{2},\qquad q=\sum_{i,j}\binom{a_{ij}+1}{2}.
+\]
+If \(q<M\), there exists a nonzero polynomial \(A\in\mathbb Z[x,y]\) of total degree at most \(D\), vanishing to order at least \(a_{ij}\) at \(Q_{ij}\), whose coefficients are bounded by any integer \(H\ge1\) satisfying
+\[
+ H^{M-q}>(3M(2k)^D)^q.
+ \tag{1}
+\]
+Moreover
+\[
+ \prod_{i,j}r_{ij}^{a_{ij}}\mid A(m,n).
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Vanishing of all Taylor coefficients of total order less than \(a_{ij}\) at \(Q_{ij}\) imposes at most \(\binom{a_{ij}+1}{2}\) homogeneous integer linear equations. Each matrix entry is a product of two binomial coefficients and powers of \(i,j\), of absolute value at most \((2k)^D\). Apply the pigeonhole principle to coefficient vectors in \(\{0,\ldots,H\}^M\): the number of images is at most \((3M(2k)^D H)^q\), strictly smaller than \((H+1)^M\) by (1). The difference of two distinct vectors with identical image gives \(A\).
+
+The Taylor expansion of \(A\) about the integer point \(Q_{ij}\) has integral coefficients. At \((m,n)\), each term has total degree at least \(a_{ij}\) in the variables \(m+i,n+j\), both divisible by \(r_{ij}\). Thus \(r_{ij}^{a_{ij}}\mid A(m,n)\). Pairwise coprimality proves (2).
+\end{proof}
+In particular, if
+\[
+ \sum_{ij}a_{ij}w_{ij}> DL+D\log 2+\log(MH),
+ \tag{3}
+\]
+then \(A(m,n)=0\). Indeed \(m\le2(n+k)\) follows from \(d/(n+k)\le 4^{1/k}-1\le1\), where \(d=m-n\). Thus the right side bounds the logarithm of the absolute value of any nonzero \(A(m,n)\). This argument uses no numerical search.
+
+\section{Explicit high-height energy estimate}
+\begin{theorem}
+Suppose \(k\ge200\). If \(E\ge(15/2)L^2\), then
+\[
+ \sqrt E\le34 k^2\log(2k).
+ \tag{4}
+\]
+In particular, at heights \(L\ge13 k^2\log(2k)\) every hypothetical solution satisfies \(E<(15/2)L^2\).
+\end{theorem}
+\begin{proof}
+Write \(b=\sqrt E/L\), so \(\sqrt{15/2}\le b\le\sqrt k\), and choose
+\[
+ D=\left\lceil\frac{8k}{3b}\right\rceil,\quad
+ \alpha=\frac{2k}{b^2L},\quad
+ a_{ij}=\lfloor\alpha w_{ij}\rfloor.
+\]
+In particular \(D\le 0.98k<k\) for \(k\ge200\), and \(D\ge(8/3)\sqrt k\).
+The interpolation cost and weighted divisibility satisfy
+\begin{align*}
+ q&\le \tfrac12(\alpha^2 E+\alpha S)\le 3k^2/b^2,\\
+ M&\ge D^2/2\ge (32/9)k^2/b^2,\qquad q/M\le27/32,\\
+ \sum a_{ij}w_{ij}&\ge\alpha E-S\ge kL .
+\end{align*}
+Take \(H=(4M(2k)^D)^6\), which satisfies (1), because \(q/(M-q)\le27/5<6\). Since \(M\le(2k)^2\), \(D\ge(8/3)\sqrt{k}\), and \(k\ge200\), we have \(\log(MH)\le8D\log(2k)\). If \(L\ge1000\log(2k)\), then
+\[
+ DL+D\log2+\log(MH)
+ \le D(L+10\log(2k))\le0.98(1.01)kL<kL.
+\]
+Thus the lemma forces \(A(m,n)=0\), with \(A\ne0\) and \(\deg A\le D<k\).
+
+For \(C(x,y)=f_k(x)-4f_k(y)\), the Part V irreducibility theorem implies that \(A\) and \(C\) have no common polynomial factor. Monicity of \(C\) in \(x\) and Gauss's lemma show that \(R(y)=\operatorname{Res}_x(C,A)\in\mathbb Z[y]\) is nonzero. Since \(A(m,n)=C(m,n)=0\), \(R(n)=0\). With \(\|\cdot\|_1\) denoting the sum of absolute coefficients, the Sylvester determinant and the triangle inequality give
+\[
+ \|R\|_1\le\|C\|_1^{\deg_x A}\|A\|_1^k .
+\]
+This includes the case \(A\) independent of \(x\), when \(R=A^k\). Here \(\|C\|_1\le5(k+1)!\), so \(\log\|C\|_1\le2k\log(2k)\). Also \(\|A\|_1\le MH\). The root bound for a nonzero integer polynomial gives \(n\le1+\|R\|_1\), hence
+\[
+ L\le\log\|R\|_1+\log(k+2)\le11kD\log(2k).
+\]
+Using \(bD\le(8/3)k+b\le3k\), we obtain \(bL\le33k^2\log(2k)\).
+If instead \(L<1000\log(2k)\), then \(bL\le1000\sqrt k\log(2k)\le34k^2\log(2k)\). This proves (4) in both cases. Finally \(13\sqrt{15/2}>34\) proves the stated high-height bound.
+\end{proof}
+
+This is a uniform bound in both parities, but only at heights far above the reported even-length Runge window \(L\le(1/4+o(1))k\log k\). It does not establish the energy criterion in the window where it is needed.
+
+\section{Why the curve itself may improve the interpolation}
+Every \(Q_{ij}\) is a smooth point of \(C\). For each \(p>k\), \(f_k'(-i)\) and \(4f_k'(-j)\) are \(p\)-adic units. The formal implicit function theorem gives
+\[
+ x+i=\varphi_{ij}(y+j),\qquad
+ \varphi_{ij}(t)\in\mathbb Z_p[[t]],\quad \varphi_{ij}(0)=0.
+\]
+Indeed the coefficient of \(x+i\) is a unit and the other coefficients are integral; recursion gives integral coefficients. For \(p^e\mid r_{ij}\), the convergent series at \(t=n+j\in p\mathbb Z_p\) equals \(m+i\), by uniqueness of the local solution modulo \(p\) (Hensel's lemma). Thus for a polynomial \(A\in\mathbb Z[x,y]\), vanishing to order \(a_{ij}\) in the \emph{one-dimensional local parameter on \(C\)} also implies \(p^{e a_{ij}}\mid A(m,n)\).
+Over \(\mathbb Q\) the implicit series is defined by the same recursion, independent of \(p\), so one-dimensional contact of order \(a\) costs only \(a\) homogeneous rational linear conditions, compared with \(a(a+1)/2\) for ambient plane multiplicity. This is a rigorous strengthening of the local divisibility mechanism. Bounding the coefficient heights of the resulting linear system, and obtaining nonvanishing in the relevant height range, are separate unresolved issues. No uniform energy estimate is deduced from this observation alone.
+
+\section{A sharper degree target in the reported Runge window}
+Suppose a sequence of hypothetical solutions has \(k\to\infty\), \(L/\log k\to\infty\), and \(L\le(1/4+o(1))k\log k\). The last inequality is the reported Part IV cap, not re-proved here. As in the energy note, \(T!\le f_k(n)\le e^{kL}\) implies \(T\le(1/8+o(1))k^2\). The elementary small-prime deletion argument there also gives \(S=(1-o(1))kL\). Consequently \(E\ge S^2/T\ge(8-o(1))L^2\).
+
+There is a simpler auxiliary curve in this range. Fix \(0<\eta<1/2\), take \(D=\lceil(1/2+\eta)k\rceil\), and choose \(a_{ij}=1\) for occupied edges and zero otherwise. Then \(q=T<M\), and \(q/(M-q)\) is bounded by a constant depending only on \(\eta\). The lemma gives \(\log H=O_\eta(k\log k)\). The left side of (3) equals \(S\), whereas the right side is \((1/2+\eta+o(1))kL\). Hence every such solution lies on an additional nonzero integer polynomial of degree at most \(\lceil(1/2+\eta)k\rceil\), with coefficients bounded by \(\exp(O_\eta(k\log k))\). Its degree is strictly less than \(k\) for all sufficiently large \(k\). This is a necessary condition, not a contradiction; ordinary resultant elimination is too weak to close the window.
+
+\section{A rigorous function-field analogy and the remaining obstacle}
+A useful conceptual comparison is the plane-curve genus formula. Let \(M(t),N(t)\) be complex polynomials, at least one nonconstant, with \(D_0=\max(\deg M,\deg N)\). The image of \([M(t):N(t):1]\) has projective degree \(e\), and the map from \(\mathbb P^1\) to its normalization has degree \(a\), so \(D_0=ae\). Put \(b_{ij}=\deg\gcd(M(t)+i,N(t)+j)\). For a grid point on the image, a general line through it has local intersection multiplicity equal to the multiplicity \(\mu_{ij}\) of the image curve there. Pulling the line back to the normalization and then to \(\mathbb P^1\) gives \(b_{ij}=a\mu_{ij}\): at each preimage, a general linear combination has order equal to the smaller of the two coordinate orders. No affine grid point has a preimage at \(t=\infty\). The formula also holds with both sides zero for grid points off the image.
+
+The arithmetic genus bound for an integral plane curve gives
+\(\sum_{ij}\mu_{ij}(\mu_{ij}-1)\le(e-1)(e-2)\).
+This follows from the lower bound \(\delta_P\ge\mu_P(\mu_P-1)/2\) on the local genus defect and nonnegativity of the geometric genus. Distinct \(N+j\) are coprime, as are distinct \(M+i\), so \(\sum b_{ij}\le kD_0\) (if one polynomial is constant equal to a grid coordinate, use the other direction). Therefore
+\[
+ \sum b_{ij}^2\le a^2(e-1)(e-2)+akD_0,\qquad
+ \frac{\sum b_{ij}^2}{D_0^2}\le1+\frac{k-3}{e}+\frac2{e^2}.
+\]
+In particular \(e\ge k/2\) gives an upper bound of \(3\) for \(k\ge2\). This is a function-field analogue, not an integer theorem. It suggests investigating an arithmetic counterpart of the genus defect or a height bound on weighted interpolation, rather than simply increasing the number of excluded lengths.
+
+The immediate goal is to control the extra auxiliary curve in Section 4, or obtain a uniform estimate \(E\le B L^2\) for \(B<8\) throughout the even-length window. The determinant-method and height literature is relevant: P. Salberger, \emph{Counting rational points on projective varieties}, \href{https://doi.org/10.1112/plms.12508}{doi:10.1112/plms.12508}; P. Corvaja and U. Zannier, \emph{On integral points on surfaces}, \href{https://annals.math.princeton.edu/2004/160-2/p09}{Ann. of Math. 160 (2004), 705--726}. These are directions for further study, not imported uniform estimates. No original-result priority claim is made. No computational ranges have been expanded.
+\end{document}
