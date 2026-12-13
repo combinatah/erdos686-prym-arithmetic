@@ -74,4 +74,16 @@ The [LaTeX Part V intake and independent reductions](lengths/part5/Intake.tex) e
 
 **Literature correction:** the broader Lebowitz-Lockard Conjecture 11 on equal radicals is false as literally stated, by explicit unequal-length identities; those examples do not resolve the equal-length ratio-four problem. The Part V note records the identities and references, as well as the van Doorn–Tang result on the different problem #451.
 
-The supplied summary also reports cross-block gcd height balance, an effective gcd bound, conditional Cramér/abc consequences, a sharper even-length Runge cutoff, and simplicity of both length-five Jacobian factors. The Part V PDF and source archive were not attached; those additional claims await manuscript-level audit. No new global impossibility theorem, rank upper bound, or extension of certified computational ranges is asserted.
+The supplied summary also reports cross-block gcd height balance, an effective gcd bound, conditional Cramér/abc consequences, a sharper even-length Runge cutoff, and simplicity of both length-five Jacobian factors. At the initial intake the Part V PDF and source archive were not attached; see the follow-up below for the subsequent manuscript audit. No new global impossibility theorem, rank upper bound, or extension of certified computational ranges is asserted.
+
+### Part V follow-up: manuscript audited
+
+The original four-page Part V PDF has now been supplied and reviewed. The [LaTeX addendum](lengths/part5/Addendum.tex) fills the geometric irreducibility hypothesis for the height-balance theorem with a proof for every \(k\ge2\), using Eisenstein, bounds on real critical-value multiplicities, and Bézout. It also repairs the numerical argument in the effective gcd lemma and gives a new exact diagonal budget:
+\[
+(d+u)/C_u\mid H_u(n),\qquad C_u\mid G_u,\qquad G_u/C_u\mid(k-|u|-1)!.
+\]
+Here the definitions are as in the addendum, using the Part V convention \(f_k(t)=\prod_{j=1}^k(t+j)\). In particular \(d/\gcd(d,3)\mid G_0\mid d(k-1)!\). The degree-two residual polynomials at \(u=\pm2\) have discriminant \(16k^2+9\); primes \(p>\max(k,3)\) at which it is a quadratic nonresidue must have their full prime power in \(d\pm2\) assigned to a unique matching pair on that diagonal.
+
+The [exact addendum checks](lengths/part5/check_addendum.py) and [independent Frobenius verifier](lengths/part5/check_frobenius.py) were executed successfully. The latter reproduces all four displayed polynomials (including the Prym at 13) and their irreducibility over \(\mathbb Q\), using point counts for both curves over the first four extension degrees at 7, 11 and 13. This certifies rational simplicity of the two factors given the established decomposition; it does not give a rank upper bound.
+
+The fixed-\(k\) height-balance estimate is justified using standard height theory, not with constants uniform in \(k\). The abc discussion is conditional; the Runge cutoff imported from Part IV still requires its proof. No new global impossibility theorem or larger certified search range follows. The original PDF is identified by its SHA-256 in the addendum; this repository update contains the audit and verification code, not a binary copy of the PDF or the unavailable original ZIP.
