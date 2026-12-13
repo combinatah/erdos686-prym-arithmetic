@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part X: Effective local contact and private prime support at length five}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} An effective, elementary (apart from exact rational linear algebra) refinement of the fixed-length height-balance argument in Part V and the local contact observation in Part VI. The conclusion is conditional only on the existence of an integral solution above the explicitly stated threshold. It uses neither Jacobian arithmetic nor a logarithmic-form estimate. No global impossibility, extension of search range, formal verification, or priority claim is made.
+
+Write \(f(t)=\prod_{l=1}^5(t+l)\), suppose \(n\ge0,m\ge n+5\), and \(f(m)=4f(n)\). Put \(N=n+5\), \(u=m+i,v=n+j\), \(g_{ij}=\gcd(u,v)\).
+
+\begin{theorem}
+If \(n>10^{1945}\), every matching entry satisfies
+\[
+ g_{ij}^{29}<10^{470}N^7,\qquad
+ g_{ij}^{29}>\frac{N}{2^{29}10^{1880}}.
+\]
+In particular if \(n>10^{2000}\), all 25 gcds exceed 6000. In this range there exist 25 distinct primes \(p_{ij}\), one for each cell, such that a power of \(p_{ij}\) greater than 4 divides \(g_{ij}\). At least 22 of these primes exceed 5. Consequently every term of either block has at least five distinct prime divisors, and \(d+s\) has at least \(5-|s|\) distinct prime divisors for \(|s|\le4\), where \(d=m-n\).
+\end{theorem}
+\begin{proof}
+Fix \(i,j\). Let \(c_s,b_s\) be the coefficients of \(f(-i+u),f(-j+v)\), respectively, and \(A=c_1\in\{24,-6,4\}\) (in particular \(1\le |A|\le24\)). Substitute \(u=AU,\ v=A^2V\) and divide the equation by \(A^2\) to obtain
+\[
+ U+\sum_{s=2}^5 c_s A^{s-2}U^s
+ =4\sum_{s=1}^5 b_s A^{2s-2}V^s.
+ \tag{1}
+\]
+The unique formal solution \(U(V)\in V\mathbb Z[[V]]\) follows by coefficient recursion since the linear coefficient on the left is one. The 30 monomials \(u^s v^t\), \(0\le s<5,\ s+t\le7\), allow 29 homogeneous conditions on the coefficients of a nonzero polynomial \(B_{ij}(u,v)\):
+\[
+ B_{ij}(AU(V),A^2V)\equiv0\pmod{V^{29}}.
+ \tag{2}
+\]
+The accompanying exact script \texttt{check\_contact.py} constructs a primitive nonzero integer kernel vector at every one of the 25 grid points. It checks (1) modulo \(V^{29}\) by direct polynomial substitution, and (2) by exact matrix multiplication. It verifies
+\[
+ 0< H_{ij}=\|B_{ij}\|_1<10^{388}
+ \tag{3}
+\]
+in every case. The largest observed decimal digit count of \(H_{ij}\) is 388. This is a small coefficient certificate, not a search over solutions.
+
+For any prime \(p\mid g_{ij}\), put \(e=v_p(g_{ij})\) and \(a=v_p(A)\). If \(e\le2a\), the inequality \(29e\le58a+v_p(B_{ij}(u,v))\) is immediate. Otherwise \(U=u/A\) and \(V=v/A^2\) lie in \(p\mathbb Z_p\), with \(v_p(V)\ge e-2a>0\). The truncated polynomial \(U_0(V)\) of degree 28 satisfies (1) modulo \(p^{29(e-2a)}\). The difference of the two left sides of (1), evaluated at \(U\) and \(U_0(V)\), equals \((U-U_0(V))\) times a \(p\)-adic unit: the second factor is one plus a multiple of \(p\). Hence \(U\equiv U_0(V)\pmod{p^{29(e-2a)}}\). Equation (2) then gives \(v_p(B_{ij}(u,v))\ge29(e-2a)\). These arguments prove, including at the small primes,
+\[
+ g_{ij}^{29}\mid A^{58}B_{ij}(u,v).
+ \tag{4}
+\]
+No good-reduction assumption is needed.
+
+We must exclude vanishing of \(B_{ij}\) at a large solution. Put \(\lambda=4^{1/5}\). Comparing the five ratios \((m+l)/(n+l)\) gives
+\[
+ (\lambda-1)(n+1)\le d\le(\lambda-1)(n+5).
+\]
+Thus \(|u-\lambda v|<10\), and for \(v\ge20\) one has \(1<u/v<2\), since \(1<\lambda<3/2\). Let \(B_e\) be the highest nonzero homogeneous part of \(B_{ij}\) and \(W(T)=B_e(T,1)\). Its degree is at most four, and it is nonzero. The number \(\lambda\) has degree five, since \(\lambda^3/2=2^{1/5}\) and Eisenstein applies to \(T^5-2\). Therefore the norm of the nonzero algebraic integer \(W(\lambda)\) is a nonzero integer. All four other conjugate values have absolute value at most \(4H_{ij}\), giving
+\[
+ |W(\lambda)|\ge(4H_{ij})^{-4}.
+\]
+On \([1,2]\) the derivative satisfies \(|W'|\le32H_{ij}\). If \(B_{ij}(u,v)=0\), division by \(v^e\) bounds the absolute value of \(W(u/v)\) by \(16H_{ij}/v\), from the lower-degree terms (the constant case cannot vanish). Hence
+\[
+ |W(\lambda)|\le336H_{ij}/v,\qquad
+ v\le86016H_{ij}^5<10^{1945}.
+\]
+This contradicts \(n>10^{1945}\), proving nonvanishing above that threshold.
+
+Since \(u\le2N,\ v\le N\) and the \(u\)-degree is at most four,
+\[
+ 0<|B_{ij}(u,v)|\le16H_{ij}N^7.
+\]
+Combine (3)--(4) and the exact inequality
+\(16\cdot24^{58}\cdot10^{388}<10^{470}\)
+to prove the upper bound.
+
+For the lower bound use the full gcds, rather than their rough parts. For each prime \(p\) and a fixed column \(j\), put \(b=v_p(n+j)\) and \(a_i=v_p(m+i)\). The product equality gives \(\sum_i a_i\ge b\), including for \(p=2\), so \(\sum_i\min(a_i,b)\ge b\). Thus
+\[
+ n+j\mid\prod_{i=1}^5 g_{ij}.
+\]
+Using the upper bound on the four other gcds and \(n+j>N/2\) gives
+\[
+ g_{ij}^{29}>\frac{N^{29}}{2^{29}\,10^{1880}N^{28}}.
+\]
+For \(n>10^{2000}\) this exceeds \(6000^{29}\), as checked by the integer inequality \(12000^{29}<10^{120}\).
+
+Any integer whose prime-power factors are all at most four divides \(12\). Hence each gcd has some prime-power factor greater than four. Choose one such prime \(p_{ij}\). If the same prime were chosen at two distinct positions, the smaller of the two associated powers would exceed four and divide either the difference of two distinct earlier factors or that of two distinct later factors, which has absolute value at most four. This is impossible. Thus all 25 primes are distinct, at most three of them are among \(2,3,5\), and each row, column and diagonal contains the asserted number of distinct primes. The diagonal statement follows from \(g_{ij}\mid d+i-j\).
+\end{proof}
+
+\section*{Interpretation and limitations}
+The existing bounded exclusion in \texttt{lengths/exact-lift/Exact-Lift.tex} reaches \(n\le10^{2000}\). Combining its stated certificate with this theorem leaves only counterexamples with the private-prime property on the entire \(5\) by \(5\) grid. The present argument does not rerun that earlier search. It gives a fully effective alternative to the fixed-\(k\) asymptotic height comparison for this structural consequence. The private-prime property does not contradict the diagonal budgets: even arbitrarily large integers can have many prime divisors. In particular this note does not solve the outstanding independent impossibility proof.
+
+For general fixed \(k\), contact interpolation in monomials of \(x\)-degree less than \(k\) and total degree \(D\ge k-1\) permits \(kD-(k-1)(k-2)/2\) local conditions. Taking \(D>(k-1)(k-2)/2\) yields an exponent strictly below \(1/(k-1)\). The same argument with scaled integral jets gives full-gcd divisibility. Nonvanishing can be obtained by a resultant with the original irreducible curve (Part V), or by the leading-form norm for odd \(k\). The coefficient budget grows with \(k\); no uniform estimate in the variable-length Runge window follows.
+
+\noindent Reproduction: Python 3 and SymPy 1.14.0; run
+\texttt{python check\_contact.py}. The script verifies exact integer and rational identities, not Lean kernel acceptance. The mathematical proof and its coefficient certificate have not undergone independent peer review.
+\end{document}
