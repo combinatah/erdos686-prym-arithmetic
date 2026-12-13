@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Elementary formalization of Erdős 686 (ratio four)
 
-Proof source for Parts V–VIII. Compilation status is recorded separately.
+Proof source for Parts V–IX. Compilation status is recorded separately.
 No external transcendence, height, Runge or rational-point theorem is assumed.
 -/
 
@@ -187,6 +187,85 @@ theorem energy_gap_example {k L S T E : ℝ}
 /-- The original conjecture, expressed as a proposition, NOT asserted as a theorem. -/
 def RatioFourImpossible : Prop := ∀ (k : ℕ) (m n : ℤ), ¬ RatioFour k m n
 
+
+/-- The formal derivative, evaluated recursively. -/
+def blockDeriv : ℕ → ℤ → ℤ
+  | 0, _ => 0
+  | k + 1, x => blockDeriv k x * (x + (k : ℤ) + 1) + block k x
+
+/-- Integral Taylor expansion through the linear term. -/
+theorem block_taylor_two (k : ℕ) (x t : ℤ) :
+    ∃ b : ℤ, block k (x+t) = block k x + blockDeriv k x * t + t^2*b := by
+  induction k with
+  | zero => exact ⟨0, by simp [block, blockDeriv]⟩
+  | succ k ih =>
+    obtain ⟨b,hb⟩ := ih
+    refine ⟨blockDeriv k x + (x+t+(k:ℤ)+1)*b, ?_⟩
+    simp only [block, blockDeriv]
+    rw [hb]
+    ring
+
+theorem tangent_square_dvd {r x y a b u v : ℤ}
+    (hx : r ∣ x) (hy : r ∣ y)
+    (h : a*x + x^2*u = 4*(b*y+y^2*v)) :
+    r^2 ∣ a*x-4*b*y := by
+  obtain ⟨X,hX⟩ := hx
+  obtain ⟨Y,hY⟩ := hy
+  refine ⟨4*Y^2*v-X^2*u, ?_⟩
+  rw [hX,hY] at h ⊢
+  linear_combination h
+
+theorem block_zero_at_neg {k i : ℕ} (hi : 1 ≤ i) (hk : i ≤ k) :
+    block k (-(i : ℤ))=0 := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+    by_cases h : i = k+1
+    · subst i
+      simp only [block, Nat.cast_add, Nat.cast_one]
+      have he : -((k:ℤ)+1)+(k:ℤ)+1=0 := by ring
+      rw [he,mul_zero]
+    · have h' : i ≤ k := by omega
+      rw [block, ih h', zero_mul]
+
+/-- Second-order matching congruence, Part IX. -/
+theorem grid_tangent_square_dvd {k : ℕ} {m n i j r : ℤ}
+    (h : block k m = 4 * block k n)
+    (hi : block k (-i)=0) (hj : block k (-j)=0)
+    (hx : r ∣ m+i) (hy : r ∣ n+j) :
+    r^2 ∣ blockDeriv k (-i)*(m+i)-4*blockDeriv k (-j)*(n+j) := by
+  obtain ⟨a,ha⟩ := block_taylor_two k (-i) (m+i)
+  obtain ⟨b,hb⟩ := block_taylor_two k (-j) (n+j)
+  have hm : -i+(m+i)=m := by ring
+  have hn : -j+(n+j)=n := by ring
+  rw [hm,hi,zero_add] at ha
+  rw [hn,hj,zero_add] at hb
+  rw [ha,hb] at h
+  exact tangent_square_dvd hx hy h
+
+theorem matching_grid_tangent {k i j : ℕ} {m n r : ℤ}
+    (h : block k m = 4 * block k n)
+    (hi : 1 ≤ i) (hik : i ≤ k) (hj : 1 ≤ j) (hjk : j ≤ k)
+    (hx : r ∣ m+(i:ℤ)) (hy : r ∣ n+(j:ℤ)) :
+    r^2 ∣ blockDeriv k (-(i:ℤ))*(m+(i:ℤ))-
+      4*blockDeriv k (-(j:ℤ))*(n+(j:ℤ)) := by
+  exact grid_tangent_square_dvd h (block_zero_at_neg hi hik)
+    (block_zero_at_neg hj hjk) hx hy
+
+/-- The elementary integer gap step, conditional on positive decreasing tails. -/
+theorem runge_positive_integer_gap {s D ex ey : ℝ}
+    (hs : 1<s) (hD : 0<D) (hex : 0<ex) (hle : ex≤ey)
+    (hgap : ∃ q : ℤ, (q:ℝ)= D*(s*ey-ex)) :
+    1 < s*D*ey := by
+  obtain ⟨q,hq⟩ := hgap
+  have hey : 0<ey := hex.trans_le hle
+  have hpos : 0 < D*(s*ey-ex) :=
+    mul_pos hD (by nlinarith only [mul_pos (sub_pos.mpr hs) hey,hle])
+  have hqpos : 0 < q := by exact_mod_cast (show 0 < (q:ℝ) by rwa [hq])
+  have hq1 : (1:ℝ) ≤ (q:ℝ) := by exact_mod_cast (show (1:ℤ)≤q by omega)
+  rw [hq] at hq1
+  nlinarith only [hq1,mul_pos hD hex]
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -194,3 +273,6 @@ end Erdos686
 #print axioms Erdos686.taylor_sum_dvd
 #print axioms Erdos686.energy_cauchy
 #print axioms Erdos686.energy_gap_example
+
+#print axioms Erdos686.matching_grid_tangent
+#print axioms Erdos686.runge_positive_integer_gap
