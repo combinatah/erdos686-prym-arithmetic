@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\title{Ratio four: structural restrictions and the length-three reduction}
+\author{AI-assisted review for Elijah Jasper}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Provenance.} This note reviews the supplied Part II by
+Claude (Anthropic), dated 12 December 2026. The reductions and carry
+criterion below originate in that note. The strengthened even gcd bound
+and the rigorous asymptotic argument are refinements made in this review.
+No priority claim is made.
+
+Put \(f_k(n)=\prod_{i=1}^k(n+i)\) and suppose throughout that
+\(f_k(m)=4f_k(n)\), \(n\ge0\), \(m\ge n+k\).
+
+\section{Length three: finite Thue reduction}
+Set \(x=m+2,\ y=n+2,\ g=\gcd(x,y)\) and \(x=ga,\ y=gb\).
+The equation becomes
+\[
+g^2 c=a-4b,\qquad c=a^3-4b^3.
+\]
+Here \(c\ne0\): otherwise \(a^3=4b^3\), impossible for a nonzero
+primitive pair by the 2-adic valuation (or irrationality of \(4^{1/3}\)).
+Since \(c\mid a-4b\), reducing the cubic modulo \(c\) gives
+\(c\mid60b^3\). Also \(\gcd(c,b)=1\); hence \(c\mid60\).
+Conversely, for a primitive pair on one of the 24 signed-divisor
+Thue equations \(a^3-4b^3=c\), a positive square
+\((a-4b)/c=g^2\) yields a solution of the centered cubic.
+The pair \(x=y=0\) is handled separately if classifying all integer
+solutions.
+
+The supplied Part II reports the following positive-\(c\) table
+(the negative-\(c\) solutions follow by changing both signs):
+\[
+\begin{array}{c|l}
+1&(1,0)\\
+3&(-1,-1)\\
+4&(0,-1),(2,1)\\
+5&(-3,-2),(1,-1)\\
+12&(2,-1),(8,5)\\
+60&(4,1)
+\end{array}
+\]
+All other positive divisors of 60 are reported to have no solutions.
+Every displayed pair was checked by integer substitution and the
+positive-square lift was independently checked: assuming completeness
+of the table, the lifts are exactly the nine pairs in
+\(\{-1,0,1\}^2\) and \(\pm(3,2)\).
+No positive disjoint-block solution results.
+
+The file \texttt{check\_thue.gp} is a reproduction script for the
+complete table using \texttt{thueinit(x\string^3-4,1)}; PARI/GP was
+not available in the review environment, so this script was not run.
+An independent Wolfram Language Reduce query returned the same
+positive-divisor table but also generated numerical-comparison warnings;
+it is corroboration, not an independent completeness certificate.
+
+The length-three exclusion is not a new open-case solution:
+an external Lean proof of this precise statement was reported
+kernel-accepted and merged on 27 November 2026, in
+\href{https://github.com/lefttosolve2/open-math-agents/pull/3562}
+{open-math-agents PR 3562}, credited to sebastianbachmaier.
+We inspected the acceptance record but did not replay that proof.
+The supplied Thue argument is useful as a separate reduction.
+
+\section{Carry and gcd constraints}
+\begin{proposition}
+Let \(\kappa_p(a)\) count carries in the base-\(p\) addition of \(a\)
+and \(k\), for prime \(p\). The product equation is equivalent to
+\[
+\kappa_2(m)-\kappa_2(n)=2,\qquad
+\kappa_p(m)-\kappa_p(n)=0\quad(p\text{ odd}).
+\]
+\end{proposition}
+\begin{proof}
+Use \(f_k(a)=k!\binom{a+k}{k}\), Kummer's theorem, and uniqueness
+of prime factorization. The criterion is exact but is not a proof
+of impossibility.
+\end{proof}
+
+\begin{proposition}
+For even \(k=2r\), let \(X=2m+k+1,\ Y=2n+k+1\),
+\(g=\gcd(X,Y)\). Then
+\[
+\boxed{g\mid (k-1)!!}.
+\]
+For odd \(k=2r+1\), set \(x=m+r+1=ga,\ y=n+r+1=gb\) in lowest
+terms. Then
+\[
+g^2\mid (r!)^2(4b-a),\qquad
+g^3\mid (r!)^2(4y-x).
+\]
+In particular \(g^3<3(r!)^2y\), since \(x>y\).
+\end{proposition}
+\begin{proof}
+For even \(k\) use \(F(T)=\prod_{j=1}^r(T^2-(2j-1)^2)\).
+Writing \(X=ga,\ Y=gb\) makes \(F(X)-4F(Y)=0\) an integral
+polynomial equation in \(G=g^2\). Its constant coefficient is
+\(-3(-1)^r((k-1)!!)^2\). Therefore
+\(g^2\mid 3((k-1)!!)^2\).
+At each prime \(p\) this says
+\(2v_p(g)\le 2v_p((k-1)!!)+v_p(3)\);
+since \(v_p(3)\le1\), integrality improves the stated Part II bound
+to \(g\mid(k-1)!!\).
+
+For odd \(k\), apply the same argument to
+\(F(T)=T\prod_{j=1}^r(T^2-j^2)\), after dividing \(F(x)-4F(y)\)
+by \(g\). The constant is \((-1)^r(r!)^2(a-4b)\).
+Multiplication by \(g\) gives the second divisibility.
+The original equation and monotonicity of
+\(\prod_{j=1}^r(1-j^2/t^2)\) for \(t>r\) imply
+\(x/y<4^{1/k}<4\), so \(0<4y-x<3y\).
+\end{proof}
+
+For \(k=5\) this gives \(g^2\mid4(4b-a)\).
+It bounds the common factor in terms of the earlier center,
+but supplies no global height bound on that center.
+
+\section{Uniform necessary inequality and asymptotic bound}
+Let \(d=m-n,\ P=d+k-1,\ u=n+k\), and let \(\psi\) denote
+Chebyshev's second function. Then
+\[
+k\log(n+1)\le \log(k!)+\pi(k-1)\log u+\psi(P),
+\qquad
+P\le (4^{1/k}-1)u+k-1. \tag{1}
+\]
+For \(p\ge k\ge3\), the prime-power restriction proved in the
+preceding addendum review gives \(p^{v_p(f_k(n))}\le P\) whenever
+that valuation is positive. The product of these prime powers is
+at most \(\exp(\psi(P))\).
+For \(p<k\), the difference-of-floors formula for each power of \(p\)
+gives \(v_p(f_k(n))\le v_p(k!)+\lfloor\log_p u\rfloor\).
+Multiply the bounds and use \(f_k(n)\ge(n+1)^k\).
+Finally, the decreasing ratios \((m+i)/(n+i)\) give
+\((1+d/u)^k\le4\) and hence the bound on \(P\).
+
+\begin{theorem}
+For every fixed \(0<\epsilon<1\) there is a \(k_0(\epsilon)\) such
+that every solution with \(k\ge k_0(\epsilon)\) satisfies
+\[
+n>(1-\epsilon)\frac{k^2\log k}{\log4}.
+\]
+Equivalently, along any sequence of solutions with \(k\to\infty\),
+\(\liminf n\log4/(k^2\log k)\ge1\).
+\end{theorem}
+\begin{proof}
+Write \(L=\log4\). From \(d\ge k\) and
+\(k\log(1+k/u)\le L\), using
+\(\log(1+t)\ge t/(1+t)\), obtain \(n\ge k^2/L-2k\).
+Suppose, along an unbounded sequence of lengths, that
+\(n\le(1-\epsilon)k^2\log k/L\).
+Then \(k\log(n+1)\ge 2k\log k-O(k)\),
+\(\log(k!)\le k\log k\), and
+\(\pi(k-1)\log u=O(k)\), by the prime number theorem.
+As \(4^{1/k}-1=L/k+O(k^{-2})\),
+\[
+2k-1\le P\le(1-\epsilon+o(1))k\log k.
+\]
+In particular \(P\to\infty\), so the prime number theorem
+\(\psi(P)=P+o(P)\) implies
+\(\psi(P)\le(1-\epsilon+o(1))k\log k\).
+Substitute these estimates into (1) and divide by \(k\log k\):
+\(2-o(1)\le2-\epsilon+o(1)\), a contradiction.
+\end{proof}
+This is unconditional, but does not specify an explicit numerical
+\(k_0\). The stronger all-length inequality
+\(n\ge k^2(\log k-3)/\log4\) claimed in Part II is not certified
+here: the supplied \texttt{uniform\_regimes.py} samples a finite
+grid in \(\log k\) rather than enclosing the intervals between
+samples. Its asymptotic remainder also needs an explicit bound
+to justify a stated cutoff. The exact necessary inequality (1)
+and the asymptotic theorem above do not depend on that computation.
+
+\section{Scope}
+Neither the carry conditions, the gcd constraints nor this lower
+bound resolve unrestricted length five or all odd lengths.
+The existing repository's exact finite-range exclusions are unchanged.
+\end{document}

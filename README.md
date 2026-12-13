@@ -45,3 +45,7 @@ No unverified higher rank bound, complete rational-point classification is asser
 ## Integer-only length-five extension
 
 [Exact bounded exclusion (LaTeX)](lengths/exact-lift/Exact-Lift.tex) and [standalone Python verifier](lengths/exact-lift/verify.py): no disjoint length-five blocks with ratio four for earlier starting index \(n\le 10^{2000}\). This extends the bounded search using exact quadratic lifting, not a global height bound. See the [addendum review](lengths/exact-lift/REVIEW.md) for scope and provenance.
+
+## Structural restrictions and length three
+
+[LaTeX review](lengths/structure/Structure.tex) proves carry and gcd constraints, including the strengthened even-length divisibility, and an unconditional asymptotic lower bound on the earlier starting index via the prime number theorem. It records the externally reported length-three exclusion and a separate Thue reduction, with a [PARI/GP reproduction script](lengths/structure/check_thue.gp) that has not been executed in our environment. The supplied Part II's explicit all-length lower bound is not certified here. No new claim of an unrestricted impossibility proof or priority is made.
