@@ -59,3 +59,11 @@ The [HPC work plan](hpc/README.md) distinguishes existing certificates from prop
 ## Part IV: faster quadratic-band method (intake)
 
 A [reported-results and verification checklist](lengths/part4/REVIEW.md) records the supplied claims of an even-length extension through 4096 and an odd-length search through a center cutoff of 10^10000. The underlying files and logs are not yet available for independent verification. The [LaTeX band note](lengths/part4/Band.tex) independently proves an explicit necessary band and the discriminant-one identity. The certified ranges stated above are unchanged.
+
+## Odd-length structural restrictions (manuscript intake, 12 December 2026)
+
+The supplied eight-page draft *Multiplicative independence and square products in Erdős problem 686* reports three necessary conditions for any ratio-four solution at odd lengths \(3\le k\le127\), without a height restriction: multiplicative independence of all \(2k\) factors, strict bipartite expansion with pairwise coprime edge labels greater than \(k\), and exclusion of nonempty proper even-cardinality square-product subsets (square-class rank at least \(2k-2\)). The Runge-inspired auxiliary polynomial gives a reported explicit height cutoff for the latter configurations at every odd length.
+
+See the [LaTeX intake and audit note](lengths/odd-structure/Intake.tex) and [exact cutoff checks](lengths/odd-structure/check_cutoffs.py). The seven published cutoff values, all 63 cutoff dominance inequalities, and the 8,190 even-subset count at length seven were independently checked. The supplied PDF reports 69,143,847 continued-fraction digits, 48,709 direct comparisons, 5,675 positive controls and zero unresolved cases. The original source archive, filters and logs have not been supplied or independently replayed here; the two reported filters share some routines. The prior certified ranges are unchanged. This is not a full odd-length exclusion or a priority claim.
+
+The [literature register](literature/README.md) and [published-input gap deduction](literature/Vinogradov-Korobov-Gap.tex) record complementary analytic work; the structural argument is independent of those asymptotic prime estimates.
