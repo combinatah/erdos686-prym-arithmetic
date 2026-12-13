@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Odd-length structural restrictions: manuscript intake and audit}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Provenance.} Supplied eight-page research draft, \emph{Multiplicative independence and square products in Erd\H{o}s problem 686}, dated 12 December 2026. PDF SHA-256:
+\begin{verbatim}
+e7959c8ca40a84ba9a503fec2be7c0ba00033be926a76f6abd77ceb26764f9f2
+\end{verbatim}
+This is an intake note, not a replacement for the original proof. The source archive, verifier and logs mentioned by the manuscript were not supplied in this session. No independent replay, full proof audit or priority claim is made.
+
+\section{Reported theorem}
+For odd \(k=2h+1\ge3\), set \(F(T)=\prod_{i=-h}^h(T+i)\). Consider positive disjoint blocks satisfying \(F(X)=4F(Y)\), \(X\ge Y+k\), \(Y>h\). The manuscript claims that for every odd \(3\le k\le127\), at every starting height:
+\begin{enumerate}
+\item The \(2k\) integers \(X+i,Y+i\) are multiplicatively independent over the integers.
+\item Nonempty proper sets of \(r\) vertices on either side of a bipartite graph of the terms have at least \(r+1\) neighbors on the opposite side. Edges carry pairwise coprime common divisors greater than \(k\).
+\item No nonempty proper even-cardinality subset has square product. The square-class span over \(\mathbb F_2\) has dimension at least \(2k-2\).
+\end{enumerate}
+These are necessary conditions, not exclusions of every hypothetical solution. The full product is \(4F(Y)^2\), so the full selection is necessarily square. An odd square-product subset and its complement remain possible. Multiplicative independence does not preclude a product quotient of four.
+
+\section{Uniform reductions reported for arbitrary odd lengths}
+Sections 1--2 use threshold cuts of the odd-prime valuation matrix and rational approximation to \(4^{1/k}\) to obtain conditions A and B above \(Y>(64k)^{5k^2}\).
+Sections 3--4 construct an auxiliary polynomial on the cover \(W^2=B(X,Y)\) for the product \(B\) of any proper even subset (or its complement, whichever is smaller). This method is inspired by A. Levin, \emph{Variations on a theme of Runge}, J. Th\'eor. Nombres Bordeaux 20 (2008), 385--417, \href{https://doi.org/10.5802/jtnb.634}{doi:10.5802/jtnb.634}. The draft gives a uniform cutoff \(Y\le2^{H_k}\) for square-product configurations, with
+\[
+D=3k,\quad N=7k^2,\quad M=8(16k^3)^D,\quad U=(4NM)^2,\quad
+V=2(NU)^2(6k)^{2D},\quad H_k=k\,\operatorname{bitlength}(V)+3.
+\]
+Thus \(H_k=O(k^2\log k)\). This bound is for the additional square-subset constraint, not for all ratio-four solutions. The manuscript then uses a continued-fraction band and two integer filters to exclude the base equation below the cutoff for the specified 63 lengths.
+
+\section{Reported computational evidence}
+\begin{center}
+\begin{tabular}{lr}
+Odd lengths & 63\\
+Continued-fraction digits & 69,143,847\\
+Direct product comparisons & 48,709\\
+Main filter refinements & 3,127\\
+Alternate filter refinements & 3,196\\
+Deliberately constructed positive tests detected & 5,675\\
+Unresolved cases (each run) & 0
+\end{tabular}
+\end{center}
+Both filters share root-enclosure, continued-fraction and refinement routines; they are not fully independent implementations of the entire proof. The manuscript reports a partial replay of the first 50 rows. The numerical claims are recorded from the supplied PDF, not independently reproduced here.
+
+\section{Checks performed at intake}
+Using exact integer arithmetic, the accompanying \texttt{check\_cutoffs.py} recomputes all seven tabulated \(H_k\) values and verifies \(2^{H_k}>(64k)^{5k^2}\) at all 63 odd lengths. At \(k=7\), the count of excluded nonempty proper even selections is \(2^{13}-2=8190\); these selections are not 8190 independently verified solutions of the original equation.
+The script checks constants and combinatorics only; it is not the missing continued-fraction verifier.
+
+\section{Next proof target and audit}
+Acquire the original LaTeX, both filters, root/CF/refinement routines, build instructions and logs before promoting the computational claims to independently replayed results. Audit the coefficient bounds, integer cancellation, resultant nonvanishing, and exhaustive CF filter inequalities.
+A useful structural question is whether the strict bipartite expansion, rank \(2k\) of the integral valuation matrix and rank at least \(2k-2\) modulo two can be combined with consecutive-integer spacing to force a contradiction. These rank and expansion constraints alone have not been shown incompatible.
+The earlier pairwise square-class result through odd length 1023 remains distinct from this stronger all-even-subset claim through 127. The general ratio-four problem remains open in this repository.
+\end{document}
