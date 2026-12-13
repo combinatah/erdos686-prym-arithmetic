@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A uniform prime-edge energy criterion for the even-length problem}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} Elementary deductions and a proposed research target. No uniform energy upper bound is proved here; no impossibility or priority claim is made. The sharper Runge upper bound reported in Part IV is an outstanding dependency, not a theorem verified in this note.
+Use \(f_k(t)=\prod_{i=1}^k(t+i)\), \(n\ge0\), \(m\ge n+k\), and assume \(f_k(m)=4f_k(n)\). Write \(L=\log(n+k)\), \(g_{ij}=\gcd(m+i,n+j)\), and let \(r_{ij}\) be the part of \(g_{ij}\) supported on primes \(p>k\). Set
+\[
+ w_{ij}=\log r_{ij},\quad
+ T=\#\{(i,j):w_{ij}>0\},\quad
+ S=\sum_{i,j}w_{ij},\quad E=\sum_{i,j}w_{ij}^2 .
+\]
+All logarithms are natural.
+\section{Prime counting and energy}
+For each \(p>k\) dividing either block, there is exactly one term in each block divisible by \(p\), and their valuations agree. Thus the \(r_{ij}\) are pairwise coprime, and their product is exactly the part of \(f_k(n)\) supported on primes \(>k\). Choosing one prime from every nontrivial \(r_{ij}\) gives \(T\) distinct primes whose product divides \(f_k(n)\). In particular,
+\[
+ T!\le \prod_{i,j}r_{ij}\le f_k(n)\le e^{kL}.
+ \tag{1}
+\]
+Consequently along any sequence of solutions with \(L\le(c+o(1))k\log k\), for a fixed \(c>0\),
+\[
+ T\le(c/2+o(1))k^2. \tag{2}
+\]
+Indeed if \(T/k^2\) is bounded away from zero, Stirling gives \(\log(T!)=(2+o(1))T\log k\); the subsequences where \(T=o(k^2)\) already satisfy (2).
+
+For each prime \(p\le k\), deleting a term of maximal \(p\)-valuation from the earlier block leaves a product of \(p\)-valuation at most \(v_p((k-1)!)\), by spacing multiples of each prime power. It follows that
+\[
+ f_k(n)_{\le k}\le (k-1)!(n+k)^{\pi(k)},\qquad
+ S\ge k\log(n+1)-\log((k-1)!)-\pi(k)L. \tag{3}
+\]
+The disjointness and ratio inequalities imply \(n+k\ge k/(4^{1/k}-1)>k^2/2\) for \(k\ge3\). Therefore \(L\ge2\log k-O(1)\), \(\log(n+1)=L-O(1/k)\), and \(\pi(k)=o(k)\) gives \(S\ge(1/2-o(1))kL\) uniformly. If \(L/\log k\to\infty\), (3) improves to \(S=(1-o(1))kL\). Cauchy--Schwarz gives \(S^2\le TE\).
+
+\begin{theorem}
+Fix \(B>0\). If a sequence of solutions with \(k\to\infty\) satisfies \(E\le B L^2\), then
+\[
+ T\ge (1/B-o(1))k^2,\qquad
+ L\ge (2/B-o(1))k\log k.
+\]
+In particular, such an energy upper bound with any fixed \(B<8\), together with the reported Part IV Runge upper bound \(L\le(1/4+o(1))k\log k\), would exclude all sufficiently large even lengths.
+\end{theorem}
+\begin{proof}
+First \(T\ge S^2/E\ge(1/(4B)-o(1))k^2\). By (1) and Stirling, \(L\gg_B k\log k\). Hence (3) yields \(S=(1-o(1))kL\). Applying Cauchy--Schwarz a second time yields the claimed sharper lower bound on \(T\); (1) and Stirling then give the sharper lower bound on \(L\).
+\end{proof}
+A sufficient, stronger target is the uniform upper bound \(w_{ij}\le B L/k\) for all pairs, since then \(E\le (B L/k)S\le B L^2\). The energy version allows exceptional large edges, making it a more flexible research objective. A fixed-degree \(O_k(\sqrt L)\) height comparison does not establish either version.
+
+\section{Small-prime contributions to the gcd matrix}
+Let \(s_{ij}\) be the part of \(g_{ij}\) supported on primes \(p\le k\). For a prime power \(p^a\), the number of divisible terms in either block is at most \(k/p^a+1\). For \(p^a\le k\) this is at most \(2k/p^a\); for \(p^a>k\) at most one. Summing the identity for the minimum of the two valuations over pairs gives
+\[
+ \sum_{i,j}\log s_{ij}\le
+ 4k^2\sum_p\sum_{a\ge1}\frac{\log p}{p^{2a}}+\pi(k)L.
+ \tag{4}
+\]
+The double series converges, being bounded by \(\sum_{v\ge2}\log(v)/v^2\). In the reported even-length Runge range this is \(O(k^2)\), by \(\pi(k)=O(k/\log k)\). Thus for each fixed \(\eta>0\), the number of pairs with \(g_{ij}\ge k^\eta\) but \(r_{ij}=1\) is \(O_\eta(k^2/\log k)\). Equations (2) and (4) give the necessary restriction
+\[
+ \#\{(i,j):g_{ij}\ge k^\eta\}\le(1/8+o(1))k^2
+\]
+under the reported Runge cap. A uniform lower bound exceeding that density for any fixed \(\eta>0\) is another sufficient target for the even case. This does not claim such a lower bound.
+
+\section{Why the existing abstract graph constraints do not suffice}
+For any \(k\ge3\) choose distinct odd primes \(p_1,\ldots,p_{2k}>k\), with cyclic indices. Form two lists \(a_i=p_{2i-1}p_{2i}\), \(b_i=p_{2i}p_{2i+1}\) for \(1\le i\le k\), and replace \(a_1\) by \(4a_1\). Their product quotient is four. The large-prime graph is a connected cycle of length \(2k\), with pairwise coprime edge labels and strict Hall expansion for every nonempty proper subset of either side: the neighbor set is the union of a cyclic index set and its one-step translate. The square-class kernel consists of the zero vector and the all-ones vector because the odd-prime parity conditions force equal coordinates at the endpoints of each edge. Hence no proper nonempty square subset exists. For integer multiplicative relations, the odd-prime equations force a common exponent on one side and its negative on the other; the prime 2 then forces that common exponent to be zero. The entries are multiplicatively independent.
+These lists are not claimed to be consecutive blocks. They show that product ratio four, multiplicative independence, strict Hall expansion, and the square-subset constraint alone do not contradict one another. New arithmetic information about the positions of consecutive terms is indispensable. Their graph has only \(2k\) edges.
+
+\section{Research program and limitations}
+Try bounding \(E\) by exploiting the exact differences \(d+i-j\) and the row/column product structure, rather than bounding every gcd separately. The Part V residual-polynomial constraints, particularly the forced prime powers on the \(\pm2\) diagonals, provide arithmetic information absent from the abstract cycle example. Diagonal congruences arise from one polynomial identity and cannot be treated as independent random tests.
+For background, study Erd\H{o}s--Selfridge, \emph{The product of consecutive integers is never a power}, Illinois J. Math. 19 (1975), 292--301; Corvaja--Zannier, \emph{Integral points, divisibility between values of polynomials and entire curves on surfaces}, \href{https://arxiv.org/abs/0907.1517}{arXiv:0907.1517}; and Bennett, \emph{Products of consecutive integers}, \href{https://doi.org/10.1112/S0024609304003480}{doi:10.1112/S0024609304003480}. No unverified theorem from these papers is invoked in the energy criterion. The broader square-product question \href{https://www.erdosproblems.com/930}{Erd\H{o}s 930} for two intervals of sufficiently large lengths would also eliminate sufficiently large lengths in the present problem, but is a stronger open direction.
+The energy target and the sharper Runge cap must both be proved with explicit thresholds to reduce the remaining even case to a practicable finite certification. The odd-length case needs a different upper bound or a direct contradiction. This note proves a quantitative sufficient criterion, not the criterion's missing hypothesis.
+\end{document}
