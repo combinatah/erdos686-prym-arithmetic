@@ -160,6 +160,57 @@ For the main diagonal, \(A_i=A_j\). When \(k\ge3\), every \(p>k\) dividing \(d\)
 \]
 If \(D_0=d_{>k}\) is the rough part of the gap, the Chinese remainder theorem therefore restricts \(n\bmod D_0^2\) to at most \(k^{\omega(D_0)}\) classes, and \(D_0^2\mid\prod_{j=1}^k(3(n+j)-d)\). This squares the modulus in the first-order diagonal sieve, using the actual equality. It is not a density or impossibility theorem: \(d,n\) are linked and the admissible residue classes have not been shown to avoid the necessary real interval. Repeated lifting via the implicit function at each grid root is a possible next theoretical direction.
 
+
+\section{A uniform obstruction to nearly saturated sparse diagonals}
+The second-order congruence combines with Part VII's Matveev separation lemma in a way that does not require any Runge hypothesis. Write
+\[
+ R_u=\prod_{i-j=u}r_{ij},\qquad q_u=(d+u)/R_u,\qquad
+ t_u=\#\{(i,j):i-j=u,\ r_{ij}>1\}.
+\]
+These are positive integer \(R_u,q_u\) and nonnegative integer \(t_u\), since pairwise coprimality and the first-order matching constraint give \(R_u\mid d+u\).
+
+\begin{theorem}
+There is an effective absolute constant \(C\) such that for every hypothetical solution of length \(k\ge5\) and every offset \(|u|<k\) with \(t_u\le2\),
+\[
+ L\le C\log(2k)\left((|u|+1)\log(2k)+\log q_u\right).
+ \tag{7}
+\]
+In particular, for every fixed \(A\ge0\), if \(q_u\le k^A\) and
+\(L>C'(A+|u|+1)\log^2(2k)\), then \(t_u\ge3\), where \(C'\) is effective and absolute.
+\end{theorem}
+\begin{proof}
+Use Part VII's effective low-degree separation lemma, \texttt{lengths/part7/Matveev-Energy.tex}, equation (1): for a nonzero integer polynomial of degree at most two and coefficient maximum \(H\) vanishing at \((m,n)\), it gives \(L\ll\log(2k)(1+\log H)\), since \(2<k/2\). The implied constant is absolute and effective. This is the only non-elementary input to (7).
+
+If \(d<2k\), the elementary ratio bound \(d\ge(4^{1/k}-1)(n+1)>(n+1)/k\) gives \(n+k=O(k^2)\); then (7) is automatic after increasing \(C\). Otherwise write \(a=d+u\ge d/2\). The same ratio bound gives \(n+k\le kd+k\le3ka\) and \(m+k\le2(n+k)\le6ka\).
+
+For each occupied edge on this diagonal choose signed relatively prime integers \(P_{ij},Q_{ij}\) with \(Q_{ij}>0\) and \(A_i/A_j=P_{ij}/Q_{ij}\). For \(u=0\) take both equal to one. The factorial ratio expression in the preceding section gives \(|P_{ij}|,Q_{ij}\le k^{|u|}\) and neither is divisible by a prime greater than \(k\). Equation (5) implies
+\[
+ r_{ij}^2\mid \ell_{ij}(m,n),\qquad
+ \ell_{ij}(x,y)=P_{ij}(x+i)-4Q_{ij}(y+j),
+\]
+by multiplying (5) by \(Q_{ij}\) and cancelling the rough-prime unit \(A_j\). Each linear form is nonzero as a polynomial, and its coefficient norm is \(O(k^{|u|+1})\), with an absolute constant. If any such form vanishes at the solution, the separation lemma proves (7). Hence assume all values are nonzero.
+
+If \(t_u=0\), then \(a=q_u\) and \(n+k\le3kq_u\), so (7) follows. If every occupied edge is resonant (\(P_{ij}=4Q_{ij}\)), its squared rough part divides \(a\). Multiplying yields \(R_u^2\mid a\), hence \(a\le q_u^2\), which again implies (7).
+
+In the remaining case \(1\le t_u\le2\) and some edge is nonresonant. Put
+\[
+ b=\frac{\prod_{i-j=u,\ r_{ij}>1}\ell_{ij}(m,n)}{R_u^2}
+ \in\mathbb Z\setminus\{0\}.
+\]
+Since \(|\ell_{ij}(m,n)|\le30 k^{|u|+1}a\) and \(R_u=a/q_u\), we have
+\[
+ |b|\le900 k^{2|u|+2}q_u^2.
+\]
+The auxiliary polynomial
+\[
+ A(x,y)=q_u^2\prod_{i-j=u,\ r_{ij}>1}\ell_{ij}(x,y)
+              -b(x-y+u)^2
+\]
+vanishes at \((m,n)\). Its degree is at most two and it is nonzero: if \(t_u=1\) the two terms have different degrees; if \(t_u=2\), a product of two nonconstant linear forms can be proportional to \((x-y+u)^2\) only if both are proportional to \(x-y+u\), contrary to nonresonance. Its logarithmic coefficient norm is \(O((|u|+1)\log(2k)+\log q_u)\), since \(|u|<k\). The separation lemma gives (7).
+\end{proof}
+
+For \(u=0\), the first-order congruence and (6) imply that every prime power greater than \(k\) in the sense of prime support \(p>k\) dividing \(d\) is used fully by a unique main-diagonal edge, so \(q_0=d_{\le k}\). At sufficiently high height with a polynomially bounded \(k\)-smooth part of \(d\), the main diagonal therefore has at least three occupied rough-prime entries. In particular \(d\) cannot be a product of at most two primes greater than \(k\), counted with multiplicity, at \(L\gg\log^2 k\) with a sufficiently large absolute implied constant. More generally the same exclusion holds for a product of at most two distinct large-prime powers times a polynomially bounded smooth part. The result is not a lower bound for the number of occupied diagonals: a large unused cofactor \(q_u\) remains possible. It cannot be promoted to the constant-energy theorem or full impossibility.
+
 \begin{thebibliography}{9}
 \bibitem{Yu} Y. Yu, \emph{Erd\H{o}s Problem 686: Fixed-Length Prime-Power Bounds for Square Ratios}, preprint, 1 Dec. 2026, \href{https://doi.org/10.5281/zenodo.24733197}{doi:10.5281/zenodo.24733197}, full LaTeX source inspected. The proof in Section 1 of that preprint supplies the prior polynomial approximation, decay exponents, and \(k\)-dependent bound for square ratios. It is not assumed as an unproved lemma in the present derivation.
 \end{thebibliography}
