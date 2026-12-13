@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{The length-seven ratio-four curve: geometry and initial reduction data}
+\author{AI-assisted research for Elijah Jasper}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+Put \(P_7(t)=t(t^2-1)(t^2-4)(t^2-9)\).
+Disjoint blocks of length seven with quotient four give
+\(P_7(x)=4P_7(y)\), \(y=n+4\ge4,\ x=m+4\ge y+7\).
+We verify smoothness, the genus of the sign quotient, and initial
+prime-field point counts. These are preliminary arithmetic-geometric
+data, not an impossibility proof or a rank bound.
+
+\begin{proposition}
+The projective plane curve \(X_7:P_7(x)=4P_7(y)\) (homogenized
+to degree seven) is smooth over \(\mathbb Q\), with genus \(15\).
+It has good reduction at every prime outside
+\[
+\{2,3,5,7,2869913239\}.
+\]
+The displayed set is a set of possible bad primes, not a claim
+about minimal models.
+\end{proposition}
+\begin{proof}
+Write \(F(T)=(T-1)(T-4)(T-9)\). Then \(P_7(t)=tF(t^2)\)
+and \(P_7'(t)=F(t^2)+2t^2F'(t^2)\).
+At an affine singularity both derivatives vanish. If \(U\) denotes
+a squared critical value, then \(U\) is a root of
+\[
+ R(U)=\operatorname{Res}_T(F+2TF',TF^2-U).
+\]
+Exact elimination gives
+\[
+ R(U)=823543U^3-8131898880U^2
+          +5276639821824U-619173642240000.
+\]
+At a singularity the two squared critical values must be \(U,16U\).
+However,
+\[
+ \operatorname{Res}_U(R(U),R(16U))
+ =2^{72}3^{33}5^7 7^{24}\cdot2869913239\ne0.
+\]
+This excludes affine singularities in characteristic zero and
+outside the displayed primes. At infinity the leading binary
+form is \(x^7-4y^7\); it has seven simple roots in these
+characteristics. The smooth degree-seven plane curve has
+genus \((7-1)(7-2)/2=15\).
+\end{proof}
+
+\begin{proposition}
+The smooth quotient \(C_7=X_7/\langle\iota\rangle\), for
+\(\iota:(x:y:h)\mapsto(-x:-y:h)\), has genus \(6\).
+Its associated Prym \(A_7\) has dimension \(9\).
+\end{proposition}
+\begin{proof}
+The fixed points consist of the affine origin and seven geometric
+points at infinity. In characteristic zero, and at the good primes
+above, the degree-two cover is tame and ramified at precisely these
+eight points. Riemann--Hurwitz gives
+\(28=2(2g(C_7)-2)+8\), so \(g(C_7)=6\).
+The Jacobian splits up to isogeny as
+\(J(C_7)\times A_7\), with \(A_7=\operatorname{im}(1-\iota_*)\).
+On the dense open \(y\ne0\), set \(s=x/y,z=y^2\).
+The invariant function field has the model
+\[
+ (s^7-4)z^3-14(s^5-4)z^2
+       +49(s^3-4)z-36(s-4)=0.
+\]
+Indeed adjoining \(y\) with \(y^2=z\) recovers the original
+function field and the nontrivial involution negates \(y\).
+\end{proof}
+
+\section*{Point counts by the involution twist}
+Let \(q\) be an odd prime power of good characteristic and
+let \(d\in\mathbb F_q^\times\) be nonsquare. Define
+\(P_d(a)=a(da^2-1)(da^2-4)(da^2-9)\).
+For \(v\in\mathbb F_q\) set
+\(M_d(v)=\#\{a\in\mathbb F_q:P_d(a)=v\}\) and
+\[
+ N_d=\sum_v M_d(v)M_d(4v)+\#\{a\in\mathbb F_q:a^7=4\}.
+\]
+Then \(N_1=\#X_7(\mathbb F_q)\). Also \(N_d\) counts the fixed
+points of \(\iota\circ\operatorname{Frob}_q\) on \(X_7\).
+Indeed affine fixed points have both coordinates in the
+anti-invariant line of \(\mathbb F_{q^2}\), so write them
+as \(\sqrt d\,a,\sqrt d\,b\); the equation becomes
+\(P_d(a)=4P_d(b)\). At infinity \(\iota\) acts trivially,
+and the count is unchanged.
+
+Above a rational quotient point there are either two rational
+preimages, two preimages interchanged by Frobenius, or one ramified
+preimage. In each case the two fixed-point counts together contribute
+two. Thus
+\[
+ \#C_7(\mathbb F_q)=(N_1+N_d)/2,\qquad
+ \operatorname{Tr}(\operatorname{Frob}_q\mid H^1(A_7))
+ =\#C_7(\mathbb F_q)-N_1.
+\]
+The last formula uses the isogeny decomposition; \(H^1\) is
+understood with auxiliary \(\ell\)-adic coefficients, \(\ell\nmid q\).
+The following exact prime-field data were computed with integer
+residue arithmetic:
+\[
+\begin{array}{rrrrrr}
+\toprule
+p&d&N_1&N_d&\#C_7(\mathbb F_p)&\mathrm{Tr}(A_7)\\
+\midrule
+11&2&52&10&31&-21\\
+13&2&52&14&33&-19\\
+17&3&54&10&32&-22\\
+19&2&56&20&38&-18\\
+23&5&58&18&38&-20\\
+29&2&67&33&50&-17\\
+31&3&78&50&64&-14\\
+37&2&74&36&55&-19\\
+41&3&74&30&52&-22\\
+43&2&73&39&56&-17\\
+\bottomrule
+\end{array}
+\]
+Run \texttt{python3 verify.py} with SymPy to replay the symbolic
+resultant and the point counts, including a direct pair-count
+cross-check. To recover the complete Frobenius polynomials from
+counts, compute through extension degree six for \(J(C_7)\)
+and degree nine for \(A_7\), then use Newton identities and
+reciprocal symmetry. Those extension-field computations have
+not been completed in this note. No rank, decomposition into
+simple factors, or length-seven exclusion follows from the
+first traces alone.
+\end{document}

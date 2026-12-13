@@ -49,3 +49,9 @@ No unverified higher rank bound, complete rational-point classification is asser
 ## Structural restrictions and length three
 
 [LaTeX review](lengths/structure/Structure.tex) proves carry and gcd constraints, including the strengthened even-length divisibility, and an unconditional asymptotic lower bound on the earlier starting index via the prime number theorem. It records the externally reported length-three exclusion and a separate Thue reduction, with a [PARI/GP reproduction script](lengths/structure/check_thue.gp) that has not been executed in our environment. The supplied Part II's explicit all-length lower bound is not certified here. No new claim of an unrestricted impossibility proof or priority is made.
+
+## Length-seven starting point and HPC work plan
+
+The [length-seven geometry note](length7/Geometry.tex) establishes smoothness of the plane septic in characteristic zero, gives an explicit set of possible bad primes, and proves that its sign quotient has genus six and its Prym dimension nine. The [exact verifier](length7/verify.py) replays the critical-value resultant and ten prime-field trace calculations. No rank or impossibility conclusion is claimed for length seven.
+
+The [HPC work plan](hpc/README.md) distinguishes existing certificates from proposed parallel extensions, independent descents and extension-field counts. The older eight-page manuscript predates several results recorded here; consult the current sources and certificates instead.
