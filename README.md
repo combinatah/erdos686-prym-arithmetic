@@ -67,3 +67,11 @@ The supplied eight-page draft *Multiplicative independence and square products i
 See the [LaTeX intake and audit note](lengths/odd-structure/Intake.tex) and [exact cutoff checks](lengths/odd-structure/check_cutoffs.py). The seven published cutoff values, all 63 cutoff dominance inequalities, and the 8,190 even-subset count at length seven were independently checked. The supplied PDF reports 69,143,847 continued-fraction digits, 48,709 direct comparisons, 5,675 positive controls and zero unresolved cases. The original source archive, filters and logs have not been supplied or independently replayed here; the two reported filters share some routines. The prior certified ranges are unchanged. This is not a full odd-length exclusion or a priority claim.
 
 The [literature register](literature/README.md) and [published-input gap deduction](literature/Vinogradov-Korobov-Gap.tex) record complementary analytic work; the structural argument is independent of those asymptotic prime estimates.
+
+## Part V: prime support and diagonal congruences (12 December 2026)
+
+The [LaTeX Part V intake and independent reductions](lengths/part5/Intake.tex) establishes equal prime support, prime-power confinement to the diagonal differences \(d+i-j\), the \(2k-1\) congruences modulo \(d+u\), and the precise divisibility \(d/\gcd(d,3)\mid\prod_j\gcd(m+j,n+j)\), using positive starting indices. The [exact critical-value script](lengths/part5/check_critical_values.py) verifies smooth reduction of the length-five plane model outside \(2,3,5,139,349\), including at 7, 11 and 13.
+
+**Literature correction:** the broader Lebowitz-Lockard Conjecture 11 on equal radicals is false as literally stated, by explicit unequal-length identities; those examples do not resolve the equal-length ratio-four problem. The Part V note records the identities and references, as well as the van Doorn–Tang result on the different problem #451.
+
+The supplied summary also reports cross-block gcd height balance, an effective gcd bound, conditional Cramér/abc consequences, a sharper even-length Runge cutoff, and simplicity of both length-five Jacobian factors. The Part V PDF and source archive were not attached; those additional claims await manuscript-level audit. No new global impossibility theorem, rank upper bound, or extension of certified computational ranges is asserted.
