@@ -55,3 +55,7 @@ No unverified higher rank bound, complete rational-point classification is asser
 The [length-seven geometry note](length7/Geometry.tex) establishes smoothness of the plane septic in characteristic zero, gives an explicit set of possible bad primes, and proves that its sign quotient has genus six and its Prym dimension nine. The [exact verifier](length7/verify.py) replays the critical-value resultant and ten prime-field trace calculations. No rank or impossibility conclusion is claimed for length seven.
 
 The [HPC work plan](hpc/README.md) distinguishes existing certificates from proposed parallel extensions, independent descents and extension-field counts. The older eight-page manuscript predates several results recorded here; consult the current sources and certificates instead.
+
+## Part IV: faster quadratic-band method (intake)
+
+A [reported-results and verification checklist](lengths/part4/REVIEW.md) records the supplied claims of an even-length extension through 4096 and an odd-length search through a center cutoff of 10^10000. The underlying files and logs are not yet available for independent verification. The [LaTeX band note](lengths/part4/Band.tex) independently proves an explicit necessary band and the discriminant-one identity. The certified ranges stated above are unchanged.

@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{A narrow quadratic band for the ratio-four equation}
+\author{AI-assisted research for Elijah Jasper}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope and attribution.}
+A user-supplied Part IV progress report describes a faster band
+enumerator. The report's source, code and complete logs were not
+available for this review. Here we establish the underlying
+quadratic-form identity and an explicit necessary band independently.
+We do not certify the reported new computational ranges.
+
+Write \(f_k(n)=\prod_{i=1}^k(n+i)\). Suppose
+\(f_k(m)=4f_k(n)\), \(n\ge0\), \(m\ge n+k\), \(k\ge3\).
+Use the doubled centers
+\[
+ X=2m+k+1,\qquad Y=2n+k+1,\qquad
+ r=X/Y,\qquad \theta=4^{1/k}.
+\]
+The elementary estimates from Section 3 of
+\texttt{lengths/EvenLengths.tex} give
+\[
+ Y>k^2,\qquad 1<r<\theta,\qquad
+ 0<\theta-r<k/Y^2.
+\]
+Define
+\[
+ S=\frac{k(k^2-1)}6,\qquad
+ B_k=\frac{\theta S}{k}(1-\theta^{-2})
+ =\frac{k^2-1}{6}(\theta-\theta^{-1}).
+\]
+\begin{proposition}
+Every solution in this range satisfies
+\[
+ B_k\left(1-\frac{3k^2}{Y^2}\right)
+ \le Y(\theta Y-X)
+ \le B_k\left(1+\frac{2k^2}{Y^2}\right).
+\]
+In particular a necessary band independent of \(Y\) is
+\[
+ B_k(1-3/k^2)<Y(\theta Y-X)<B_k(1+2/k^2).
+\]
+\end{proposition}
+\begin{proof}
+Let \(c\) run over the squares of positive offsets
+in \(1-k,3-k,\ldots,k-1\). Their sum is \(S\), by symmetry
+and the sum-of-squares formula, and each is at most \((k-1)^2\).
+Pairing the factors about the center gives
+\[
+ k\log(\theta/r)
+ =\sum_c \bigl[\log(1-c/X^2)-\log(1-c/Y^2)\bigr].
+\]
+Integrate \(1/(1-u)\) between \(c/X^2\) and \(c/Y^2\).
+The integrand is between \(1\) and \(1/(1-(k-1)^2/Y^2)\).
+Consequently
+\[
+ \frac{S}{k}(1-r^{-2})
+ \le Y^2\log(\theta/r)
+ \le \frac{S(1-r^{-2})}{k(1-(k-1)^2/Y^2)}.
+\]
+Put \(\delta=\theta-r\). Integrating \(1/t\) between \(r\)
+and \(\theta\) shows
+\(r\log(\theta/r)\le\delta\le\theta\log(\theta/r)\).
+For the upper bound, \(1-r^{-2}<1-\theta^{-2}\);
+also \(a=(k-1)^2/Y^2<1/2\), so \(1/(1-a)\le1+2a\).
+This gives the claimed upper bound.
+
+For the lower bound, the mean value theorem on \(1-t^{-2}\)
+gives \(1-r^{-2}\ge1-\theta^{-2}-2\delta\).
+Since \(\log4>1\),
+\(\theta>1+1/k\), hence \(1-\theta^{-2}>1/k\) for \(k\ge3\).
+Using \(\delta<k/Y^2\) we obtain
+\[
+ \frac{1-r^{-2}}{1-\theta^{-2}}\ge1-2k^2/Y^2,\qquad
+ r/\theta\ge1-k/Y^2.
+\]
+Both lower bounds are positive since \(Y>k^2\).
+Their product is at least \(1-(2k^2+k)/Y^2\),
+which is at least \(1-3k^2/Y^2\).
+The lower estimate for \(\delta\) now proves the proposition.
+\end{proof}
+\begin{proposition}
+Let \(p/q,u/v\) be consecutive continued-fraction convergents
+of \(\theta\), with \(pv-qu=\pm1\).
+For integers \(a,b\) write \(X=ap+bu,\ Y=aq+bv\).
+Then the normalized error is the quadratic form
+\[
+ Q(a,b)=(aq+bv)(ae+bf),\qquad
+ e=\theta q-p,\quad f=\theta v-u.
+\]
+In the convention \(Q=Aa^2+Bab+Cb^2\), its discriminant is one.
+\end{proposition}
+\begin{proof}
+Substitute the definitions to obtain \(Q=Y(\theta Y-X)\).
+Here \(A=qe\), \(B=qf+ve\), \(C=vf\). Therefore
+\[
+ B^2-4AC=(qf-ve)^2=(pv-qu)^2=1.
+\]
+The determinant condition also makes the change of integer
+coordinates bijective on the entire lattice; no coprimality
+assumption is required.
+\end{proof}
+
+These identities give necessary conditions only. They do not prove
+that a proposed enumeration of the band is exhaustive, nor that a
+lattice point in the band satisfies the product equation. A complete
+algorithm must certify its continued-fraction enclosures, coefficient
+windows, boundary tests, and all common-factor lifts, and apply
+the finite all-height bound for each even length. This note claims
+no new length exclusion or priority.
+\end{document}
