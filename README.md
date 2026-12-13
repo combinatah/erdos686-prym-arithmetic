@@ -108,4 +108,21 @@ The [Part VIII proof draft](lengths/part8/Common-Component-Energy.tex) improves 
 
 ### Lean 4 formalization (initial proof source, 13 December 2026)
 
-The [Lean project](lean/README.md) pins Lean and mathlib v4.19.0 and contains [formal proof source](lean/Erdos686.lean) for the block product, diagonal congruences, matching-power differences, quadratic residual identities and nonroot tests, local Taylor divisibility, finite energy inequalities and an explicitly conditional energy contradiction. The full ratio-four impossibility proposition is defined but not proved. The [CI workflow](.github/workflows/lean.yml) is configured to build the project and inspect representative theorem dependencies for unproved placeholders. Lean was unavailable in the authoring environment, so kernel acceptance is pending; see the Actions run status before describing these statements as formally verified. The deeper interpolation, height, resultant and analytic estimates in Parts V–VIII remain to be formalized. No computational range is extended.
+The [Lean project](lean/README.md) pins Lean and mathlib v4.19.0 and contains [formal proof source](lean/Erdos686.lean) for the block product, diagonal congruences, matching-power differences, quadratic residual identities and nonroot tests, local Taylor divisibility, finite energy inequalities and an explicitly conditional energy contradiction. The full ratio-four impossibility proposition is defined but not proved. The [CI workflow](.github/workflows/lean.yml) is configured to build the project and inspect representative theorem dependencies for unproved placeholders. The initial source passed [GitHub Actions run 49165118822](https://github.com/combinatah/erdos686-prym-arithmetic/actions/runs/49165118822); the five printed dependency audits contain only standard Lean axioms. Part IX adds further elementary proof source; consult its separate build status before claiming kernel acceptance. The deeper interpolation, height, resultant and analytic estimates in Parts V–VIII remain to be formalized. No computational range is extended.
+
+
+### Part IX: positive Runge tails and second-order matching (13 December 2026)
+
+The [proof draft](lengths/part9/Positive-Runge-Tails.tex) proves a positive, decreasing square-root truncation error for every even length via cut-integral moments. For a square ratio \(s^2\), doubled earlier center \(Y=2n+k+1\), and \(\nu=2\) when \(4\mid k\), \(\nu=1\) when \(k\equiv2\pmod4\), it gives
+\[
+Y^\nu<s\,2^k k^{\nu-1}\sqrt{(k-1)!}.
+\]
+In particular the leading height coefficient is \(1/4\) in the first congruence class and \(1/2\) in the second. This is an independent explicit refinement of the known fixed-length Runge approach, not a priority claim. The stronger reported Part IV cutoff for all even lengths remains unaudited. Combining the proved cutoff with Part V yields sufficient uniform energy constants \(B<8\) and \(B<4\), respectively; neither bound has been proved in the required height range.
+
+For all lengths, the same note proves the second-order divisibility
+\[
+\gcd(m+i,n+j)^2\mid f_k'(-i)(m+i)-4f_k'(-j)(n+j).
+\]
+At the main diagonal, for \(k\ge3\), every prime power \(p^e\Vert d\) with \(p>k\) must have a unique \(j\) satisfying \(3(n+j)\equiv d\pmod{p^{2e}}\). Thus the rough gap part has a squared congruence modulus. An application of the Part VII Matveev separation lemma also gives an effective obstruction to a saturated diagonal with at most two occupied rough-prime edges: writing \(q_u=(d+u)/\prod_{i-j=u}r_{ij}\), such a diagonal at \(k\ge5\) forces \(L\ll \log(2k)((|u|+1)\log(2k)+\log q_u)\), with an absolute effective constant. These are theoretical restrictions, not a full impossibility proof. Part IX's analytic and transcendence arguments have not been formally verified or independently refereed.
+
+The [external GitHub audit](literature/External-GitHub-2026-12-13.md) records inspected PR source and merge status, including the December 13 fixed-gap reduction and the December 11 fixed-even-length finiteness proof. No computational ranges are extended.
