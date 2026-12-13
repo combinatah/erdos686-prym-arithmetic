@@ -1,0 +1,32 @@
+name: Lean verification
+on:
+  push:
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean.yml'
+  pull_request:
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+      - name: Check proof dependencies
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Erdos686.lean | tee axioms.log
+          if grep -q 'sorryAx' axioms.log; then
+            echo 'Unproved proof dependency detected'
+            exit 1
+          fi
