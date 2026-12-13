@@ -1,6 +1,6 @@
 # Lean 4 formalization: status and reproducibility
 
-This directory contains Lean proof source for the elementary deductions used in Parts V–VIII. It is **not yet a kernel-verified release**: the authoring environment had no Lean, Lake, or elan executable, and an attempted toolchain download failed. A GitHub Actions workflow has been committed; until a successful run is recorded against the relevant commit, treat every theorem below as an uncompiled formalization draft. No placeholders or custom axioms are deliberately introduced.
+The initial Parts V–VIII Lean source passed [GitHub Actions run 49165118822](https://github.com/combinatah/erdos686-prym-arithmetic/actions/runs/49165118822) on 13 December 2026. The five printed dependency audits contain only standard Lean axioms, not `sorryAx`. Part IX adds elementary formal proof source for the second-order tangent divisibility and the conditional integer gap argument; the new source requires its own successful run. The full analytic Part IX proof is not formalized.
 
 ## Build
 
@@ -30,6 +30,10 @@ The project pins Lean and mathlib to v4.19.0. Commit the generated lake-manifest
 | energy_gap_contradiction, energy_gap_example | Energy criterion | Conditional algebraic contradiction once numerical mass, density and energy hypotheses hold |
 
 The proposition RatioFourImpossible is a definition of the full conjecture, not a proof or an axiom. The current code does not assert an unconditional exclusion for any new length. The finite illustrative energy criterion assumes mass at least 0.99 kL, edge count at most 0.13 k², and energy at most 7.5 L²; these hypotheses are not proved for the actual gcd matrix by this file.
+
+## Part IX additional source
+
+`block_taylor_two`, `tangent_square_dvd`, `block_zero_at_neg`, `grid_tangent_square_dvd`, and `matching_grid_tangent` address the second-order matching result. `runge_positive_integer_gap` treats only the integer inequality once positivity and monotonicity of the tail have been supplied. The derivative's closed factorial formula, valuation consequences, integral representation, uniform height bound and Matveev obstruction are not established by these Lean declarations.
 
 ## Remaining formalization
 
