@@ -31,3 +31,7 @@ The immediate analytical target is reciprocal prime sums with much larger freque
 Saradha–Shorey (1990): Springer full text is subscription-only and the alternate academy URL was inaccessible. The zbMATH review reproduced at [MaRDI](https://portal.mardi4nfdi.de/wiki/Item:Q752740) indicates that a general effective bound depends on greatest prime factors of starting indices; this does not directly give the uniform bound we need. Do not apply without obtaining full hypotheses.
 
 The new analytic range still falls short of the even-length upper bound exp(O(k log k)). The source paper itself discusses the limitation of the reciprocal-prime method (arXiv v1, footnote 2). A CRT example in our note shows that simply dropping the height condition in the separating-prime assertion is false.
+
+## External research audit (13 December 2026)
+
+[External GitHub and literature register](External-GitHub-2026-12-13.md): inspected recent reductions, proofs and open hypotheses, checked merge status, and recorded how the paper results transfer to Part IX. Future research passes should check both papers and active formal-proof repositories.
