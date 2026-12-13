@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Vinogradov--Korobov gap bound for Erd\H{o}s 686}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} A deduction from a published analytic theorem and the separating-prime strategy of Yu. No priority claim, numerical threshold, or complete impossibility theorem is asserted. The proposition numbering below refers to arXiv:2106.03335v1, whose statement was inspected.
+
+\begin{theorem}
+Fix an integer \(N\ge2\) and \(0<\varepsilon<1/2\).
+For all sufficiently large \(k\), depending on \(N,\varepsilon\), any integer solution
+\[
+ \prod_{i=1}^k(m+i)=N\prod_{i=1}^k(n+i),\quad
+ n\ge0,\quad d=m-n\ge k,
+\]
+satisfies
+\[
+ d>\exp((\log k)^{3/2-\varepsilon}).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose there is a sequence of counterexamples with \(k\to\infty\).
+Write \(L=\log k\), \(z=N^{1/k}-1\). Comparing the smallest and largest factor ratios gives
+\[
+ \frac{d}{n+k}\le z\le\frac{d}{n+1}.
+\]
+As \(z\sim(\log N)/k\) and \(d\ge k\), this implies \(n\asymp_N kd\), \(m\asymp_N kd\), and \(d/m=O_N(1/k)\). Under the assumed upper bound, \(\log(m+k)=O_N(L^{3/2-\varepsilon})\).
+
+\textbf{Preliminary lower bound.}
+Let \(A=\prod_{i=1}^k(m+i)\), and let \(A_{\le k}\) and \(A_{>k}\) denote its parts supported on primes at most \(k\) and greater than \(k\), respectively.
+For each prime \(p\le k\), remove a term with maximal \(p\)-valuation.
+For each power \(p^a\) with a positive number of multiples in the block, this leaves at most \(\lfloor(k-1)/p^a\rfloor\) multiples, by their spacing. Hence
+\[
+ A_{\le k}\le (k-1)!(m+k)^{\pi(k)}.
+\]
+For \(k>N\), each prime \(p>k\) dividing \(A\) occurs in one term of each block with the same valuation, so the corresponding prime power divides \(d+i-j\) for some \(1\le i,j\le k\).
+Thus \(A_{>k}\) divides the part supported on primes \(>k\) of
+\(T=\prod_{u=1-k}^{k-1}(d+u)\).
+The positive consecutive factors of \(T\) imply \((2k-1)!\mid T\). The part of that factorial on primes \(>k\) is at most \(\exp(O(k))\) by the prime number theorem (all these valuations are one).
+Since \(T\le(2d)^{2k}\), we obtain
+\[
+ A\le k^{-k}(2d)^{2k}\exp(O(k))(m+k)^{\pi(k)}.
+\]
+Together with \(A\ge(m+1)^k\), \(m\asymp_N kd\), and \(\pi(k)=O(k/L)\), this yields
+\[
+ d\ge k^2\exp(-O_N(1+L^{1/2-\varepsilon})).
+\]
+In particular \(d/k\ge k^{1/2}\) for sufficiently large \(k\).
+This argument adapts the elementary counting step of Yu \cite{Yu}.
+
+\textbf{Published reciprocal-prime estimate.}
+Put \(e(t)=\exp(2\pi it)\). Proposition 1.12(i) of \cite{MRTST}, with its second phase coefficient set to zero and \(j=2\), states that, for fixed \(\eta>0\), \(B>0\), \(I\subset[P,2P]\), and \(|F|=O(\exp((\log P)^{3/2-\eta}))\),
+\[
+ \sum_{p\in I}e(F/p)
+ =\int_I e(F/t)\frac{dt}{\log t}
+     +O_{\eta,B}(P(\log P)^{-B}).
+\]
+We only use \(P=2k\), \(I=(2k,3k]\), \(B=3\), and \(\eta=\varepsilon/2\).
+With \(u=1/t\), the integral has amplitude \(1/(u^2\log(1/u))\), monotone on the integration interval for large \(k\) and of size \(O(k^2/\log k)\). Integration by parts therefore bounds it by \(O(k^2/(|F|\log k))\).
+
+\textbf{Fourier test.}
+Fix any nonzero integer pair \((h_1,h_2)\), and set \(F=h_1m+h_2n\).
+If \(h_1+h_2=0\), then \(|F|=|h_1|d\); otherwise \(F=(h_1+h_2)m-h_2d\), so \(|F|\asymp_{h_1,h_2}m\) for sufficiently large \(k\).
+In both cases \(|F|/k\ge k^{1/2}\) eventually (or a positive constant times this bound), and
+\[
+ \log |F|\le O_{N,h_1,h_2}(1)+L+L^{3/2-\varepsilon}
+          \le(\log(2k))^{3/2-\varepsilon/2}.
+\]
+The last inequality follows because the exponent \(3/2-\varepsilon\) is strictly greater than one and strictly smaller than \(3/2-\varepsilon/2\).
+Thus all hypotheses of the published estimate are met. Dividing by
+\(\pi(3k)-\pi(2k)\sim k/L\), the integral contribution is \(O(k/|F|)=o(1)\), and the error is \(O(L^{-2})\).
+The two-dimensional Weyl criterion, or approximation by trigonometric polynomials, shows that the empirical measures of
+\[
+  (\{m/p\},\{n/p\}),\quad 2k<p\le3k,
+\]
+converge to uniform probability on the two-dimensional torus.
+
+In particular for every sufficiently large member of the assumed sequence, there is a prime with
+\(\{m/p\}\in(3/4,1)\) and \(\{n/p\}\in(0,1/4)\).
+The distances to the next multiple of \(p\) are respectively less than \(p/4<k\) and greater than \(3p/4>k\).
+Therefore \(p\mid A\) and \(p\nmid\prod_{i=1}^k(n+i)\), impossible since \(p>N\).
+\end{proof}
+
+\section*{Scope and obstruction}
+For example \(\varepsilon=1/6\) gives \(d>\exp((\log k)^{4/3})\).
+This improves any fixed-polynomial lower bound and the separate growing-order draft in this repository. The present proof uses neither that draft nor the unrefereed analytic estimates in Yu's preprint.
+It does not beat the even-length upper bound \(\exp(O(k\log k))\).
+The proof has not been formally verified or independently reviewed, and does not compute the threshold in \(k\).
+
+A uniform separating-prime assertion on \(2k<p\le3k\) cannot hold at every height: put \(Q=\prod_{2k<p\le3k}p\), and choose \(n,m\) positive multiples of \(Q\) separated by at least \(k\). Neither block contains any multiple of these primes. This does not furnish a solution of the product equation; it shows why using only this prime window without a height restriction is insufficient.
+
+The 1990 paper of Saradha and Shorey, DOI 10.1007/BF02880956, remains inaccessible in full in this review. Its bibliographic summary describes effective bounds depending on the greatest prime factors of the starting indices, not an absolute fixed-ratio bound. No theorem from that paper is imported.
+
+\begin{thebibliography}{9}
+\bibitem{MRTST} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao and J. Ter\"av\"ainen, \emph{Singmaster's conjecture in the interior of Pascal's triangle}, Quart. J. Math. 73 (2022), 1137--1177, \href{https://doi.org/10.1093/qmath/haac006}{doi:10.1093/qmath/haac006}. Proposition 1.12(i) in \href{https://arxiv.org/abs/2106.03335v1}{arXiv:2106.03335v1} (2021).
+\bibitem{Yu} Y. Yu, \emph{Superpolynomial gap bounds for Erd\H{o}s Problem 686}, preprint, 3 December 2026, \href{https://doi.org/10.5281/zenodo.24803097}{doi:10.5281/zenodo.24803097}.
+\end{thebibliography}
+\end{document}
