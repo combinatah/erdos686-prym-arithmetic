@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Part IX: Positive Runge tails and second-order diagonal congruences}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} Two theoretical deductions. The first makes the even-length square-ratio Runge cutoff explicit in the block length by proving positivity of the entire truncation tail. It builds on the polynomial approximation already used in this repository and by Yi Yu \cite{Yu}. The second is an elementary second-order strengthening of Part V's matching-prime congruences. Neither is a full impossibility theorem. No computational exclusion is performed. No priority claim or independent refereeing is asserted.
+
+\section{Positive Laurent coefficients of the Runge error}
+Let \(k=2h\ge2\), \(r_i=2i-k-1\) for \(1\le i\le k\), and
+\[
+ F(z)=\prod_{i=1}^k(z-r_i).
+\]
+Pair consecutive roots into intervals \(I_j=[r_{2j-1},r_{2j}]\), \(1\le j\le h\). On the complement of these intervals take the analytic square-root branch \(S(z)\) with \(S(z)\sim z^h\) at infinity. It exists as the product of the \(h\) branches \(\sqrt{(z-r_{2j-1})(z-r_{2j})}\sim z\), each defined off its own interval. Write \(P(z)\) for the polynomial part of the Laurent expansion of \(S(z)\) at infinity.
+
+\begin{theorem}
+For all real \(T>k-1\), the error \(E(T)=P(T)-\sqrt{F(T)}\) admits a convergent expansion
+\[
+ E(T)=\sum_{\ell\ge0}a_\ell T^{-\ell-1}.
+\]
+When \(h\) is odd the even-indexed \(a_\ell\) are strictly positive and the odd-indexed ones are zero. When \(h\) is even the odd-indexed \(a_\ell\) are strictly positive and the even-indexed ones are zero. In particular \(E(T)>0\) and \(E(T)\) is strictly decreasing on this entire interval.
+\end{theorem}
+\begin{proof}
+On the interior of \(I_j\), the upper and lower boundary values of \(S\) are respectively
+\[
+ i(-1)^{h-j}\sqrt{|F(t)|},\qquad -i(-1)^{h-j}\sqrt{|F(t)|}.
+\]
+For example this follows by counting the factors in the branch product that have negative real boundary values to the right of \(t\). Cauchy's formula applied to \(S-P=O(1/z)\), by deforming a large contour to the two banks of each slit (small arcs at the endpoints contribute zero), gives
+\[
+ E(T)=\frac1\pi\sum_{j=1}^h(-1)^{h-j}
+             \int_{I_j}\frac{\sqrt{|F(t)|}}{T-t}\,dt .
+ \tag{1}
+\]
+For \(T>k-1\) expand the kernel by the uniformly convergent geometric series on the union of the compact intervals. Thus
+\[
+ a_\ell=\frac1\pi\sum_{j=1}^h(-1)^{h-j}
+                 \int_{I_j}t^\ell\sqrt{|F(t)|}\,dt .
+ \tag{2}
+\]
+Reflection maps \(I_j\) to \(I_{h+1-j}\), multiplying its sign by \((-1)^{h-1}\). Consequently (2) vanishes if \((-1)^{h-1+\ell}=-1\). Otherwise it is twice the signed sum of the integrals over the nonnegative portions of the intervals.
+
+On that half-axis these portions have alternating signs with the outermost interval positive. Their unsigned integrals of \(t^\ell\sqrt{|F(t)|}\) increase strictly outwards. Indeed, consecutive full positive intervals are translates by 4, and
+\[
+ \frac{|F(t+2)|}{|F(t)|}=\frac{t+k+1}{k-1-t}>1
+\]
+for \(0\le t<k-1\) off the roots; use this twice wherever the translated point is in the next cut. If \(h\) is odd there is also the half central interval \([0,1]\). Its translate \([4,5]\) is contained in the next full positive cut \([3,5]\), so the same comparison proves strict increase from the central portion. If it is the only portion, its integral is positive. The weight \(t^\ell\) is nonnegative and nondecreasing. Pair the terms of the alternating sum inward from the outermost one to see that its value is strictly positive; pairing instead from the term just inside the outermost shows that it is at most the outermost unsigned integral. This proves the coefficient assertions. Every nonzero series term is strictly decreasing for \(T>k-1\), which proves the last claim.
+\end{proof}
+
+Put \(\nu=1\) if \(h\) is odd and \(\nu=2\) if \(h\) is even. The proof also shows that for \(X>Y>k-1\)
+\[
+ 0<E(X)\le(Y/X)^\nu E(Y)<E(Y).
+ \tag{3}
+\]
+
+\section{An explicit uniform square-ratio bound}
+\begin{theorem}
+Let \(s\ge2\) be an integer, \(n\ge0\), \(m\ge n+k\), and
+\[
+ \prod_{i=1}^k(m+i)=s^2\prod_{i=1}^k(n+i).
+\]
+For even \(k=2h\), with \(Y=2n+k+1\) and \(\nu\) as above, one has
+\[
+ \boxed{Y^\nu<s\,2^k k^{\nu-1}\sqrt{(k-1)!}.}
+ \tag{4}
+\]
+In particular \(Y<k(s(4k)^h)^{1/\nu}\). At any fixed square ratio,
+\[
+ \log(n+k)\le
+ \begin{cases}
+ (1/4+o(1))k\log k,&4\mid k,\\
+ (1/2+o(1))k\log k,&k\equiv2\pmod4.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+At any \(t\in[-k+1,k-1]\), put \(v=(t+k-1)/2\). For \(v=l+u\) with \(l\in\{0,\ldots,k-2\}\) and \(0\le u\le1\), we have
+\[
+ \prod_{j=0}^{k-1}|v-j|
+ \le u(1-u)(l+1)!(k-1-l)!
+ \le (k-1)!/4.
+\]
+For the last inequality, \(a!(k-a)!\le(k-1)!\) for \(1\le a\le k-1\), since \(\binom{k}{a}\ge k\). Thus \(\sqrt{|F(t)|}\le M=2^{h-1}\sqrt{(k-1)!}\). By the alternating-sum comparison in the preceding proof and the length at most 2 of the outermost nonnegative portion,
+\[
+ 0<a_\ell\le(4/\pi) M k^\ell
+\]
+for the indices with nonzero coefficients. Since they occur every two indices starting at \(\ell=\nu-1\), at \(Y\ge2k\)
+\[
+ E(Y)\le\frac{4M}{\pi}\frac{k^{\nu-1}}{Y^\nu(1-(k/Y)^2)}
+       <\frac{2M k^{\nu-1}}{Y^\nu}.
+\]
+
+Let \(D=2^h\). The expansion
+\[
+ P(T)=T^h\left[\prod_{j=1}^h
+ (1-(2j-1)^2/T^2)^{1/2}\right]_{\text{nonnegative powers of }T}
+\]
+means the polynomial part of the full expression, including the outside factor \(T^h\). At total series index \(a\le\lfloor h/2\rfloor\), the coefficient denominator divides \(2^{2a}\) by the binomial formula (or its Catalan-number expression). Hence \(DP\in\mathbb Z[T]\).
+
+Set \(X=2m+k+1>Y\). Pairing opposite offsets gives \(F(X)=s^2 F(Y)\). By (3),
+\[
+ 0< D(sP(Y)-P(X))=D(sE(Y)-E(X))<sD E(Y).
+\]
+The middle quantity is a positive integer. For \(Y\ge2k\) it follows that \(Y^\nu<2sDM k^{\nu-1}=s2^k k^{\nu-1}\sqrt{(k-1)!}\).
+For \(Y<2k\) the same bound is automatic: \(s2^k\sqrt{(k-1)!}\ge2^\nu k\), using \(s\ge2,\nu\le2,2^{k+1}\ge4k\). This proves (4). The looser bound follows from \((k-1)!\le k^k\), and the asymptotic statements follow from Stirling and \(n+k\le Y\).
+\end{proof}
+
+Yu \cite{Yu} already used the parity-dependent decay at infinity to establish \(Y\le A_k s^{1/\nu}\) with length-dependent constants. The positive-tail proof above supplies a direct all-height sign argument and an explicit uniform \(A_k\); no claim that this refinement is original to the entire literature is made. It supersedes the less sharp elementary cutoff in \texttt{lengths/EvenLengths.tex} as a theoretical bound, without changing the certified search ranges. The reported Part IV \(1/4\) cap for all even lengths is not assumed: the proof here gives that constant only for \(4\mid k\) and does not refute a stronger result for \(k\equiv2\pmod4\).
+
+\section{Consequence for the energy program}
+Use the ratio-four notation \(L=\log(n+k)\), \(r_{ij}=\gcd(m+i,n+j)_{>k}\), \(T=\#\{r_{ij}>1\}\), and \(\mathcal{E}=\sum_{i,j}(\log r_{ij})^2\). The factorial prime count \(T!\le e^{kL}\) in Part V now gives, without the unaudited cap,
+\[
+ T\le
+ \begin{cases}
+ (1/8+o(1))k^2,&4\mid k,\\
+ (1/4+o(1))k^2,&k\equiv2\pmod4.
+ \end{cases}
+\]
+Indeed on any subsequence with \(T/k^2\) bounded below, Stirling gives \(\log(T!)=(2+o(1))T\log k\); subsequences with \(T=o(k^2)\) satisfy the bound as well. The energy criterion of Part V proves that a uniform bound \(\mathcal E\le B L^2\) would imply \(L\ge(2/B-o(1))k\log k\). Thus \(B<8\) suffices for the first even congruence class, and \(B<4\) suffices for the second, using only the height bounds proved here. Neither uniform energy estimate has been established. Part VIII does not close either case.
+
+\section{Second-order congruences along the original curve}
+Return to \(f_k(t)=\prod_{\ell=1}^k(t+\ell)\), \(f_k(m)=4f_k(n)\), \(m\ge n+k\), \(n\ge0\). Write \(d=m-n\), \(x_i=m+i\), \(y_j=n+j\), and
+\[
+ A_i=f'_k(-i)=(-1)^{i-1}(i-1)!(k-i)!.
+\]
+The Taylor polynomial at a grid root is integral:
+\(f_k(-i+x)=A_i x+x^2 B_i(x)\), \(B_i\in\mathbb Z[x]\). Subtracting the analogous expansion for \(y\) gives the new elementary divisibility
+\[
+ \boxed{\gcd(x_i,y_j)^2\mid A_i x_i-4A_j y_j.} \tag{5}
+\]
+In particular this also holds for the rough part \(r_{ij}\). This strengthens the first-order matching difference by using the tangent of the original curve, not just the grid geometry.
+
+\begin{proposition}
+Suppose \(p>k\) is prime, \(p\mid x_i,y_j\), \(a=v_p(x_i)=v_p(y_j)>0\), \(u=i-j\), \(e=v_p(d+u)\), and \(b=v_p(A_i-4A_j)\), allowing \(b=+\infty\) when the difference is zero. Then \(e\ge a\). If \(b<a\), then \(e=a+b\); if \(b\ge a\), then \(e\ge2a\).
+In the nonexceptional case \(p\nmid A_i-4A_j\), one has \(e=a\) and
+\[
+ n+j\equiv -A_i(A_i-4A_j)^{-1}(d+u)\pmod{p^{2e}}.
+ \tag{6}
+\]
+\end{proposition}
+\begin{proof}
+The equal valuations follow automatically from the product equation for \(p>k\): each block has at most one term divisible by \(p\), and \(p\ne2\). We have \(p\nmid A_i A_j\), and \(p^a\mid d+u=x_i-y_j\). Equation (5) gives
+\[
+ A_i(d+u)+(A_i-4A_j)y_j\equiv0\pmod{p^{2a}}.
+\]
+If \(a+b<2a\), the two summands must have the same valuation, proving \(e=a+b\). Otherwise the first summand must have valuation at least \(2a\). When \(b=0\) invert the coefficient modulo \(p^{2e}\) to obtain (6).
+\end{proof}
+
+The exceptional primes are explicitly confined for small offsets: if \(u>0\) then
+\[
+ A_i/A_j=(-1)^u\frac{\prod_{\ell=0}^{u-1}(j+\ell)}
+                                  {\prod_{\ell=0}^{u-1}(k-j-\ell)}.
+\]
+For negative \(u\), interchange the indices and invert. For \(u\ne0\) the reduced numerator and denominator in magnitude are at most \(k^{|u|}\). Unless \(A_i=4A_j\), every exceptional prime \(p>k\) is therefore at most \(5k^{|u|}\); for \(u=\pm1\) the bound improves to \(4k\) because the numerator of the difference is a sum of a single term and four times a single term whose unweighted sum is \(k\). In the resonant case \(A_i=4A_j\), (5) implies \(r_{ij}^2\mid d+u\), since the rough primes do not divide \(A_i\).
+
+For the main diagonal, \(A_i=A_j\). When \(k\ge3\), every \(p>k\) dividing \(d\) occurs in the blocks by the existing congruence \(d\mid3f_k(n)\), and hence has a unique matching index \(j\). Formula (6) becomes
+\[
+ 3(n+j)\equiv d\pmod{p^{2v_p(d)}}.
+\]
+If \(D_0=d_{>k}\) is the rough part of the gap, the Chinese remainder theorem therefore restricts \(n\bmod D_0^2\) to at most \(k^{\omega(D_0)}\) classes, and \(D_0^2\mid\prod_{j=1}^k(3(n+j)-d)\). This squares the modulus in the first-order diagonal sieve, using the actual equality. It is not a density or impossibility theorem: \(d,n\) are linked and the admissible residue classes have not been shown to avoid the necessary real interval. Repeated lifting via the implicit function at each grid root is a possible next theoretical direction.
+
+\begin{thebibliography}{9}
+\bibitem{Yu} Y. Yu, \emph{Erd\H{o}s Problem 686: Fixed-Length Prime-Power Bounds for Square Ratios}, preprint, 1 Dec. 2026, \href{https://doi.org/10.5281/zenodo.24733197}{doi:10.5281/zenodo.24733197}, full LaTeX source inspected. The proof in Section 1 of that preprint supplies the prior polynomial approximation, decay exponents, and \(k\)-dependent bound for square ratios. It is not assumed as an unproved lemma in the present derivation.
+\end{thebibliography}
+\end{document}
