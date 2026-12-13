@@ -23,3 +23,11 @@ The target is the fixed ratio 4, arbitrary disjoint block length k >= 2. Disting
 5. Compare lower and upper bounds on the same parameter in the same domain. In particular a growing superpolynomial lower bound does not yet contradict exp(O(k log k)).
 
 The immediate analytical target is reciprocal prime sums with much larger frequency ranges, or a stronger upper bound for even lengths. Neither is established by the current refinement. For odd lengths, a separate structural reduction is still needed.
+
+## Stronger published input (12 December 2026)
+
+[Vinogradov–Korobov gap note](Vinogradov-Korobov-Gap.tex): for every fixed integer ratio N >= 2 and 0 < epsilon < 1/2, sufficiently large disjoint block lengths require d > exp((log k)^(3/2-epsilon)). This is a deduction from Matomäki, Radziwiłł, Shao, Tao and Teräväinen, [Quart. J. Math. 73 (2022), 1137–1177](https://doi.org/10.1093/qmath/haac006), specifically [arXiv:2106.03335v1, Proposition 1.12(i)](https://arxiv.org/abs/2106.03335v1), with the second phase coefficient zero. The source statement and its hypotheses were inspected; the note proves the preliminary gap and Fourier transfer. This supersedes the growing-order draft, which is retained for provenance. No independent review or formal verification of our deduction yet; no explicit threshold or priority claim.
+
+Saradha–Shorey (1990): Springer full text is subscription-only and the alternate academy URL was inaccessible. The zbMATH review reproduced at [MaRDI](https://portal.mardi4nfdi.de/wiki/Item:Q752740) indicates that a general effective bound depends on greatest prime factors of starting indices; this does not directly give the uniform bound we need. Do not apply without obtaining full hypotheses.
+
+The new analytic range still falls short of the even-length upper bound exp(O(k log k)). The source paper itself discusses the limitation of the reciprocal-prime method (arXiv v1, footnote 2). A CRT example in our note shows that simply dropping the height condition in the separating-prime assertion is false.
