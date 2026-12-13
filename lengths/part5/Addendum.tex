@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Part V addendum: geometric irreducibility and diagonal prime constraints}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} Audit and independent deductions based on the supplied four-page manuscript \emph{Erd\H{o}s Problem \#686 for \(N=4\), Part V: structure of hypothetical solutions} (Elijah Jasper, Claude, ChatGPT, 12 December 2026). PDF SHA-256:
+\begin{verbatim}
+74f8301a0ffa37518b80472fa9381feb77eba790c73a86add86b43b6672e4ea7
+\end{verbatim}
+We use \(f_k(t)=\prod_{j=1}^k(t+j)\), \(m\ge n+k\), \(n\ge0\), \(d=m-n\). No priority or full impossibility claim is made. This is a mathematical proof draft, not formal verification.
+
+\section{Geometric irreducibility at every length}
+\begin{theorem}
+For every integer \(k\ge2\), \(f_k(x)-4f_k(y)\) is absolutely irreducible over \(\mathbb Q\).
+\end{theorem}
+\begin{proof}
+The leading homogeneous form is \(x^k-4y^k\), squarefree. For odd \(k\), put \(\beta=2^{1/k}\), \(\lambda=\beta^2\). Then \(\beta=\lambda^{(k+1)/2}/2\), so \(\lambda\) has degree \(k\) by Eisenstein. The leading form is irreducible over \(\mathbb Q\), proving rational irreducibility of the polynomial.
+
+For even \(k=2h\) the leading form factors as \((x^h-2y^h)(x^h+2y^h)\), each factor irreducible over \(\mathbb Q\) by Eisenstein. Any rational factorization would therefore have exactly two factors of degree \(h\). Their projective closures cannot intersect at infinity, since their leading forms have disjoint roots there.
+
+All \(k-1\) roots of \(f_k'\) are distinct and real, one in each root gap by Rolle's theorem. In centered coordinates put \(F(t)=f_k(t-(k+1)/2)\). We have \(|F(-t)|=|F(t)|\) and
+\[
+ \left|\frac{F(t+1)}{F(t)}\right|
+ =\frac{t+(k+1)/2}{(k-1)/2-t}>1
+\]
+for \(0\le t<(k-1)/2\), away from roots. The absolute critical value is the maximum of \(|F|\) in its root gap. Shifting the maximizing point one unit into the next gap on the nonnegative side strictly increases its absolute value, including the even central gap whose critical point is zero. Thus absolute critical values strictly increase away from the center. By symmetry each critical value has at most two critical points above it. The affine singularities of \(f_k(x)-4f_k(y)=0\) are pairs satisfying \(f_k'(x)=f_k'(y)=0\) and \(f_k(x)=4f_k(y)\), so there are at most \(2(k-1)\). Each is an ordinary node, since its quadratic term is
+\[
+ \tfrac12 f_k''(x_0)(x-x_0)^2-2f_k''(y_0)(y-y_0)^2
+\]
+and both coefficients are nonzero. If two factors meet there, their intersection multiplicity is one. B\'ezout would force \(h^2\) intersections counted with multiplicity, impossible for \(h\ge4\) since \(h^2>2(2h-1)\).
+
+For \(k=2,4,6\), the companion exact script verifies that \(R(T)=\operatorname{Res}_x(f_k'(x),T-f_k(x))\) satisfies \(\operatorname{Res}_T(R(T),R(4T))\ne0\), excluding all affine singularities. The leading form has simple roots, so there are no singularities at infinity either. Smoothness of the projective plane curve implies geometric irreducibility by B\'ezout.
+
+Finally, a rationally irreducible curve with a smooth rational point is geometrically irreducible: otherwise its absolute components are permuted transitively by Galois, and a rational point on one lies on all, hence is singular. Each grid point \((-i,-j)\), \(1\le i,j\le k\), is rational and smooth because both derivative values there are nonzero. This completes the proof.
+\end{proof}
+
+\section{Height balance}
+The theorem supplies the irreducibility hypothesis implicit in Part V, Theorem 6. On the smooth projective normalization \(C\), let \(D_\infty\) be the sum of the \(k\) infinity points and \(P_{ij}=(-i,-j)\). The leading form is simple, so \(x,y\) have simple poles at all infinity points. The grid points are smooth and the zeros are simple, giving
+\[
+ \operatorname{div}(x+i)=\sum_jP_{ij}-D_\infty,\quad
+ \operatorname{div}(y+j)=\sum_iP_{ij}-D_\infty.
+\]
+Thus \(\phi_{ij}=(x+i)/(y+j)\) has pole divisor \(\sum_{i'\ne i}P_{i'j}\) of degree \(k-1\). Standard height comparison on a smooth projective curve gives
+\[
+ h(\phi_{ij}(P))=\frac{k-1}{k}h(x(P))
+             +O_k(\sqrt{h(x(P))}+1).
+\]
+This follows from the height machine for degree-zero divisors and N\'eron--Tate Cauchy--Schwarz on the Jacobian (Hindry--Silverman, \emph{Diophantine Geometry}, Part B, \href{https://doi.org/10.1007/978-1-4612-1210-2}{DOI}); it is an external standard theorem, not a uniform estimate in \(k\). For a positive disjoint integral solution, with \(g_{ij}=\gcd(m+i,n+j)\), the reduced numerator of \(\phi_{ij}(P)\) is \((m+i)/g_{ij}\) and exceeds its denominator. Therefore
+\[
+ \log g_{ij}=\frac1k\log m+O_k(\sqrt{\log m}+1).
+\]
+The constants may grow with \(k\); this does not guarantee large edges at the variable-length Runge cutoff and supplies no height bound on its own.
+
+\section{Exact diagonal budgets}
+For \(|u|<k\) set
+\[
+ I_u=\{j:1\le j\le k,\ 1\le j+u\le k\},\quad
+ B_u(t)=\prod_{j\in I_u}(t+j),\qquad r=k-|u|.
+\]
+The diagonal \(i-j=u\) has differences \(a=d+u\). Define
+\[
+ G_u=\prod_{j\in I_u}g_{j+u,j},\quad C_u=\gcd(a,B_u(n)),
+ \qquad H_u(t)=\frac{4f_k(t)-f_k(t-u)}{B_u(t)}.
+\]
+The common monic factor of \(f_k(t),f_k(t-u)\) is \(B_u(t)\), so \(H_u\in\mathbb Z[t]\) has degree \(|u|\) and leading coefficient \(3\). Part V's congruence gives
+\[
+ \frac{d+u}{C_u}\mid H_u(n),\qquad
+ C_u\mid G_u,\qquad G_u/C_u\mid(r-1)! . \tag{1}
+\]
+Indeed \(a\mid B_u(n)H_u(n)\) proves the first. For each prime \(p\), put \(b_j=v_p(n+j)\), \(e=v_p(a)\) and \(s=\sum b_j\). The valuations of \(C_u,G_u\) are \(\min(e,s)\) and \(\sum\min(e,b_j)\), respectively. Their difference is nonnegative and is zero if \(s\le e\). Otherwise it is at most the sum of the \(b_j\) other than one maximum: if the maximum is at least \(e\), its contribution is \(e\); if the maximum is less than \(e\), the subtracted \(e\) is larger. That sum is at most \(v_p((r-1)!)\), by spacing of multiples of each prime power among \(r\) consecutive terms.
+For \(u=0\), \(H_0=3\) gives the explicit two-sided bound
+\[
+ \frac d{\gcd(d,3)}\mid G_0,\qquad G_0\mid d(k-1)! . \tag{2}
+\]
+Thus \(\log G_0=\log d+O(k\log k)\), with explicit bounds, refining the main-diagonal comparison.
+
+\section{New prime-residue restrictions}
+The first residual polynomials are
+\begin{align*}
+ H_1(t)&=3t+4k,&H_{-1}(t)&=3t+3-k,\\
+ H_2(t)&=4(t+k-1)(t+k)-(t-1)t,\\
+ H_{-2}(t)&=4(t+1)(t+2)-(t+k+1)(t+k+2).
+\end{align*}
+Both quadratics have discriminant \(16k^2+9\).
+\begin{proposition}
+Let \(k\ge3\), \(u=\pm2\), and \(p>\max(3,k)\) be a prime with
+\(\left(\frac{16k^2+9}{p}\right)=-1\). If \(p^e\Vert d+u\), there is a unique pair \(i-j=u\) with \(p^e\mid g_{ij}\).
+\end{proposition}
+\begin{proof}
+The discriminant condition implies \(H_u(n)\not\equiv0\pmod p\). By (1), \(p^e\mid B_u(n)\). Its factors are fewer than \(p\) consecutive integers, so exactly one is divisible by \(p\) and it contains the entire power. The matching later term differs by \(d+u\), proving the claim.
+\end{proof}
+More generally, \(p^e\mid d+u\), \(p>k\) and \(p\nmid H_u(n)\) force \(p^e\) onto that diagonal. A prime \(p>2k-2\) can divide at most one of the diagonal differences. At fixed \(d\), every prime \(p>2k\) dividing a diagonal difference restricts \(n\) to at most \(k\) classes modulo \(p\) by the degree-\(k\) congruence. For a squarefree product \(Q\) of these primes, the CRT gives at most \(k^{\omega(Q)}\) classes modulo \(Q\). This is not an asymptotic exclusion: \(d,n\) are linked, and no equidistribution of those classes has been proved. Part V's heuristic probability is not a justified density estimate.
+
+\section{Repair of the effective gcd constant}
+For \(k\ge4,n\ge k^3\), let \(c=n+(k+1)/2\), \(c'=m+(k+1)/2\), \(\lambda=4^{1/k}\). Pairing opposite offsets shows that the centered product divided by the leading monomial is increasing beyond the last root, hence \(c'<\lambda c\). The product at \(c\) is at least \((c^2-(k-1)^2/4)^{k/2}\) (also for odd \(k\)); at \(c'\) it is at most \((c')^k\). Consequently
+\[
+ 0<\tau=\lambda c-c'\le\lambda\frac{(k-1)^2}{4c}<1.
+\]
+Then \(|m+i-\lambda(n+j)|\le (k-1)(1+\sqrt2)/2+1<1.25k\).
+The manuscript's numerical justification needs \(\lambda\le\sqrt2\), not merely \(\lambda\le2\). Put \(B=\sqrt{(n+k)/(1.25k)}\); choose the last convergent \(p/q\) to \(\lambda\) with \(q\le B\). Then \(|q\lambda-p|<1/B\) and
+\[
+ |q(m+i)-p(n+j)|<2\sqrt{1.25k(n+k)}<2.3\sqrt{k(n+k)}.
+\]
+The first nontrivial denominator \(q_1=\lfloor1/(\lambda-1)\rfloor\) satisfies \(q_1\le k/\log4<B\). Also \(q_1\ge k/2\): for \(k\ge10\), \(\exp(t)\le1/(1-t)\) for \(0<t<1\) gives \(q_1\ge k/\log4-2>k/2\). For \(4\le k\le9\), check \((\lceil k/2\rceil+1)^k>4\lceil k/2\rceil^k\). Hence \(q\ge k/2\). Distinct zero linear forms require \(q\mid j-j'\); the same \(j\) would force the same \(i\). At most two such pairs fit among \(k\) indices. Every other gcd divides a nonzero bounded linear form, proving the effective lemma.
+
+\section{Frobenius and outstanding audit items}
+The companion \texttt{check\_frobenius.py} independently counts the two length-five curves over \(\mathbb F_{p^r}\), \(p=7,11,13\), \(1\le r\le4\), recovers the polynomials using Newton identities and the functional equation, and verifies all four displayed polynomial irreducibility claims. These reproduce the supplied table. The earlier critical-value check establishes smooth reduction at these primes. An irreducible good-reduction Frobenius polynomial for each Jacobian factor implies simplicity over \(\mathbb Q\), excluding elliptic quotients of the genus-six Jacobian and nonconstant maps over \(\mathbb Q\) to elliptic curves. This does not yield a rank upper bound. The repository's prior rank-at-least-one certificate for the Prym, combined with genus-two rank at least five, obstructs ordinary rank-\(<6\) Chabauty. A Prym rank bound by itself would not classify integral points.
+
+Lemma 3(2)'s prime-free conclusion uses \(k\ge3,n\ge4k\); the Cram\'er-type consequence is conditional and valid in that range. In Lemma 3(3) multiple primes can match the same difference, but coprimality of their powers still proves the divisibility. The random model is not a proof of impossibility or of a universal limitation on short-interval methods. Section 4's abc deductions remain conditional and were not fully audited. The sharper asymptotic Runge upper bound is imported from Part IV and its uniformity and error term still require the original proof. The equal-radical literature correction and separate problem 451 alert in \texttt{Intake.tex} remain in force.
+
+\section{Next target}
+Use the residual-polynomial factorization for a joint local sieve, including nonresidue-forced prime powers and exact gcd budgets. A contradiction for large lengths requires a genuinely uniform estimate, not the fixed-\(k\) height comparison or a CRT heuristic. No complete impossibility or extension of certified computational ranges is proved here.
+\end{document}
