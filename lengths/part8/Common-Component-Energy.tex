@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part VIII: A common auxiliary component and a square-root energy bound}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} Theoretical progress only; no computational range is extended. This note builds on Part VII's Matveev separation lemma and uses the published uniform rational-point theorem of Binyamini--Cluckers--Novikov. All other deductions are given below. No claim of priority, independent refereeing, formal verification, or complete impossibility is made.
+
+Let \(f_k(t)=\prod_{j=1}^k(t+j)\), and suppose that \(k\ge2\), \(n\ge0\), \(m\ge n+k\) are integers with \(f_k(m)=4f_k(n)\). Define
+\[
+ L=\log(n+k),\quad r_{ij}=\gcd(m+i,n+j)_{>k},\quad
+ w_{ij}=\log r_{ij},\quad z_{ij}=w_{ij}/L,
+\]
+where the subscript denotes the part supported on primes greater than \(k\). Let \(S=\sum w_{ij}\), \(E=\sum w_{ij}^2\), and \(T=\#\{(i,j):w_{ij}>0\}\). The \(r_{ij}\) are pairwise coprime because each prime \(p>k\) occurs in at most one term of either block; their product is exactly the \(k\)-rough part of \(f_k(n)\). In particular, \(0\le z_{ij}\le1\) and \(S\le kL\). Comparing the extreme factor ratios gives \(m\le2(n+k)\).
+
+\begin{theorem}
+For every fixed \(c>0\), along hypothetical solutions with \(k\to\infty\) and \(L\ge c k\log k\),
+\[
+ E=O_c(k^{1/2}L^2),\qquad T\gg_c k^{3/2}.
+\]
+More generally, let
+\[
+ D=\min\left\{\lfloor k/3\rfloor,\ 
+           \left\lfloor\sqrt{L/(200\log(2k))}\right\rfloor\right\}.
+\]
+For all sufficiently large \(k\) with \(L\ge(\log(2k))^{11}\),
+\[
+ E\ll \left(1+\frac{k}{D}+(\log k)^\kappa\right)L^2,
+ \tag{1}
+\]
+where \(\kappa\) is an absolute exponent from Binyamini--Cluckers--Novikov's theorem.
+\end{theorem}
+The main result improves Part VII's \(E=O_c(k^{3/4}\sqrt{\log k}\,L^2)\) and \(T\gg_c k^{5/4}/\sqrt{\log k}\). Neither result attains the constant-energy target.
+
+\section{Interpolation with a uniform coefficient budget}
+Write \(\|A\|_1\) for the sum of absolute coefficients of a polynomial \(A\).
+
+\begin{lemma}
+Let \(20\le b\le D<k/2\). If a set of grid positions with \(z_{ij}\ge20/b\) has sum of squared weights at least \(4\), there is a subset \(I\) of these positions and a nonzero \(A\in\mathbb Z[x,y]\) of degree at most \(b\) with
+\[
+ \log\|A\|_1\le4b\log(2k),\qquad
+ \operatorname{mult}_{(-i,-j)}A\ge a_{ij}
+       :=\lfloor b z_{ij}/3\rfloor\quad ((i,j)\in I),
+\]
+and
+\[
+ \sum_I a_{ij} w_{ij}\ge(13/12)bL.
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+This is the elementary interpolation portion of Part VII, repeated to distinguish it from the Matveev step. Accumulate entries until \(4\le\sum_I z_{ij}^2\le5\); each entry has square at most one. The cutoff implies \(\sum_I z_{ij}\le b/4\). The ambient Taylor vanishing conditions impose at most
+\[
+ q=\sum_I\binom{a_{ij}+1}{2}\le23b^2/72
+\]
+integer homogeneous linear equations on \(M=\binom{b+2}{2}\ge b^2/2\) coefficients. Their entries have magnitude at most \((2k)^b\). Take \(H=(4M(2k)^b)^2\). The pigeonhole comparison between \((H+1)^M\) vectors and at most \((3M(2k)^b H)^q\) images gives a nonzero kernel vector of coefficient maximum at most \(H\), since \(q/(M-q)\le23/13<2\). As \(M\le k^2\), \(b\ge20\), one has \(\log(MH)\le4b\log(2k)\). Finally \(\sum_I a_{ij}z_{ij}\ge (b/3)4-b/4=13b/12\).
+\end{proof}
+
+Integral Taylor expansions and pairwise coprimality imply
+\[
+ \prod_I r_{ij}^{a_{ij}}\mid A(m,n).
+ \tag{3}
+\]
+Whenever \(L>132\log(2k)\), (2) forces \(A(m,n)=0\); indeed a nonzero value would have logarithm at most \(bL+b\log2+\log\|A\|_1\), strictly smaller than the logarithm of (3). For \(b=D\), the same conclusion holds for any integer polynomial of degree at most \(D\), logarithmic norm at most \(10D\log(2k)\), and the same multiplicities \(a_{ij}\).
+
+\section{Uniqueness of an auxiliary component}
+We use the elementary multivariate Mahler-measure factor bound: if a nonzero integer polynomial \(B\) divides \(A\) in \(\mathbb Z[x,y]\) and \(\deg A\le D\), then
+\[
+ \|B\|_1\le 2^{2D}\|A\|_1.
+ \tag{4}
+\]
+For completeness, Mahler measure is multiplicative by integration of logarithms on the unit torus; the measure of a nonzero integer polynomial is at least one, by iterated Jensen and its nonzero leading coefficient. For any bivariate polynomial \(B\) of partial degrees \(d_x,d_y\), the coefficient bound
+\(|b_{ab}|\le\binom{d_x}{a}\binom{d_y}{b}M(B)\)
+follows by first applying the one-variable Mahler coefficient bound with \(y\) on the unit circle, integrating its logarithm, then applying the one-variable bound to the coefficient polynomial in \(y\). Thus \(\|B\|_1\le 2^{d_x+d_y}M(B)\), and (4) follows from \(M(B)\le M(A)\le\|A\|_1\).
+
+\begin{lemma}
+Under \(L\ge200D^2\log(2k)\) and \(20\le D<k/2\), two nonzero coprime polynomials \(B_1,B_2\in\mathbb Z[x,y]\), each of degree at most \(D\) and logarithmic norm at most \(20D\log(2k)\), cannot both vanish at \((m,n)\).
+\end{lemma}
+\begin{proof}
+If both are independent of \(x\), a common integral zero \(n\) already contradicts coprimality. Otherwise the resultant \(R(y)=\operatorname{Res}_x(B_1,B_2)\) is nonzero: any common positive-\(x\)-degree factor over \(\mathbb Q(y)\) would give a common factor in \(\mathbb Q[x,y]\). The degree-zero-in-\(x\) case is the usual resultant power. If one polynomial has degree zero in total it cannot vanish. Put \(a=\deg_x B_1\), \(b=\deg_x B_2\). The Sylvester determinant gives
+\[
+ \|R\|_1\le (a+b)!\|B_1\|_1^b\|B_2\|_1^a .
+\]
+Both equations imply \(R(n)=0\). The integer-polynomial root bound yields \(n\le1+\|R\|_1\), so
+\[
+ L\le\log(k+2)+\log\|R\|_1
+ \le\log(k+2)+2D\log(2D)+40D^2\log(2k)
+ <200D^2\log(2k),
+\]
+a contradiction.
+\end{proof}
+
+Consequently, among primitive irreducible polynomials over \(\mathbb Q\) of degree at most \(D\) and logarithmic norm at most \(10D\log(2k)\), at most one (up to sign) vanishes at \((m,n)\). Denote it by \(F\) if it exists, and put \(s=\deg F\).
+
+If no such \(F\) exists, the interpolation lemma immediately gives
+\(\sum_{z_{ij}\ge20/D}z_{ij}^2<4\): a putative violation produces \(A(m,n)=0\) and an irreducible factor of \(A\) vanishing there, whose norm meets the budget by (4) and Gauss's lemma.
+
+If \(F\) exists, we claim the stronger localized statement
+\[
+ \sum_{\substack{F(-i,-j)\ne0\\z_{ij}\ge20/D}}z_{ij}^2<4.
+ \tag{5}
+\]
+Otherwise interpolate at degree \(D\) on the violating set. Remove all powers of the primitive factor \(F\) from \(A\), obtaining a nonzero \(B\in\mathbb Z[x,y]\) coprime to \(F\). Since \(F\) is nonzero at each constrained grid point, \(B\) retains all the prescribed ambient vanishing orders. Its degree is at most \(D\), and (4) gives logarithmic norm at most \(10D\log(2k)\). Therefore (2)--(3) force \(B(m,n)=0\). This contradicts the coprime-resultant lemma with \(F,B\). The argument also excludes a constant nonzero \(B\). In either case the contribution from positions off the exceptional curve, or all positions if it does not exist, is at most
+\[
+ \sum_{\text{off }F} z_{ij}^2<4+20k/D,
+ \tag{6}
+\]
+using \(\sum z_{ij}\le k\) for the lighter entries.
+
+\section{Bounding the exceptional curve}
+Here we use Part VII's separation lemma, obtained from Matveev's published two-logarithm estimate. In the notation there, any nonzero integer polynomial \(G\) of degree \(a<k/2\) and coefficient maximum \(H\), vanishing at \((m,n)\), satisfies
+\[
+ L\le C_0 a^3\log(2a)\log(2k)
+        \bigl(a+\log((a+1)H)\bigr)
+ \tag{7}
+\]
+for an effective absolute \(C_0\). Its proof uses the degree \(k/\gcd(k,2)\) of \(4^{1/k}\), rational approximation \(m/n=4^{1/k}+O(1/n)\), and Matveev applied in the field of a nearby root of the leading homogeneous polynomial; see \href{../part7/Matveev-Energy.tex}{Part VII}. In particular this estimate controls actual degree, not the larger interpolation degree. No improved Matveev theorem is assumed.
+
+For \(F\) above, (7) and its norm budget show that if \(s\le\log k\), then
+\[
+ L\ll D(\log(2k))^5\log\log(3k)
+   \ll \sqrt L(\log(2k))^{9/2}\log\log(3k).
+\]
+This is impossible when \(L\ge(\log(2k))^{11}\) and \(k\) is sufficiently large. Thus \(s>\log k\); in particular \(s-1\ge20\) eventually.
+
+Also \(F\) is smooth at \((m,n)\). Otherwise a nonzero partial derivative of \(F\) would vanish there, have smaller degree and logarithmic norm at most \(10D\log(2k)+\log D\), and be coprime to \(F\), contradicting the resultant lemma. A rationally irreducible polynomial with a smooth rational point is absolutely irreducible: Galois acts transitively on its geometric factors, so any rational point would belong to all factors if there were more than one, hence would be singular. In particular \(F\) is irreducible over \(\mathbb R\).
+
+We now invoke Theorem 1 of Binyamini, Cluckers and Novikov \cite{BCN}, a published uniform rational-point bound. An irreducible real plane curve of degree \(s\) has at most
+\[
+ C_{\rm BCN}s^2 H^{2/s}(\log H)^\kappa
+\]
+rational points whose two coordinates each have height at most \(H\ge2\), where \(C_{\rm BCN},\kappa\) are absolute. Apply it with \(H=k\) to the integer grid \((-i,-j)\). Since \(s>\log k\),
+\[
+ \#\{(i,j):F(-i,-j)=0\}\ll s^2(\log k)^\kappa.
+ \tag{8}
+\]
+The quadratic dependence on \(s\) is crucial: a quartic dependence would not give the same conclusion.
+
+Finally apply the interpolation lemma with \(b=s-1\), this time only on the grid positions on \(F\). If the entries \(z_{ij}\ge20/(s-1)\) had squared sum at least \(4\), it would produce a nonzero polynomial \(A\) of degree at most \(s-1\) vanishing at \((m,n)\). Its norm meets the resultant budget, and its degree prevents divisibility by \(F\). This contradicts the resultant lemma. Hence the heavy entries on \(F\) have squared sum less than \(4\). The remaining entries on \(F\), by (8), contribute at most
+\[
+ \left(\frac{20}{s-1}\right)^2 O(s^2(\log k)^\kappa)
+       =O((\log k)^\kappa).
+\]
+Combining with (6) proves (1).
+
+\section{Consequence and proof boundary}
+If \(L\ge c k\log k\), then \(D\gg_c\sqrt k\) and the fixed power of \(\log k\) in (1) is \(o(\sqrt k)\). Thus \(E=O_c(\sqrt k\,L^2)\). The elementary small-prime deletion bound from Part VII gives
+\[
+ S\ge k\log(n+1)-\log((k-1)!)-\pi(k)L=(1-o(1))kL.
+\]
+Cauchy--Schwarz, \(S^2\le TE\), now gives \(T\gg_c k^{3/2}\).
+
+This bypasses the original proposal of prescribing a low-degree factorization of every leading homogeneous form. A common-component argument confines the transcendence estimate to a single exceptional curve, and a degree-uniform rational-point bound controls the grid positions on that curve. Off the curve the separation threshold is governed by an elementary resultant, quadratic rather than quartic in the interpolation degree.
+
+It is essential that the resultant bound uses two auxiliary polynomials of degrees at most \(D\), not the original degree-\(k\) curve. The argument does not prove that the exceptional curve exists, and handles both possibilities. It does not show the desired \(E<(8-\varepsilon)L^2\) throughout the reported even-length Runge window. In particular, \(T\gg k^{3/2}\) is compatible with the previously derived necessary upper bound \(T\le(1/8+o(1))k^2\) under that cap. No lower-height conclusion is asserted for \(L<(\log(2k))^{11}\); the Part VII result remains useful separately. The next target is improving coprime-curve separation to allow interpolation degrees proportional to \(k\) at height \(L\asymp k\log k\), or a different way of controlling the remaining lighter edges. No numerical exclusion is performed.
+
+\begin{thebibliography}{9}
+\bibitem{BCN} G. Binyamini, R. Cluckers and D. Novikov, \emph{Bounds for rational points on algebraic curves, optimal in the degree, and dimension growth}, Int. Math. Res. Not. 2024 (2024), 9256--9265, Theorem 1, \href{https://doi.org/10.1093/imrn/rnae034}{doi:10.1093/imrn/rnae034}; \href{https://arxiv.org/abs/2302.04209v2}{arXiv:2302.04209v2}.
+\bibitem{Mat} E. M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izv. Math. 64 (2000), 1217--1269, \href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{doi:10.1070/IM2000v064n06ABEH000314}. Applied via Part VII's separation lemma.
+\end{thebibliography}
+\end{document}
