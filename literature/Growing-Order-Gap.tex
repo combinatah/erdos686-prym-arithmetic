@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\e}{\mathrm e}
+\title{A growing-order refinement of Yu's gap argument for Erd\H{o}s 686}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} AI-assisted proof draft, not independently refereed or formalized. The method and fixed-order derivative argument are due to Yi Yu \cite{Yu}. The refinement below tracks the derivative order and replaces a pointwise divisor bound with a mean-square bound. No priority claim or full impossibility claim is made.
+
+\begin{theorem}
+Fix an integer \(N\ge2\). For all sufficiently large \(k\) (depending on \(N\)), if
+\[
+\prod_{i=1}^{k}(m+i)=N\prod_{i=1}^{k}(n+i),\qquad m-n=d\ge k,\quad n\ge0,
+\]
+then
+\[
+ d>\exp\left(\frac1{100}\log k\log\log k\right).
+\]
+All logarithms are natural.
+\end{theorem}
+
+\section{Uniform reciprocal sums}
+Write \(L=\log X\) and \(\e(t)=\exp(2\pi it)\).
+We first establish, uniformly for \(X^{1/5}\le M\le4X\), intervals \(J\subset[M,2M]\), and
+\[
+ X^{1/4}\le |Z|/M\le\exp(L\log L/50),
+\]
+the estimate
+\[
+ \left|\sum_{j\in J\cap\mathbb Z}\e(Z/j)\right|
+ \le M\exp(-\sqrt L)
+ \tag{1}
+\]
+for all sufficiently large \(X\).
+
+We use the derivative-test recurrence explicitly given in \cite[proof, integer sum estimate]{Yu}. Its hypotheses are \(M\ge2\), \(J\) of length at most \(M\), \(f\in C^r(J)\),
+\[
+ \lambda\le |f^{(r)}|\le A\lambda,\quad
+ M^{-r+\delta}\le\lambda\le M^{-\delta},\quad 0<\delta<1/2,\ A\ge1.
+\]
+The bound is \(B_rM^{1-s_r}\), with \(s_2=\delta/2\), \(B_2=28A\). For \(r\ge3\), the recurrence is
+\[
+ s_r(\delta)=\tfrac12\min(\delta/4,s_{r-1}(\delta/3)),\qquad
+ B_r(\delta,A)=\max\{\sqrt{16+4B_{r-1}(\delta/3,A)},
+                         2\,2^{6s_r(\delta)/\delta}\}.
+\]
+In particular \(s_r=\delta/(2\cdot6^{r-2})\) by induction and \(B_r\le28A\): the square-root entry is at most \(28A\), and the other is less than \(4\) for \(r\ge3\). This uniformity is why the explicit recurrence, rather than a fixed-order big-O theorem, is needed. The recurrence follows by van der Corput differencing with shift cutoff \(\lfloor\min(M^{1-\delta/4},M^{-\delta/2}/\lambda)\rfloor\); the small-\(M\) term in \(B_r\) covers the threshold \(M<2^{6/\delta}\). The derivative recurrence is imported, not claimed as original.
+
+Take \(\delta=1/32\), \(r=\max(2,\lceil(\log L)/4\rceil)\) and \(f(t)=Z/t\). The derivative parameters are
+\[
+ \lambda=r!2^{-r-1}(|Z|/M)M^{-r},\qquad A=2^{r+1}.
+\]
+Indeed \(\log(r!2^{-r-1})=O(r\log(r+1))=o(L)\).
+For the lower derivative inequality,
+\(\log(\lambda M^r)\ge L/4-o(L)>\delta\log M\).
+For the upper inequality,
+\[
+ \log(\lambda M^\delta)\le L\log L/50-(r-\delta)L/5+o(L)<0
+\]
+for sufficiently large \(X\). Hence the derivative bound applies with the growing \(r\).
+Now \(s_r\log M\gg L^{1-(\log6)/4}\) and \(\log B_r=O(\log L)\).
+Since \(1-(\log6)/4>1/2\), (1) follows. All thresholds in this paragraph are independent of \(M,J,Z\).
+
+\section{Prime sums with growing parameter range}
+For
+\[
+ X^{1/2}\le |F|/X\le\exp(L\log L/75)
+ \tag{2}
+\]
+we prove
+\[
+ \sum_{2X<p\le3X}(\log p)\e(F/p)=o(X)
+ \tag{3}
+\]
+uniformly. Follow Yu's Vaughan decomposition, using \(U=X^{1/4}\):
+\[
+ \Lambda=\mu_{\le U}*\log-\mu_{\le U}*1*\Lambda_{\le U}
+ +\Lambda_{\le U}+(\mu_{>U}*1)*\Lambda_{>U}.
+\]
+Here \(\log\) is the arithmetic function \(j\mapsto\log j\).
+The first two terms are Type I sums with outer variable \(a\le U^2\) and inner variable \(t\) in \((2X/a,3X/a]\). Apply (1) with \(M=2X/a,\ Z=F/a\); the normalized parameter is \(|F|/(2X)\), in the required range. Outer weights are bounded by \(1\) or \(\log a\); partial summation handles an inner logarithm. The resulting bound is \(O(X(1+L)^3\exp(-\sqrt L))=o(X)\). The third term vanishes on the interval.
+
+For Type II, split into \(O((1+L)^2)\) dyadic boxes \(M<a\le2M,\ P<b\le2P\) with \(MP\asymp X\) and \(M,P\ge X^{1/5}\). Put \(A_a=(\mu_{>U}*1)(a)\), \(B_b=\Lambda_{>U}(b)\). Unlike a fixed-power divisor estimate, use the uniform bound
+\[
+ \sum_{M<a\le2M}|A_a|^2\le\sum_{a\le2M}\tau(a)^2
+ \le\sum_{a\le2M}\tau_4(a)\le 2M(1+\log(2M))^3.
+\]
+The middle inequality holds prime-power-wise since
+\((j+1)^2\le {j+3\choose3}\); the last follows by summing over the first three factors of an ordered factorization. Cauchy--Schwarz in \(a\), followed by expansion and \(|B_b|\le\log(3X)\), bounds the square of the box sum by
+\[
+ O(M(1+L)^5)
+ \sum_{P<b_1,b_2\le2P}
+ \left|\sum_{a\in J(b_1,b_2)\cap\mathbb Z}
+ \e\left(\frac{F(1/b_1-1/b_2)}a\right)\right|.
+\]
+The inner interval is the intersection of the box with the two product constraints. There are \(O(P^2X^{-1/10})\) pairs with \(|b_1-b_2|\le PX^{-1/10}\), including the diagonal, because \(P\ge X^{1/5}\). Use the trivial bound \(O(M)\) on these. For the rest, the normalized inner parameter is
+\[
+ |F(1/b_1-1/b_2)|/M
+ \asymp (|F|/X)|b_1-b_2|/P.
+\]
+By (2) it lies between \(X^{1/4}\) and \(\exp(L\log L/50)\) for large \(X\); apply (1). The squared box sum is therefore
+\[
+ O(X^2(1+L)^5[X^{-1/10}+\exp(-\sqrt L)]).
+\]
+Summing the square-root bounds over boxes gives \(o(X)\). Finally, prime powers of exponent at least two have total von Mangoldt weight \(O(\sqrt X(1+L)^2)=o(X)\). This proves (3).
+
+\section{Application to the two blocks}
+Suppose along a sequence \(k\to\infty\) there are solutions with \(d\le\exp((\log k)(\log\log k)/100)\). Set \(z=N^{1/k}-1\). Comparison of the factors of the quotient gives
+\[
+ d/(n+k)\le z\le d/(n+1).
+\]
+Thus \(m\asymp_N kd\) and \(\log(m+k)=O_N(\log k\log\log k)\).
+
+Here is the preliminary gap estimate, following Yu's prime-factor count but keeping its dependence on height. Put \(A=\prod_{i=1}^k(m+i)\). For each \(p\le k\), remove one factor having maximal \(p\)-valuation; the remaining valuation is at most \(v_p((k-1)!)\), by spacing multiples of every \(p^a\). Hence
+\[
+ A_{\le k}\le (k-1)!(m+k)^{\pi(k)}
+ \le (k-1)!\exp(O_N(k\log\log k)).
+\]
+For \(k>N\), every prime \(p>k\) dividing \(A\) occurs in just one term of each block with identical valuation, so its exact power divides one of the differences in \([d-k+1,d+k-1]\). Consequently \(A_{>k}\) divides \(T=\prod_{j=1-k}^{k-1}(d+j)\). The part of \((2k-1)!\) supported on primes \(\le k\) divides \(T\), and its removal does not affect primes \(>k\). Since the complementary part of the factorial is at most \(\exp(O(k))\), \(T\le(2d)^{2k}\), and \((k-1)!/(2k-1)!\le k^{-k}\), we obtain
+\[
+ (m+1)^k\le A\le k^{-k}(2d)^{2k}
+                         \exp(O_N(k\log\log k)).
+\]
+Taking roots and using \(m\asymp_N kd\) gives \(d\ge k^2/(\log k)^{O_N(1)}\), so \(d/k\ge k^{1/2}\) for large \(k\).
+
+For every fixed nonzero \((h_1,h_2)\in\mathbb Z^2\), put \(F=h_1m+h_2n\). If \(h_1+h_2=0\), \(|F|=|h_1|d\); otherwise \(|F|\asymp_{N,h_1,h_2}m\), since \(d/m=O_N(1/k)\). Thus \(|F|/k\ge k^{1/2}\) and \(|F|/k\le\exp((\log k)(\log\log k)/75)\) for sufficiently large \(k\). Apply (3) with \(X=k\). Normalization by \(\sum_{2k<p\le3k}\log p\sim k\), followed by trigonometric approximation, implies joint equidistribution on the torus of \((\{m/p\},\{n/p\})\) with these weights.
+The open rectangle \((3/4,1)\times(0,1/4)\) has positive area, so a prime in it exists for every sufficiently large member of the sequence. It divides the upper block product but not the lower one: the distance to the next multiple is respectively less than \(p/4<k\) and greater than \(3p/4>k\). This is impossible for \(p>N\), completing the argument.
+
+\section{Scope and next checks}
+This improves the fixed-polynomial growth regime by an explicit exponent tending to infinity. It does not yield an explicit length threshold here, and it does not contradict the repository's even-length upper bound of order \(\exp(O(k\log k))\). The main technical review points are the imported derivative recurrence (including its constants for small \(M\)), and uniform Type II bounds. The argument is a draft for independent verification; the literature search did not establish originality.
+
+\begin{thebibliography}{9}
+\bibitem{Yu} Yi Yu, \emph{Superpolynomial gap bounds for Erd\H{o}s Problem 686}, 3 December 2026, version 1, \href{https://doi.org/10.5281/zenodo.24803097}{doi:10.5281/zenodo.24803097}. Complete LaTeX source: \url{https://zenodo.org/records/24803097/files/ext_erdosproblems_686_four_sc_ext1.tex?download=1}.
+\end{thebibliography}
+\end{document}
