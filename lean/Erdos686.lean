@@ -1674,3 +1674,36 @@ theorem matveev_real_constant_cap :
 #print axioms cyclotomic_norm_power_bound
 #print axioms nonresonant_power_exponents
 #print axioms matveev_real_constant_cap
+
+
+/-! Part XXV: small Hankel cross-product and residual-chain algebra.
+The archimedean and logarithmic estimates are external mathematical inputs. -/
+namespace Erdos686
+
+theorem transport_chain_cross_first (a b c d : ℤ) :
+    (b*d-c^2)*a+(b*c-a*d)*b+(a*c-b^2)*c=0 := by ring
+
+theorem transport_chain_cross_second (a b c d : ℤ) :
+    (b*d-c^2)*b+(b*c-a*d)*c+(a*c-b^2)*d=0 := by ring
+
+theorem transport_chain_ratio_determinant
+    {a b c v1 v2 v3 v4 : ℤ}
+    (h1 : v1*b=v2*a) (h2 : v3*c=v4*b) :
+    v1^2*v3*(a*c-b^2)=a^2*v2*(v1*v4-v2*v3) := by
+  linear_combination (v1^2*a)*h2+(v1*a*v4-v3*(v1*b+v2*a))*h1
+
+theorem transport_chain_graph_assembly {k M b a : ℤ}
+    (h1 : 7*a≤6*M) (h2 : 6*k-3*b-a≤2*M) :
+    42*k-21*b≤20*M := by linarith
+
+theorem transport_chain_graph_sparse {k M b : ℤ}
+    (h1 : 42*k-21*b≤20*M) (h2 : M≤2*k) :
+    2*k≤21*b := by linarith
+
+end Erdos686
+
+#print axioms Erdos686.transport_chain_cross_first
+#print axioms Erdos686.transport_chain_cross_second
+#print axioms Erdos686.transport_chain_ratio_determinant
+#print axioms Erdos686.transport_chain_graph_assembly
+#print axioms Erdos686.transport_chain_graph_sparse

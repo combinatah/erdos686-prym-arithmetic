@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Part XXV: Almost-geometric chains and local rigidity of prime transport}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} A uniform local exclusion for both parities, including graphs obtained by discarding small prime-transport factors. It uses the published Matveev theorem through the explicit effective separation lemma of Part VII, not the recently announced effective abc or Vojta results. The elementary determinant identities are supplied in Lean and tested independently. The analytic and graph-theoretic arguments below are written proofs, not a fully formalized theorem. No integral-point search range is extended. No priority or impossibility claim is made.
+
+\section{Notation and input}
+Assume \(k\ge5\), \(m\ge n+k\), \(n>0\), and
+\[
+ \prod_{i=1}^k(m+i)=4\prod_{j=1}^k(n+j).
+\]
+Use \(A_i=m+i,B_j=n+j,\lambda=4^{1/k},L=\log n\).
+Let \(t_{ij}\) be any exact all-prime transport matrix from Part XXIII, so the column products equal \(B_j\), and the row products times positive integer residuals \(e_i\) equal \(A_i\), with \(\prod_i e_i=4\). Only edges with \(t_{ij}>1\) are retained. No pairwise coprimality of labels is needed.
+
+We use two consequences of Part VII's separation lemma (its equations (1) and (3)). For every fixed \(D\) and \(k>2D\), there is an effective constant \(C_D\) such that
+\[
+\begin{split}
+ 0\ne U\in\mathbb Z[T],\ \deg U\le D,\ \|U\|_\infty\le H
+ &\ \Longrightarrow\ 
+ \log|U(\lambda)|\ge-C_D\log(2k)(1+\log H),\\
+ 0\ne F\in\mathbb Z[X,Y],\ \deg F\le D,\ \|F\|_\infty\le H,\
+ F(m,n)=0
+ &\ \Longrightarrow\
+ L\le C_D\log(2k)(1+\log H).
+\end{split}\tag{1}
+\]
+Here \(H\ge1\). The degree of \(\lambda\) is \(k/\gcd(k,2)\), and the proof of (1) uses Matveev's real two-logarithm bound in the form of Bugeaud--Mignotte--Siksek, Theorem 9.4 \cite{BMS}. We only use \(D\le3\); there is no large-degree approximation theorem hidden in the constants.
+
+We may assume \(n\ge k^2\) whenever proving a bound of order \(\log^2(2k)\), since otherwise it is automatic after enlarging its constant. Comparison of the extreme factor ratios gives
+\[
+ 0<m/n-\lambda\le2/n,\quad 1<\lambda\le1+2/k.
+\]
+For \(n\ge k^2,\ k\ge5\), the original factors lie between \(n\) and \(2n\), and every cross-block ratio and its inverse are in \([1/2,2]\). Moreover
+\[
+ \left|A_i/B_j-\lambda\right|\le5k/n,\qquad
+ \left|B_j/A_i-\lambda^{-1}\right|\le5k/n. \tag{2}
+\]
+Indeed \(|A_i/B_j-m/n|\le(i+(m/n)j)/n\le3k/n\), and inversion on ratios at least one does not increase their difference.
+
+\section{Eight-edge obstruction}
+An eight-edge chain has vertices \(v_0,\ldots,v_8\) and consecutive edge labels \(t_0,\ldots,t_7\), with distinct vertices, except that its two endpoints may coincide (a simple cycle of length eight). Write \(V_\ell\) for the original factor \(A_i\) or \(B_j\) at \(v_\ell\). At the seven internal vertices put
+\[
+ R_\ell=\frac{V_\ell}{t_{\ell-1}t_\ell}\in\mathbb Z_{\ge1}
+ \quad(1\le\ell\le7),\qquad B=\prod_{\ell=1}^7R_\ell.
+\]
+These quotients are integral by the row and column product property, even if the vertices have other incident edges and even if some of the edge labels share primes.
+
+\begin{theorem}[Almost-geometric chain obstruction]
+There is an effectively computable absolute constant \(C\) such that every such chain satisfies
+\[
+ \boxed{L\le C\log(2k)\bigl(\log(2k)+\log B\bigr).} \tag{3}
+\]
+In particular the result applies to all eight-edge chains of degree-two internal vertices of the full transport graph, where \(B\le4\).
+\end{theorem}
+\begin{proof}
+Since \(t_0t_1\le V_1\le2n\), choose \(s=0\) or \(1\) such that \(t_s\le\sqrt{2n}\). For \(i=0,1,2,3\), define the positive integers
+\[
+ b_i=t_{s+2i}
+      \prod_{h=0}^{i-1}R_{s+2h+2}
+      \prod_{h=i}^{2}R_{s+2h+1}.
+\]
+All used residual indices lie between 1 and 7. The exact vertex products yield
+\[
+ \frac{b_{i+1}}{b_i}=\frac{V_{s+2i+2}}{V_{s+2i+1}}
+ \quad(0\le i<3).
+ \tag{4}
+\]
+The three ratios are oriented the same way across the bipartition, so each lies within \(5k/n\) of a common \(\mu=\lambda\) or \(\lambda^{-1}\). Consequently
+\[
+ b_0\le B\sqrt{2n},\quad
+ 0<b_i\le8b_0,\quad
+ \left|b_i/b_0-\mu^i\right|\le60k/n. \tag{5}
+\]
+For the last estimate telescope the difference of products of at most three factors, each at most two, using (2).
+
+Form the integer cross product of the rows \((b_0,b_1,b_2)\) and \((b_1,b_2,b_3)\):
+\[
+ (u_0,u_1,u_2)=(b_1b_3-b_2^2,\ b_1b_2-b_0b_3,\ b_0b_2-b_1^2).
+\]
+All three components would vanish for an exact geometric progression. Using (5), the difference of each product from its geometric model is at most \(960(k/n)b_0^2\), because both the actual and model factors divided by \(b_0\) are at most eight. Hence
+\[
+ |u_j|\le1920(k/n)b_0^2\le3840kB^2. \tag{6}
+\]
+If some component is nonzero, let \(U(T)=u_0+u_1T+u_2T^2\). Orthogonality to the first row and (5) give
+\[
+ |U(\mu)|\le 460800 k^2B^2/n.
+\]
+If \(\mu=\lambda^{-1}\), replace \(U(T)\) by \(T^2U(T^{-1})\), multiplying the value bound by at most four and preserving the coefficient bound. The first inequality of (1) with \(D=2\) now proves (3).
+
+If all components vanish, \(b_0b_2=b_1^2\). In particular the first two vertex ratios in (4) are exactly equal. Reordering the pairs to put the \(A\) factors in the numerators, this gives
+\[
+ (m+i)(n+j')-(m+i')(n+j)=0 .
+\]
+The two row indices and the two column indices are distinct, by simplicity of the chain; the four vertices in these two ratios are internal. This is a nonzero integer polynomial of degree one in \(m,n\), with coefficient maximum at most \(2k^2\). Apply the second inequality of (1) with \(D=1\), proving (3) in the remaining case.
+\end{proof}
+
+\section{A local near-square constraint from fewer edges}
+For five successive edges \(t_0,\ldots,t_4\), define \(B=\prod_{\ell=1}^4R_\ell\) at their internal vertices. The even-indexed sequence of three integers, corrected as above using two ratios, has \(b_0\le Bt_0\). The exact ratio difference is nonzero once \(L>C_1\log^2(2k)\), with effective \(C_1\), by the degree-one polynomial argument in the preceding proof. Thus
+\[
+ 1\le |b_0b_2-b_1^2|
+   =b_0^2\frac{b_1}{b_0}
+           \left|\frac{b_2}{b_1}-\frac{b_1}{b_0}\right|
+   \le 20(k/n)b_0^2.
+\]
+It follows that
+\[
+ \boxed{t_0^2 B^2\ge n/(20k).}\tag{7}
+\]
+For six edges the same argument applies to both parities, taking \(B\) to be the product of the five internal residuals. Since \(t_0t_1\le2n\), each of the first two labels lies between
+\[
+ \frac{\sqrt n}{B\sqrt{20k}}\quad\text{and}\quad
+ 2B\sqrt{20kn}.
+\]
+Thus a chain with small residuals cannot be sustained by very unequal alternating edge sizes. This is a constraint on each local chain, independent of the global energy bound.
+
+\section{Stability under deletion and a graph consequence}
+For a retained subgraph, let \(W\) be the sum of logarithmic weights of the deleted edges, and define the residual of any vertex by
+\[
+ R_v=V_v/\prod_{\text{retained edges incident to }v}t_{ij}.
+\]
+The original transport identities give \(\sum_v\log R_v=2W+\log4\).
+We prove a quantitative consequence for the retained graph. The result does not require all omitted edges individually to be small.
+
+\begin{theorem}[Sparse-chain stability]
+There exists an effectively computable absolute \(C_*>0\) such that, for \(k\ge9\) and \(L\ge C_*\log^2(2k)\), set
+\[
+ \tau=L/(C_*\log(2k)).
+\]
+Call a vertex good if \(\log R_v\le\tau\) and bad otherwise, and write \(b\) for the number of bad vertices. Then:
+\begin{enumerate}
+\item every good vertex has retained degree at least two;
+\item the induced subgraph on good vertices of retained degree two consists of paths with at most six vertices;
+\item if \(M\) is the number of retained edges,
+\[
+ \boxed{M\ge \frac{21}{10}k-\frac{21}{20}b
+ \ \ge\ \frac{21}{10}k-\frac{21(2W+\log4)}{20\tau}.} \tag{8}
+\]
+In particular retaining at most \(2k\) edges requires
+\[
+ \boxed{W\ge k\tau/21-\tfrac12\log4.} \tag{9}
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose \(C_*\) sufficiently large compared with the finitely many constants in (1), (3) and the following estimates. For a good isolated vertex, \(R_v=V_v>n\), impossible. For a good vertex of degree one, its sole label \(t\) satisfies \(t\ge n/e^\tau\). The original factors at both endpoints are multiples of \(t\), so \(A_i/B_j=P/Q\) in lowest terms with \(1\le P,Q\le 2e^\tau\). By (2), \(|Q\lambda-P|\le 10ke^\tau/n\). The degree-one case of the first inequality of (1) makes this impossible when \(L\ge C_*\log^2(2k)\) with the chosen \(\tau\). This proves the first assertion.
+
+A path of seven consecutive good degree-two vertices would extend to an eight-edge chain using its two remaining incident edges. These edges either lead to distinct endpoints outside the seven vertices or lead to the same outside vertex; in the latter case the chain is a simple eight-cycle, which is allowed in (3). If the good-degree-two component itself is a cycle of length at least eight, take eight consecutive edges, including the eight-cycle case. For the seven internal vertices, the residuals relative to the chain are exactly their retained-graph residuals, so \(\log B\le7\tau\). In all these cases (3) contradicts the choice of \(C_*\) (for example take \(C_*>16C\) for the constant \(C\) in (3)). There can also be no cycle of length four or six entirely composed of good degree-two vertices: such a cycle is a full connected component of the retained graph. If it has \(s=2\) or \(3\) row vertices \(I\) and \(s\) column vertices \(J\), the product of the labels cancels to give
+\[
+ \prod_{j\in J}R_j\prod_{i\in I}(m+i)
+  -\prod_{i\in I}R_i\prod_{j\in J}(n+j)=0 .
+\]
+The associated polynomial is nonzero, of degree \(s<k/2\), and its coefficient maximum is at most \(e^{s\tau}(k+1)^s\). Equation (1) with \(D=s\) gives the same contradiction after enlarging \(C_*\). This proves the second assertion. In the path case with more than seven vertices the extension can also use adjacent vertices in the same component outside the chosen seven; they are distinct unless forming the already handled cycle.
+
+Let \(a\) be the number of good vertices of retained degree two. Each component of their induced subgraph contains at most six vertices, and has exactly two retained edges to vertices outside that induced subgraph. Hence \(a\le3(2M-2a)\), or \(7a\le6M\), since the sum of all degrees is \(2M\). The good vertices not counted in \(a\) have degree at least three, giving \(2M\ge6k-3b-a\). Elimination yields \(20M\ge42k-21b\). Finally \(b\tau\le2W+\log4\). These are (8); if \(M\le2k\), then \(b\ge2k/21\), proving (9).
+\end{proof}
+
+\section{What this does and does not advance}
+Part XXIV's abstract two-permutation weighted cycle countermodel now fails a genuinely arithmetic local test: if the labels and vertex values were realized by consecutive integers with bounded residual factors, an eight-edge chain in that graph would contradict (3) at high height. The argument is local and applies to arbitrary paths selected after seeing the graph. The cut estimate in (9) is weaker than what the older global energy estimate can imply in some very-high-height regimes; no global improvement is claimed from (8) alone. Nor does the new argument forbid graphs of high minimum degree with no long chains of degree-two vertices. In particular it does not yet give an absolute energy bound or exclude every sufficiently large even length. The effectively computable constants from Matveev have not been numerically optimized.
+
+The new mechanism is the integer cross product of four approximately geometric labels, giving a polynomial of degree two and height controlled by the residual mass rather than by the heights of the block factors. It may be possible to replace a chain by a low-complexity branching subgraph and use several independent small determinants; one must preserve the nonvanishing argument for the degeneracy case. This is the next concrete target, not an established generalization. The fixed-length abelian-logarithm certificate remains separate.
+
+\begin{thebibliography}{9}
+\bibitem{BMS} Y. Bugeaud, M. Mignotte, S. Siksek, \emph{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers}, Ann. of Math. 163 (2006), 969--1018, Theorem 9.4, \href{https://annals.math.princeton.edu/2006/163-3/p05}{journal article}.
+\bibitem{formal} J. Cobos, \emph{lean-matveev-theorem}, \href{https://github.com/jcobosmeta/lean-matveev-theorem}{repository}, pinned commit 4ecdc9f1dc6bac40a7f61ca41f620b176704e550 inspected in Part XXIV. No local import or independent replay is claimed.
+\end{thebibliography}
+\end{document}
