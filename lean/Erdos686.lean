@@ -498,6 +498,159 @@ theorem split_field_torsion_prime_excluded {l : ℕ} (hp : Nat.Prime l)
   rw [hg] at hd
   exact hp.ne_one (Nat.dvd_one.mp hd)
 
+
+/-! ## Full gcd coverage and explicit central bound -/
+
+/-- Every term in the consecutive block divides the block product.
+Indices are zero-based here. -/
+theorem block_term_dvd (k j : ℕ) (n : ℤ) (hj : j < k) :
+    n+(j:ℤ)+1 ∣ block k n := by
+  rw [block_eq_prod]
+  exact Finset.dvd_prod_of_mem (fun i : ℕ => n+(i:ℤ)+1)
+    (Finset.mem_range.mpr hj)
+
+/-- The gcd of a fixed integer and a block divides the product of
+the individual gcds, without coprimality assumptions. -/
+theorem gcd_block_dvd_prod (k : ℕ) (b m : ℤ) :
+    GCDMonoid.gcd b (block k m) ∣
+      ∏ i ∈ Finset.range k, GCDMonoid.gcd b (m+(i:ℤ)+1) := by
+  induction k with
+  | zero => simp [block]
+  | succ k ih =>
+    rw [block, Finset.prod_range_succ]
+    exact (gcd_mul_dvd_mul_gcd b (block k m) (m+(k:ℤ)+1)).trans
+      (mul_dvd_mul ih dvd_rfl)
+
+/-- Unconditional column coverage on the actual ratio-four equation.
+In particular, it is not necessary to discard the small primes. -/
+theorem ratio_four_column_coverage {k j : ℕ} {m n : ℤ}
+    (h : block k m = 4*block k n) (hj : j < k) :
+    n+(j:ℤ)+1 ∣
+      ∏ i ∈ Finset.range k, GCDMonoid.gcd (n+(j:ℤ)+1) (m+(i:ℤ)+1) := by
+  have ht := block_term_dvd k j n hj
+  have hm : n+(j:ℤ)+1 ∣ block k m := by
+    rw [h]
+    exact dvd_mul_of_dvd_right ht 4
+  exact (dvd_gcd dvd_rfl hm).trans (gcd_block_dvd_prod k (n+(j:ℤ)+1) m)
+
+/-- A degree-free consequence of the gcd divisibility: the fifth-degree
+curve really does come from the block equation, not an extra hypothesis. -/
+theorem ratio_four_centered {m n : ℤ} (h : RatioFour 5 m n) :
+    centeredFive (m+3) = 4*centeredFive (n+3) := by
+  rw [centered_five_eq_block, centered_five_eq_block]
+  have hm : m+3-3=m := by ring
+  have hn : n+3-3=n := by ring
+  rw [hm, hn]
+  exact h.2.2.2
+
+theorem centered_factor (x : ℤ) :
+    centeredFive x = x*(x^2-1)*(x^2-4) := by
+  unfold centeredFive
+  ring
+
+/-- Upper ratio bound for positive integer centers: 3x < 4y.
+Uses only factor inequalities, not real roots or calculus. -/
+theorem centered_ratio_lt_four_thirds {x y : ℤ} (hy : 3 ≤ y)
+    (hxy : y < x) (h : centeredFive x = 4*centeredFive y) :
+    3*x < 4*y := by
+  by_contra! hh
+  have hpos : 0 < 4*y := by omega
+  have h1 : 16*(y^2-1) ≤ 9*(x^2-1) := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hh)
+      (show 0 ≤ 3*x+4*y by omega)]
+  have h2 : 16*(y^2-4) ≤ 9*(x^2-4) := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hh)
+      (show 0 ≤ 3*x+4*y by omega)]
+  have hy2 : 9 ≤ y^2 := by
+    nlinarith only [mul_nonneg (show 0 ≤ y-3 by omega) (show 0 ≤ y+3 by omega)]
+  have hx2 : 9 ≤ x^2 := by
+    nlinarith only [mul_nonneg (show 0 ≤ x-3 by omega) (show 0 ≤ x+3 by omega)]
+  have h12 := mul_le_mul hh h1 (show 0 ≤ 16*(y^2-1) by linarith)
+    (show 0 ≤ 3*x by omega)
+  have h123 := mul_le_mul h12 h2 (show 0 ≤ 16*(y^2-4) by linarith)
+    (mul_nonneg (by omega) (by linarith))
+  have hP : 0 < centeredFive y := by
+    rw [centered_factor]
+    exact mul_pos (mul_pos (by omega) (by linarith)) (by linarith)
+  have hscale : 1024*centeredFive y ≤ 243*centeredFive x := by
+    rw [centered_factor, centered_factor]
+    nlinarith only [h123]
+  rw [h] at hscale
+  linarith
+
+def centerCubic (x y : ℤ) : ℤ :=
+  313469*x^3+394372*x^2*y-513988*x*y^2-878516*y^3
+
+/-- Exact polynomial cone bounds on the cubic part of the contact polynomial.
+The substitutions t=x-y and u=4y-3x give nonnegative coefficients. -/
+theorem center_cubic_bounds {x y : ℤ} (hxy : y ≤ x) (hr : 3*x ≤ 4*y) :
+    -684663*y^3 ≤ centerCubic x y ∧ centerCubic x y ≤ -119000*y^3 := by
+  let t : ℤ := x-y
+  let u : ℤ := 4*y-3*x
+  have ht : 0 ≤ t := by dsimp [t]; omega
+  have hu : 0 ≤ u := by dsimp [u]; omega
+  have hx : x=4*t+u := by dsimp [t,u]; ring
+  have hy : y=3*t+u := by dsimp [t,u]; ring
+  have hA : 0 ≤ t^3 := by positivity
+  have hB : 0 ≤ t^2*u := by positivity
+  have hC : 0 ≤ t*u^2 := by positivity
+  have hD : 0 ≤ u^3 := by positivity
+  constructor
+  · rw [hx,hy]
+    unfold centerCubic
+    nlinarith only [hA,hB,hC]
+  · rw [hx,hy]
+    unfold centerCubic
+    nlinarith only [hA,hB,hC,hD]
+
+/-- The central contact polynomial is negative and has the claimed
+absolute upper bound on every positive length-five solution. -/
+theorem center_contact_sign_bound {x y : ℤ} (hy : 3 ≤ y)
+    (hxy : y < x) (h : centeredFive x = 4*centeredFive y) :
+    -684663*y^3 < centerContact x y ∧ centerContact x y < 0 := by
+  have hr := centered_ratio_lt_four_thirds hy hxy h
+  obtain ⟨hlo,hhi⟩ := center_cubic_bounds hxy.le hr.le
+  have he : centerContact x y = centerCubic x y+312500*(4*y-x) := by
+    unfold centerContact centerCubic
+    ring
+  have hpos : 0 < 312500*(4*y-x) := by omega
+  have hlin : 312500*(4*y-x) < 937500*y := by omega
+  have hy2 : 9 ≤ y^2 := by
+    nlinarith only [mul_nonneg (show 0 ≤ y-3 by omega) (show 0 ≤ y+3 by omega)]
+  have hy3 : 9*y ≤ y^3 := by
+    nlinarith only [mul_nonneg (show 0 ≤ y by omega) (sub_nonneg.mpr hy2)]
+  rw [he]
+  constructor <;> linarith
+
+/-- Full Part XIII central upper bound for an arbitrary positive common divisor.
+All hypotheses are stated on the actual integer curve; no contact, sign,
+analytic, or numerical bound is assumed. -/
+theorem center_contact_upper_bound {x y r : ℤ}
+    (hy : 3 ≤ y) (hxy : y < x) (hr : 0 < r)
+    (h : centeredFive x = 4*centeredFive y) (hx : r ∣ x) (hry : r ∣ y) :
+    r^11 < 43818432*y^3 := by
+  obtain ⟨hlo,hhi⟩ := center_contact_sign_bound hy hxy h
+  obtain ⟨a,ha⟩ := center_contact_eleven_dvd h hx hry
+  have hp : 0 < r^11 := by positivity
+  have han : a < 0 := by
+    by_contra! ha0
+    have hnon := mul_nonneg hp.le ha0
+    linarith
+  have ha1 : 1 ≤ -a := by omega
+  have hle : r^11 ≤ -(64*centerContact x y) := by
+    rw [ha]
+    nlinarith only [mul_nonneg hp.le (show 0 ≤ -a-1 by omega)]
+  linarith
+
+/-- Direct corollary on disjoint blocks, for all positive common divisors. -/
+theorem ratio_four_center_upper_bound {m n r : ℤ} (h : RatioFour 5 m n)
+    (hr : 0 < r) (hm : r ∣ m+3) (hn : r ∣ n+3) :
+    r^11 < 43818432*(n+3)^3 := by
+  have hn0 := h.2.1
+  have hgap := h.2.2.1
+  exact center_contact_upper_bound (by omega) (by omega) hr
+    (ratio_four_centered h) hm hn
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -524,3 +677,13 @@ end Erdos686
 #print axioms Erdos686.center_contact_identity
 #print axioms Erdos686.center_contact_eleven_dvd
 #print axioms Erdos686.split_field_torsion_prime_excluded
+
+#print axioms Erdos686.block_term_dvd
+#print axioms Erdos686.gcd_block_dvd_prod
+#print axioms Erdos686.ratio_four_column_coverage
+#print axioms Erdos686.ratio_four_centered
+#print axioms Erdos686.centered_ratio_lt_four_thirds
+#print axioms Erdos686.center_cubic_bounds
+#print axioms Erdos686.center_contact_sign_bound
+#print axioms Erdos686.center_contact_upper_bound
+#print axioms Erdos686.ratio_four_center_upper_bound
