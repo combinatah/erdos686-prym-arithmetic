@@ -1,0 +1,478 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lgx}{\log_2}
+\title{Part XLV. The product equation at length seven\\
+\large Shifted squares, explicit heights and a test for a single solution}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At quotient four the length-five case follows from two propositions
+of Julsgaard. We correct the status in Parts XLIII and XLIV. At
+length seven we use Habegger's height inequality on the curve of the
+shifted ratio itself. With no hypothesis on least common multiples,
+we exclude earlier starts through $2^{134217728}$ by exact integer
+tests. A solution above this range would give a primitive triple
+$a+b=c$ with $c/\rad(abc)^{9/8}>2^{2348791}$. We also give explicit
+height bounds at arbitrary odd lengths and a stronger exponent for
+an infinite family of lengths. The argument leaves an interval of
+unresolved heights at length seven.
+\end{abstract}
+
+\section{Scope and the correction at five}
+Throughout, $k\ge 2$ is an integer and $F_k(n)=\prod_{i=1}^k(n+i)$.
+The target is nonexistence of integers
+\begin{equation}\label{target}
+  F_k(m)=4F_k(n),\qquad n\ge0,\qquad m\ge n+k .
+\end{equation}
+For odd $k=2h+1$ write $x=m+h+1,\ y=n+h+1$ and
+$P_k(z)=z\prod_{i=1}^h(z^2-i^2)$. Thus $P_k(x)=4P_k(y)$.
+Each paired factor ratio exceeds $(x/y)^2$, so
+$1<x/y<4^{1/k}<1+2/k$ by the binomial theorem. In particular
+$y>k^2/2$.
+
+\paragraph{External result at length five.}
+In Julsgaard's notation \cite[Eq.~(2.1)]{J} the earlier centre is
+$X=y=n+3$ and the later one is $Y=x=m+3$. His Proposition~7.5 and
+Table~6 bound \emph{every} integer solution of $P_5(Y)=4P_5(X)$,
+$Y>X\ge3$, by $X<2^{6138}$. Proposition~3.2(a) gives an empty list
+at ratio four through $X=2^{23479}$. Thus even $x>y\ge3$ is
+impossible. Equality of least common multiples is absent from these
+two hypotheses. The paper's verifier \cite{Jcode} also separates the
+product search from the collision filter. The repository's earlier
+Kummer note \cite{K} already recorded this deduction.
+Parts XLIII and XLIV left an interval in their own methods only.
+We use the cited upper bound as external mathematics. We have not
+independently reconstructed its abelian logarithm and rank inputs.
+
+\paragraph{What changes at seven.}
+Julsgaard's Theorem~10.4 concerns equal least common multiples.
+We use the shifted squares from his Lemma~10.3 and obtain a denominator
+bound directly on the product curve. This allows the same numerical
+endpoint for \eqref{target} at $k=7$ without a collision assumption.
+
+\section{The shifted ratio}
+For $k=7$ put
+\[
+ U=y^2-4,\quad V=x^2-4,\quad
+ t=\frac{V}{U}=\frac pq,\quad (p,q)=1,\quad q>0,\quad
+ \beta=16^{1/7},\quad L=\lgx U,\quad P=\lgx p .
+\]
+Define
+\[
+ G(z)=(z+4)z^2(z+3)^2(z-5)^2
+     =z^7-42z^5-44z^4+465z^3+900z^2.
+\]
+We have $P_7(y)^2=G(U)$ and $G(V)=16G(U)$.
+
+\begin{lemma}\label{basic}
+For a solution at length seven,
+\begin{equation}\label{approx}
+ 0<\beta-p/q<40/U^2.
+\end{equation}
+For each fixed real $t>1$ there is at most one real $U\ge12$
+such that $G(tU)=16G(U)$.
+\end{lemma}
+\begin{proof}
+For the approximation see also \cite[Lemma~10.3]{J}.
+Let $W(z)=G(z)/z^7$ and let $r_i$ run over the seven roots with
+multiplicity. They sum to zero. For $z\ge12$,
+\[
+ \frac{zW'(z)}{W(z)}
+ =\sum_i\frac{r_i}{z-r_i}
+ =\sum_i\frac{r_i^2}{z(z-r_i)}>0 .
+\]
+This expression is strictly decreasing. Hence $W$ increases to 1
+and $W(tU)/W(U)$ strictly decreases in $U$ by logarithmic
+differentiation. This proves uniqueness. The expansion of $G$ gives
+$0<1-W(z)<46/z^2$ and $W(z)>2/3$ on this range. Now
+$t=\beta(W(U)/W(V))^{1/7}$. On $[2/3,1]$ the derivative of the
+seventh root is at most $3/14$. Use $\beta<2$ and
+$1-W(U)/W(V)\le 1-W(U)$ to obtain \eqref{approx}.
+\end{proof}
+
+\begin{lemma}\label{height}
+One has
+\begin{equation}\label{hineq}
+ (P/5-L/7)^2\le625\max(P/5,L/7).
+\end{equation}
+In particular, if $L\ge\ell>0$ and $\rho>5/7$ satisfy
+\begin{equation}\label{test}
+ \ell(\rho/5-1/7)^2>625\rho/5 ,
+\end{equation}
+then $q<p<U^\rho$.
+\end{lemma}
+\begin{proof}
+The polynomial $G(z)-16G(w)$ is irreducible over $\Q$ since
+its highest homogeneous form $z^7-16w^7$ is irreducible.
+Indeed $\beta^2/2=2^{1/7}$ has degree seven by Eisenstein.
+The rational point $(-4,-3)$ is smooth since $G'(-4)=1296$.
+Consequently the polynomial is absolutely irreducible. Otherwise
+the Galois conjugate factors are transitive and all pass through
+this rational point, making it singular.
+
+Inverting $w$ and substituting $z=tw$ gives $w^2 H(t,w)$ with
+\begin{align*}
+ H(t,w)={}&(t^7-16)w^5-42(t^5-16)w^3-44(t^4-16)w^2\\
+          &+465(t^3-16)w+900(t^2-16).
+\end{align*}
+This is an invertible change in the localized polynomial ring.
+Since $w\nmid H$, the polynomial $H$ is absolutely irreducible
+also before localization. Its partial degrees are $7,5$ and its
+primitive coefficient maximum is $14400$.
+
+For an absolutely irreducible $A$ of partial degrees $u,v>0$,
+Habegger's Theorem~1 \cite{H} at $A(r,s)=0$ gives
+\[
+ \left(\frac{\mathsf h(r)}v-\frac{\mathsf h(s)}u\right)^2
+ \le 25 B_A\max\left(\frac{\mathsf h(r)}v,\frac{\mathsf h(s)}u\right),
+ \qquad
+ B_A=\lgx\!\left(2^{\min(u,v)}(u+1)(v+1)\|A\|_\infty\right)
+\]
+for primitive integral coefficients and rational arguments.
+Here $\mathsf h(a/b)=\lgx\max(|a|,|b|)$ in lowest terms.
+Changing from natural to binary logs scales both sides equally.
+For $A=H$ we have $B_A<25$ and $\mathsf h(t)=P$, proving
+\eqref{hineq}. If $P/5\ge \rho L/5$, then $(z-L/7)^2/z$
+is increasing for $z\ge \rho L/5$. By \eqref{test} its value
+there exceeds 625, a contradiction.
+\end{proof}
+
+\section{An exact exclusion at length seven}
+
+\begin{theorem}\label{finite}
+There is no solution of \eqref{target} for $k=7$ with
+$U\le 2^{268435458}$. In particular there is none with
+$n\le 2^{134217728}$.
+\end{theorem}
+\begin{proof}
+The two programs accompanying this note check the following finite
+inequalities. Reproduction details are given in the last section.
+
+\paragraph{Small centres.}
+Write $\lambda=4^{1/7},\ Y=2y$. The first estimate in the proof of
+Part XLIII, Theorem~1 \cite{Q}, gives
+$0<\lambda-x/y<7/Y^2<2/y^2$. Since $y>49/2$, it suffices to start
+at 16. For $B=2^j$, $4\le j\le64$, \texttt{prefix.py} obtains
+coprime integers $a,b$ with $0<b\le B$ and $|b\lambda-a|\le2/B$.
+These are certified by the exact floor of $2^{256}\lambda$ and the
+adjacent upper endpoint. For $B\le y<2B$,
+\[
+ |bx-ay|< 2b/y+2y/B\le6 .
+\]
+For every integer $v$ from $-6$ to $6$, the program takes the full
+progression $y\equiv-va^{-1}\pmod b$ in that band and sets
+$x=(ay+v)/b$. The disjointness and product tests leave no solution
+among 4071 pairs.
+
+\paragraph{Quadratic tests.}
+For $2^{66}\le Y\le2^{32770}$ the same program uses eleven
+intervals $2^\ell\le Y\le2^h$, starting at $\ell=66$ and iterating
+$h=\min(2\ell-38,32770)$, $\ell\gets h$. The criterion from
+\cite[Theorem~1]{Q} excludes such an interval if $f=aT^2+bT+c$
+with integer coefficients and $J=\max(|a|,|b|)$ satisfies
+\[
+ \dist\big(8(\lambda-\lambda^{-1}) f'(\lambda),\Z\big)>
+ 2^{2h}|f(\lambda)|+17150 J\,2^{-2\ell}.
+\]
+For $s=3(h+9)+128$, put $D=2^s$,
+$A=\lfloor D\lambda\rfloor,\ B=\lfloor D^2/A\rfloor,\
+K=\lfloor A^2/D\rfloor$. The floor of the root is tested by
+seventh powers. The script verifies $|B-D/\lambda|\le2$ by
+cross multiplication, and $|K-D\lambda^2|<4$ follows from
+$\lambda<3/2$. Thus, with
+\[
+ E=|aK+bA+cD|+5J,\qquad Z=8\big(2a(K-D)+b(A-B)\big),
+\]
+we have $D|f(\lambda)|\le E$ and the error in the scaled derivative
+expression is at most $8(8+1+2)J=88J$. Each proposed triple passes
+\[
+ \dist(Z,D\Z)-88J>2^{2h}E+17150 J\,2^{s-2\ell}.
+\]
+The end of this range is $y=2^{32769}$, so it overlaps the next
+range beginning at $U=2^{65536}$.
+
+\paragraph{Large centres.}
+The program \texttt{windows.c} treats twenty closed, adjoining
+bands $\ell\le L\le h$ from $65536$ through $268435458$.
+In each band choose the least integer $j\ge715$ giving
+\eqref{test} for $\rho=j/1000$. The integer test is
+$\ell(7j-5000)^2>625\cdot245000j$. Set
+\[
+ h=\min\left(268435458,\left\lfloor
+ \frac{(2000-j)\ell-800000}{j}\right\rfloor\right),\qquad
+ M=\left\lfloor\frac{(2-\rho)\ell+\rho h}{2}\right\rfloor.
+\]
+Each pass checks $h>\ell$, $M-\rho h\ge399$ and
+$(2-\rho)\ell-M\ge399$. The next lower endpoint is $h$.
+
+Set $s=2M+192,\ T=2^s$. For a proposed integer $R$ the program
+verifies $|R-T\beta|<256$. To see the precision of the test, for
+$0<z<2T$ start at $Z_1=z$ and take
+$Z_{i+1}=\lfloor Z_i z/T\rfloor$. The error satisfies
+$0\le z^i/T^{i-1}-Z_i<2^{i-1}-1$ for $2\le i\le7$ by induction.
+The program checks the domain at both endpoints and
+$Z_7(R-256)+64<16T<Z_7(R+256)$.
+
+Integers $a,b,c,d$ are then proposed and checked to satisfy
+\[
+ ad-bc=1,\qquad 2^{M-256}\le b<2^{M+256},\qquad
+ |bR-aT|+256b<2^{s+256-M}.
+\]
+In particular $|b\beta-a|<2^{256-M}$. By Lemmas~\ref{basic}
+and~\ref{height}, any possible $p/q$ would satisfy
+\begin{align*}
+ |bp-aq|
+ &\le q|b\beta-a|+bq|\beta-p/q|\\
+ &<2^{\rho h+256-M}+40\cdot2^{M+256-(2-\rho)\ell}\\
+ &\le41\cdot 2^{-143}<1 .
+\end{align*}
+Hence $bp=aq$, so $b\mid q$ by the determinant identity.
+This contradicts $0<q<2^{\rho h}<b$. The test requires neither a
+continued-fraction optimality assertion nor a floating-point estimate.
+Finally $n\le2^{134217728}$ implies $y=n+4\le2^{134217729}$ as
+claimed.
+\end{proof}
+
+\section{What even one remaining solution would imply}
+
+\begin{theorem}\label{high}
+Let $\rho=1793/2500=0.7172$. Any solution at length seven satisfies
+\[
+ L>268435458,\qquad \gcd(U,V)>U^{707/2500},\qquad
+ 0<\beta-p/q<40q^{-5000/1793}.
+\]
+For $\Delta=16q^7-p^7$ and $e=\gcd(16,p^7)$ the positive
+primitive triple
+\[
+ (a,b,c)=\frac1e(p^7,\Delta,16q^7)
+ \quad\text{satisfies}\quad
+ \frac{c}{\rad(abc)^{9/8}}>2^{2348791}.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{finite} gives the first assertion. The test
+\eqref{test} holds with $\ell=2^{28}$ at this $\rho$.
+Thus $q<U^\rho$, proving the gcd and approximation claims by
+$U/q=\gcd(U,V)$ and \eqref{approx}. Coprimality of $p,q$ gives
+$\gcd(p^7,16q^7)=e$. Since $p/q<\beta<2$, factoring the difference
+of seventh powers gives
+\[
+ \Delta<7\cdot 2^6\cdot40\,q^7/U^2,\qquad
+ \mathcal R=\rad(abc)\le 2pq\Delta<2^{17}q^9/U^2,\qquad c\ge q^7.
+\]
+Consequently
+\[
+ \lgx(c/\mathcal R^{9/8})
+ >\frac{18L-25\lgx q-153}{8}
+ >\frac{(18-25\rho)2^{28}-153}{8}
+ =2348791.115 .
+\]
+\end{proof}
+
+\begin{corollary}\label{recover}
+Fix an integer $N\ge2^{268435456}$ and put $M=\lfloor
+N^{1.2826}\rfloor$. Take \emph{any} integers $a,b$ with
+$1\le b\le M$ and $|b\beta-a|\le 1/M$, available by Dirichlet's
+theorem. In $N\le U\le N^{1.788}$ there is at most one solution.
+If present it has $t=a/b$.
+\end{corollary}
+\begin{proof}
+The bound from Lemma~\ref{height} gives
+\[
+ |bp-aq|<2N^{1.788\rho-1.2826}+40N^{1.2826+\rho-2}
+ =2N^{-0.0002464}+40N^{-0.0002}<1 .
+\]
+Thus $t=a/b$. If $t\le1$ the interval is empty. Otherwise
+Lemma~\ref{basic} makes $G(tu)/G(u)$ strictly decreasing on the
+interval. Binary search with exact integer comparisons finds the
+only possible integer $u$ or proves there is none. Both $u+4$ and
+$tu+4$ must be integer squares, and their positive square roots
+must satisfy the original equation and disjointness.
+\end{proof}
+
+In particular two solutions with $U_1<U_2$ require
+$U_2>U_1^{1.788}$. This does not exclude an isolated point.
+A sufficient single-point obstruction would be
+$c\le2^{2348791}\rad(abc)^{9/8}$ just for the triples in
+Theorem~\ref{high}. We do not have this estimate.
+
+\section{An explicit formula in the odd length}
+
+Let $k=2h+1\ge3$. Use either of the following two choices.
+\begin{enumerate}
+\item Always take $d=1,\ U=y,\ V=x,\ G=P_k$.
+\item If $k^2-12a^2=1$ for an integer $a>0$, one may instead take
+$d=2,\ U=y^2-a^2,\ V=x^2-a^2$ and
+\[
+ G(T)=(T+a^2)\prod_{i=1}^h(T+a^2-i^2)^2.
+\]
+\end{enumerate}
+In the second case $k\ge7$, $a\le h$, and $G(U)=P_k(y)^2$.
+It works because $2\sum_{i=1}^h i^2=k(k^2-1)/12=ka^2$.
+Powers of $7+2\sqrt{12}$ give infinitely many such lengths,
+starting at $7,97,1351$.
+In both cases write $s=4^d$, $t=V/U=p/q$ in lowest terms with
+$q>0$, and $L=\lgx U$. Here $G(V)=sG(U)$.
+
+\begin{theorem}\label{family}
+For both choices one has
+\[
+ \left|\lgx\gcd(U,V)-\frac d k L\right|
+ =\left|\lgx q-(1-d/k)L\right|
+ \le23k\sqrt{L\lgx(2k)}.
+\]
+When $U\ge2k^2$ one also has
+\[
+ 0<s-(p/q)^k\le 2s k^5/U^2.
+\]
+Thus for fixed $k$ the approximation exponent in $q$ is at
+least $2k/(k-d)-o(1)$ as $U$ grows. For $k=7,d=2$ this recovers
+the exponent $14/5$ in \cite[Corollary~10.5]{J} for the product
+equation.
+\end{theorem}
+\begin{proof}
+The roots $r_i$ of $G$ have sum zero, absolute values at most $k^2$,
+and include 0 with multiplicity exactly $d$. There is a simple
+rational root, namely 0 for $d=1$ and $-a^2$ for $d=2$.
+Since $y>h$, $U$ is above the largest root. The logarithmic
+derivative in Lemma~\ref{basic} gives $1<t<s^{1/k}<2$.
+For $U\ge2k^2$, set $W(U)=G(U)/U^k$. Expanding the natural
+logarithms and cancelling the linear terms gives
+\[
+ -\ln W(U)\le 2\sum_i r_i^2/U^2\le 2k^5/U^2.
+\]
+Use $1-W(U)/W(V)\le 1-W(U)\le-\ln W(U)$.
+
+Since $(k,2d)=1$, the field of $s^{1/k}$ contains $2^{1/k}$ by
+B\'ezout's identity. The degree is $k$. As in Lemma~\ref{height},
+the leading form and a smooth rational point at a simple root
+prove absolute irreducibility of $G(z)-sG(w)$. Writing
+$G=\sum G_iT^i$, the polynomial
+\[
+ \sum_{i=d}^k G_i(t^i-s)w^{i-d}
+\]
+is absolutely irreducible of partial degrees $k,k-d$. Its
+coefficient maximum is at most $16(1+k^2)^k$, giving
+$B_A\le 6k\lgx(2k)$ in Habegger's theorem. Also $p<2q\le2U$,
+$L>1$ and $k/(k-d)\le3/2$. The maximum of the normalized heights
+is at most $3L/k$. Multiplying the resulting height inequality by
+$k-d$ and using $0<\lgx p-\lgx q<1$ proves the assertion.
+\end{proof}
+
+\paragraph{The size of an effective upper bound.}
+We make explicit the gap that remains even if one imports the
+effective $abc$ theorem used in Part XXII. The following is the
+external statement \texttt{log\_radical\_bound} in \cite{ABC},
+with definitions and an independent verification report in
+\cite{MIT}. For $0<\eta<1/2$ set
+\[
+ E=\lceil64000/\eta\rceil,\qquad w=2^E,\qquad
+ B=2^{w^{50}},\qquad H(\eta)=2^{B^3}.
+\]
+For a primitive positive $a+b=c$, if $\ln c\ge H(\eta)$ then
+$\ln\rad(abc)>(1-\eta)\ln c$. Only the next corollary uses this
+additional input.
+
+\begin{corollary}\label{cap}
+With that external input, set
+$\eta=2d/(k(k-d)+2d)$. For every solution covered by
+Theorem~\ref{family},
+\[
+ L<\max\{600k^8\lgx(2k),\,2H(\eta)\}.
+\]
+At $k=7,d=2$ one can instead take $L<2H(1/9)$.
+\end{corollary}
+\begin{proof}
+Suppose $L\ge600k^8\lgx(2k)$. Theorem~\ref{family} gives
+$|\lgx q-(1-d/k)L|\le L/k^3$. As before, put
+$\Delta=sq^k-p^k$, $e=\gcd(s,p^k)$ and
+$(a,b,c)=(p^k,\Delta,sq^k)/e$. Thus
+\[
+ \mathcal R=\rad(abc)\le 2pq\Delta\le128k^5 q^{k+2}/U^2,
+ \qquad \lgx c\ge k\lgx q\ge L .
+\]
+Now $2+k\eta<3$ and
+\[
+ 2-(2+k\eta)(1-d/k)=
+ \frac{4d^2}{k(k(k-d)+2d)}\ge\frac4{k^3}.
+\]
+Hence $\lgx\mathcal R-(1-\eta)\lgx c\le
+7+5\lgx k-L/k^3<0$. Thus $\ln c<H(\eta)$ and $L<2H(\eta)$.
+At seven, Theorem~\ref{high} gives the strict radical inequality
+with $\eta=1/9$ at all remaining heights. From
+$1\le\Delta<2^{15}q^7/U^2$ we also have $\lgx c>2L-15>L$.
+This proves the stated specialization.
+\end{proof}
+
+The finite test and Theorem~\ref{high} are independent of
+Corollary~\ref{cap}. In the specialization $E=576000$, so even its
+first exponent is large. This estimate does not bridge the gap.
+Julsgaard's Theorem~10.6 also limits the contact exponent available
+from a single rational function on the septic. A stronger estimate
+would need to exploit further arithmetic of the candidate, or give
+a sufficiently strong effective irrationality bound for $\beta$.
+
+\section{Reproduction and limits of verification}
+Run from the repository root with assertions enabled. Use a GMP
+development installation with 64-bit limbs, 64-bit \texttt{long}
+and a compatible static archive exporting the GMP 6.x half-gcd
+routines. Replace the example archive path as appropriate.
+\begin{verbatim}
+python3 -B lengths/part45/prefix.py
+cc -O3 -std=c11 -Wall lengths/part45/windows.c /path/to/libgmp.a -o win
+./win --quick
+./win
+\end{verbatim}
+The short run ends at $L=1048576$. The complete run is needed
+for the stated theorem. The half-gcd proposal uses a private ABI.
+The verifier only needs ordinary integer operations. The local run
+used the static GMP from the Lean distribution with local declarations
+for its C interface. The rows in \texttt{checks.txt} record the two
+endpoints, $1000\rho$, $M$, the bit length of $b$, the bit length of
+$|bR-aT|+256b$ minus $s$, and the low 64 bits of $b$. These are
+diagnostics. The program regenerates and tests the full integers.
+The prefix uses the Part XLIII reduction routine to suggest quadratic
+polynomials. Neither search heuristic enters the proof.
+
+The file \texttt{HeightWindows.lean} checks selected polynomial
+identities, determinant arguments and real inequalities with Lean
+and mathlib 4.36.0. It does not formalize the cited theorems,
+the full argument or the large integer runs. No external Lean
+development was recompiled here. This manuscript is unrefereed.
+
+\begin{thebibliography}{9}
+\bibitem{J} T. Julsgaard, \emph{Erd\H os's least common multiple
+problem for block lengths five and six}, aiXiv:2612.03214v1,
+\url{https://aixiv.online/pdf/2612.03214}.
+\bibitem{Jcode} T. Julsgaard, \emph{Erdos677}, file
+\texttt{src/verification/cusp\_bounds/verify\_677\_ratio\_four\_lattice.py},
+function \texttt{check\_centered\_search}, at
+\url{https://github.com/T-Julsgaard/Erdos677/tree/a81ae3e2cba9c05200dad6be2e576f235a57fd03}.
+\bibitem{K} Earlier project note, \emph{A weighted Kummer height
+bound for the ratio-four equation}, \texttt{ratio4/Erdos686-Ratio4.tex}.
+\bibitem{H} P. Habegger, \emph{Quasi-equivalence of Heights and
+Runge's Theorem}, Theorem~1, \url{https://arxiv.org/abs/1608.04206}.
+\bibitem{Q} Part XLIII, \emph{Quadratic separation for the quotient
+four}, \texttt{lengths/part43/Quadratic-Separation.tex}.
+\bibitem{ABC} OpenAI, \emph{The abc conjecture}, December 2026.
+See \texttt{ComparatorChallenges/EffectiveABC.lean} and the solution
+module \texttt{OAI.NumberTheory.ABC.Effective.Main} in
+\url{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}.
+\bibitem{MIT} A. Sutherland, \emph{The abc conjecture},
+verification report, EffectiveABC section,
+\url{https://math.mit.edu/~drew/abc/}.
+\end{thebibliography}
+\end{document}

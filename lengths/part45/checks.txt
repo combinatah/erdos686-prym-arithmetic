@@ -1,0 +1,60 @@
+14 December 2026. Local runs from the repository root. No assertion suppression.
+Python 3.9.6
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+GMP 6.3.0, LP64, static archive from Lean, local function declarations
+python3 -B lengths/part45/prefix.py
+PASS 16 <= y < 2^65, exact pairs 4071
+lower upper distanceLower/4096 errorUpper/4096
+66 94 1850 1
+94 150 673 1
+150 262 243 1
+262 486 673 1
+486 934 1094 1
+934 1830 1990 1
+1830 3622 666 1
+3622 7206 143 1
+7206 14374 576 1
+14374 28710 215 1
+28710 32770 1208 1
+PASS through y=2^32769
+Second run of the prefix matched byte for byte.
+windows.c was built with clang -std=c11 -O3 -Wall.
+Short run
+PASS through U=2^1048576
+Full run
+lower upper rho/1000 m bits_b err_exp low64_b
+65536 75298 925 70050 70076 -70077 438f84a669bc315b
+75298 89494 909 81750 81768 -81769 20905bf1031d6705
+89494 110492 891 98848 98876 -98878 564863674261afb8
+110492 142012 872 124234 124240 -124240 f43be662b8f2e289
+142012 190410 852 162629 162631 -162630 46c2495d8842aed7
+190410 266344 832 221998 222041 -222043 671e38f7872f7003
+266344 388690 812 316016 316058 -316059 01e0f172a4bfd00e
+388690 588140 795 467971 467973 -467973 020290feefa46dd1
+588140 920820 779 717718 717739 -717738 3649b4ee2cb98d5e
+920820 1482365 766 1135891 1135909 -1135909 7e48ddda1e544429
+1482365 2443370 755 1845144 1845163 -1845163 daab5bfc0d309e81
+2443370 4106147 746 3063585 3063616 -3063615 1a989d42ff327061
+4106147 7020538 738 5181557 5181607 -5181608 2fddc78e8891798c
+7020538 12133999 733 8894621 8894647 -8894649 69d11907bc65d57b
+12133999 21200064 728 15434046 15434105 -15434107 0e218ac3c3665c20
+21200064 37281767 725 27029681 27029727 -27029728 84745de0aa8562ab
+37281767 65847878 723 47608416 47608444 -47608446 6dd695a2cc714c67
+65847878 116808094 721 84219035 84219061 -84219061 183f5b8fb4fa0c46
+116808094 208108996 719 149630768 149630816 -149630814 a09e6be1be4ce154
+208108996 268435458 718 229766195 229766244 -229766244 e99057e6340e868a
+PASS through U=2^268435458
+Supporting lemmas only. mathlib 4.36.0
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Erdos686.HeightWindows.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.gradient_at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.seventh_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.unit_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.impossible_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.height_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.abc_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.HeightWindows.band_error' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,18 @@
+14 December 2026. Local runs from the repository root.
+Python 3.9.6
+python3 -B lengths/part46/check_contact.py
+cells, branch evaluations, planted pole tests, nonintegral values 649 6083 1620 42
+parameter checks 1000
+complementary range checks 390
+PASS
+Local identities and arithmetic budgets only. The examples deliberately overlap.
+Supporting lemmas only. mathlib 4.36.0
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Erdos686.GridVariance.pole_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.GridVariance.pole_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.GridVariance.clear_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.GridVariance.reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.GridVariance.positive_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.GridVariance.negative_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.GridVariance.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.GridVariance.final_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

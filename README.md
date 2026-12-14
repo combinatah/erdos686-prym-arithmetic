@@ -2,6 +2,12 @@
 
 This repository records reproducible arithmetic calculations for the smooth projective plane curve defined by \(P(x)=4P(y)\), with \(P(t)=t(t^2-1)(t^2-4)\).
 
+## Current status of quotient four
+
+**Length five is excluded by an external result.** In [Thomas Julsgaard's preprint](https://aixiv.online/pdf/2612.03214), Proposition 7.5 and Table 6 imply \(y<2^{6138}\) for every \(P(x)=4P(y)\) with \(x>y\ge3\). Proposition 3.2(a) gives an empty list through \(2^{23479}\). The argument requires no equality of least common multiples. The [Kummer note](ratio4/Erdos686-Ratio4.tex) already recorded this. The later references to a remaining length-five point in Parts XLIII and XLIV describe a limitation of those methods. We rely on the preprint's upper bound as an external input.
+
+**The general problem remains open in this project.** [Part XLV](lengths/part45/Height-Separation.tex) excludes ratio four at length seven for \(0\le n\le2^{134217728}\), \(m\ge n+7\), directly for the product equation. [Part XLVI](lengths/part46/Grid-Variance.tex) bounds the mean-square deviation of all cross-block log gcds for every length and height. Its error is too large to imply nonexistence in the even-length Runge range.
+
 ## Variable block lengths
 
 The [ratio-four note](lengths/EvenLengths.pdf) ([LaTeX](lengths/EvenLengths.tex), [verifier and counts](lengths/)) treats the product equation with disjoint blocks. It excludes all even lengths from 2 through 1024 for arbitrary starting points. At odd lengths from 3 through 1023 it excludes doubled earlier centers below \(2^{1024}\) and higher length-dependent bounds, and excludes all heights when the product of the doubled centers is a square. The general ratio-four problem remains unresolved by this work.
@@ -395,7 +401,7 @@ For every fixed \(1<\beta<2\), at most \(O_\beta(\log(2k)\log\log(3k))\) interva
 Y_2\gg Y_1^{3/2}/k^{7/2}\qquad(Y_2>Y_1).
 \]
 
-At **length five** ten triples and the existing [initial range](lengths/exact-lift/Exact-Lift.tex) exclude \(0\le n\le10^{1\,000\,000}\). With Part XXII this forces \(\gcd(m+3,n+3)>10^{127248}\) and a primitive triple satisfying \(c/\operatorname{rad}(abc)^{21/20}>10^{49032}\) for any remaining solution. Neither the last exceptional interval nor the number of solutions in it is determined. Unrestricted impossibility remains open.
+At **length five** ten triples and the existing [initial range](lengths/exact-lift/Exact-Lift.tex) exclude \(0\le n\le10^{1\,000\,000}\). With Part XXII this forces \(\gcd(m+3,n+3)>10^{127248}\) and a primitive triple satisfying \(c/\operatorname{rad}(abc)^{21/20}>10^{49032}\) for any remaining solution. The method of this section leaves exceptional intervals. Julsgaard's Proposition 7.5 independently places all length-five solutions inside the excluded range. See the correction in Part XLV.
 
 Run [verify_five.py](lengths/part43/verify_five.py) without flags for all ten intervals. The two tests share the triples and the fifth-root bracket. [verify_chord.py](lengths/part43/verify_chord.py) checks the gap identity by rational interpolation. Both use standard Python. [Eleven Lean lemmas](lengths/part43/Quadratics.lean) cover selected algebra and inequalities in a local Lean and mathlib 4.36.0 environment, separately from the older project toolchain. See [local results](lengths/part43/checks.txt). The full proof is unrefereed and only partly formalized.
 
@@ -403,4 +409,25 @@ Run [verify_five.py](lengths/part43/verify_five.py) without flags for all ten in
 
 **Correction to 86869ab.** The estimate on \(b\) lost a factor of \(q\). The earlier exclusion of all nonzero homogeneous dual vectors and the guarantee of three short rows are withdrawn. This does not affect Part XLIII.
 
-[Revised proof](lengths/part44/Isolation.tex). For any specified integer \(N\ge10^{1\,000\,000}\), put \(Q=\lfloor N^{1.1271}\rfloor\). Every solution with ordinary earlier centre \(N\le y\le N^{1.291}\) has \(x/y=a/b\) for **any** Dirichlet approximation \(1\le b\le Q,\ |b4^{1/5}-a|\le1/Q\). The resulting quadratic in the squared gcd leaves at most one candidate. In the shorter lattice interval a long basis row determines the slope by the smaller root of a quadratic. It need not exclude the interval. The last possible interval is still unknown. [Nine supporting identities and inequalities](lengths/part44/Isolation.lean) were checked separately in Lean and mathlib 4.36.0. The full proof remains unrefereed and only partly formalized.
+[Revised proof](lengths/part44/Isolation.tex). For any specified integer \(N\ge10^{1\,000\,000}\), put \(Q=\lfloor N^{1.1271}\rfloor\). Every solution with ordinary earlier centre \(N\le y\le N^{1.291}\) has \(x/y=a/b\) for **any** Dirichlet approximation \(1\le b\le Q,\ |b4^{1/5}-a|\le1/Q\). The resulting quadratic in the squared gcd leaves at most one candidate. In the shorter lattice interval a long basis row determines the slope by the smaller root of a quadratic. It need not exclude the interval. This method alone does not locate the last possible interval. See Part XLV for the external length-five exclusion. [Nine supporting identities and inequalities](lengths/part44/Isolation.lean) were checked separately in Lean and mathlib 4.36.0. The full proof remains unrefereed and only partly formalized.
+
+### Part XLV. Shifted denominators at length seven
+
+[Manuscript](lengths/part45/Height-Separation.tex) · [Small heights](lengths/part45/prefix.py) · [Large heights](lengths/part45/windows.c) · [Lean lemmas](lengths/part45/HeightWindows.lean) · [Local output](lengths/part45/checks.txt)
+
+Let \(U=(n+4)^2-4\), \(V=(m+4)^2-4\), \(p/q=V/U\) in lowest terms. Applying [Habegger's Theorem 1](https://arxiv.org/abs/1608.04206) to a polynomial of partial degrees \(7,5\) bounds the denominator of [Julsgaard's shifted ratio](https://aixiv.online/pdf/2612.03214). The test applies to the product equation alone. The preprint's Theorem 10.4 concerns equal least common multiples. Twenty exact integer tests, eleven quadratic intervals and 4,071 small pairs rule out \(U\le2^{268435458}\). The local run used GMP 6.3.0. The candidate generator requires compatible private GMP half-gcd symbols. See the manuscript for reproduction.
+
+Every remaining length-seven solution must have \(\gcd(U,V)>U^{707/2500}\). With \(\Delta=16q^7-p^7\), the primitive reduction of \((p^7,\Delta,16q^7)\) satisfies \(c/\operatorname{rad}(abc)^{9/8}>2^{2348791}\). A single Dirichlet approximation determines the only possible candidate for \(N\le U\le N^{1.788}\) above \(N=2^{268435456}\). The manuscript gives explicit formulas at all odd lengths and a stronger shifted-square exponent when \(k^2-12a^2=1\). Its separate upper bound importing effective abc is far larger than the verified range. Twelve Lean lemmas passed locally with mathlib 4.36.0. The full proof and the large-integer runs remain outside Lean.
+
+### Part XLVI. Mean-square deviation of the full gcd grid
+
+[Manuscript](lengths/part46/Grid-Variance.tex) · [Exact constituent tests](lengths/part46/check_contact.py) · [Lean lemmas](lengths/part46/GridVariance.lean) · [Local output](lengths/part46/checks.txt)
+
+For any disjoint ratio-four solution put \(L=\log_2(n+k)\), \(g_{ij}=\gcd(m+i,n+j)\). We obtain
+\[
+\sum_{i,j=1}^k(\log_2 g_{ij}-L/k)^2\le2400 k^2 L\log_2(2k),\qquad
+\sum_{i,j=1}^k(\log_2 g_{ij})^2\le L^2+2400 k^2 L\log_2(2k).
+\]
+Vanishing along the curve controls large gcds. For small gcds, a divided difference gives rational functions whose values have denominators dividing a power of one specified cell gcd. A field norm controls nonvanishing. At lower heights ordinary interpolation and fractional rounding suffice for the stated constants. The normalized full energy tends to one when \(L/(k^2\log(2k))\to\infty\). The error does not give the required constant at \(L=O(k\log k)\).
+
+The local tests checked 649 cells, 6,083 branch evaluations and 1,620 evaluations on deliberately overlapping pairs. Eight supporting lemmas passed locally in Lean and mathlib 4.36.0. The manuscripts are unrefereed and only partly formalized.

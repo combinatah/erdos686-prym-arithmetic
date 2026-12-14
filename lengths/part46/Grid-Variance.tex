@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lgx}{\log_2}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Part XLVI. A mean-square bound for the entire gcd grid\\
+\large Interpolation with prescribed zeros and poles on the product curve}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For disjoint blocks with product ratio four, we bound the sum of
+squared deviations of all $k^2$ cross-block log gcds from their
+predicted value. For $L=\log_2(n+k)$ the sum
+is at most $2400 k^2 L\log_2(2k)$. The same estimate with a leading
+term $L^2$ bounds the energy. The proof uses contact orders for
+excesses and rational functions with prescribed poles for deficits.
+It is elementary given irreducibility. The bound holds at every
+height. Its error is too large in the even-length Runge range.
+\end{abstract}
+
+\section{Statement}
+Let $k\ge2$ be an integer, $F(X)=\prod_{i=1}^k(X+i)$, and assume
+\begin{equation}\label{curve}
+ F(m)=4F(n),\qquad n\ge0,\quad m\ge n+k,\quad m,n\in\Z .
+\end{equation}
+Use the notation
+\[
+ L=\lgx(n+k),\quad B=\lgx(2k),\quad C=(2k)^k,\qquad
+ g_{ij}=\gcd(m+i,n+j),\quad z_{ij}=\lgx(g_{ij})/L .
+\]
+Unqualified sums over cells range over $1\le i,j\le k$.
+Write $u_+=\max(u,0)$ and use the Euclidean norm for arrays.
+
+\begin{theorem}\label{main}
+For every pair satisfying \eqref{curve},
+\begin{align}
+ \sum_{ij}(\lgx g_{ij}-L/k)^2 &\le2400 k^2 LB,\label{var}\\
+ \sum_{ij}(\lgx g_{ij})^2 &\le L^2+2400 k^2 LB.\label{ene}
+\end{align}
+In particular the rough energy of Parts V--VIII, which keeps only
+primes greater than $k$, satisfies the same upper bound
+\eqref{ene}. For $L/(k^2B)\to\infty$ the full normalized energy
+tends to one.
+\end{theorem}
+
+The fixed-length height comparison in the Part V addendum
+\cite{V} concerns one cell at a time. Part VI \cite{VI} gives a
+constant upper bound for rough energy at large heights. Here the
+error is summed in squares over the \emph{full} grid and the
+dependence on $k$ is explicit. A direct sum of individual height
+errors of size $O(k\sqrt{LB})$ would cost an extra factor $k^2$.
+
+\section{Local coordinates and elementary bounds}
+Let $\mathcal F(X,Y)=F(X)-4F(Y)$. We use the irreducibility over
+$\Q$ proved in \cite[Theorem~1]{V}. In particular
+$\mathcal F$ is irreducible over $\Q(Y)$ by monicity in $X$.
+For integer $i,j$ in the grid, put
+\[
+ a=F'(-i)=(-1)^{i-1}(i-1)!(k-i)!,\qquad
+ F(-i+T)=\sum_{\ell=1}^k f_\ell T^\ell,\quad
+ 4F(-j+t)=\sum_{\ell=1}^k b_\ell t^\ell .
+\]
+Here $a\mid k!$ and $|f_\ell|,|b_\ell|\le C$ since the respective
+coefficient sums in absolute value are at most $k^k$ and $4k^k$.
+
+\begin{lemma}\label{series}
+There is a power series $\xi(t)$ at $t=0$ with constant term $-i$
+and $F(\xi(t))=4F(-j+t)$. It has
+$\xi(a^2 s)=-i+a u(s)$ with $u(s)\in s\Z[[s]]$.
+For $|s|\le C^{-5}$ this series is analytic with $|u(s)|\le C^{-2}$.
+In particular substituting $(X,Y)=(\xi(a^2s),-j+a^2s)$ in any
+monomial of total degree at most $D$ gives integer coefficients
+whose absolute values in order $r$ are at most
+$(2k)^D C^{5r}$.
+\end{lemma}
+\begin{proof}
+After substitution and division by $a^2$ the equation is
+\[
+ u=\sum_{\ell=1}^k b_\ell a^{2\ell-2}s^\ell-
+          \sum_{\ell=2}^k f_\ell a^{\ell-2}u^\ell .
+\]
+It gives the integral recursion. On $|u|=C^{-2}$ and
+$|s|\le C^{-5}$ the right side is bounded by
+$C^{-4}/(1-C^{-3})+C^{-3}/(1-C^{-1})<C^{-2}$, since $C\ge16$.
+Rouch\'e's theorem gives exactly one simple root in the disk.
+The analytic implicit function theorem and uniqueness give the
+claimed branch. Both coordinates have modulus at most $k+1$,
+so Cauchy's estimate gives the coefficient bound.
+\end{proof}
+
+Put
+\[
+ r_{ij}=\frac{g_{ij}}{\gcd(g_{ij},(k!)^2)},\qquad
+ z'_{ij}=\frac{\lgx r_{ij}}{L}.
+\]
+These labels are pairwise coprime. A prime $p$ remaining in one label
+divides both coordinates to an exponent exceeding $2v_p(k!)$,
+so the common prime power exceeds $k$,
+which singles out one index on each side. Thus the product of
+the labels in column $j$ divides $n+j$ and $\sum z'\le k$.
+For any prime the sum of the valuations on the $m$ side is at
+least the sum on the $n$ side. For each $j$, summing the minima
+with $v_p(n+j)$ over $i$ gives at least $v_p(n+j)$. Hence
+$\prod g_{ij}$ is a multiple of $F(n)$, and $n+1\ge(n+k)/k$
+gives
+\begin{equation}\label{mass}
+ \sum z\ge k-kB/L,\quad
+ 0\le z_{ij}-z'_{ij}\le 2kB/L,\quad
+ k-3k^3B/L\le\sum z'\le k,\quad
+ \sum z\le k+2k^3B/L .
+\end{equation}
+
+\begin{lemma}\label{zero}
+Suppose $A\in\Z[X,Y]$ and
+$A(\xi(t),-j+t)$ vanishes to order at least $b$ at $t=0$.
+Then $r_{ij}^b\mid A(m,n)$.
+\end{lemma}
+\begin{proof}
+For $p\mid r_{ij}$ put $e=v_p(g_{ij})>2v_p(k!)$ and
+$h=e-2v_p(a)$. Both $(m+i)/a$ and $s=(n+j)/a^2$ are
+multiples of $p^h$ in $\Z_{(p)}$, the rationals with denominator
+prime to $p$. The series $u(s)$ truncated before degree $b$ solves
+the displayed recursion modulo $p^{bh}$. It agrees with $(m+i)/a$
+modulo $p^{bh}$ because the difference of the equations factors
+as the difference of the two roots times a unit, congruent to
+1 modulo $p$. Substitution gives $p^{bh}\mid A(m,n)$.
+This suffices since $v_p(r_{ij})\le h$. The case $b=0$ is immediate.
+\end{proof}
+
+\section{Excesses via prescribed zeros}
+Fix $0<\delta\le1$ and suppose
+\begin{equation}\label{choice}
+ L\ge1156 k^2 B/\delta^2,\qquad
+ D=\lceil 8k/\delta\rceil,\qquad 8k/\delta\le D\le9k/\delta .
+\end{equation}
+The product equation gives $m\le2(n+k)$ since every factor
+ratio is at least $(m+k)/(n+k)$. Also $n\ge4k$ in this range.
+
+\begin{lemma}\label{positive}
+Under \eqref{choice}, $\|(z'-1/k)_+\|_2<\delta$.
+\end{lemma}
+\begin{proof}
+Suppose this norm is $V\ge\delta$. Put $w=(z'-1/k)_+/V$,
+$S=\sum w\le k$ and $u=(w+1/k)/(1+S/k)$ entrywise. Then
+$\sum u=k$ and $\sum u^2=2/(1+S/k)\le2$. Moreover
+\[
+ \sum uz'=1+\frac{V-(k-\sum z')/k}{1+S/k}
+ \ge 1+\frac{49}{100}\delta
+\]
+by \eqref{mass} and \eqref{choice}. For
+$b_{ij}=\lfloor (1-\delta/8)D u_{ij}\rfloor$ we obtain
+\begin{equation}\label{budget}
+ \sum b\le(1-\delta/8)Dk,\qquad
+ \sum b^2\le2D^2,\qquad
+ \sum b z'\ge(1+\delta/6)D .
+\end{equation}
+Indeed flooring loses at most $k$ in the last sum, and
+$(1-\delta/8)(1+0.49\delta)-\delta/8\ge1+\delta/6$.
+
+Use all $M=k(D+1)-k(k-1)/2$ monomials of total degree at most $D$
+and $X$-degree below $k$. Impose the $\sum b=q$ homogeneous
+linear conditions from Lemma~\ref{series}, in orders $0$ through
+$b_{ij}-1$ at each cell. We have $M-q\ge\delta kD/16$.
+For the matrix rows $R$ the coefficient bound gives
+\[
+ \sum_R\log_{2k}(3M\|R\|_\infty)
+ \le 2Dq+\tfrac{5k}{2}\sum b^2\le7kD^2 ,
+\]
+where zero rows can be omitted and $3M\le(2k)^D$ since $D\ge8k$.
+With $H=(2k)^{\lceil113D/\delta\rceil}$, the $(H+1)^M$ vectors
+in the integer box $[0,H]^M$ exceed the number of images, bounded
+by $H^q(2k)^{7kD^2}$. A difference gives a nonzero polynomial
+$A$ of coefficient maximum at most $H$ satisfying all conditions.
+
+By Lemma~\ref{zero}, pairwise coprimality and \eqref{budget},
+a nonzero $A(m,n)$ would have binary log absolute value at least
+$(1+\delta/6)DL$. Yet the upper bound is
+$DL+D+\lgx(MH)\le DL+116DB/\delta$, impossible by \eqref{choice}.
+Thus $A(m,n)=0$.
+
+Now $\operatorname{Res}_X(\mathcal F,A)$ is a nonzero integer
+polynomial in $Y$ by irreducibility and the degree restriction.
+Its coefficient sum in absolute values is at most
+$\|\mathcal F\|_1^D(MH)^k\le(2k)^{117kD/\delta}$ by expanding
+the Sylvester determinant and bounding by the product of the
+row sums. Here $\|\mathcal F\|_1\le5(k+1)!\le(2k)^{2k}$.
+Its positive integer root $n$ divides its lowest nonzero
+coefficient. Thus $L\le1+117kDB/\delta<1156k^2B/\delta^2$,
+a contradiction.
+\end{proof}
+
+\section{A rational function supported at one grid point}
+To bound deficits, a zero condition gives the divisibility in the
+wrong direction. Instead we construct rational functions with
+controlled denominators on the curve. Write $t=Y+j$ for a fixed
+cell and use its $a,\xi(t)$ from Lemma~\ref{series}. Define
+\[
+ K(X,t)=\frac{F(X)-F(\xi(t))}{X-\xi(t)}
+       =\sum_{d\ge0}K_d(X)t^d .
+\]
+This is a divided difference polynomial in $X$ of degree $k-1$.
+For $\ell\ge1$ set
+\begin{equation}\label{pole}
+ \Phi_{ij\ell}(X,Y)=
+   a^{2\ell}\sum_{d=0}^{\ell-1}\frac{K_d(X)}{(Y+j)^{\ell-d}} .
+\end{equation}
+
+\begin{lemma}\label{support}
+The displayed numerator polynomials $a^{2\ell}K_d$ are integral,
+with coefficient maxima at most $C^{7\ell}$. On the affine curve
+the only pole of $\Phi_{ij\ell}$ is at $(-i,-j)$, of exact order
+$\ell$. For every pair \eqref{curve} one has
+\begin{equation}\label{den}
+ g_{ij}^\ell\,\Phi_{ij\ell}(m,n)\in\Z.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The polynomial divided difference is integral in $X,\xi$.
+Substituting $t=a^2s$ makes its coefficients integral series.
+For $|s|\le C^{-5}$ each coefficient in $X$ has modulus at
+most $\|F\|_1(k+1)^k\le C^2$. Hence the bound on the scaled
+coefficients follows from
+$|a|^{2(\ell-d)}C^{5d+2}\le C^{7\ell}$.
+At each of the $k$ points above $Y=-j$ the parameter $t$ is
+uniformizing since $F'$ is nonzero there. On the branch $X=\xi(t)$
+the series $K(\xi(t),t)$ has constant term $a\ne0$. On each other
+branch $K$ is identically zero. Truncation before degree $\ell$
+preserves the principal parts after division by $t^\ell$.
+This proves the assertion about poles.
+
+For the arithmetic assertion, $(n+j)^\ell\Phi_{ij\ell}(m,n)$
+is already integral. Use the formal identity
+\begin{align*}
+ (X+i)^\ell K(X,t)
+ &= (\xi(t)+i)^\ell K(X,t)\\
+ &\quad+\mathcal F(X,t-j)
+ \sum_{r=0}^{\ell-1}(X+i)^{\ell-1-r}(\xi(t)+i)^r .
+\end{align*}
+The first term on the right is zero modulo $t^\ell$.
+After multiplying by $a^{2\ell}$, all coefficients of order below
+$\ell$ in $K$ and the finite sum are integral, by the same
+substitution $t=a^2s$. Thus, writing $K_{<\ell}$ and $S_{<\ell}$
+for the two truncations, the integer polynomial
+\[
+ (X+i)^\ell a^{2\ell}K_{<\ell}
+ -\mathcal F(X,t-j)a^{2\ell}S_{<\ell}
+\]
+is divisible by $t^\ell$ in $\Z[X,t]$. Evaluating at $(m,n+j)$
+proves integrality after multiplication by $(m+i)^\ell$ as well.
+Taking the gcd gives \eqref{den} with no exception at small primes.
+\end{proof}
+
+\section{Deficits via prescribed poles}
+
+\begin{lemma}\label{negative}
+Under \eqref{choice}, $\|(1/k-z)_+\|_2<\delta$.
+\end{lemma}
+\begin{proof}
+Suppose this norm is $V\ge\delta$. Let
+$w=(1/k-z)_+/V$, $b_{ij}=\lfloor D w_{ij}\rfloor$ and $A=\sum b$.
+Then
+\[
+ \sum b^2\le D^2,\quad A\le kD,\quad b_{ij}\le D/(k\delta),
+ \quad A/k-\sum b z\ge DV-k\ge 7\delta D/8 .
+\]
+For the last estimate the loss is at most
+$\sum (1/k-z)_+\le k$. Put
+\[
+ R=\lfloor A/k-\delta D/4\rfloor .
+\]
+Then $1\le R\le D$ and $R-\sum b z\ge\delta D/2$.
+
+\paragraph{An integer linear system.}
+Take a linear combination
+\[
+ f(X,Y)=\sum_{ij}\sum_{\ell=1}^{b_{ij}} c_{ij\ell}\Phi_{ij\ell}
+       =\sum_{r=0}^{k-1}X^r h_r(Y).
+\]
+Require the Laurent expansion of $h_r$ at infinity to have zero
+coefficients of $Y^{-1},\ldots,Y^{-(R+r-1)}$. This imposes
+\[
+ q=\sum_{r=0}^{k-1}(R+r-1)
+ \le kR+k^2/2\le A-3\delta kD/16
+\]
+homogeneous equations with integer coefficients. We now bound the
+coefficients without paying the worst column cost on every column.
+Take $H=(2k)^{\lceil100D/\delta\rceil}$ and use the integer boxes
+$0\le c_{ij\ell}\le H C^{-7\ell}$. The endpoints are integers since
+$7k\ell\le7D/\delta$. There are at least
+\[
+ H^A C^{-7\sum_{ij}\sum_{\ell\le b_{ij}}\ell}
+ \ge H^A(2k)^{-7kD^2}
+\]
+vectors, using $(\sum b^2+A)/2\le D^2$. The coefficient of
+$Y^{-s}$ in $(Y+j)^{-v}$ for $s\ge v\ge1$ has magnitude
+$\binom{s-1}{v-1}j^{s-v}\le(2k)^s$. Here $s\le R+k\le2D$.
+By Lemma~\ref{support} each equation has at most
+$3ADH(2k)^{2D}\le H(2k)^{4D}$ possible values. As
+$100\cdot3/16>7+4$ and $q\le kD$, two vectors have the same
+image. Their nonzero difference gives a function $f$ with
+$|c_{ij\ell}|\le H C^{-7\ell}$. It is nonzero on the curve by
+the exact pole orders in Lemma~\ref{support}.
+
+\paragraph{Why this function is nonzero at the integer point.}
+Put $A_j=\sum_i b_{ij}$ and consider
+\[
+ P(Y)=\prod_j(Y+j)^{A_j}
+       \prod_{F(x)=4F(Y)} f(x,Y).
+\]
+The second product is a nonzero field norm by irreducibility.
+The only possible finite poles are above $Y=-j$. At that fibre the
+$k$ distinct branches have pole orders at most $b_{ij}$, so the
+norm has pole order at most $A_j$. Thus $P\in\Q[Y]$.
+In fact $P\in\Z[Y]$. Clearing the common monic denominator of
+$f$ first gives an integral resultant because $\mathcal F$ is
+monic in $X$. The remaining polynomial division is by a monic
+integer polynomial and is exact over $\Q$.
+
+On $|Y|=2k$, every root satisfies $|x|\le7k$ since
+$(|x|-k)^k\le 4(3k)^k$ for $|x|>k$. Each $|Y+j|\ge k$.
+Using $b_{ij}\le D$ as $w_{ij}\le1$, we obtain
+\[
+ |P(Y)|\le (3k)^A\big(ADk H(7k)^k\big)^k
+          \le(2k)^{107kD/\delta}.
+\]
+Indeed $(3k)^A\le(2k)^{2kD}$, $ADk\le(2k)^{2D}$,
+$(7k)^k\le(2k)^{2D}$ and $H\le(2k)^{101D/\delta}$.
+By Cauchy's estimate every coefficient has the same upper bound.
+If $f(m,n)=0$, then $P(n)=0$ and $n$ divides the lowest nonzero
+coefficient. This contradicts
+$L\le1+107kDB/\delta<1156 k^2B/\delta^2$.
+
+\paragraph{Comparing the two bounds at the point.}
+The exact denominator assertion \eqref{den} now gives
+\[
+ |f(m,n)|\ge\prod g_{ij}^{-b_{ij}}=2^{-L\sum b z}.
+\]
+For the reverse inequality, $|h_r(Y)|\le ADH$ on $|Y|=2k$.
+The imposed zeros at infinity and the maximum modulus principle
+in $1/Y$ imply $|h_r(n)|\le ADH(2k/n)^{R+r}$.
+Since $m\le4n$ and $n\ge2^{L-1}$,
+\[
+ |f(m,n)|\le kADH(8k)^k(4k)^R2^{-RL}
+         \le (2k)^{107D/\delta}2^{-RL}.
+\]
+Together these estimates force
+$\delta DL/2\le(R-\sum b z)L\le107DB/\delta$,
+contrary to \eqref{choice}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $L\ge1156 k^2 B$]
+Put $\delta=34k\sqrt{B/L}\le1$. By Lemma~\ref{positive} and
+\eqref{mass}, $\|(z-1/k)_+\|_2\le\delta+2k^2B/L$.
+Lemma~\ref{negative} controls the negative part by $\delta$.
+Writing $t=k\sqrt{B/L}\le1/34$, it follows that
+\[
+ \sum(z-1/k)^2\le\big((34+2/34)^2+34^2\big)t^2.
+\]
+Since $\sum z^2=1+\sum(z-1/k)^2+2(\sum z-k)/k$,
+the possible excess from the last term is at most $4t^2$.
+This proves both bounds. The lower bound
+$\sum z^2\ge(\sum z)^2/k^2\ge(1-B/L)^2$ completes the limit.
+\end{proof}
+
+\section{The complementary range}
+Write $e=\sum (z')^2\le\sum z'\le k$. We first compare the raw
+and clipped masses more closely. For a given prime power $p^r$,
+at most $(k/p^r+1)^2$ cells have $p^r\mid g_{ij}$. Consequently,
+\begin{align*}
+ L\sum (z-z')
+ &\le\sum_{p\le k}(\lgx p)\sum_{r=1}^{2v_p(k!)}(k/p^r+1)^2\\
+ &\le 2k^2 B\sum_{s=2}^\infty\frac1{s^2-1}+4\lgx(k!)
+ \le 4 k^2 B .
+\end{align*}
+The series telescopes to $3/4$. Since $0\le z'\le z\le1$
+entrywise,
+\begin{equation}\label{loss}
+ \sum z^2\le e+8 k^2B/L,\qquad
+ \sum(z-1/k)^2\le e-1+8 k^2B/L+2B/L
+\end{equation}
+by \eqref{mass}.
+
+\begin{lemma}\label{small}
+If $e\ge3$, then $L<80k^2B$ for $3\le e<16$, and
+$eL<90 k^2B$ for $e\ge16$.
+\end{lemma}
+\begin{proof}
+In each case we construct a nonzero integer polynomial of
+$X$-degree less than $k$, total degree at most $D\ge8$,
+coefficient maximum at most $H=(2k)^{5D}$ and at most
+$M\le k(D+1)$ available coefficients. Its value at $(m,n)$ is
+divisible by $\prod r_{ij}^{b_{ij}}$ with
+$\sum b z'\ge9D/8$. This forces $L<10kDB$. Indeed, assuming
+$L\ge10kDB$, a nonzero value has log magnitude at most $DL+7DB$,
+below $9DL/8$. A zero value instead gives a nonzero resultant
+as in Lemma~\ref{positive}, with coefficient sum at most
+$(2k)^{8kD}$. Again $n$ would divide its lowest nonzero
+coefficient, a contradiction.
+
+If $3\le e<16$, take $D=8k$ and
+$b_{ij}=\lfloor5D z'_{ij}/(4e)\rfloor$. Then
+\[
+ \sum b\le5kD/12,\qquad \sum b^2\le25D^2/48,\qquad
+ \sum bz'\ge5D/4-k=9D/8 .
+\]
+Use the same contact rows as in Lemma~\ref{positive}.
+Here $M-\sum b\ge kD/2$ and the sum of the base-$2k$ row
+costs is at most $(5/6+125/96)kD^2<(5/2)kD^2$.
+The same box argument with this $H$ and Lemma~\ref{zero}
+give the required polynomial.
+
+If $e\ge16$, choose $D=\lceil8k/e\rceil\le 9k/e<k$. We use
+ordinary bivariate vanishing and the fractional rounding argument
+of Part XXXVIII \cite{R}. The increment from multiplicity $a-1$
+to $a$ in a cell costs $a$ equations and earns $z'_{ij}$.
+With $x_{ij}=3D z'_{ij}/(2e)$, take all increments up to
+$\lfloor x_{ij}\rfloor$ and the corresponding fraction of the
+next increment. A cell costs at most $(x_{ij}^2+2x_{ij})/2$ by
+linear interpolation. The total cost is at most
+\[
+ \frac{9D^2}{8e}+\frac{3Dk}{2e}\le\frac{33D^2}{128}
+ \le\lfloor D^2/3\rfloor ,
+\]
+and the reward is $3D/2$. Sort all available increments through
+$\lceil x_{ij}\rceil$ in decreasing order of reward per equation
+and fill the latter integer budget, using at most one fractional
+increment. This has at least the original reward by the exchange
+argument for fractional knapsack. The order respects prerequisites
+within each cell. Dropping any fractional increment loses at most
+one, leaving reward at least $9D/8$.
+
+Use all $M=\binom{D+2}2$ monomials, with at most $D^2/3\le2M/3$
+Taylor equations at the grid points. Each row has coefficient
+maximum at most $(2k)^D$ by the binomial theorem and $3M\le(2k)^D$.
+Thus $(H+1)^M>(H(2k)^{2D})^{2M/3}$. The resulting difference
+polynomial has the required divisibility by ordinary Taylor
+expansion at the grid and pairwise coprimality of the labels.
+This proves the claim in both cases.
+\end{proof}
+
+For $L<1156k^2B$, if $e\le3$ we have
+$e\le1+2312k^2B/L$. The same bound holds when $e>3$ by
+Lemma~\ref{small}, since $15\cdot80<2312$ and $90<2312$.
+Now \eqref{loss} proves both inequalities of Theorem~\ref{main}
+also in this range.
+
+\section{Scope and checks}
+The variance estimate controls the distribution in a growing
+range of lengths. For example the fraction of cells whose log gcd
+differs from $L/k$ by at least $\varepsilon L/k$ is at most
+$2400k^2B/(\varepsilon^2 L)$ by \eqref{var}. This can still allow
+a single solution. The known upper window at even lengths has
+$L=O(k\log k)$. Here the normalized error $2400k^2B/L$ is at least
+of order $k$. A useful bound in this range would
+require controlling the integer-point evaluation at much smaller
+height or a different argument. In particular \eqref{ene} cannot
+be inserted into the even-length exclusion criterion there.
+
+The standard-library script \texttt{check\_contact.py} checks
+the divided differences and branch orders through degree five
+at all cells for $2\le k\le12$. To test actual fractional values
+it uses $k=3d,\ n=d-1,\ m=d$, which give $F(m)/F(n)=4$ with
+overlapping blocks. It also checks selected arithmetic budgets.
+The proof above does not assume these tests imply any universal
+identity. The accompanying Lean file checks only constituent
+identities and inequalities. The proof as a whole is unrefereed.
+
+\begin{thebibliography}{9}
+\bibitem{V} Project, Part V addendum, \emph{Geometric
+irreducibility and diagonal prime constraints},
+\texttt{lengths/part5/Addendum.tex}.
+\bibitem{VI} Project, Part VI, \emph{Weighted interpolation and
+the prime-edge energy}, \texttt{lengths/part6/Weighted-Interpolation.tex}.
+\bibitem{R} Project, Part XXXVIII, \emph{Simultaneous weighted
+interpolation and a finite-field base-locus criterion},
+\texttt{lengths/part38/Simultaneous-Interpolation.tex}.
+\end{thebibliography}
+\end{document}
