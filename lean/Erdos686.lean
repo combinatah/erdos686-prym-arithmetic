@@ -1906,3 +1906,27 @@ end Erdos686
 #print axioms Erdos686.transverse_cubic_identity
 #print axioms Erdos686.near_resonance_excludes_large_ratio
 #print axioms Erdos686.near_resonance_excludes_equal_ratio
+
+
+/-! Part XXXI: elementary degree budgets in the quantitative contact proof.
+The analytic zero estimates and semialgebraic minimum theorem remain external. -/
+namespace Erdos686
+
+theorem quantitative_contact_cubic_budget (D : ℤ) (h : 1 ≤ D) :
+    32*D^3+7*D < 40*D^3 := by
+  have hh : 0 ≤ D*(D-1)*(D+1) :=
+    mul_nonneg (mul_nonneg (by omega) (by omega)) (by omega)
+  nlinarith
+
+theorem quantitative_contact_margin (D J t a : ℤ)
+    (hD : 0 ≤ D) (h : 4*(J+4*t) ≤ D)
+    (ha : 2*a=(D+1)*(D+2)-2) :
+    4*t*D ≤ a-D*J := by
+  have hh : 0 ≤ D*(D-4*(J+4*t)) :=
+    mul_nonneg hD (by omega)
+  nlinarith
+
+end Erdos686
+
+#print axioms Erdos686.quantitative_contact_cubic_budget
+#print axioms Erdos686.quantitative_contact_margin

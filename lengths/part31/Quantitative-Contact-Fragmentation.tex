@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Part XXXI: Quantitative contact and uniform prime fragmentation}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} This quantifies Part XXX's all-grid contact theorem. A Wronskian on an auxiliary algebraic curve gives a cubic contact-order bound for the nonresonant limiting family. A constant-coefficient differential operator gives a quadratic bound for the resolved family. A published real-algebraic minimum bound then supplies a very conservative double-exponential length threshold; the arithmetic height threshold is polynomial in the desired number of prime factors. The proofs use no new abc, Vojta, or Matveev assertion. The result does not settle the unrestricted problem or improve the previously proved global energy bound. No numerical exclusion range is expanded, and no priority or full Lean formalization claim is made.
+
+\section{Statements}
+Write \(F_k(T)=\prod_{i=1}^k(T+i)\) and suppose \(F_k(m)=4F_k(n)\), \(m\ge n+k\), \(n>0\); put \(L=\log n\). All logarithms are natural.
+\begin{theorem}[Quantitative all-grid contact]\label{contact}
+There is an effectively computable absolute \(C>0\) such that for each integer \(D\ge1\), if
+\[
+                     k\ge \exp(\exp(C(D+1)^{120})),
+\]
+then every nonzero complex polynomial of total degree at most \(D\) has contact order strictly less than \(40D^3\) with every local grid branch of \(F_k(X)=4F_k(Y)\).
+\end{theorem}
+\begin{theorem}[Polynomial height threshold]\label{arith}
+There is an effectively computable absolute \(C>0\) such that, for every integer \(t\ge2\), the conditions
+\[
+ k\ge \exp(\exp(Ct^{120})),\qquad L\ge Ckt^{15}
+ \tag{1}
+\]
+imply
+\[
+ \max_{i,j}\gcd(m+i,n+j)< n^{1/(2t)},\qquad
+ p^{v_p(m+i)},\ p^{v_p(n+j)}<n^{1/t}
+ \tag{2}
+\]
+for every index and prime. In particular every integer in both blocks has strictly more than \(t\) distinct prime divisors.
+\end{theorem}
+Here the constants and exponents are deliberately conservative, and no numerical value for \(C\) is asserted. The double exponential concerns the required length \(k\), not \(n\). For example in the window \(L\ge c k\log k\) with fixed \(c>0\), this gives a quantitative lower bound of order \((\log\log k)^{1/120}\) on the minimum of the numbers of distinct prime divisors of all the factors, for sufficiently large \(k\). It does not exclude that window.
+
+\section{A cubic zero estimate for the implicit limiting family}
+For a real \(\beta\in[3,4]\) put
+\[
+ \Phi_{a,b}(z)=e^{az}\sin(\beta b z)/(\beta b)
+\]
+with value \(ze^{az}\) at \(b=0\). Consider the analytic inverse branch \(W(0)=0,\ W'(0)=1\) of
+\[
+ \Phi_{Ca,Cb}(W)=\Phi_{a',b'}(v),\qquad
+ C\in[0,1],\quad |a|+b=|a'|+b'=1,\quad b,b'\ge0.
+ \tag{3}
+\]
+As proved by exponential independence in Part XXX, this branch is nonalgebraic except at \(C=1,a=a'\). The proof is unchanged for every \(\beta\in[3,4]\): if \(C=0\) the right side is an entire nonpolynomial function; otherwise matching the exponentials of meromorphic functions on a compact algebraic curve and differentiating at zero forces equality of the two parameter pairs. In particular the derivatives of the two distinct sine exponents cannot be matched except when \(Ca=a',Cb=b'\). In the two endpoint cases use the meromorphic prefactors \(W,v\); an exponential of a nonconstant meromorphic function on a compact curve is not meromorphic at its poles.
+
+\begin{lemma}
+Outside that algebraic case, for every nonzero polynomial \(P(U,V)\in\mathbb C[U,V]\) of degree at most \(D\),
+\[
+           \operatorname{ord}_0P(W(v),v)\le32D^3+7D<40D^3 .
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+It suffices to bound an irreducible factor of degree \(d\), then add orders over factors (with multiplicity) and use \(\sum d_i^3\le(\sum d_i)^3\). A factor depending only on \(V\) contributes order at most \(d\). Otherwise take the smooth projective normalization of \(P(w,v)=0\) over \(\mathbb C\). The coordinate functions \(v,w\) are meromorphic, each with pole divisor of degree at most \(d\), and its genus \(g\le(d-1)(d-2)/2\). The function \(v\) is nonconstant. Write \(Z(dv)\) for the effective zero divisor of the meromorphic differential \(dv\), and define the effective divisor
+\[
+ E=(v)_\infty+(w)_\infty+2Z(dv).
+\]
+At a pole of \(v\) of order \(q\), \(dv\) has pole order \(q+1\), so \(\deg(dv)_\infty\le2d\). The canonical degree formula gives \(\deg Z(dv)\le2g-2+2d\le d^2-d\), and consequently \(\deg E\le2d^2\).
+
+Let \(\partial=d/dv\). If a meromorphic function has poles bounded by \(jE\), its derivative under \(\partial\) has poles bounded by \((j+1)E\). In a local parameter the differential of a function can increase a pole by at most one, and division by \(dv\) costs its zero order. At a zero of \(dv\) of order \(q\ge1\) the extra pole is at most \(q+1\le2q\). At the other points in the support of \(E\) the extra order is at most one. Outside that support the functions and their derivatives under \(\partial\) are regular.
+
+Write \(F=\Phi_{Ca,Cb}(w)-\Phi_{a',b'}(v)\), a sum of at most four terms \(f_i=R_i e^{g_i}\), where \(R_i\) is a constant or a constant times one coordinate, and \(g_i\) is a constant times one coordinate or zero. This includes the cases \(C=0\) or either sine parameter zero. Each \(R_i,g_i\) has poles bounded by \(E\). For any \(j\ge0\), \(\partial^j f_i=e^{g_i}R_{ij}\) with \(R_{ij}\) meromorphic and poles bounded by \((1+2j)E\): this follows from \(R_{i,j+1}=\partial R_{ij}+R_{ij}\partial g_i\) and the preceding derivative bound.
+
+At a point over \(v=0\) where \(w(0)=0\), all the \(f_i\) are holomorphic. The function \(F\) cannot vanish identically there, since the implicit inverse with derivative one is unique at zero and \(W\) is nonalgebraic. Select a maximal linearly independent subset of the terms as analytic germs over \(\mathbb C\), of size \(s\le4\). Its Wronskian with respect to \(\partial\) is nonzero: independence gives a nonzero Wronskian in a local uniformizing parameter in characteristic zero, and changing the derivation multiplies it by a nonzero meromorphic factor. After factoring the exponentials out of the columns the Wronskian is \(e^{\sum g_i}R\), with \(R\) a nonzero meromorphic determinant. Each determinant term has poles bounded by
+\(\sum_{j=0}^{s-1}(1+2j)E=s^2 E\).
+Thus \(\operatorname{ord}R\le\deg(R)_\infty\le32d^2\) at any point. At the chosen point the exponential factor is a unit.
+
+Now replace a column of the Wronskian by \(F\), choosing one for which the coefficient of that basis function in \(F\) is nonzero. The determinant is multiplied by that nonzero constant. If \(v\) vanishes to order \(e\ge1\) in the local parameter and \(F\) vanishes to order \(q\), the derivative \(\partial^j\) can lower the order of any germ by at most \(je\). Since the original basis functions are holomorphic, the new determinant has order at least \(q-e s(s-1)/2\ge q-6e\). Hence
+\[
+                         q\le32d^2+6e.                 \tag{5}
+\]
+At a branch where \(w-W(v)\) vanishes to positive order, \(w(0)=0\). The difference \(F=\Phi_{Ca,Cb}(w)-\Phi_{Ca,Cb}(W(v))\) is \((w-W(v))\) times a local analytic unit with constant value one. Therefore the Puiseux valuation with \(v\)-order one of \(w-W(v)\) is at most \(32d^2/e+6\le32d^2+6\). Branches with nonpositive valuation do not increase the sum.
+
+Factor the irreducible \(P(U,v)\) over convergent Puiseux series, using its leading coefficient in \(U\). That coefficient has order at most \(d\), and there are at most \(d\) roots counted with multiplicity. Adding their orders gives \(\operatorname{ord}_0P(W(v),v)\le d+d(32d^2+6)\). Add over the original polynomial factors. This proves (4).
+\end{proof}
+
+\section{A quadratic zero estimate for the resolved family}
+For \(|H|\le49,\ \max(|A_0|,|A_1|)=1\), and \(\beta\in[3,4]\), use
+\[
+ T(v)=\frac{(A_0+A_1v)\sin(\beta v)}
+                 {H\sin(\beta v)+\beta\cos(\beta v)}.
+\]
+This is analytic at zero and nonalgebraic: otherwise \(\beta\cot(\beta v)=(A_0+A_1v)/T(v)-H\) would be algebraic, inconsistent with its infinitely many poles. For a nonzero polynomial \(P\) of total degree at most \(D\), multiply \(P(T(v),v)\) by \((H\sin(\beta v)+\beta\cos(\beta v))^D\), a unit at zero. The result is a nonzero sum
+\[
+                \sum_{j=0}^D p_j(v)e^{i\beta(2j-D)v},
+ \qquad \deg p_j\le D .
+\]
+Indeed each monomial of \(P\) has the indicated common denominator after multiplication; the sine and cosine factors have total degree \(D\), and the polynomial factors in \(v\) have degree at most \(D\). The resulting function is annihilated by
+\(\prod_{j=0}^D(d/dv-i\beta(2j-D))^{D+1}\).
+A nonzero analytic solution of this constant-coefficient monic linear differential equation of order \((D+1)^2\) cannot vanish through that order, by uniqueness of its initial-value recursion. Thus
+\[
+               \operatorname{ord}_0P(T(v),v)\le(D+1)^2-1. \tag{6}
+\]
+
+\section{Quantifying compactness with a polynomial minimum bound}
+Set \(J=40D^3\), \(M=\binom{D+2}{2}\). For each of the two families form the \(J\)-row matrix of the coefficients of the monomials \(W(v)^i v^j\), or \(T(v)^i v^j\), \(i+j\le D\), in orders \(0,\ldots,J-1\). Let \(S=\det(M_{\rm jet}^{\mathsf T}M_{\rm jet})\). The parameters are real; the determinant is a sum of squares of maximal minors by Cauchy--Binet, so (4) and (6) imply strict positivity in the stated nonalgebraic regions.
+
+Here are uniform polynomial complexity bounds for these determinants, including the parameter \(\beta\) instead of fixing it to the transcendental number \(\pi\). Split the absolute-value signs for \(b=1-|a|,b'=1-|a'|\); the parameters in each chart are at most four real variables. The coefficient of \(z^\ell\) of each \(\Phi\) is a rational polynomial of degree \(O(\ell)\) in the parameters (including \(C\) when used), with denominator dividing \(\ell!\) and coefficient sum of absolute values at most \(\exp(O(\ell))\). This follows immediately by multiplying the exponential and sine series. To obtain the inverse coefficients use Lagrange inversion
+\[
+ [z^j]f^{-1}(z)=\frac1j [u^{j-1}](f(u)/u)^{-j}
+\]
+when \(f'(0)=1,f(0)=0\). Expand the negative power by the binomial theorem, retaining terms through order \(J\); each term has at most \(J\) coefficients of \(f\), and the binomial coefficients and number of ordered compositions have logarithms \(O(J)\). Compose with the other series. Thus the \(J\) branch coefficients have a common integer denominator dividing \(((J+1)!)^{2J+2}\), polynomial degree \(O(J^2)\), and rational coefficient norm at most \(\exp(O(J^2))\). For the resolved family the same bounds follow by geometric-series inversion of \(G'_H\), where \(G_H=e^{Hz}\sin(\beta z)/\beta\) and \(G'_H(0)=1\). These bounds allow zero coefficients and endpoint parameters; no division by a parameter occurs.
+
+Each jet matrix entry uses at most \(D\) branch coefficients in a product, with at most \((J+1)^D\) terms. Clear the common denominator for all entries by \(((J+1)!)^{(2J+2)D}\), and clear the Gram determinant by its \(2M\)-th power. The resulting polynomial has degree \(O(MDJ^2)\) and logarithmic integer coefficient norm
+\[
+ O(MD J^2+MDJ\log((J+1)!)+M\log(J+M)).
+\]
+Both quantities are \(O((D+1)^{12})\), since \(J=40D^3,\ M=O((D+1)^2)\). The log of the clearing denominator is bounded by the same expression. The exponent 12 is deliberately more than needed.
+
+We apply the published minimum theorem of Jeronimo--Perrucci--Tsigaridas \cite[Theorem 1]{JPT}. In fixed dimension \(N\), for a positive integer polynomial of degree at most an even \(d\) on a compact basic closed real semialgebraic set defined by a bounded number of integer polynomial equalities and weak inequalities of degree at most \(d\), with all coefficients at most \(H\) in absolute value, its minimum has logarithm bounded below by
+\[
+                  -O_N(d^N(\log H+\log(2d))).
+\]
+This follows directly from their explicit bound and applies to each compact connected component; if the whole set is compact a minimizing component is compact. For rational polynomials first clear their denominators. We use only boxes, finitely many linear inequalities and equalities, and a bounded number of sign charts. All sets here are compact.
+
+For the resolved family use the box \(|H|\le49,\ |A_0|,|A_1|\le1,\ \beta\in[3,4]\), with the four charts \(A_0=\pm1\) or \(A_1=\pm1\). By positivity and the preceding degree and height budgets, \(N=4\) gives
+\[
+                        S\ge \exp(-C_1(D+1)^{60}).       \tag{7}
+\]
+The constant is absolute and effective. For the nonresonant family (3) restrict to \(1-C+|a-a'|\ge\delta>0\), with \(\delta\) rational, splitting signs. Its determinant is positive and the same theorem gives
+\[
+ \log S\ge-C_2(D+1)^{48}
+           ((D+1)^{12}+\operatorname{bits}(\delta)),     \tag{8}
+\]
+where the bitsize includes the numerator and denominator of \(\delta\). These estimates apply in particular at \(\beta=\pi\). Introducing the extra variable \(\beta\) is important: simply treating coefficients involving \(\pi\) as rational would not justify a rational-polynomial minimum estimate.
+
+\section{Uniform analytic perturbation estimates}
+We make precise the dependence on the truncation order in Part XXX. Write \(G_i(z)=z\prod_{\ell\ne i}(1+z/(\ell-i))\), \(H_i=\sum_{\ell\ne i}(\ell-i)^{-1}\), \(S_i=1+|H_i|\), \(a_i=H_i/S_i,\ b_i=1/S_i\). After the reflection and interchange of Part XXX, \(c=\kappa\binom{k-1}{i-1}/\binom{k-1}{j-1}>0\), \(\kappa=4\) or \(1/4\), and \(C=cS_i/S_j\le1\). In the normalized variables the actual equation is
+\[
+ S_iG_i(CW/S_i)/C=S_jG_j(v/S_j),
+\]
+with its regular interpretation when \(C\) is very small.
+
+There is a fixed positive radius \(r\), independent of \(D,k,i,j\), on which both normalized actual branches and comparison branches (3) are holomorphic, bounded by \(2r\) for \(|v|\le r\), and differ in supremum norm by \(O((\log k)^{-2})\). To see this, the logarithms of the divided normalized functions have linear coefficient of magnitude at most one, and their higher coefficients are bounded by \(4/\nu\) in absolute value, from the reciprocal sums. The same holds for the limiting functions at \(\beta=\pi\). On a fixed sufficiently small disk the derivatives are within \(1/4\) of one, including the scaled function on the left, since its degree-\(\ell\) coefficient is multiplied by \(C^{\ell-1}\). By the bilateral harmonic sum comparison of Part XXVIII, if the two side lengths are at least \(\sqrt{k}\) the error in the higher sums is at most \(2k^{(1-\nu)/2}/(\nu-1)\), for \(\nu\ge2\). Otherwise \(b_i=O(1/\log k)\), and the unscaled higher sums are bounded by four. Sum the resulting convergent geometric majorants on the small disk to obtain the asserted function error. On \(|w|=2r\) the left function differs from \(w\) by at most \(r/2\), while the right function has magnitude at most \(5r/4\) for \(|v|\le r\). Rouch\'e's theorem gives a unique inverse value in the disk; the derivative bound gives its holomorphic dependence and an inverse Lipschitz bound (integrate \(f'-1\) on the straight segment). Thus the same error bound holds for the inverse branches.
+
+For the near-resonant region \(1-C+|a_i-a_j|<\delta\), Part XXX's exact binomial-times-harmonic ratio gives the uniform interior bounds \(|H_i|,|H_j|\le49\), \(\min(i-1,k-i,j-1,k-j)\ge c_0 k\) with absolute \(c_0>0\), once \(k\) exceeds an absolute threshold and \(\delta\le1/100\). The rescaling \(\tau=\max(|\log c|,|H_j-H_i|)>0\) satisfies \(\tau\le2502\delta\). The adjacent reciprocal-sum identity of Part XXX gives
+\[
+ |P_\nu(j)-P_\nu(i)|\le
+ \tfrac12 c_0^{-\nu}|H_j-H_i| k^{1-\nu}\quad(\nu\ge2).
+\]
+Consequently on a fixed small disk the divided logarithm of \(cG_j/G_i\) differs from \(A_0+A_1v\) by \(O(1/k)\), with \(A_0=\log c/\tau,A_1=(H_j-H_i)/\tau\). This follows by summing the displayed geometric majorant. Exponentiation with \(\tau\) small, and the interior estimate \(G_i-G_{H_i}=O(1/k)\), give
+\[
+ \frac{cG_j(v)-G_i(v)}{\tau}
+       = G_{H_i}(v)(A_0+A_1v)+O(\tau+1/k)
+\]
+uniformly on that disk. Its magnitude is \(O(|v|)\), uniformly, as both sides before subtraction vanish at zero. The left equation for the resolved variable is
+\((G_i(v+\tau w)-G_i(v))/\tau\).
+Its \(w\)-derivative is \(G_i'(v+\tau w)\), uniformly within \(1/4\) of one in a sufficiently small fixed bidisk, and its difference from \(G'_{H_i}(v)w\) is \(O(\tau+1/k)\) there. Rouch\'e and the inverse Lipschitz bound, shrinking the disk for \(v\) by a fixed factor if necessary, show that the resolved actual branch is holomorphic and bounded on \(|v|\le r\), and differs uniformly from \(T(v)\) by \(O(\tau+1/k)\). All constants in these arguments are effective from the reciprocal-sum bounds and convergent geometric series; the radius may be tiny but is absolute. There is no division by an uncontrolled \(\tau\).
+
+Shrink \(r\) further so all branches on it have modulus less than one. Cauchy's coefficient estimate and the product identity for differences of powers then bound every jet entry by \(r^{-J}\), and its perturbation by \(O(D r^{-J}\xi)\), where \(\xi=(\log k)^{-2}\) or \(\xi=\tau+1/k\), respectively. Expanding the Gram determinant by permutations, or using its multilinearity, bounds the resulting change in \(S\) by
+\[
+                    \exp(O((D+1)^{12}))\,\xi .          \tag{9}
+\]
+Indeed there are \(M\) rows of the Gram matrix, each entry is a sum of \(J\) products of jet entries, and the factor for replacing one entry in a determinant term is at most polynomial in \(M,J,D\) times \(M! J^M r^{-2JM}\). This is within (9).
+
+Choose a positive dyadic \(\delta\le1/100\) with
+\(\log(1/\delta)=O((D+1)^{60})\), sufficiently small that \(2502\delta\) times the factor in (9) is less than one quarter of (7). Then the \(1/k\) error is also smaller than one quarter if \(k\ge\exp(C_3(D+1)^{60})\). For the nonresonant family, (8) with this dyadic choice gives \(S\ge\exp(-C_4(D+1)^{108})\). By (9), its error is less than half this minimum if \(k\ge\exp(\exp(C_5(D+1)^{120}))\). Taking a larger constant covers both cases. The corresponding actual finite jet matrices then have full rank through order \(J-1\). Their real rank is also their complex rank. All coordinate changes are invertible affine linear changes in the original grid variables, including the transverse rescaling for each actual \(\tau>0\). They preserve total degree and order of contact. This proves Theorem \ref{contact}.
+
+\section{Quantitative integer contact and resultant budgets}
+We sharpen Part XXVIII's coefficient estimates for varying \(D\). In its notation \(M_0=\operatorname{lcm}(1,\ldots,k)\), and \(P_0/Q_0=4F_k'(-j)/F_k'(-i)\) reduced. The scale \(u=M_0U,v=M_0 Q_0 V\) gives an integral equation with left linear coefficient one, whose unique formal branch \(\mathcal U(V)\) has integral coefficients. By the binomial-ratio bound and the elementary Chebyshev lcm bound, there exists an integer \(B\ge4\), \(\log B=O(k)\), such that the coefficients of its left function in degree \(j\ge1\) are bounded by \(B^{j-1}\), and those of its right function by \(B^j\). Indeed use \(B\ge\max(k M_0 Q_0,|P_0|,4)\) and expand the products.
+
+On \(|U|=1/(16B)\) the left function differs from \(U\) by at most \(1/(240B)\), by the geometric series. On \(|V|\le1/(64 B^2)\) the right function has magnitude at most \(1/(63B)\). Rouch\'e gives one simple inverse root in the \(U\)-disk, holomorphic in \(V\); by Cauchy's estimate every coefficient of \(U(V)^iV^j\) in orders less than \(a\) has magnitude at most \((64B^2)^a\). This applies to all \(i,j\ge0\) since both variables have modulus below one there. Imposing \(a<\binom{D+2}{2}\) zero jet coefficients on the monomials of degree at most \(D\) gives an integer matrix with entries bounded by \(\exp(O(ka))\). A rank-size minor supplies a nonzero integer kernel vector with coefficient norm logarithm
+\[
+              O(kaD^2+D^2\log(D+1)).
+\]
+This is just Cramer's rule (a free coordinate can be chosen to equal the determinant of the pivot minor; if the rank is zero use a coordinate vector). Undo the linear scaling and translation by multiplying by \((M_0Q_0)^D\); this costs \(O(kD)\) in logarithmic coefficient norm. Thus, for \(1\le D\le k,\ a<\binom{D+2}{2}\), there is a nonzero contact polynomial of degree at most \(D\) with
+\[
+                       \log\|P\|_1\le C_6 k(D+1)^4.    \tag{10}
+\]
+Gauss's lemma and the multivariate Mahler factor bound used in Part VIII imply the same bound, with a larger absolute constant, for any primitive integer factor or integral quotient by such a factor.
+
+The all-prime contact transfer from Part XXVIII gives
+\[
+ h^a\mid P(m,n),\qquad h=g_{ij}/\gcd(g_{ij},M_0Q_0),
+ \qquad \log h\ge\log g_{ij}-C_7k.                     \tag{11}
+\]
+This also applies to an integral quotient with a known contact order, not just to the constructed polynomial. Since \(m+k\le 4^{1/k}(n+k)\le 2(n+k)\) and the heights considered below give \(n\ge k\), the logarithm of a nonzero evaluation of a degree-\(D\) polynomial in the budget (10) is at most \(DL+O(k(D+1)^4)\). Two coprime integer polynomials of degrees at most \(D\) and logarithmic norms at most \(C_8k(D+1)^4\) cannot both vanish at \((m,n)\) if \(L>C_9k(D+1)^5\), by the Sylvester determinant norm bound for their resultant in \(X\), followed by the integer root bound. This includes a polynomial independent of \(X\), and if both are independent of \(X\) coprimality itself suffices. The constants are absolute and effective.
+
+To prove Theorem \ref{arith}, assume \(g_{ij}\ge n^{1/(2t)}\). Take \(D_0=8t\), \(a_0=\binom{D_0+2}{2}-1\), so \(a_0/(2t)\ge2D_0\). By (10)--(11) the first contact polynomial must vanish, at sufficiently large \(L/k\). Choose an irreducible primitive factor \(F\) of degree at most \(D_0\) vanishing there. Theorem \ref{contact} with \(D_0\) bounds its contact order by \(J_0=40D_0^3\), once \(k\ge\exp(\exp(Ct^{120}))\) after enlargement of the constant. Now take \(D_1=4(J_0+4t)\), \(a_1=\binom{D_1+2}{2}-1\), so \(D_1=O(t^3)\) and \(a_1-D_1J_0\ge4tD_1\). The same coefficient and contact comparison makes the second polynomial vanish at the solution. Both choices have degree at most \(k\) by the length threshold. The resultant budget with \(D=D_1\) makes \(F\) the only primitive irreducible factor (up to sign) of either polynomial or their integral quotients that can vanish there. Divide all powers \(F^b\) from the second polynomial, with \(b\le D_1\), leaving a nonzero integer polynomial of degree at most \(D_1\) not vanishing at the solution. Its order is at least \(a_1-D_1J_0\), and it retains (10). By (11) and the evaluation bound it must vanish, since \((a_1-D_1J_0)/(2t)\ge2D_1\). In these comparisons the divisor loss \(O(ka_i)\), the evaluation error \(O(k(D_i+1)^4)\), and the resultant threshold \(O(k(D_1+1)^5)\) are all absorbed by \(L\ge C kt^{15}\) for a sufficiently large absolute \(C\). This contradiction proves the gcd bound in (2).
+
+Finally for each prime power of an original block factor, the matching valuation in the other block, after deleting one factor of maximum valuation, loses at most \(v_p((k-1)!)\) and (in the reverse direction) \(v_p(4)\). Thus its logarithm is at most \(\max_{i,j}\log g_{ij}+k\log2+\log4\) as in Part XXX. The extra loss is less than \(L/(2t)\) under (1), proving the prime-power bounds. Since each factor exceeds \(n\), a factor with at most \(t\) prime divisors would be less than \(n\), a contradiction. This proves Theorem \ref{arith}.
+
+\section{Limitations and verification}
+These results turn the unspecified dependence of the contact cutoff into an explicit cubic bound and give polynomial dependence of the required height on the desired fragmentation parameter. The real-algebraic positivity bound and the \(O((\log k)^{-2})\) endpoint approximation still make the length threshold extremely large. They do not permit \(t\) comparable to a positive power of \(k\). The earlier \(O(\sqrt k L^2)\) global energy bound is stronger than the immediate \(O(k L^2/t)\) consequence of the present maximum-entry bound in the even-length Runge window. In particular the constant-energy target, the interaction with the simultaneous grid quotients in Part XXIX, and the intermediate-height regime remain unresolved. We do not claim a mandatory factor of bounded prime support in arbitrary consecutive blocks; that would be an independent arithmetic input. The Python checker tests selected rational parameter matrices by exact modular rank, and small constituent differential and degree identities; it does not prove the uniform analytic zero estimates. The Lean additions formalize only two elementary degree-budget implications. No full impossibility or priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{JPT} G. Jeronimo, D. Perrucci, E. Tsigaridas, \emph{On the minimum of a polynomial function on a basic closed semialgebraic set and applications}, SIAM J. Optim. 23 (2013), 241--255, Theorem 1, \href{https://arxiv.org/abs/1112.0544}{arXiv:1112.0544}, \href{https://doi.org/10.1137/110857751}{DOI}.
+\end{thebibliography}
+\end{document}
