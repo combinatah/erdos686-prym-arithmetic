@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XXXVII addendum: Radical saturation of fixed linear projections}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} A consequence of the classical fixed-polynomial radical inequality from abc, as used in the main Part XXXVII note. The external input is explicitly retained. No uniform abc constant, impossibility proof or new search range is claimed.
+
+Use the notation of Part XXXVII: \(F_k(t)=\prod_{\ell=1}^k(t+\ell)\), \(F_k(m)=4F_k(n)\), \(m\ge n+k\), \(L=\log(n+k)\), and \(r_{ij}=\gcd(m+i,n+j)_{>k}\). Consider any sequence with \(k\to\infty\), \(L/\log k\to\infty\). For fixed integers \(a,b\), not both zero, define
+\[
+ T_{ij}=a(m+i)+b(n+j),\qquad A_i=F_k'(-i).
+\]
+The input is, for each fixed \(r\ge2\) and \(\eta>0\),
+\[
+ \log\operatorname{rad}\left(\prod_{\ell=1}^r(u+\ell)\right)
+ \ge (r-1-\eta)\log u-B_{r,\eta}\quad(u\ge1).
+ \tag{1}
+\]
+This is the usual fixed-polynomial consequence of abc (Langevin/Granville), or follows from the moving-binary-forms statement in the December 2026 OpenAI manuscript with fixed degree. We do not require a uniform or effective value of \(B_{r,\eta}\).
+
+\begin{theorem}
+For every fixed finite set \(\mathcal T\) of nonzero pairs \((a,b)\in\mathbb Z^2\), along any such sequence,
+\[
+ \sum_{i,j}\ \sum_{\substack{p^e\parallel r_{ij}:\\
+ p^2\mid a(m+i)+b(n+j)\text{ for some }(a,b)\in\mathcal T}}
+ e\log p=o(kL). \tag{2}
+\]
+In particular, the mass of matching rough primes for which
+\[
+ b A_i+4a A_j\equiv0\pmod p
+ \quad\text{for some }(a,b)\in\mathcal T
+ \tag{3}
+\]
+is \(o(kL)\). Outside this discarded mass each matched prime occurs to exponent exactly one in every selected linear projection. All statements use (1).
+\end{theorem}
+\begin{proof}
+It suffices to treat one pair \((a,b)\), since a finite union is bounded by the sum of the separate nonnegative masses.
+
+Let \(d=m-n\). The largest and smallest termwise ratios give
+\[
+ (4^{1/k}-1)(n+1)\le d\le(4^{1/k}-1)(n+k).
+\]
+Consequently \(d\asymp n/k\), \(m/n\to1\), and \(\log d/L\to1\). If \(a+b\ne0\), then \(|am+bn|\asymp_{a,b} n\); if \(a+b=0\), its absolute value is \(|a|d\). In both cases the center has logarithm \(L+O_{a,b}(\log k)\), and eventually is much larger than \(k\). Every \(|T_{ij}|\) therefore belongs to an interval \(\mathcal I\) of positive integers of length at most \(2(|a|+|b|)k+1\), with every element's logarithm \(L+O_{a,b}(\log k)\). There are no zero projection values in this range.
+
+Fix \(r\ge2\), set \(\eta=1/2\), and partition \(\mathcal I\) into consecutive chunks of length \(r\) and a remainder of size less than \(r\). For a full chunk \(C\), applying (1) gives
+\[
+ \log\prod_{t\in C}t-\log\operatorname{rad}\left(\prod_{t\in C}t\right)
+ \le \tfrac32 L+O_{a,b,r}(\log k)+B_{r,1/2}.
+\]
+The logarithm of the remainder product is \(O_{a,b,r}(L)\). If \(p^e\parallel r_{ij}\) and \(p^2\mid T_{ij}\), then \(p^e\mid T_{ij}\) as well. Thus
+\[
+ e\log p\le2(v_p(T_{ij})-1)\log p .
+\]
+Every rough prime \(p>k\) belongs to exactly one matching cell, so charging this quantity to the chunk containing \(|T_{ij}|\) counts each prime at most once. That chunk's radical deficit includes at least \((v_p(T_{ij})-1)\log p\) for this prime. For the remainder use twice its log product as an upper bound. Summing and dividing by \(kL\), then taking the limsup at fixed \(r\), gives an upper bound \(6(|a|+|b|)/r\). Let \(r\to\infty\). This proves (2).
+
+Finally set \(M=m+i\), \(N=n+j\). If \(p^e\parallel r_{ij}\), then \(v_p(M)=v_p(N)=e\) by the matching of rough prime powers. Expansion around the two grid roots gives
+\[
+ A_iM-4A_jN\equiv0\pmod{p^{2e}}.
+\]
+Multiplying \(T_{ij}\) by \(A_i\) yields
+\[
+ A_iT_{ij}=a(A_iM-4A_jN)+(bA_i+4aA_j)N.
+\]
+Under (3) both terms on the right are divisible by \(p^{e+1}\). Since \(A_i\) is a signed product of nonzero index differences of size less than \(k\), \(p\nmid A_i\). It follows that \(p^{e+1}\mid T_{ij}\), in particular \(p^2\mid T_{ij}\). This charges every prime in (3) to (2), proving the assertion.
+\end{proof}
+
+For example, the fixed directions \((1,0),(0,1),(1,-1),(1,1)\) show that almost all matching logarithmic mass, under (1), is carried by primes occurring simply in the two original factors and their difference and sum. The tangent statement is stronger than merely discarding powers in the original factors: even a prime occurring simply there is discarded if its tangent matches a fixed rational direction modulo that prime. The assertion remains valid for every bounded set of integer directions, without any uniformity in the bound. A diagonal argument allows an unspecified slowly growing direction bound, but supplies no useful effective growth rate.
+
+This does not establish a contradiction: the true tangent ratios \(-4A_j/A_i\) can have rapidly growing numerator and denominator, and the congruence can avoid every fixed finite family. To exploit the result for impossibility requires a new arithmetic covering or small-direction lemma capturing a positive fraction of the matching mass. No such lemma is asserted. The algebraic calculation uses the second-order matching divisibility of Part IX and is also derived above; there is no new Lean acceptance claim.
+
+\begin{thebibliography}{9}
+\bibitem{G} A. Granville, \emph{ABC allows us to count squarefrees}, Int. Math. Res. Not. 1998, no. 19, 991--1009.
+\bibitem{ABC} OpenAI, \emph{The abc conjecture}, manuscript dated 11 December 2026, moving binary forms theorem, \href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex}{source}.
+\end{thebibliography}
+\end{document}
