@@ -352,3 +352,20 @@ Writing \(\eta=\log\log k/\log k\), the high-height construction uses degree \(d
 The exact local Runge barrier shows that at every prime the minimum valuation of the normalized discrepancy \(2G_h(Y)-G_h(X)\) on the local curve is precisely \(v_p(g_h)\), even away from the grid points. Arbitrarily large disjoint integer pairs satisfying any prescribed finite collection of congruence precisions can realize these minimal valuations simultaneously; they need not satisfy the integer equation itself. Thus local solvability alone cannot supply a universal extra prime-power divisor. This does not rule out global discrepancy or prescribed-small-discrepancy arguments.
 
 [Exact verifier](lengths/part40/verify.py) independently passed 576 high-height budget tests, 8 low-height budget tests, 776 energy comparisons, and 64 grid fixed-divisor checks. The written proof is not Lean-formalized. No new length exclusion, mixed-tensor Selmer calculation, or impossibility claim.
+
+### Part XLI: simultaneous-dimension barrier and projected Newton lattices
+
+[Part XLI](lengths/part41/Projected-Newton-Lattices.tex) proves that Part XL's dimension, degree and small leading-form conclusions alone cannot separate hypothetical solutions from arbitrary near-slope nonsolutions: the same grid constraints and coefficient budgets admit the same number of short independent polynomials even after imposing vanishing at \(o(k/\log k)\) arbitrary integer pairs of Runge-scale height. Abstract distinct-prime matching models with asymptotic normalized energy 11 or 5 satisfy the numerical row/column/diagonal capacities and selected-support mass while obeying those simultaneous interpolation conclusions. The primes in these models are not asserted to divide the corresponding block terms.
+
+Using the exact matching congruences instead, for any selected grid set \(S\) and its Newton evaluation row space, let \(\pi_S\) project orthogonally off that row space and \(\Gamma_S=\pi_S(\mathbb Z^M)\). Writing \(a(m,n)\) for the Newton evaluation vector, \(R_S=\prod_S r_{ij}\), \(W_S=\log R_S\), and \(C_d=\sqrt M\,4^d/d!\), we prove
+\[
+\pi_Sa(m,n)/R_S\in\Gamma_S,\qquad
+\|\pi_Sa(m,n)/R_S\|\le C_d\exp(dL-W_S).
+\]
+The primitive Pluecker wedge \(\omega_S\wedge a(m,n)\) is divisible coordinatewise by \(R_S\). The span of projected lattice vectors of norm at most \(\delta<1\) has dimension at most \(\log\|\omega_S\|/\log(1/\delta)\); Part XL's high-height regime makes this \(O(k/\log\log k)\), with bounded integer lifts. For an independent set \(I\), at least one single deletion satisfies
+\[
+\lambda_1(\Gamma_{I\setminus\{i\}})\le C_d e^{dL-W_I+w_i}.
+\]
+Consequently sufficiently heavy independent sets with uniform deletion-lattice separation would exclude solutions without separate base-locus classification. More general intersections of enlarged row spaces also give an exact finite certificate. Heavy independent sets are not guaranteed by Part XL, and neither the uniform shortest-vector bound nor the enlarged-space intersection obstruction has been proved. No constant-energy upper bound, new numerical exclusion or impossibility result is claimed.
+
+[Exact verifier](lengths/part41/verify.py) passed 36 planted-congruence lattice cases, 2,776 primitive wedge coordinate divisibilities, 132 deletions, 72 projection identities, 32 dimension budgets, and 7 capacity models in a local Python/SymPy run. The planted congruences are not solutions of the global equation; no Lean formalization is claimed.
