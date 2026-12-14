@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XXXVIII: Simultaneous weighted interpolation and a finite-field base-locus criterion}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} The interpolation theorem is unconditional. The base-locus covering condition is a new, explicitly unproved sufficient condition; no energy bound, new solution-search range, or global impossibility theorem is claimed. Use the repository's indexing $F_k(T)=\prod_{i=1}^k(T+i)$ and $F_k(m)=4F_k(n)$ with $m-n\ge k$ and positive starts. Write $L=\log(n+k)$, $w_{ij}=\log r_{ij}$, $z_{ij}=w_{ij}/L$, and $e=\sum z_{ij}^2$. The rough labels $r_{ij}$ are pairwise coprime, $0\le z_{ij}\le1$, $\sum z_{ij}\le k$.
+
+\begin{theorem}
+Let $k\ge600$ be even, $L\ge30000\log(2k)$, and choose
+\[
+(B,d)=
+\begin{cases}
+(15/2,\lceil k/3\rceil),&4\mid k,\\
+(39/10,\lceil3k/4\rceil),&k\equiv2\pmod4.
+\end{cases}
+\]
+Set $M=\binom{d+2}{2}$, $q=\lfloor97M/100\rfloor$, and $H=(2k)^{100d}$. If $e\ge B$, there exists an integer array $a_{ij}\ge0$ with
+\[
+\sum\binom{a_{ij}+1}{2}\le q,\qquad
+\sum a_{ij}z_{ij}\ge1.005d,
+\]
+such that every $Q\in\mathbb Z[X,Y]$ of degree at most $d$, coefficient maximum at most $H$, and ambient multiplicity at least $a_{ij}$ at $(-i,-j)$ vanishes at $(m,n)$. At least $\lfloor M/100\rfloor$ such polynomials are independent over $\mathbb Q$.
+\end{theorem}
+\begin{proof}
+Set $t=1.01d/e$ and fractional multiplicities $x_{ij}=tz_{ij}$. Increment $a-1\to a$ costs $a$ and rewards $z_{ij}$. For $x=b+f$ with $b=\lfloor x\rfloor$ and $0\le f<1$, the fractional cost is $b(b+1)/2+f(b+1)=(x^2+x+f(1-f))/2\le(x^2+2x)/2$. Total fractional reward is $te=1.01d$ and cost is at most $(d^2/(2e))(1.0201+2.02k/d)$. The respective upper bounds for twice the cost divided by $d^2$ are $70801/75000<0.945$ and $111403/117000<0.953$. Since $d\ge200$, these imply cost $\le q$. Fractional knapsack with budget $q$, sorting by decreasing reward/cost, yields at least the original fractional reward. Each cell's increments have decreasing reward/cost; zero-reward increments need not be selected. Discard the possible last fractional item to lose at most one unit of reward. This proves the two inequalities.
+
+Integral Taylor expansion (Part VI) gives $\prod r_{ij}^{a_{ij}}\mid Q(m,n)$. By pairwise coprimality, if $Q(m,n)\ne0$, its log absolute value is at least $1.005dL$. On the other hand $m\le2(n+k)$ follows from the product equation, and
+\[
+\log|Q(m,n)|\le dL+d\log2+\log M+100d\log(2k)
+<1.005dL.
+\]
+Here $\log(3M)\le d\log(2k)$ and $L\ge30000\log(2k)$. Contradiction.
+
+The Taylor constraints are at most $q$ integer homogeneous equations on $M$ coefficients with entries bounded by $(2k)^d$. Map the integer box $[0,H]^M$ under this matrix. Some fiber has size at least
+\[
+N=(H+1)^M/[3M(2k)^dH]^q.
+\]
+Differences from one fiber point are short kernel vectors. If their rational span has dimension $r$, an injective coordinate projection gives $N\le(2H+1)^r$. Since $\log(3M)\le d\log(2k)$, the log of $N$ is at least $(1-.97\cdot1.02)M\log H=.0106M\log H$. As $\log(2H+1)\le\log H+\log3$, this yields $r\ge M/100$. The argument asserts independent short vectors, not that they generate the full integral kernel.
+\end{proof}
+
+\section*{A finite-field certificate}
+Put $C_k=F_k(X)-4F_k(Y)$, $\nu=2$ if $4\mid k$, otherwise $\nu=1$, and let $U_k$ be the least positive integer with
+\[
+U_k^{2\nu}\ge2^{2k+2}k^{2\nu-2}(k-1)!.
+\]
+Part IX gives $n+k<U_k$. An admissible array has the stated integer cost budget and admits real $z_{ij}\in[0,1]$ with $\sum z_{ij}\le k$, column sums $\le1$, row sums $\le1001/1000$, and $\sum a_{ij}z_{ij}\ge1.005d$. These conditions are rational linear feasibility tests. They are necessary for the array in Theorem 1: the row bound follows from $m+k\le2(n+k)$ and the height assumption. Further proved diagonal constraints may be imposed if desired.
+
+For a fixed admissible array choose any finite list of short Taylor polynomials $Q_j$ from Theorem 1. To permit removal of irrelevant components, one may choose integer polynomials $D,R_1,\ldots,R_b$ and identities
+\[
+D^{s_\ell}R_\ell=V_{\ell,0}C_k+\sum_j V_{\ell,j}Q_j
+\quad(V_{\ell,j}\in\mathbb Z[X,Y],\ s_\ell\ge0)
+\]
+where $D$ is independently certified nonzero throughout the target domain $m-n\ge k$, $n>0$, $30000\log(2k)\le L$, $n+k<U_k$. For example factors $Y-b$ with $b\le2k$ are nonzero there, as are $X-Y-u$ with $u<k$. Taking $D=1$ and $R_\ell=Q_\ell$ is permitted. The identities must be verified exactly, not merely at sample points. At a hypothetical solution all $R_\ell(m,n)=0$.
+
+Call a prime $p>k$ certified if
+\[
+C_k(u,v)=R_1(u,v)=\cdots=R_b(u,v)=0
+\Longrightarrow F_k(v)=0
+\qquad(u,v\in\mathbb F_p).
+\]
+All reductions here are modulo $p$. This is a finite-field computation by exact evaluation (or a certified ideal computation using $X^p-X,Y^p-Y$).
+
+\begin{theorem}[Conditional energy exclusion]
+If for every admissible array at a given even $k\ge600$ the above certificates exist with distinct certified primes having product $>U_k^k$, then every hypothetical solution with $L\ge30000\log(2k)$ satisfies $e<B$. The search for primes can be restricted to $k<p\le k^3$ as a stronger sufficient condition.
+\end{theorem}
+\begin{proof}
+Otherwise Theorem 1 produces an admissible array. For each certified prime the reduction of the solution satisfies the certificate and $p\mid F_k(n)$. Their product divides the positive integer $F_k(n)\le(n+k)^k<U_k^k$, contradiction.
+\end{proof}
+
+The single missing ingredient for the even-length program is a uniform base-locus certificate theorem for these arrays for all $k\ge k_0$ with an explicit $k_0$. This is not a claim that it holds. The family is finite at each $k$ and all proposed witnesses are finite integer/finite-field checks, but the enumeration may be enormous and the existence of a certificate is not automatic. In particular short polynomials may share factors or contain extraneous rational points; saturation only removes factors already independently known not to vanish on the target domain. The earlier separation and grid-quotient results do not prove the required covering.
+
+Part V gives $e\ge 1/T_{\rm norm}-o(1)$, where $T_{\rm norm}=T/k^2$ and $T$ is the number of occupied cells, since the rough mass is $(1-o(1))kL$ on growing-height sequences. The inequality $T!\le\exp(kL)$ and the proved Part IX cap yield $e\ge8-o(1)$ for $4\mid k$ and $e\ge4-o(1)$ for $k\equiv2\pmod4$. The Vinogradov--Korobov gap deduction in the literature directory implies $L/\log k\to\infty$ along hypothetical solutions of growing length. Thus the certificate theorem, if established uniformly, excludes all sufficiently large even lengths. An explicit end-to-end threshold requires explicit thresholds for these asymptotic inputs, or direct integer estimates per length. No odd-length exclusion follows.
+
+\section*{Additional unconditional support reduction}
+For either proved Runge constant $c\in\{1/4,1/2\}$, let $d=\lceil4ck/3\rceil$ and select the $\min(T,\lfloor .9M\rfloor)$ heaviest occupied cells. The selected mass divided by $dL$ is at least
+\[
+\min(3/(4c),\,1.2)-o(1)=1.2-o(1)
+\]
+using $T\le(c/2+o(1))k^2$ and total rough mass $(1-o(1))kL$. Every integer polynomial of degree at most $d$ and coefficient maximum $(2k)^{20d}$ vanishing on these cells must therefore vanish at the solution for sufficiently large $k$; the same fiber argument gives at least $M/20$ independent such polynomials. This replaces the all-support requirement of Part VI by a smaller selected support. It does not rule out their common zero locus.
+
+\section*{Status}
+Exact rational checks of the two cost constants and 190 feasible fractional-rounding test cases passed. These are checks of elementary constituents, not proofs by sampling. The proofs are written arguments, not Lean-verified. No new numerical exclusion range or priority claim.
+\end{document}
