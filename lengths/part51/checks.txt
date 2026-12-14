@@ -1,0 +1,22 @@
+Python 3.9.6
+python3 -B lengths/part51/check.py
+joint projection tests including distinct roots: 96
+independent double-jet matrices: 90
+additional independent point evaluations: 630
+entrywise squared-modulus checks: 104568
+PASS
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib 4.36.0, lean lengths/part51/Growth.lean
+'Erdos686.Growth.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.incidence' depends on axioms: [propext, Quot.sound]
+'Erdos686.Growth.double_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.small_value' depends on axioms: [propext, Quot.sound]
+'Erdos686.Growth.enough_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.projected_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.deletion_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Growth.codimension_budget' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\lb}{\log_2}
+\newcommand{\cO}{\mathcal O}
+\setlength{\emergencystretch}{2em}
+\title{Part LI. Double contact and a short list from the occupied grid}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed set of at most $k^2/3$ occupied cells, we construct
+a rational univariate polynomial of degree $O(k/\log k)$ containing
+all possible earlier starts at every height.
+The input consists only of $k$ and the positions of the cells.
+Even lengths satisfy the support bound
+for sufficiently large $k$ by the previous Runge estimate.
+Double contact allows the degree to cross $k$ while keeping the
+arithmetic size test. A vanishing theorem on the product curve
+then makes all additional point conditions independent up to a
+specified length. This is a support-dependent reduction. No
+uniform emptiness or new length exclusion follows here.
+\end{abstract}
+
+\section{Statement}
+Let $F(T)=\prod_{i=1}^k(T+i)$, $f(X,Y)=F(X)-4F(Y)$, and
+$C$ its projective plane curve. We use the geometric integrality
+input from the Part V addendum \cite{V}. Let
+\[
+ P=(m,n),\quad m,n\in\Z,\quad n\ge0,\quad m\ge n+k,\qquad f(P)=0.
+\]
+For $1\le i,j\le k$ let $r_{ij}$ be the part of
+$\gcd(m+i,n+j)$ supported on primes above $k$. Define
+\[
+ S=\{(-i,-j):r_{ij}>1\},\quad q=|S|,\quad
+ R=\prod_S r_{ij},\quad L=\lb(n+k).
+\]
+All grid points are smooth on $C$, since both partial derivatives
+are nonzero. The labels are pairwise coprime, since each prime
+above $k$ appears at a unique position in each block. Its valuations
+match by $f(P)=0$, so $R$ is the part of $F(n)$ above $k$.
+
+\begin{theorem}\label{list}
+For all sufficiently large $k$, given any grid set $S$ with
+$3q\le k^2$, there is an explicit construction depending only on
+$k,S$ of a nonzero polynomial $E_{k,S}\in\Q[T]$ of degree
+$O(k/\log k)$ such that every solution of exact support $S$
+satisfies $E_{k,S}(n)=0$.
+In fact the selected sections have at most $O(k/\log k)$ distinct
+common geometric zeros on $C$ outside $S$.
+\end{theorem}
+
+In particular if the constructed polynomial is constant or has
+no nonnegative integral root, there is no such solution for this
+support. A root is only a candidate. Given $n$, the strict increase
+of $F$ on nonnegative integers gives at most one possible $m$.
+There is no assumption on the rank of the simple grid matrix.
+
+For even $k$ Part IX \cite{IX} gives $L\le(k/2)\lb k+O(k)$.
+Since $q!\le R\le 2^{kL}$, Stirling's bound gives
+$q\le(1/4+o(1))k^2$ by considering subsequences with $q\gg k^2$.
+Thus the support-size hypothesis eventually holds throughout
+the even range. The number of possible supports remains
+large. The statement does not improve the earlier count of actual
+solutions per even length in Part XLII \cite{XLII}.
+
+\section{The complete system of double contacts}
+Put $d=\lfloor7k/4\rfloor$ and let $V$ be the space of sections of
+$\cO_C(d)$ vanishing to order at least two along $C$ at every
+point of $S$. All spaces can be defined over $\Q$ and extended
+to $\C$. Use the affine basis from Part XLVII \cite{XLVII}, with
+the signs of the variables reversed,
+\[
+ B_{ab}=\binom{-X}{a}\binom{-Y}{j}\binom{-Y}{k}^{v},
+ \quad 0\le a<k,\quad b=vk+j,\quad 0\le j<k,\quad a+b\le d.
+\]
+Here $v\in\{0,1\}$. These form a basis of the full section space
+before imposing contacts. Indeed all sections come from homogeneous
+forms by the plane hypersurface sequence and
+$H^1(\mathbf P^2,\cO(d-k))=0$. Reduction by the monic equation
+in $X$ preserves the degree bound and gives the unique representative
+of $X$-degree below $k$. Triangularity gives the claimed basis, with
+$N=k(d+1)-k(k-1)/2\le2k^2$ for large $k$.
+
+\begin{lemma}\label{rr}
+At any $s\le k+1$ additional distinct geometric points of $C$
+outside $S$, the evaluation map from $V$ is onto the $s$ fibres.
+Moreover $\dim V=N-2q$.
+\end{lemma}
+\begin{proof}
+The length of the union $Z$ of the doubled points on the curve
+and the extra reduced points is $2q+s$. The arithmetic genus of $C$ is $g_a=(k-1)(k-2)/2$ \cite{plane}.
+Now
+\[
+ kd> k^2-3k+2q+s=2g_a-2+\operatorname{length}(Z).
+\]
+Indeed $d\ge7k/4-3/4$, $2q\le2k^2/3$ and $s\le k+1$.
+The Stacks Project, Lemma 53.22.1 \cite{vanish}, gives
+$H^1(C,\mathcal I_Z(d))=0$, hence restriction is onto.
+Set the doubled-point values to zero to obtain the first assertion.
+With no extra points this gives the dimension assertion.
+Only integrality of the curve is required for this vanishing.
+\end{proof}
+
+\section{The arithmetic matrix}
+Let $D=\operatorname{lcm}(1,\ldots,k)$ and $b_i=\binom{k-1}{i-1}$.
+At $Q=(-i,-j)$ put $e=4(-1)^{j-i} b_i$, $h=b_j$.
+The vector $(e,h)$ is tangent to $C$ since
+$F'(-i)=(-1)^{i-1}(k-1)!/b_i$. For each cell in $S$ take the rows
+\[
+ A_Q(B)=B(Q),\qquad B_Q'(B)=D(e\partial_X+h\partial_Y)B(Q)
+\]
+on the displayed basis. Call the full matrix $A$.
+Its rational kernel is $V$. It has integer entries of modulus
+$2^{O(k)}$. Indeed translation of $\binom z a$ at an integer
+argument by $Dt$ has integral coefficients for $a\le k$, by
+Vandermonde and
+$\binom{Dt}{b}=(Dt/b)\prod_{l=1}^{b-1}(Dt/l-1)$ for $b>0$.
+At a grid point each value has magnitude at most $2^k$ and
+the unscaled first derivative at most $k2^k$ using the same
+convolution with $\binom t b$ of linear coefficient
+$(-1)^{b-1}/b$. Use $\lb D=O(k)$, as in \cite{XLVII}.
+
+For $r=r_{ij}$ the coordinate increments of $P$ at $Q$ are
+multiples of $r$. Their linear terms in $f$ sum to zero modulo
+$r^2$. Since $h,D,F'(-i)$ are units modulo $r^2$, there is a
+common $c_Q$ such that
+\[
+ (m+i,n+j)\equiv c_Q D(e,h)\pmod {r^2}.
+\]
+Take $c_Q=(n+j)/(Dh)$ modulo $r^2$ and solve for the other
+coordinate using the tangent identity. Taylor expansion is valid
+modulo $r^2$ since the basis denominators have no primes above $k$.
+Consequently the evaluation row $p$ at $P$ obeys
+$p\equiv A_Q+c_Q B_Q'\pmod{r^2}$.
+For every integral kernel vector $z$,
+\begin{equation}\label{arith}
+ R^2\mid pz .
+\end{equation}
+This imposes actual second-order contact on the curve. It uses
+neither an upper bound for the lcm of Part L nor the assumption
+that an auxiliary already vanishes at $P$.
+
+\section{An all-height bound by factorial normalization}
+Put $H=L-\lb k$. Disjointness gives
+\[
+ 4=\prod_{i=1}^k\left(1+\frac{m-n}{n+i}\right)
+ \ge \left(1+\frac{k}{n+k}\right)^k
+ \ge 1+\frac{k^2}{n+k}.
+\]
+Thus $n+k\ge k^2/3$, $H\ge\lb k-\lb3$ and $L\le3H$ eventually.
+The small-prime deletion bound of Part L \cite{L} gives uniformly
+\[
+ \lb R\ge k\lb(n+1)-\lb((k-1)!)-\pi(k)L
+        \ge kH-O(kH/\lb k).
+\]
+Here $\lb(n+1)\ge L-O(1/k)$, $(k-1)!\le k^k$ and
+$\pi(k)=O(k/\lb k)$.
+
+The same subtraction of $\lb k$ is available in the archimedean
+estimate. For a basis element with $s=a+j+kv\le d$, use
+$m+k\le2(n+k)$ by the extreme factor ratios to get
+\[
+ |B_{ab}(P)|\le
+ \frac{(2(n+k))^s}{a!\,j!\,(k!)^v}
+ \le 2^{s(H+1)}e^{3k}.
+\]
+Here $e$ in the exponential bound denotes the base of natural logarithms. Indeed $k^t/t!\le e^k$ separately for each of at most three
+factorials. This step is important when $L$ is close to $2\lb k$.
+
+Choose the following thresholds using only $k$ and $q$,
+\[
+ h=\lfloor\lb k\rfloor,\qquad
+ \ell=\max\{\lfloor h/2\rfloor,\lfloor qh/(3k)\rfloor\},
+ \qquad T=\lfloor k\ell/16\rfloor .
+\]
+Then $\ell\le H$ eventually, since $q\lb k\le\lb R\le kL\le3kH$.
+Moreover $q/\ell=O(k/\lb k)$, including the case when the first
+term of the maximum dominates. Let $\Lambda=\ker_{\Z} A$ and
+let $W$ be the rational span of all $z\in\Lambda$ with
+$\|z\|_\infty\le2^T$. If $pz\ne0$ then
+\[
+ \lb|pz|\le T+\lb N+d(H+1)+3k\lb e
+           \le (29/16+o(1))kH < 2\lb R.
+\]
+This contradicts \eqref{arith}. Hence every section in $W$
+vanishes at $P$.
+
+Put $l=N-2q$ and $u=l-\dim W$. On the integer box $[0,2^T]^N$
+the images under $A$ number at most
+$2^{2q(T+O(k))}$ by the entry bounds. A largest fibre has size
+at least $(2^T+1)^N/2^{2q(T+O(k))}$. Differences from a fixed
+member lie in $W$. Projection on $\dim W$ suitable coordinates
+is injective on that affine space, so the fibre has size at most
+$(2^T+1)^{\dim W}$. It follows that
+\[
+ u\le O(qk/T)=O(q/\ell)=O(k/\lb k).
+\]
+This finite construction may require a very large enumeration.
+It gives the claimed bound at every height.
+
+\section{An alternative using lattice reduction at high height}
+For the faster variant only, suppose $L\ge128k$ and reset
+$\ell=\max\{128k,\lfloor qh/k\rfloor\}$, $T=\lfloor k\ell/16\rfloor$.
+Then $\ell\le L$ and $H=(1-o(1))L$. As before all integral
+kernel vectors of Euclidean norm at most $2^T$ vanish at $P$,
+since $\lb|pz|\le(29/16+o(1))kL$ for any nonzero value whereas
+$\lb R\ge(1-o(1))kL$.
+
+The lattice $\Lambda$ has rank $l=N-2q$ and
+$\lb\det\Lambda=O(qk)$ for its Euclidean covolume.
+In fact the wedge of the independent integral rows has norm
+$2^{O(qk)}$ by Hadamard. Divide out the gcd of the minors to get
+the primitive row wedge. Its Hodge dual is a primitive wedge
+for the orthogonal integer kernel, of the same norm, since
+both saturated lattices extend to integral bases of the ambient
+free module.
+
+Compute an integral basis of the kernel by Smith reduction and
+apply LLL with parameter $3/4$ \cite{LLL}. Write $v_1,\ldots,v_l$
+for the resulting basis and $a_j=\|v_j^*\|_2$ for its
+Gram--Schmidt lengths. Retain the prefix before the first vector
+of norm exceeding $2^T$, or the entire basis if none exceeds it.
+Let $W$ be its rational span and $u=l-\dim W$.
+
+\begin{lemma}\label{budget}
+We have $u=O(q/\ell)=O(k/\log k)$.
+\end{lemma}
+\begin{proof}
+If the first omitted vector is $v_i$, then for every $j\ge i$
+the LLL inequalities $a_{t+1}^2\ge a_t^2/2$ and size reduction give
+\[
+ 2^{2T}<\|v_i\|_2^2\le\sum_{t\le i}a_t^2\le 2^l a_j^2.
+\]
+The prefix volume $\prod_{t<i}a_t$ is at least one because it is
+the norm of a nonzero integral wedge (empty product one).
+Therefore $u(T-l/2)\le\lb\det\Lambda=O(qk)$.
+Since $l\le2k^2$ and $T\ge8k^2$, the conclusion follows,
+including the case $u=0$.
+\end{proof}
+
+\section{Isolating the candidates}
+For either construction and large $k$, $u\le k$. If $u+1$ distinct points outside $S$
+were common zeros of $W$, evaluation on them would kill $W$
+and map $V$ onto a space of dimension $u+1$ by Lemma~\ref{rr}.
+This contradicts $\dim(V/W)=u$. The same reasoning bounds the
+length of any finite scheme of common zeros disjoint from $S$,
+using the vanishing lemma with that scheme in place of reduced
+points whenever its length is at most $k+1$.
+
+Here is an explicit way to project without introducing unwanted
+roots from different fibres. Regard the retained sections $H_a$
+as the displayed affine polynomials, numbered from zero, and form
+\[
+ U(Y,Z)=\operatorname{Res}_X\left(f(X,Y),\sum_a Z^a H_a(X,Y)\right).
+\]
+Because $f$ is monic in $X$, at $Y=y$ this is the product of
+the second argument over the $k$ roots in $X$ counted with
+multiplicity. It vanishes identically in $Z$ exactly when one of
+the roots annihilates \emph{every} $H_a$. The resultant is nonzero
+since $W\ne0$ and the displayed representatives have $X$-degree
+below $k$ on the integral curve.
+Take the gcd over $\Q[Y]$ of its coefficients in $Z$, remove all
+factors $Y+j$ for $1\le j\le k$, and take the monic squarefree
+part, taking a nonzero constant to one. This is $E_{k,S}$.
+Every remaining root arises from a common zero outside $S$.
+All solutions have $n\ge0$ and are retained. The all-height choice of $W$ proves
+Theorem~\ref{list}.
+
+There is also a direct linear-algebra check. For any section $B$
+with the same double contacts in degree $d-u$, the $u+1$
+sections $Y^i B$ for $0\le i\le u$ (homogenized to degree $d$)
+are dependent modulo $W$. A nonzero polynomial of degree at most
+$u$ therefore kills the $Y$-coordinate of every affine common zero
+where $B$ is nonzero. The resultant above dispenses with choosing
+a nonvanishing $B$.
+
+
+\section{An exclusion test using many smaller supports}
+Use the all-height choice throughout this section. Let $S$ be the exact support under consideration. For every
+$U\subseteq S$ construct $E_{k,U}$ by the very same algorithm,
+including its own threshold $\ell_U$. Set $R_U=\prod_{Q\in U}r_Q$.
+If
+\[
+ \lb R_U\ge (15/16) kH,
+\]
+then $E_{k,U}(n)=0$. Indeed $\ell_U\le\ell\le H$ and
+$29/16<2(15/16)$. The double-contact size argument therefore
+works with $R_U$ even though $U$ need not be the exact support.
+The geometric and lattice steps were already valid for arbitrary
+sets of this size.
+
+In particular all deletions of at most $\lfloor k/96\rfloor$
+cells preserve this root for large $k$. Indeed each label costs at most
+$L\le3H$ bits, so the loss is at most $kH/32$, and eventually
+$\lb R\ge(31/32)kH$. The nonzero value bound is eventually at most
+$(59/32)kH$ in binary logarithms, strictly below $2\lb R_U$. Hence $n$ is a root of
+\[
+ \gcd_{\substack{U\subseteq S\\|S\setminus U|\le\lfloor k/96\rfloor}}
+ E_{k,U}(Y).
+\]
+A gcd of one for any nonempty subcollection suffices to exclude
+that support. One can also delete a positive fraction of the
+cells with a majority guarantee. For $q>0$ delete
+$\lfloor q/384\rfloor$ uniformly chosen cells. The expected loss
+is at most $(\lb R)/384\le kL/384\le kH/128$. By Markov's inequality the probability of
+losing more than $kH/32$ is at most $1/4$. Consequently at least
+three quarters of the resulting polynomials must share the root.
+Two such trials have simultaneous success probability at least
+one half, even without independence if both marginals are uniform.
+This probability concerns preservation of a genuine root. Failure
+of a particular large deletion to preserve a candidate is not a
+deterministic exclusion. For $q=0$ the required large $R$ is
+already impossible.
+
+
+\section{What a common factor would cost in the simple system}
+We record a separate restriction on the original simple conditions.
+Write $K_j(E)$ for polynomials of degree at most $j$ vanishing on a
+finite plane set $E$, with $K_{-1}=0$. Put $n_j(E)=\dim K_j(E)$,
+$a_j(E)=n_j(E)-n_{j-1}(E)$.
+In a degree-compatible monomial order the possible leading
+monomials at degree $j$ have cardinality $a_j$, by elimination.
+Multiplication by each variable gives the union of the exponent
+set and its translate by one. Thus if $a_j>0$ then
+$a_{j+1}\ge a_j+1$. Consequently
+\[
+ 2n_j\le a_j(a_j+1),\qquad
+ n_{j+g}\ge n_j+g a_j+g(g+1)/2\quad(a_j>0).
+\]
+The first inequality follows by summing backwards and the second
+by summing forwards.
+
+Suppose a subspace $W_0\subset K_b(S)$ of codimension $v$
+consists of multiples of a fixed polynomial $G$ of degree $g>0$,
+with $\dim W_0>0$. Write $E=S\setminus Z(G)$ and $t=q-|E|$.
+Division gives $n_{b-g}(E)\ge n_b(S)-v$, while imposing the
+remaining points gives $n_b(E)\le n_b(S)+t$. It follows that
+\begin{equation}\label{factor}
+ t+v\ge g a_{b-g}(E)+g(g+1)/2,\qquad
+ a_{b-g}(E)\ge\sqrt{2(n_b(S)-v)}-1 .
+\end{equation}
+For $q\le(1/4+o(1))k^2$, $b=(1-o(1))k$ and $v=o(k)$,
+this forces $t\ge(1/\sqrt 2-o(1))kg+g(g+1)/2$.
+In particular no square of a nonconstant polynomial of degree
+$h$ divides the whole family. Indeed at most $hk$ grid points
+lie on its zero set by the elementary grid bound (strip full
+vertical lines and count the remaining roots fibre by fibre).
+Applying \eqref{factor} with $g=2h$ contradicts this.
+These arguments also hold over $\C$.
+
+For clarity such a small codimension is attained for simple
+conditions in the even range $L/k\to\infty$.
+Take $\delta=1/\sqrt{\lb k}$, $b=\lfloor(1-\delta)k\rfloor$
+and Newton coefficients bounded by $2^J$ with
+$J=\lfloor\delta kL/4\rfloor$. All such integral kernel
+polynomials vanish at $P$, since $\lb R\ge(1-o(\delta))kL$
+by the same deletion bound and their value has logarithm at most
+$J+b(L+1)+O(\lb k)$. The log covolume of this simple kernel
+is $O(qk)$, using independent rows. The elementary short-vector
+argument below gives $v=O(qk/J)=O(k/\sqrt{\lb k})$ since
+$q\le kL/\lb k$.
+Indeed in a matrix with $N_0$ columns, $r_0$ independent rows and
+entries $2^{O(k)}$, evaluate the integer box $[0,2^J]^{N_0}$
+on just those rows. There are at most
+$2^{r_0(J+O(k+\lb N_0))}$ images. Differences in a largest
+fibre belong to the short kernel. If these differences span
+dimension $s$, coordinate projection bounds that fibre by
+$(2^J+1)^s$. Comparing logs proves the asserted codimension
+bound for $N_0=O(k^2)$. This calculation concerns divisors of
+\emph{all} short polynomials. It does not improve the incidence
+bound for every curve in Part XLIX.
+
+\section{Remaining issue and verification}
+The double-contact system has no rank or common-curve assumption.
+It still admits up to $u$ exceptional points. Even a single
+point off the grid can be imposed by one extra linear condition
+in the complete system. Thus dimension alone cannot reduce
+the list to zero. A uniform obstruction to a nonnegative integer
+root in the projected polynomial, or an arithmetic argument ruling
+out that remaining loss of one dimension, is needed.
+The threshold $128k$ is a convenient choice for the LLL estimate.
+The enumerative version has no lower height cutoff.
+
+\texttt{Growth.lean} checks the transport from two congruence
+rows, small-value implication, degree inequality, quotient
+dimension argument, multiplier kernel, and constituent inequalities
+for \eqref{factor}, together with two arithmetic budget checks. Integrality of $C$, cohomological vanishing,
+matrix size estimates, LLL, the resultant argument and the full
+theorem are not formalized. The exact tests use finite synthetic
+configurations, not a verification of the asymptotic threshold.
+
+\begin{thebibliography}{9}
+\bibitem{plane} Stacks Project, Section 53.9, Plane curves,
+\url{https://stacks.math.columbia.edu/tag/0BYA}.
+\bibitem{vanish} Stacks Project, Lemma 53.22.1,
+\url{https://stacks.math.columbia.edu/tag/0E3A}.
+\bibitem{LLL} A. K. Lenstra, H. W. Lenstra Jr. and L. Lov\'asz,
+\emph{Factoring polynomials with rational coefficients},
+Math. Ann. 261 (1982), 515--534,
+\url{https://doi.org/10.1007/BF01457454}.
+\bibitem{V} Project, Part V, \texttt{lengths/part5/Addendum.tex}.
+\bibitem{IX} Project, Part IX, \texttt{lengths/part9/Positive-Runge-Tails.tex}.
+\bibitem{XLII} Project, Part XLII, \texttt{lengths/part42/Four-Point-Gap.tex}.
+\bibitem{XLVII} Project, Part XLVII, \texttt{lengths/part47/Newton-Moments.tex}.
+\bibitem{L} Project, Part L, \texttt{lengths/part50/Midpoint.tex}.
+\end{thebibliography}
+\end{document}

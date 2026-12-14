@@ -476,3 +476,13 @@ When the evaluation row \(p\) lies outside the grid row span, scaling a real ker
 In either branch, restrict auxiliary polynomials vanishing at the hypothetical solution to the local graph at each grid cell. After removing each series' initial power, let its first two coefficients be \(a_H,b_H\) with denominators cleared away from primes above \(k\). The cell label \(r\) satisfies \(r^2\mid a_H b_J-b_H a_J\) for every pair. Form the gcd of these determinants and all \(a_H^2\) at each cell. The lcm over cells must be divisible by \(R^2\). A sufficiently small positive lcm would exclude a solution. No uniform upper bound or new length exclusion is claimed.
 
 Lean 4.36.0 checked 13 theorems, including the matrix obstruction and the gcd/lcm contradiction from supplied congruences and bounds. The implicit series construction and derivation of the bounds remain written arguments. The 5,139 exact local controls use varying ratios with known points. They are not a search for ratio-four solutions.
+
+### Part LI. Double contact and a short list from the occupied grid
+
+[LaTeX manuscript](lengths/part51/Residual.tex) · [Lean lemmas](lengths/part51/Growth.lean) · [Exact controls](lengths/part51/check.py) · [Local output](lengths/part51/checks.txt)
+
+For all sufficiently large \(k\), fix a set \(S\) of at most \(k^2/3\) grid cells. From \(k,S\) alone the manuscript constructs a nonzero rational polynomial of degree \(O(k/\log k)\) containing every possible earlier start of exact support \(S\) at any height. The support bound holds eventually for even lengths by Part IX. This gives a list per support. It does not reduce the previous upper bound on the number of actual solutions per even length.
+
+We impose order two along the curve at each cell and use sections of degree \(\lfloor7k/4\rfloor\). The factorials in the binomial basis let the small-value argument use the normalized height \(\log_2((n+k)/k)\). [Stacks, Lemma 53.22.1](https://stacks.math.columbia.edu/tag/0E3A) gives independent conditions at additional points, so the codimension lost by using short vectors bounds the number of remaining common zeros. A joint resultant projects them to the earlier start. Every genuine candidate must also survive the deletion of any \(\lfloor k/96\rfloor\) or fewer occupied cells.
+
+The all-height construction can require very large enumeration. An LLL variant is given for \(\log_2(n+k)\ge128k\). No proof of uniform emptiness or new length exclusion is claimed. The paper is unrefereed. Lean checks constituent results, and the finite controls test the matrices, congruences and projection on synthetic configurations.
