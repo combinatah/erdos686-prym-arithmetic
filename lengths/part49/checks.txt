@@ -1,0 +1,13 @@
+Python 3.9.6
+python3 -B lengths/part49/check.py
+exact circuits 30
+residual dimension checks through degree 100 PASS
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib 4.36.0. Constituent steps only
+'Erdos686.Circuit.hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Circuit.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Circuit.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Circuit.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Circuit.degree' depends on axioms: [propext, Quot.sound]
+'Erdos686.Circuit.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Circuit.paired' depends on axioms: [propext, Classical.choice, Quot.sound]

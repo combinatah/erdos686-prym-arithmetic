@@ -456,3 +456,13 @@ For fixed positive slack and degree proportional to \(k\) below the degree of \(
 Prescribing the top monomial instead gives a sufficient exclusion test using rational interpolation with no field norm. For even lengths and \(L=\log_2(n+k)\) with \(L/k\to\infty\), take the full support of primes above \(k\). Either the matrix through degree \(\lfloor4k/5\rfloor\) fails to have full row rank, or for all but \(O(k/\log k)\) degrees through \(\lfloor9k/10\rfloor\) above that threshold, the least Euclidean norm real lift has 1-norm at least \(2^{L-d-2}/d\) or the integer kernel has 1-norm covering radius at least \(2^{kL/12}\). The proof budgets denominators across the whole interval by lattice indices. The rank and metric obstructions remain unresolved. This is a necessary condition, with no new length exclusion.
 
 The checks use synthetic grids. Four constituent Lean lemmas passed locally with mathlib 4.36.0. The proof is unrefereed and only partially formalized.
+
+### Part XLIX. A covering radius or a curve through the solution
+
+[Manuscript](lengths/part49/Circuits.tex) · [Exact tests](lengths/part49/check.py) · [Lean lemmas](lengths/part49/Circuit.lean) · [Local output](lengths/part49/checks.txt)
+
+For even lengths tending to infinity with \(L=\log_2(n+k)\) and \(L/k\to\infty\), put \(\eta=\log\log k/\log k\) and \(d=\lfloor(1-\eta/8)k\rfloor\). Use the binomial evaluation matrix in degree at most \(d\) on the cells occupied by primes above \(k\). No row rank hypothesis is needed. If evaluation at the solution is outside the row span, the integer kernel has 1-norm covering radius at least \(2^{\eta kL/16}\).
+
+If evaluation is in the span, a minimal dependence forces an absolutely irreducible curve of degree \(g<k/2\) through the solution and more than \(gk/2\) occupied cells. Its primitive leading form has nonzero absolute value at most \(2^{-L+o(L)}\) at \((4^{1/k},1)\). The degree lower bound \(g\gg k/(\log k)^\kappa\) uses [Binyamini, Cluckers and Novikov](https://arxiv.org/abs/2302.04209).
+
+Both alternatives remain open. This is a necessary condition with no new excluded length. The unrefereed proof is accompanied by 30 synthetic circuit tests and seven constituent Lean lemmas.
