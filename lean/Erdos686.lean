@@ -1707,3 +1707,26 @@ end Erdos686
 #print axioms Erdos686.transport_chain_ratio_determinant
 #print axioms Erdos686.transport_chain_graph_assembly
 #print axioms Erdos686.transport_chain_graph_sparse
+
+
+/-! Part XXVI: finite packet and degenerate Hankel arithmetic.
+The higher-order determinant height and specialization proof is external. -/
+namespace Erdos686
+
+def balanced376Pairs : List (ℕ × ℕ) :=
+  [(1,307),(35,305),(85,295),(109,287),
+   (119,283),(155,265),(185,245),(211,223)]
+
+theorem balanced376_pair_checks :
+    balanced376Pairs.all (fun (a,b) =>
+      decide (0<a ∧ a<b ∧ b<376 ∧ a%2=1 ∧ b%2=1 ∧ a^2+b^2=94250)) = true ∧
+    (balanced376Pairs.flatMap (fun (a,b) => [a,b])).Nodup ∧
+    (3:ℕ)*94250=2*(376^2-1) := by decide
+
+theorem hankel3_last_entry_zero (a b c : ℤ) :
+    a*(c*0-0*0)-b*(b*0-c*0)+c*(b*0-c*c) = -c^3 := by ring
+
+end Erdos686
+
+#print axioms Erdos686.balanced376_pair_checks
+#print axioms Erdos686.hankel3_last_entry_zero

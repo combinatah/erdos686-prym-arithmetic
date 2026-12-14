@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Part XXVI: Moment-balanced packets and higher Hankel obstructions}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} This extends Part XXV's local two-edge-chain obstruction to chains of aggregated sets of factors, including configurations where individual vertices may have high degree. The method combines the earlier moment cancellation with integer determinants of arbitrary fixed order, and has a direct nonvanishing proof for the degenerate case. It is not a uniform energy theorem or an impossibility proof. No integral-point search range is extended. We use the published Matveev theorem through Part VII's separation lemma; no recent effective abc or Vojta theorem is assumed.
+
+\section{Balanced packets}
+Use the same hypothetical ratio-four solution as Part XXV, with \(k\ge2,m\ge n+k,n>0,L=\log n,\lambda=4^{1/k}\) and the exact all-prime matrix \(t_{ij}\). For a set \(I\subset\{1,\ldots,k\}\) of cardinality \(h\), put
+\[
+ P_I(T)=\prod_{i\in I}(T+i).
+\]
+A packet of order \(r\) satisfies
+\[
+ \sum_{i\in I}i^a=\frac hk\sum_{i=1}^k i^a
+ \quad(0\le a<r).
+ \tag{1}
+\]
+Here \(h,r\) are positive fixed integers. The order is a lower bound on the number of cancelled moments. Row and column packets may be chosen independently; packets used on each side must be disjoint. It is not necessary that every index belong to a chosen packet. The aggregated edge
+\[
+ T_{IJ}=\prod_{i\in I,j\in J}t_{ij}
+\]
+divides each associated packet product \(P_I(m),P_J(n)\). Moreover, the product of aggregated edges incident to one packet divides that packet product, by the original row and column product identities and the disjointness of packets.
+
+For \(t\ge2k\), the convergent logarithmic series and (1) give
+\[
+ \left|\log P_I(t)-\frac hk\log F_k(t)\right|
+ \le \sum_{a=r}^\infty \frac{2h k^a}{a t^a}
+ \le\frac{4h}{r}(k/t)^r.
+ \tag{2}
+\]
+For every row packet \(I\) and column packet \(J\) of this order, the assumed equality \(F_k(m)=4F_k(n)\) thus gives
+\[
+ \left|\log\frac{P_I(m)}{P_J(n)}-h\log\lambda\right|
+ \le\frac{8h}{r}(k/n)^r. \tag{3}
+\]
+In particular, if \(h,r\) are fixed, \(k>4h\) and \(n\ge k^2\), all such ratios and their inverses are bounded by an absolute constant. They approximate \(\lambda^{\pm h}\) with error \(O_{h,r}((k/n)^r)\). The full-block ratio is essential: it supplies the exact common comparison value \(\lambda^h\), without an uncancelled first-order translation term.
+
+\section{A higher-order determinant theorem}
+\begin{theorem}
+Fix \(h,r,d\) with \(h\ge1,\ r>h/2,\ d\ge2\) and
+\[
+                     r(d-1)\ge hd/2 .
+ \tag{4}
+\]
+Suppose \(k>4hd(d-1)\). Consider any simple chain of \(4d\) aggregated edges of positive labels, whose vertices are disjoint order-\(r\) packets of size \(h\) on their respective sides. A simple cycle of length \(4d\) is also allowed (only the endpoints may coincide). At each internal vertex divide its original packet product by its two incident chain labels, obtaining the positive integer residual \(R_\ell\). Write \(B=\prod_{\ell=1}^{4d-1}R_\ell\). There is an effectively computable constant depending only on \(h,r,d\) such that
+\[
+ \boxed{\log n\le C_{h,r,d}\log(2k)
+                         \bigl(\log(2k)+\log B\bigr).}
+ \tag{5}
+\]
+Thus polynomially bounded residuals are impossible on these chains once \(\log n\) exceeds a constant times \(\log^2(2k)\), with constants independent of the length and the chosen packets.
+\end{theorem}
+
+\begin{proof}
+Assume \(n\ge k^2\), since the other case is immediate. Number the edges \(t_0,\ldots,t_{4d-1}\) and the original packet values at the vertices \(V_0,\ldots,V_{4d}\). Choose \(s=0\) or \(1\) with \(t_s\le(2n)^{h/2}\), possible because \(t_0t_1\le V_1\le(2n)^h\). Correct the residuals by defining \(2d\) positive integers
+\[
+ b_i=t_{s+2i}
+       \prod_{a=0}^{i-1} R_{s+2a+2}
+       \prod_{a=i}^{2d-2} R_{s+2a+1},
+ \qquad 0\le i\le2d-1 .
+\]
+These indices exist and are internal. Direct cancellation gives \(b_{i+1}/b_i=V_{s+2i+2}/V_{s+2i+1}\). Each is a ratio of one row and one column packet product, with the same orientation for all \(i\). By (3), for \(\mu=\lambda^h\) or \(\lambda^{-h}\),
+\[
+ b_0\le B(2n)^{h/2},\qquad
+ b_i/b_0=\mu^i+O_{h,r,d}((k/n)^r). \tag{6}
+\]
+The error bound follows by telescoping the products of at most \(2d-1\) bounded ratios. In particular each \(b_i=O_{h,r,d}(b_0)\).
+
+Form the \(d\) by \(d+1\) integer Hankel matrix with entry \(b_{i+j}\) in row \(i\), column \(j\), for \(0\le i<d,\ 0\le j\le d\). In any \(d\) by \(d\) minor, let its first column have index \(j_0\). Subtract \(\mu^{j-j_0}\) times that column from each other column \(j\). By (6) each of those \(d-1\) columns now has entries \(O_{h,r,d}(b_0(k/n)^r)\), while the first has entries \(O_{h,r,d}(b_0)\). The determinant bound from its permutation expansion gives
+\[
+ |\text{minor}|\ll_{h,r,d} b_0^d(k/n)^{r(d-1)}
+ \ll_{h,r,d}B^d k^{r(d-1)} n^{hd/2-r(d-1)}
+ \ll_{h,r,d} B^d k^{r(d-1)}. \tag{7}
+\]
+The last step uses (4). The row-annihilating vector of signed maximal minors is an integer vector \((u_0,\ldots,u_d)\) with maximum coefficient \(H\) bounded by (7).
+
+If the vector is nonzero, orthogonality to the first row of the matrix and (6) give
+\[
+ |U(\mu)|\ll_{h,r,d}H(k/n)^r,\qquad U(T)=\sum_{j=0}^d u_jT^j.
+\]
+The polynomial \(U(T^h)\), or \(T^{hd}U(T^{-h})\) if the orientation is inverse, is nonzero and has degree at most \(hd\). Its evaluation at \(\lambda\) is bounded by the same quantity up to a constant depending on \(h,d\). Part VII's Matveev separation bound, stated as (1) in Part XXV, applies since \(hd<k/2\), and proves (5).
+
+It remains to handle rank deficiency; it cannot merely be ignored. In this case the first \(d\) columns form a singular matrix. Replace \(m,n\) by formal variables \(X,Y\) in the successive packet ratios. Call these rational functions \(q_0,\ldots,q_{2d-2}\), and put \(f_0=1,\ f_i=\prod_{a=0}^{i-1}q_a\). The numerator packets of the \(q_a\)'s are all distinct and disjoint, since they correspond to distinct internal vertices on one side of the chain. The denominator packets are likewise disjoint on the other side. Hence the numerator variable is the same in every \(q_a\), with disjoint simple roots, and the denominator variable is the other one.
+
+Consider \(D_d=\det(f_{i+j})_{0\le i,j<d}\). Specialize the numerator variable at any root of the numerator of \(q_{d-1}\), retaining the denominator variable as an indeterminate. Then \(f_i=0\) for \(i\ge d\), but \(f_{d-1}\ne0\). The specialized matrix is anti-triangular, with anti-diagonal \(f_{d-1}\), so its determinant is
+\[
+                    (-1)^{d(d-1)/2} f_{d-1}^d\ne0.
+\]
+Thus \(D_d\) is a nonzero rational function, independent of whether its evaluation at the actual solution vanishes.
+
+To give an explicit separation budget, let \(D\) be the product of the \(2d-2\) packet denominators \(q_0,\ldots,q_{2d-3}\). Every entry \(D f_{i+j}\) is a polynomial of degree \(h(2d-2)\), with coefficient norm at most \((k+1)^{h(2d-2)}\) in the sum-of-absolute-coefficients norm. The nonzero polynomial
+\[
+ W(X,Y)=\det(D f_{i+j})
+\]
+has degree at most \(D_0=2hd(d-1)\) and coefficient norm at most \(d!(k+1)^{D_0}\). It vanishes at the actual solution, because the actual normalized \(b_i/b_0\) are the values of the \(f_i\) and the prefix matrix was singular. By \(k>2D_0\), Part VII's effective separation lemma for a polynomial vanishing at \((m,n)\) applies at this fixed degree, yielding \(L=O_{h,d}(\log^2(2k))\). This proves (5) also in the rank-deficient case.
+\end{proof}
+
+\section{Applications}
+For every fixed \(h,r\) with \(r>h/2\), choose an integer \(d\ge r/(r-h/2)\); then (4) is satisfied. The determinant order depends on the ratio of moment cancellation to packet size, not on \(k\).
+
+\paragraph{All even lengths via symmetric pairs.}
+For even \(k\), the packets \(I_i=\{i,k+1-i\}\) partition the indices and satisfy (1) for \(h=r=2\). Take \(d=2\); the theorem rules out an eight-edge chain of the collapsed graph with polynomially bounded internal residuals for all even \(k>16\) at the stated height. In a realization of such a collapsed chain, an original vertex can have four distinct neighbors, not just two. For example, replacing every edge of a collapsed cycle by a complete bipartite graph on the two-element endpoint packets gives degree four at the original vertices. A degree-two obstruction on individual vertices would not address this pattern. The folded theorem excludes its realization with small residuals.
+
+\paragraph{Four-factor packets and cubic minors.}
+For \(h=4,r=3,d=3\), inequality (4) is an equality. The \(3\) by \(3\) integer minors have size \(O(B^3k^6)\) rather than growing with \(n\). The possible nondegenerate polynomial has degree at most 12 in \(\lambda\); the rank-deficiency polynomial degree bound is 48. Thus the general theorem applies for \(k>96\) and chains of twelve aggregated edges.
+
+Such packets occur at lengths with many disjoint representations of \(2(k^2-1)/3\) as a sum of two odd squares. For a concrete example \(k=376\), this number is 94250. The eight pairs
+\[
+ (1,307),(35,305),(85,295),(109,287),
+ (119,283),(155,265),(185,245),(211,223)
+\]
+have distinct positive odd entries at most \(k-1\), and each has square sum 94250. A pair \((a,b)\) gives a packet of four indices with doubled centered offsets \(\{-a,a,-b,b\}\), i.e. indices \((k+1+z)/2\) for these offsets. Its centered first moment is zero and its centered second moment is \(2(a^2+b^2)=4(k^2-1)/3\), four times the full-block average of the squared doubled offset. This proves (1) for \(r=3\). The packets are pairwise disjoint. There are therefore enough packets for a genuine twelve-edge simple-chain test on either side, even though these eight packets need not cover the entire block. The example is a combinatorial construction of test packets, not a Diophantine solution.
+
+\section{Limitations}
+This produces a family of local arithmetic forbidden patterns in aggregated prime-transport graphs, not an exclusion of arbitrary high-degree graphs. The theorem requires \(r>h/2\), since otherwise the powers of \(n\) in (7) do not disappear for any fixed determinant order. It also uses fixed \(h,r,d\); the separation constant grows with the degree and cannot be asserted uniform for packets increasing with \(k\). Neither the existence of enough moment-balanced packets for every length nor the existence of a sparse packet chain in every hypothetical solution has been proved. The new finite checker tests explicit packet moments, determinant and cofactor identities, and the anti-triangular nonvanishing mechanism. Lean checks a finite packet certificate and elementary determinant identities; the full height and specialization arguments are not formalized. No global impossibility or priority claim is made.
+\end{document}
