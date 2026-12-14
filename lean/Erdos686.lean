@@ -1200,6 +1200,55 @@ theorem log7_anti_det_unit :
 
 theorem log7_invariant_det_unit : ((0*2-6*4 : ℤ) % 7) = 4 := by decide
 
+
+/-! ## Part XVII: finite checks for the complementary Prym descent.
+The Galois cohomology and Neron model arguments remain external. -/
+
+def detRows : ℕ → List (List ℤ) → ℤ
+  | 0, _ => 1
+  | k+1, rows =>
+    (List.range (k+1)).foldl (fun s j =>
+      s + (-1 : ℤ)^j * (((rows.headD [])[j]?).getD 0) *
+        detRows k (rows.tail.map (fun row => row.eraseIdx j))) 0
+
+def quinticNorm (cs : List ℤ) : ℤ :=
+  detRows 5 ((List.range 5).map fun i => (List.range 5).map fun j =>
+    if j ≤ i then (cs[i-j]?).getD 0 else 2*(cs[5+i-j]?).getD 0)
+
+theorem branch_field_norm_checks :
+    quinticNorm [0,1,0,0,0] = 2 ∧
+    quinticNorm [1,1,0,0,0] = 3 ∧
+    quinticNorm [1,0,1,0,0] = 5 ∧
+    quinticNorm [1,1,1,0,0] = 7 ∧
+    quinticNorm [1,1,1,0,1] = 13 ∧
+    quinticNorm [-1,0,1,1,0] = 1 ∧
+    quinticNorm [1,-1,1,-1,1] = 81 := by decide
+
+theorem branch_three_identity (t : ℤ) :
+    (t+1)*(t^4-t^3+t^2-t+1)=t^5+1 := by ring
+
+theorem branch_unit_residue :
+    (((-1:ℤ)^3+(-1:ℤ)^2-1)%3=2) := by decide
+
+def nodePairs (p : ℤ) (xs : List ℤ) : List (ℤ × ℤ) :=
+  xs.flatMap fun x => (xs.filter fun y =>
+    (centeredFive x-4*centeredFive y)%p=0).map fun y => (x,y)
+
+def nodeThicknessOne (p : ℤ) (xy : ℤ × ℤ) : Bool :=
+  decide ((centeredFive xy.1-4*centeredFive xy.2)%p=0 ∧
+    (centeredFive xy.1-4*centeredFive xy.2)%(p*p)≠0 ∧
+    prymP2 xy.1%p≠0 ∧ prymP2 xy.2%p≠0)
+
+theorem prym_bad_nodes_139 :
+    ([45,52,87,94] : List ℤ).all (fun x => decide (prymP1 x%139=0)) = true ∧
+    nodePairs 139 [45,52,87,94] = [(52,94),(87,45)] ∧
+    (nodePairs 139 [45,52,87,94]).all (nodeThicknessOne 139) = true := by decide
+
+theorem prym_bad_nodes_349 :
+    ([46,128,221,303] : List ℤ).all (fun x => decide (prymP1 x%349=0)) = true ∧
+    nodePairs 349 [46,128,221,303] = [(128,303),(221,46)] ∧
+    (nodePairs 349 [46,128,221,303]).all (nodeThicknessOne 349) = true := by decide
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -1257,3 +1306,9 @@ end Erdos686
 #print axioms Erdos686.log7_rows
 #print axioms Erdos686.log7_anti_det_unit
 #print axioms Erdos686.log7_invariant_det_unit
+
+#print axioms Erdos686.branch_field_norm_checks
+#print axioms Erdos686.branch_three_identity
+#print axioms Erdos686.branch_unit_residue
+#print axioms Erdos686.prym_bad_nodes_139
+#print axioms Erdos686.prym_bad_nodes_349

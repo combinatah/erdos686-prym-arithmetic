@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XVII: A two-dimensional Selmer bound for the complementary Prym isogeny}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} An unconditional upper bound on one of the two isogeny Selmer groups needed for a rank bound. It is not an upper bound of four for the Prym itself. The geometric and cohomological argument uses standard results on ramified Pryms, regular semistable Jacobians, Kummer theory and local Tate duality. The finite integer computations have been checked independently using exact arithmetic; the corresponding Lean checks are submitted to CI. No priority or impossibility claim is made.
+
+Let \(X:P(x)=4P(y)\), \(P(t)=t^5-5t^3+4t\), let \(\pi:X\to C\) be the quotient by \(\iota(x,y)=(-x,-y)\), let \(J=J(X)\), \(B=J(C)\), and let \(A=\ker\pi_*\) be the connected four-dimensional Prym. Put \(F=\mathbb Q(\theta)\) with \(\theta^5=2\). The ramification points of \(\pi\) are \(O=(0,0)\) and the five infinity points \([\theta_i^2:1:0]\); their nonrational orbit has field \(F\), since \(\theta=(\theta^2)^3/2\).
+
+\begin{theorem}
+Let \(\phi:A\to A^\vee\) be the polarization induced from \(J\) and let \(\psi:A^\vee\to A\) satisfy \(\psi\phi=[2]_A\). Both have degree 16. Then
+\[
+ \dim_{\mathbb F_2}\operatorname{Sel}^{\psi}(A^\vee/\mathbb Q)\le2.
+\]
+Consequently
+\[
+ 4\le\operatorname{rank}A(\mathbb Q)
+ \le 2+\dim_{\mathbb F_2}\operatorname{Sel}^{\phi}(A/\mathbb Q).
+\]
+The lower bound is the independent Part XVI logarithm theorem. In particular a two-dimensional upper bound on the \(\phi\)-Selmer group would finish the rank computation.
+\end{theorem}
+
+\section{The complementary kernel}
+Standard ramified-Prym theory \cite{Mumford} gives injective \(\pi^*:B\to J\), connected norm kernel, \(A\cap\pi^*B=\pi^*B[2]\), and \(A^\vee=J/\pi^*B\). The induced polarization has type \((1,1,2,2)\), so \(\ker\phi=\pi^*B[2]\) has order 16. The map \(1-\iota\) induces \(\psi\) on the quotient, and \(\psi\phi=[2]_A\); hence \(\ker\psi=A[2]/\pi^*B[2]\), also of order 16. Both maps are symmetric under the canonical identification with the double dual, because \(\phi\) is a polarization and \(\psi=2\phi^{-1}\) in the rational homomorphism category.
+
+We give the Galois-module identification to avoid assuming a principally polarized Prym. Over an algebraic closure, every \(\iota\)-invariant line bundle can be linearized: rescale an isomorphism \(\iota^*L\simeq L\) so that its square is one. Choose the signs of the linearization on the six fixed fibers. Twisting by the divisor of a fixed point reverses its sign there, and is trivial on the other fixed fibers. Once all signs are positive the linearized bundle descends to the quotient (locally this is descent across a tame double cover with parameter \(t\mapsto-t\)). Thus every invariant degree-zero class is of the form \(\pi^*M+\sum_{R\in S}R\), where \(S\) is an even subset of the ramification points. The two linearizations differ by a global sign, so the subset is defined modulo complement; the kernel of this label map is exactly \(\pi^*B\). A class with any given even label can be taken in \(A[2]\): choose \(M\) of degree \(-|S|/2\) with \(2M=-\sum_{R\in S}\pi(R)\), possible by surjectivity of multiplication by two on \(B\) over the algebraic closure. Its norm is zero; invariance then gives order dividing two. The kernel on \(A[2]\) is \(\pi^*B[2]\). This identifies \(\ker\psi\) with the even-subset module modulo the full set, equivariantly.
+
+Since \(O\) is rational, each label has a unique representative avoiding \(O\). It follows that
+\[
+ A^\vee[\psi]\simeq V:=\ker\bigl(\operatorname{Res}_{F/\mathbb Q}\mu_2
+       \xrightarrow{N}\mu_2\bigr).
+\]
+The norm has a diagonal splitting because \([F:\mathbb Q]=5\) is odd. Shapiro and Kummer therefore identify \(H^1(\mathbb Q,V)\) with
+\[
+ \ker\bigl(F^\times/F^{\times2}
+ \xrightarrow{N}\mathbb Q^\times/\mathbb Q^{\times2}\bigr).
+ \tag{1}
+\]
+The same statement holds locally for the corresponding etale algebra. There are no rational nonzero points in \(V\): the five-root orbit is transitive and the all-ones vector on five letters is not even. Also \(B[2](\mathbb Q)=0\), since its defining sextic is irreducible modulo seven (checked in the verifier); a proper nonempty even subset of six roots has size two or four, so cannot be invariant up to complement in a transitive action. Thus \(A[2](\mathbb Q)=0\).
+
+\section{The two large bad primes do not enlarge the Selmer space}
+The critical-value resultant of \(P\) is \(3125T^4-47500T^2+82944\), and its resultant with the polynomial evaluated at \(4T\) is supported on \(2,3,5,139,349\), with valuations \(36,12,24,2,2\). Together with the leading homogeneous form this proves good reduction outside these primes.
+
+At \(p=139,349\), the critical roots, singular pairs, and thickness checks are respectively
+\[
+\begin{array}{c|c|c|c}
+p & P'=0 & (x,y) & (P(x)-4P(y))/p\bmod p\\ \hline
+139 &45,52,87,94 &(52,94),(87,45)&30,109\\
+349 &46,128,221,303 &(128,303),(221,46)&69,280
+\end{array}
+\]
+All four critical roots are simple, and all are rational over the residue field, so the table exhausts the geometric singularities. The Hessian is nondegenerate, giving ordinary nodes. The nonzero final column proves regularity of the total model at the nodes: the constant term in local coordinates is \(p\) times a unit. Infinity is smooth. The special fiber is geometrically irreducible, since any two distinct components of a reducible quintic meet with total intersection multiplicity at least four by Bezout, whereas the only singularities are two ordinary nodes, each with intersection multiplicity at most one. A repeated component would give infinitely many singular points.
+
+The involution freely interchanges the two nodes and fixes the six distinct smooth branch points. The tame quotient is regular, with geometrically irreducible one-nodal special fiber; on the smooth fixed locus this follows from the local sign action, and at the free orbit of nodes from etale descent. The regular semistable models of \(X\) and its quotient thus both have trivial geometric Jacobian component group (their dual graphs have one vertex, so the degree-zero graph divisor group is zero). The special fibers of their Jacobian Neron models are extensions of the Jacobians of their normalizations by tori of ranks two and one. These statements use the regular-model description of the Jacobian Neron model \cite{BLR}.
+
+The norm map of the tori is the product on the two node gluing parameters, after choosing compatible branch orientations. It has connected kernel. The map of abelian parts is the norm of the smooth normalized double cover, ramified at the six fixed points; its kernel is connected. Hence the norm on the special-fiber generalized Jacobians is surjective with connected kernel. The Neron norm is smooth: its tangent map is split surjective since \(\pi_*\pi^*=[2]\) and \(p\ne2\), and group translation gives smoothness everywhere. The kernel is a smooth group scheme with connected fibers and is the Neron model of \(A\), by the Neron mapping property of \(J\) and separatedness of the target. In particular \(A\) has trivial geometric component group at both primes.
+
+Over the strict henselization, \(\psi\) maps the identity component of the Neron model of \(A^\vee\) onto that of \(A\) on points: on special fibers surjectivity follows from \(\psi\phi=[2]\) and surjectivity of multiplication by two on the connected semiabelian group; the same identity makes its tangent map invertible at odd \(p\), so lifts exist by smoothness/Hensel's lemma. Since the target component group is trivial, every local point becomes divisible by \(\psi\) over the maximal unramified extension. Thus the local Kummer image at 139 and 349 is unramified, just as at good odd primes. For the norm-one module in (1), whose field \(F\) is unramified there, this means that every valuation of a Selmer square class at primes of \(F\) above these rational primes is even. The same holds at every \(p\notin\{2,3,5\}\).
+
+\section{The quintic field and global dimension three}
+The polynomial \(T^5-2\) has discriminant \(50000=2^4 5^5\). It is Eisenstein at two, and after translating by two it is Eisenstein at five. These totally ramified local power bases are maximal orders (the generator is a uniformizer of the totally ramified extension); there is no other possible prime dividing the index. Thus \(\mathcal O_F=\mathbb Z[\theta]\) and the field discriminant is 50000. The signature is \((1,2)\); Minkowski's ideal class bound
+\[
+ (4/\pi)^2(5!/5^5)\sqrt{50000}<14
+\]
+means that every ideal class has an integral ideal representative of norm at most 13. The factor degrees at the possible rational primes are
+\[
+\begin{array}{c|rrrrrr}
+p&2&3&5&7&11&13\\
+\text{degrees with multiplicities}&1^5&1,4&1^5&1,4&5&1,4
+\end{array}
+\]
+where \(1^5\) indicates one degree-one prime of ramification index five. In particular only the degree-one primes of norms \(2,3,5,7,13\) need to be shown principal. The respective generators \(\theta,1+\theta,1+\theta^2,1+\theta+\theta^2,1+\theta+\theta^2+\theta^4\) have norms \(2,3,5,7,13\). These norms are exact multiplication-matrix determinants and resultants, checked by the companion script. It follows that the ideal class group is trivial.
+
+For the square classes in (1), the rational norm being a square requires \(\sum_{\mathfrak p\mid p} f_{\mathfrak p}v_{\mathfrak p}(\alpha)\equiv0\bmod2\). At 2 and 5 there is just one degree-one prime, so its valuation is even. At 3 the degree-one prime also has even valuation, but the degree-four prime may have either parity. Because the class group is trivial, any norm-square class unramified outside \(2,3,5\) is a product of a unit class and a power of
+\[
+ \beta=\theta^4-\theta^3+\theta^2-\theta+1.
+\]
+Indeed \((\theta+1)\beta=3\), \(N(\beta)=81\), so \(\beta\) generates the degree-four prime over 3: \(\theta+1\) generates the degree-one prime and the factorization is unramified. The unit must have norm \(+1\). By Dirichlet the unit square-class dimension is three (rank two and the sign); norm on units modulo squares is surjective via \(-1\). Thus the norm-positive unit square-class subspace has dimension two, and adjoining \(\beta\) gives a global space \(W\) of dimension three containing the \(\psi\)-Selmer group. This argument requires neither a regulator computation nor conjectural unit generators.
+
+\section{A local restriction at three}
+At 3, \(F\otimes\mathbb Q_3=\mathbb Q_3\times F_4\), where \(F_4/\mathbb Q_3\) is unramified of degree four. Each factor has a two-dimensional square-class space, and the norm map onto the two-dimensional rational square-class space splits. Thus
+\[
+ \dim H^1(\mathbb Q_3,V)=2.
+\]
+The restriction \(W\to H^1(\mathbb Q_3,V)\) is surjective. Indeed the explicit unit
+\(\eta=\theta^3+\theta^2-1\) has norm 1 and evaluates to \(-1\equiv2\bmod3\) on the degree-one factor, so is a nontrivial local unit class. In contrast \(\beta\) has odd valuation on the degree-four factor. They are independent, and exhaust the two-dimensional space. No knowledge of a full unit basis is required.
+
+Since \(\psi\) is self-dual, local Tate duality for isogeny Kummer maps \cite{Tate,Cesnavicius} makes its local Kummer image its own exact annihilator under a perfect pairing on \(H^1(\mathbb Q_3,V)\). Therefore that image has dimension one, regardless of which of the three lines it is. The inverse image of this line under the surjective restriction of the three-dimensional space \(W\) has dimension two. Every global \(\psi\)-Selmer class lies in it, which proves the asserted bound.
+
+\section{Remaining rank obstruction}
+On rational points the quotient by multiplication by two has dimension \(\operatorname{rank}A(\mathbb Q)\), since \(A(\mathbb Q)[2]=0\). The composition \([2]=\psi\phi\) gives
+\[
+ 0\to A^\vee(\mathbb Q)/\phi A(\mathbb Q)
+ \xrightarrow{\psi} A(\mathbb Q)/2A(\mathbb Q)
+ \to A(\mathbb Q)/\psi A^\vee(\mathbb Q)\to0,
+\]
+using \(\ker\psi(\mathbb Q)=0\). The outer terms inject into their isogeny Selmer groups. The theorem follows from the dimension bound and Part XVI.
+
+The \(\phi\)-kernel is instead \(B[2]\), the six-root even-subset module modulo complement for the genus-two sextic. It is not the quintic norm module computed above. Its local Kummer images need not coincide with those of multiplication by two on \(B\). In particular the existing genus-two rank-five calculation cannot be substituted for a polarization Selmer computation. An upper bound of two for the \(\phi\)-Selmer group would suffice; we have not proved it. The next step is to compute its actual local images at 2, 3 and 5, with the unramified constraints at the semistable primes and all good primes, using the global sextic square-class algebra and the true (not merely fake) descent obstruction. Even rank four would not by itself finish the integral-point classification.
+
+\begin{thebibliography}{9}
+\bibitem{Mumford} D. Mumford, \emph{Prym Varieties I}, Contributions to Analysis (1974), 325--350.
+\bibitem{BLR} S. Bosch, W. L\"utkebohmert and M. Raynaud, \emph{N\'eron Models}, Springer (1990), Chapter 9.
+\bibitem{Tate} J. Tate, \emph{Duality theorems in Galois cohomology over number fields}, Proc. ICM Stockholm (1962), 288--295.
+\bibitem{Cesnavicius} K. \v{C}esnavi\v{c}ius, \emph{Selmer groups as flat cohomology groups}, J. Ramanujan Math. Soc. 31 (2016), 31--61.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,7 @@ on:
     paths:
       - 'lean/**'
       - 'ratio4/prym-rank/verify.py'
+      - 'ratio4/prym-descent/verify.py'
       - 'lengths/part11/contact69-certificates.json'
       - 'lengths/part11/verify_saved_contact69.py'
       - '.github/workflows/lean.yml'
@@ -24,6 +25,10 @@ jobs:
         run: python3 lengths/part11/verify_saved_contact69.py
       - name: Replay exact Prym logarithm certificate
         run: python3 ratio4/prym-rank/verify.py
+      - name: Replay finite Prym descent certificates
+        run: |
+          python3 -m pip install --disable-pip-version-check sympy==1.14.0
+          python3 ratio4/prym-descent/verify.py
       - name: Install elan
         shell: bash
         run: |
