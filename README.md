@@ -466,3 +466,13 @@ For even lengths tending to infinity with \(L=\log_2(n+k)\) and \(L/k\to\infty\)
 If evaluation is in the span, a minimal dependence forces an absolutely irreducible curve of degree \(g<k/2\) through the solution and more than \(gk/2\) occupied cells. Its primitive leading form has nonzero absolute value at most \(2^{-L+o(L)}\) at \((4^{1/k},1)\). The degree lower bound \(g\gg k/(\log k)^\kappa\) uses [Binyamini, Cluckers and Novikov](https://arxiv.org/abs/2302.04209).
 
 Both alternatives remain open. This is a necessary condition with no new excluded length. The unrefereed proof is accompanied by 30 synthetic circuit tests and seven constituent Lean lemmas.
+
+### Part L. A lattice witness and simultaneous local tests
+
+[Manuscript](lengths/part50/Midpoint.tex) · [Lean proof](lengths/part50/Midpoint.lean) · [Exact controls](lengths/part50/check.py) · [Local output](lengths/part50/checks.txt)
+
+When the evaluation row \(p\) lies outside the grid row span, scaling a real kernel vector to evaluation \(R/2\) witnesses covering radius at least \(R/(2\operatorname{dist}_\infty(p,\operatorname{row}A))\). This sharpens the metric step in Part XLIX.
+
+In either branch, restrict auxiliary polynomials vanishing at the hypothetical solution to the local graph at each grid cell. After removing each series' initial power, let its first two coefficients be \(a_H,b_H\) with denominators cleared away from primes above \(k\). The cell label \(r\) satisfies \(r^2\mid a_H b_J-b_H a_J\) for every pair. Form the gcd of these determinants and all \(a_H^2\) at each cell. The lcm over cells must be divisible by \(R^2\). A sufficiently small positive lcm would exclude a solution. No uniform upper bound or new length exclusion is claimed.
+
+Lean 4.36.0 checked 13 theorems, including the matrix obstruction and the gcd/lcm contradiction from supplied congruences and bounds. The implicit series construction and derivation of the bounds remain written arguments. The 5,139 exact local controls use varying ratios with known points. They are not a search for ratio-four solutions.

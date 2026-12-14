@@ -1,0 +1,19 @@
+Python 3.9.6
+python3 -B lengths/part50/check.py
+cells, nonsquarefree labels, cube failures, nonzero global checks: [5139, 11, 4047, 3511]
+strict two-jet examples PASS
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib 4.36.0, lean lengths/part50/Midpoint.lean
+'Erdos686.Midpoint.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.half_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.jet_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.jet_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.tangent' depends on axioms: [propext, Quot.sound]
+'Erdos686.Midpoint.coupled' depends on axioms: [propext, Quot.sound]
+'Erdos686.Midpoint.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.lcm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Midpoint.size_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]

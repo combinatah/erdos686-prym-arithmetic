@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{Part L. An explicit lattice obstruction and simultaneous local tests}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit point witnessing the metric obstruction of Part XLIX.
+We also give a finite exclusion test which works in either branch.
+It uses the same local increment for all auxiliary polynomials,
+so two separate first-order divisibilities can be strengthened to
+a square divisibility for a determinant. The test is conditional.
+We do not obtain a uniform contradiction.
+\end{abstract}
+
+\section{Setup}
+Let $k\ge2$, $F(T)=\prod_{i=1}^k(T+i)$ and
+$f(X,Y)=F(X)-4F(Y)$. Suppose $P=(m,n)$ is an integral zero,
+$n\ge0$, $m\ge n+k$. Write $Q_{ij}=(-i,-j)$ and let $r_{ij}$
+be the factor of $\gcd(m+i,n+j)$ supported on primes above $k$.
+Let $S$ be the cells with $r_{ij}>1$ and $R=\prod_S r_{ij}$.
+Each such prime picks a unique position on either side with equal
+valuations by the equation. Thus the labels are pairwise coprime,
+and for $r=r_{ij}$ we have $m+i=ru$, $n+j=rv$ with
+$\gcd(r,uv)=1$. Also $R$ is the part of $F(n)$ above $k$.
+
+For $0\le d<k$ let $A$ be the matrix of evaluation on $S$ in the
+basis $\binom{-X}a\binom{-Y}b$, $a+b\le d$, and $p$ the row at $P$.
+All entries are integral and $p\equiv A_{ij}\pmod {r_{ij}}$ entrywise
+since all denominators divide $d!$. Put $K=\ker_{\R} A$,
+$\Lambda=K\cap\Z^{\binom{d+2}2}$.
+
+\section{A point witnessing the covering bound}
+\begin{theorem}
+If $p$ does not vanish on $K$, there is $x\in K$ with
+\[
+ \|x-z\|_1\ge
+ \frac{R}{2\,\operatorname{dist}_\infty(p,\operatorname{row}_{\R} A)}
+ \qquad(z\in\Lambda).
+\]
+In particular the covering radius is at least
+$R d!/(2^{d+1}(m+k)^d)$.
+\end{theorem}
+\begin{proof}
+For $z\in\Lambda$, each label divides $pz$ and hence $R\mid pz$.
+Choose $w\in K$ with $pw\ne0$ and set $x=Rw/(2pw)$.
+For every row $u$ agreeing with $p$ on $K$,
+\[
+ R/2\le |p(x-z)|=|u(x-z)|\le\|u\|_\infty\|x-z\|_1 .
+\]
+Take the infimum over the coset of the row space. Its distance from
+zero is positive by finite dimensionality. For $t=a+b\le d$ the
+corresponding entry of $p$ is bounded by
+$2^t(m+k)^t/t!\le 2^d(m+k)^d/d!$ using rising factorials.
+\end{proof}
+This gives a witness without rounding a path. It does not upper
+bound the radius. The formal theorem \texttt{obstruction} accepts
+any bounded representative $u$, so the infimum is unnecessary for use.
+
+\section{One common increment}
+Fix a nonempty finite family $\mathcal H$ of rational polynomials
+of degree below $k$ vanishing at $P$. Clear denominators separately.
+In particular one can take any nonzero integral coefficient vectors
+$z$ in $\Lambda$ satisfying
+\[
+ \|z\|_1\,2^d(m+k)^d/d! < R ,
+\]
+since $R\mid pz$ forces $pz=0$. This applies without a rank assumption.
+In the geometric case one may include the primitive curve of Part XLIX.
+Discard zero polynomials. Assume for each retained polynomial that
+its restriction below is nonzero. This is automatic for nonzero
+polynomials of degree below $k$ using the geometric irreducibility
+input of Part V \cite{V} and B\'ezout. Alternatively the first
+nonzero coefficients themselves certify the assumption.
+
+At each cell $Q=Q_{ij}$ put $x=X+i$, $y=Y+j$.
+There is a series $y=\phi(x)$ with constant term zero on $f=0$,
+over $\Z[1/k!]$. Indeed $f_Y(Q)=-4 F'(-j)$ is a unit there.
+Solving successively for the coefficients uses only this denominator.
+For every $p_0\mid r$ prime, substitution $x=m+i$ converges
+$p_0$-adically. It gives $y=n+j$ because two roots reducing to zero
+have difference times a unit equal to zero, by factoring the
+difference of the two values of $f$. Equivalently this argument
+works modulo each power of $p_0$ using truncated series.
+
+For $H\in\mathcal H$, write the restriction as
+\[
+ H(-i+x,-j+\phi(x))=x^{t_H}(a_H+b_H x+O(x^2)),\qquad a_H\ne0 .
+\]
+Clear denominators of the displayed coefficients by a common
+factor supported on primes at most $k$ for each row. Use the
+same notation for the resulting integers. The order can vary
+with both cell and polynomial.
+\begin{lemma}
+At each occupied cell, for every $H,J\in\mathcal H$,
+\[
+ r\mid a_H,\qquad r^2\mid a_H+ru b_H,\qquad
+ r^2\mid a_H b_J-b_H a_J.
+\]
+\end{lemma}
+\begin{proof}
+Evaluation at $P$ gives
+$r^{t_H+2}\mid(ru)^{t_H}(a_H+ru b_H)$ by the preceding truncation
+at each prime power. Cancel $r^{t_H}$ and then the unit $u^{t_H}$.
+Reduce modulo $r$ for the first assertion. For the determinant,
+multiply the two congruences by $b_J,b_H$ respectively and subtract.
+\end{proof}
+For $H(Q)=0$ one also gets $r\mid f_X H_Y-f_Y H_X$ at $Q$
+by the linear terms, even when this determinant is zero.
+The use of the same increment adds information to the individual
+valuation tests familiar from Newton polygons \cite{NP}.
+For example the series $p_0+x$ and $2p_0+x$ for $p_0>2$ each
+has a root of valuation one, but their determinant is $-p_0$.
+More precisely if $b_J$ is invertible modulo $r$ and
+$\gcd(a_J/r,r)=1$ with $r\mid a_J$, the determinant tests against
+$J$ suffice for a simultaneous unit $u$ modulo $r$ at this precision.
+Take $u=-(a_J/r)b_J^{-1}\pmod r$ and multiply each remaining
+congruence by $b_J$ modulo $r^2$. This does not ensure higher lifts.
+
+\section{A finite exclusion criterion}
+Compute for \emph{every} grid cell the positive integer
+\[
+ C_{ij}=\gcd\big(\{a_H^2:H\in\mathcal H\}
+      \cup\{a_H b_J-b_H a_J:H,J\in\mathcal H\}\big).
+\]
+Write $C_{ij}^{>k}$ for the factor supported above $k$ and put
+$M=\operatorname{lcm}_{i,j} C_{ij}^{>k}$.
+\begin{theorem}
+For any such family $R^2\mid M$. In particular, with $\pi(k)$
+the prime counting function, a contradiction follows if
+\[
+ M\left((k-1)!(n+k)^{\pi(k)}\right)^2 < (n+1)^{2k}.
+\]
+The same test is valid on any known superset of the occupied cells.
+\end{theorem}
+\begin{proof}
+Each $r_{ij}^2$ divides the corresponding gcd by the lemma.
+Pairwise coprimality gives the product divisibility into the lcm.
+For a prime at most $k$ remove a factor of $F(n)$ with maximal
+valuation at that prime. The remaining valuation is at most that
+of $(k-1)!$ by comparing differences from the removed index
+(the two factorials on either side have product dividing $(k-1)!$).
+Thus $R\ge(n+1)^k/((k-1)!(n+k)^{\pi(k)})$.
+\end{proof}
+
+For $h$ auxiliary rows one can instead take their first $h$
+coefficients after the separate shifts. The determinant is divisible
+by $r^h$: add to column zero the other columns weighted by
+$(ru)^j$ for $1\le j<h$. This is a finite column operation and
+does not use algebraic norm separation. Extra columns need not
+help if the rows share a common factor. For example multiplying
+one restriction by a series with unit constant term creates
+a two-row determinant already divisible by the square of the
+original leading coefficient. The outstanding issue is a uniform
+upper bound on the lcm for a suitably chosen family.
+
+\section{Verification scope}
+\texttt{Midpoint.lean} proves integer transport, the real distance
+witness for the congruence matrix, cancellation, the tangent and
+two-row determinant steps, coprime aggregation and a conditional
+contradiction from two truncated congruences per cell and a positive
+common multiple of the selected determinants below $R^2$.
+The theorem \texttt{lcm\_bound} proves the gcd and lcm construction
+directly for any finite family from the truncated congruences,
+with all prime factors retained. The theorem \texttt{size\_exclusion}
+combines this with a supplied lower bound on $R^2 B^2$ for an
+integer $B$ and a strict upper bound on the full lcm times $B^2$.
+In the displayed application take $B=(k-1)!(n+k)^{\pi(k)}$.
+Passing to the part above $k$ uses coprimality of $R$ to $k!$.
+That passage, the graph construction, derivation of the size
+estimates and the higher determinants are written arguments.
+No uniform exclusion is formalized or claimed.
+
+\texttt{check.py} uses exact rational arithmetic on varying ratios
+$AF(X)=BF(Y)$ with planted points and labels prime to $AB$.
+It checks the quadratic implicit expansion and the square test,
+including failures of the analogous cube assertion for two rows.
+These are controls only. No new length has been excluded.
+\begin{thebibliography}{9}
+\bibitem{V} Project, Part V, \texttt{lengths/part5/Addendum.tex}.
+\bibitem{NP} M. Stoll, \emph{p-adic Analysis in Arithmetic Geometry},
+notes on Newton polygons,
+\url{https://mathe2.uni-bayreuth.de/stoll/teaching/pAdicAnalysis-WS2015/Skript-pAdicAnalysis-pub-screen.pdf}.
+\end{thebibliography}
+\end{document}
