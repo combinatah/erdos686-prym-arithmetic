@@ -1730,3 +1730,36 @@ end Erdos686
 
 #print axioms Erdos686.balanced376_pair_checks
 #print axioms Erdos686.hankel3_last_entry_zero
+
+
+/-! Part XXVII: projection line divisibility and trade constituents.
+The asymptotic graph model and logarithmic separation are written proofs. -/
+namespace Erdos686
+
+theorem projection_affine_dvd {g m n i j a b : ℤ}
+    (hm : g ∣ m+i) (hn : g ∣ n+j) :
+    g ∣ a*m+b*n+a*i+b*j := by
+  obtain ⟨u,hu⟩ := hm
+  obtain ⟨v,hv⟩ := hn
+  refine ⟨a*u+b*v,?_⟩
+  linear_combination a*hu+b*hv
+
+theorem projection_rectangular_trade
+    (r s t u e1 e2 f1 f2 : ℤ) :
+    f1*f2*(r*s*e1)*(t*u*e2) =
+    e1*e2*(r*t*f1)*(s*u*f2) := by ring
+
+theorem projection_same_product_trade {p q a b c d : ℤ}
+    (hp : p=q) (ha : a=p*c) (hb : b=q*d) :
+    d*a=c*b := by rw [ha,hb,hp]; ring
+
+theorem projection_marginal_constants :
+    128*(11:ℕ) ≥ 1024 ∧ 2*(975:ℕ)≤16*127 ∧
+    2*(65:ℕ)*9≤127*16 := by decide
+
+end Erdos686
+
+#print axioms Erdos686.projection_affine_dvd
+#print axioms Erdos686.projection_rectangular_trade
+#print axioms Erdos686.projection_same_product_trade
+#print axioms Erdos686.projection_marginal_constants

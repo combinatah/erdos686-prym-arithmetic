@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XXVII: Projection-line trades and a limitation theorem for packet-chain strategies}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} This is an attempt to make the local obstructions of Parts XXV--XXVI unavoidable. It yields a new exact arithmetic obstruction for arbitrary projection lines and a rigorous countermodel to a substantial numerical relaxation of the proposed global dichotomy. The countermodel is not a realization by consecutive integers or actual prime divisibilities; it is not a counterexample to Erd\H{o}s 686. No search range is extended and no impossibility or priority claim is made.
+
+\section{Exact projection-line transport}
+Assume \(F_k(m)=4F_k(n)\), where \(F_k(t)=\prod_{i=1}^k(t+i)\), \(m\ge n+k\), \(n>0\). Let \(L=\log n\), \(\lambda=4^{1/k}\), and let \(r_{ij}\) be the part of \(\gcd(m+i,n+j)\) supported on primes \(>k\). As in Part V these \(r_{ij}\) are pairwise coprime. Denote by \(E\) the occupied cells \(r_{ij}>1\).
+
+For any nonconstant primitive integer affine form
+\[
+ \ell(X,Y)=aX+bY+c
+\]
+and any grid point \(P_{ij}=(-i,-j)\) on its zero line, \(r_{ij}\mid\ell(m,n)\). Indeed it divides both \(m+i,n+j\), hence their linear combination \(a(m+i)+b(n+j)=\ell(m,n)\). Therefore
+\[
+ P_\ell:=\prod_{\substack{(i,j)\in E\\ \ell(-i,-j)=0}}r_{ij}
+ \ \mid\ \ell(m,n).
+ \tag{1}
+\]
+The two diagonal families \(m-n+i-j\) and \(m+n+i+j\) are special cases, but (1) holds in every rational direction. More generally, integer Taylor expansion gives
+\[
+ \prod_{(i,j)\in E} r_{ij}^{\operatorname{mult}_{P_{ij}}G}
+ \mid G(m,n)
+ \tag{2}
+\]
+for every nonzero integer polynomial \(G\), where the exponent is its ambient multiplicity at the grid point (zero if not on the curve). These statements require pairwise coprime rough labels; one must not multiply arbitrary overlapping all-prime gcds.
+
+\begin{theorem}[Projection-line trade obstruction]
+Fix \(D\ge1\) and let \(k>2D\). Take pairwise nonassociate primitive integer affine forms \(\ell_\nu\), each with coefficient maximum at most \(2k^2\), each nonconstant, and suppose \(\ell_\nu(m,n)\ne0\). Put
+\[
+ R_\nu=|\ell_\nu(m,n)|/P_{\ell_\nu}.
+\]
+These are positive integers by (1). Suppose a nonzero integer vector \(z=(z_\nu)\) gives an incidence trade:
+\[
+ \sum_{\nu:\ell_\nu(P_{ij})=0} z_\nu=0
+          \quad((i,j)\in E),\qquad
+ \max\left(\sum_{z_\nu>0}z_\nu,\sum_{z_\nu<0}-z_\nu\right)\le D.
+ \tag{3}
+\]
+Then there is an effective constant \(C_D\), independent of \(k\) and of the line choices, such that
+\[
+ \boxed{L\le C_D\log(2k)
+     \left(\log(2k)+\sum_\nu |z_\nu|\log R_\nu\right).} \tag{4}
+\]
+\end{theorem}
+\begin{proof}
+Each \(r_{ij}\) cancels from \(\prod_\nu P_{\ell_\nu}^{z_\nu}\) by (3). Consequently
+\(\prod_\nu |\ell_\nu(m,n)|^{z_\nu}=\prod_\nu R_\nu^{z_\nu}\).
+Absorb signs into the coefficients and cross multiply. This produces a polynomial
+\[
+ U\prod_{z_\nu>0}\ell_\nu^{z_\nu}
+  -V\prod_{z_\nu<0}\ell_\nu^{-z_\nu}
+\]
+vanishing at \((m,n)\), with nonzero integers \(U,V\) of absolute value at most \(\exp(\sum |z_\nu|\log R_\nu)\). The polynomial is nonzero by unique factorization of \(\mathbb Q[X,Y]\) and the distinct nonassociate linear factors. Its degree is at most \(D\); its logarithmic coefficient maximum is at most \(D\log(6k^2)+\sum |z_\nu|\log R_\nu+\log2\). Apply the effective separation lemma of Part VII (the published real Matveev bound). This proves (4). For growing \(D<k/2\), the original lemma gives the more explicit \(O(D^3\log(2D)\log(2k)(D\log(2k)+\sum |z_\nu|\log R_\nu))\) bound with an effective absolute implied constant.
+\end{proof}
+This obstruction applies to local trades mixing row, column, difference, sum, and arbitrary rational projection lines. In particular any bounded-size such trade involving polynomially bounded residuals is impossible above an effective \(O_D(\log^2 k)\) logarithmic height. It is not necessary that the selected lines exhaust any graph component. A zero line value, excluded in the statement, is already handled by the degree-one separation lemma at these heights.
+
+\section{A stronger relaxed countermodel}
+The packet-chain theorem cannot by itself prove the proposed unavoidable-chain or constant-energy dichotomy. We now prove a stronger limitation than the degree-two cycle examples in earlier parts. It preserves exact row and column mass, high support, and the numerical size inequalities of all sufficiently low-degree polynomial contacts. This addresses the additive positions of the grid at the level of archimedean capacity, though not exact divisibility.
+
+\begin{theorem}[Low-degree capacity barrier]
+For all sufficiently large \(k\) divisible by four, put \(q=\lceil\sqrt k\rceil\) and \(D=\lfloor k^{1/8}\rfloor\). There exists a nonnegative matrix \(W=(w_{ij})\), independent of \(L>0\) after scaling by \(L\), with:
+\begin{enumerate}
+\item all row and column sums exactly \(L\);
+\item at most \(kq\) nonzero entries, each at most \(4L/q\), and
+\[
+ \frac{k}{q}L^2\le \sum_{ij}w_{ij}^2\le\frac{4k}{q}L^2;
+ \tag{5}
+\]
+\item for every real irreducible non-axis polynomial \(G\) of degree \(1\le s\le D\), with \(P_{ij}=(-i,-j)\),
+\[
+ \sum_{ij}w_{ij}\operatorname{mult}_{P_{ij}}G
+    \le (1-\eta/2)sL,\qquad \eta=1/128 .
+ \tag{6}
+\]
+Here a grid-axis factor means \(X+i\) or \(Y+j\) up to nonzero scalar; an axis line not meeting the grid has zero contact mass and is allowed in (6).
+\end{enumerate}
+Every packet of bounded fixed size \(h\), using any selection of indices on its side, has total incident mass \(hL\). At most \(8h^2L/q\) of this can be carried by two selected neighboring packets of size \(h\). Thus no fixed-size packet chain with internal residuals \(O(\log k)\), or even \(o(L)\), can be forced from these matrix constraints in a window \(L\asymp k\log k\). Yet (5) gives diverging normalized energy of order \(\sqrt k\).
+\end{theorem}
+
+\begin{proof}
+We first bound the grid multiplicity of a nonline real irreducible polynomial of degree \(s\). An elementary bound, uniform in \(s\ge2\), is
+\[
+ \sum_{i,j}\operatorname{mult}_{P_{ij}}G=O(s^3 k^{2/3}).\tag{7}
+\]
+Here is a proof. Reflect the grid into a square of side \(k\) if desired. If there are no smooth real points in the square, the zeros are singular and B\'ezout gives at most \(s(s-1)\) of them (use any nonzero partial derivative), each of multiplicity at most \(s\). Otherwise use the singular points, the horizontal and vertical tangencies, and the zero-curvature condition on the smooth nonvertical arcs,
+\[
+ G_{XX}G_Y^2-2G_{XY}G_XG_Y+G_{YY}G_X^2=0.
+\]
+Each defines at most \(O(s^2)\) points by B\'ezout. In fact neither derivative can be identically zero for a nonlinear real irreducible polynomial with a smooth real arc: such a univariate polynomial would have a real linear factor. The curvature polynomial cannot be divisible by \(G\) when there is a smooth real arc: away from vertical tangencies the implicit function would have identically zero second derivative and hence contain a line segment, forcing a linear factor. These coprimality arguments also work over \(\mathbb C\), since a common complex factor and its conjugate would otherwise give a real factor of the real irreducible polynomial. A smooth real point on a boundary line extends locally to a smooth real arc; if there are no smooth points in the open square, boundary intersections contribute at most \(4s\), handled separately. Include the at most \(4s\) boundary intersections in the cuts; a boundary line is not a component. Cut the square at the \(X\)-coordinates of these \(O(s^2)\) points. In each resulting open strip the curve consists of at most \(s\) graphs with strictly monotone first derivative, and also monotone function value. To see that these graphs extend throughout a strip, use the implicit function theorem and compactness of the square: they cannot terminate in its interior at a vertical tangency or singularity, nor cross its top or bottom without a boundary intersection. There are at most \(s\) branches at any one \(X\)-value. Thus there are \(O(s^3)\) strictly convex or concave monotone arcs. Each contains \(O(k^{2/3})\) grid points: the consecutive difference vectors have distinct slopes by strict curvature, and their total Manhattan length is at most \(2k\) by monotonicity. With threshold \(k^{1/3}\), there are \(O(k^{2/3})\) distinct primitive directions of shorter length and at most \(2k^{2/3}\) longer differences. Exceptional vertical cuts contain at most \(s\) zeros each, as there is no vertical line factor. Singular multiplicities contribute at most \(s^3\) in addition. This proves (7). In particular for \(2\le s\le D\), the right side divided by \(sk\) tends uniformly to zero, since \(s^2 k^{-1/3}\le k^{-1/12}\). The standard integer-point theory of Bombieri--Pila and Binyamini--Cluckers--Novikov provides related, stronger estimates \cite{BCN}; only this elementary version is needed here.
+
+We construct a random permutation with carefully chosen marginals. Split the indices into the outer quarters (sign \(v_i=1\)) and the middle half (sign \(v_i=-1\)); each sign occurs \(k/2\) times, and \(v_{k+1-i}=v_i\). With probability \(63/64\) choose a uniformly random permutation of the whole block. With probability \(1/64\) choose a random permutation exchanging the two sign classes, independently uniformly matching the two groups in each direction. Thus for any cell the probability of selection is exactly
+\[
+ p_{ij}=(1-v_i v_j/64)/k. \tag{8}
+\]
+The marginals in each row and column sum to one. For any non-axis line, the expected number of hits is at most \(1-\eta\). If the primitive direction has either coordinate of absolute value at least two, there are at most \(k/2+1\) grid points on it, and each marginal is at most \(65/(64k)\). For slope \(+1\) with offset \(u\), there are \(k-|u|\) points. When \(|u|\le k/16\), at most \(2|u|\) of their signs disagree, from crossing the two quarter boundaries; the sum of products \(v_i v_j\) is at least \(k-5|u|\ge11k/16\). Therefore the expected hit count by (8) is at most \(1-11/1024\). For \(|u|>k/16\), it is at most \((65/64)(15/16)=975/1024\). Slope \(-1\) is identical by reflection. Lines with at most one point satisfy the claim directly. Thus the choice \(\eta=1/128\) works for all sufficiently large \(k\). For a real irreducible nonline polynomial of degree \(s\), (7) and (8) show that the expected multiplicity count is \(o(s)\), uniformly in \(s\le D\).
+
+Take \(q\) independent permutations of this mixture, and let \(w_{ij}\) be \(L/q\) times the number of selections of the cell. The row and column sums are exact. We check a simultaneous tail bound for all the polynomial contact counts. For a fixed nonvertical real irreducible polynomial of degree \(s\), let \(a_{ij}=\operatorname{mult}_{P_{ij}}G/s\). Then \(0\le a_{ij}\le1\) and \(\sum_j a_{ij}\le1\) in each row, since restriction to that row is a nonzero polynomial of degree at most \(s\) and local ambient multiplicity is at most its root multiplicity. For one chosen permutation, put \(Z=\sum_i a_{i,\sigma(i)}\). Its mean is at most \(1-\eta\) for the non-axis polynomials under consideration.
+
+There is also a uniform exponential-moment bound
+\[
+ {\mathbb E} e^{\theta Z}\le \exp(2(e^\theta-1))\quad(\theta\ge0).\tag{9}
+\]
+Indeed expand \(\prod_i(1+(e^{\theta a_{i,\sigma(i)}}-1))\) for a uniform permutation of a group of size \(b\). For any selected set of \(j\) rows the sum over distinct columns, divided by \((b)_j=b(b-1)\cdots(b-j+1)\), is at most \((e^\theta-1)^j/(b)_j\), since \(e^{\theta a}-1\le a(e^\theta-1)\) and each row sum of \(a\)'s is at most one. Summing over the \(\binom{b}{j}\) row choices gives at most \(\exp(e^\theta-1)\). The exchanging permutation has two independent groups, giving (9), and the whole-block uniform choice satisfies the stronger one-group bound.
+
+For \(0\le\theta\le1/2\), the elementary exponential remainder and (9) give \(\log {\mathbb E}e^{\theta Z}\le \theta(1-\eta)+C\theta^2\) for an absolute constant, e.g. \(C=8\exp(2(e-1))\), using \(Z^2e^{Z/2}\le16e^Z\). Markov's inequality with \(\theta=\eta/(4C)\) bounds the probability that the \(q\)-permutation mean of \(Z\) exceeds \(1-\eta/2\) by \(\exp(-\eta^2q/(16C))\). Axis lines not through grid points have no hits and require no tail argument.
+
+There are only \(\exp(O(D^2\log k))\) relevant multiplicity patterns, even for arbitrary real coefficients. For degree at most \(D\), the coefficient vector has dimension \(M=\binom{D+2}{2}\). The pattern is determined by which of the at most \(k^2 M\) jet evaluation linear functionals (partial derivatives through degree \(D\)) vanish. The span of the vanishing functionals has a basis of at most \(M\) drawn from this list. Its membership determines exactly the vanishing subset. Thus there are at most \((1+k^2M)^M\) patterns, and allowing separate degree labels multiplies this by at most \(D\). Since \(D^2\log k=O(k^{1/4}\log k)=o(q)\), a union bound proves that (6) holds simultaneously with probability tending to one.
+
+Finally each fixed cell has selection count \(\operatorname{Bin}(q,p_{ij})\). The probability of count at least five is at most \(\binom q5(65/(64k))^5=O(k^{-5/2})\). Union over the \(k^2\) cells shows that all counts are at most four with probability tending to one. Therefore both conclusions hold for some choice of the permutations. The total mass is \(kL\); there are at most \(kq\) occupied cells. Cauchy--Schwarz and the maximum entry give the two inequalities in (5). The packet residual assertion follows because two packets of size \(h\) involve at most \(2h^2\) cells incident to the chosen packet. Deleting any further edges can only increase its residual. This proves the theorem.
+\end{proof}
+
+\section{Comparison to the actual arithmetic capacities}
+The preceding result is stronger than mere failure of graph expansion, or a counterexample satisfying only row and column sums. To make the numerical comparison precise, fix constants \(0<c_0\le c_1\) and assume
+\[
+ c_0 k\log k\le L\le c_1 k\log k.
+\]
+For any hypothetical solution in this window, the matrix of the theorem satisfies \emph{every numerical bound} from (2) for integer polynomials of degree at most \(D=\lfloor k^{1/8}\rfloor\) and coefficient maximum at most \(\exp(10D\log(2k))\):
+\[
+ \sum_{ij} w_{ij}\operatorname{mult}_{P_{ij}}G
+ \le \log|G(m,n)|.
+ \tag{10}
+\]
+Here the matrix is a relaxed substitute for the logarithms of the rough labels, not the actual values.
+
+To prove (10), remove every grid-axis factor \(X+i,Y+j\) from \(G\) including multiplicities, leaving an integer polynomial \(G_0\) of degree \(e\le D\), by monic division. Its coefficient maximum \(H_0\) satisfies \(\log H_0=O(D^2\log(2k))\): each synthetic division has coefficient growth at most \((k+1)^{D+1}\) times a polynomial in \(D\), and at most \(D\) divisions occur. The removed factors have exact mass \(L\) per degree, at most the logarithm of their positive evaluation at \((m,n)\). Multiplicity is additive under real factorization. By (6) each factor of \(G_0\) contributes at most \((1-\eta/2)\) times its degree times \(L\), including axis lines missing the grid (zero mass). If \(e=0\), the remaining nonzero integer constant has absolute value at least one and no mass. Otherwise let \(U(T)\) be the leading homogeneous part of \(G_0(T,1)\), meaning the top total degree part of \(G_0(X,Y)\) evaluated at \((T,1)\). It is nonzero. The explicit polynomial-value lower bound in Part VII, equation (3), gives
+\[
+ \log|U(\lambda)|\ge
+   -O(D^5\log^3(2k))=-o(L).
+\]
+The use of \(D^5\) is deliberately conservative to allow the repeated synthetic divisions. Since \(m/n=\lambda+O(1/n)\), \(\lambda\le2\) and \(G_0\) has the indicated height, expansion in total degree gives
+\[
+ G_0(m,n)/n^e=U(\lambda)+
+              O(\exp(O(D^2\log(2k)))/n).
+\]
+The error is smaller than half the absolute leading value uniformly for sufficiently large \(k\). Therefore \(\log|G_0(m,n)|\ge eL-o(L)>(1-\eta/2)eL\). Adding the removed factors proves (10). In particular every line through two grid points, whose primitive coefficients have size at most \(2k^2\), is covered by this argument.
+
+This shows exactly why an unavoidable-packet-chain theorem cannot follow merely from the indicated numerical relaxations, even with the actual grid and polynomial multiplicities. The construction neither enforces the exact integer divisibilities of (1)--(2), nor claims to meet all previous arithmetic restrictions (e.g. the main-diagonal exact factorization, small-prime allocations, or higher-degree contact certificates). It has full row and column masses by design; it is not a factorization of any actual pair of consecutive blocks. The bound \(D=k^{1/8}\) does not cover the entire range of interpolation degrees in Part VIII. Its energy order is nevertheless compatible with that part's global \(O(\sqrt k)\) bound. Its number of occupied cells \(O(k^{3/2})\) is far below the \(O(k^2)\) prime-count ceiling in the reported even-length window.
+
+\section{Next obstruction}
+The arithmetic trade theorem is a positive exact restriction. The countermodel identifies the remaining challenge: use exact divisibility across several projection families, rather than just comparing products' sizes. In particular, a proof using only the absence of bounded-residual packet chains plus the low-degree capacities in (10) cannot force constant energy. An appropriate next target is a genuinely higher-degree arithmetic interpolation or a nonvanishing argument for a simultaneous family of exact quotient relations. No assertion is made that every solution has a low-residual trade. The prior effective separation theorem is the only non-elementary input to the arithmetic comparison. The random-matrix existence proof is analytic/combinatorial, not Lean-formalized; finite exact marginal and algebraic checks are separate.
+
+\begin{thebibliography}{9}
+\bibitem{BCN} G. Binyamini, R. Cluckers, D. Novikov, \emph{Bounds for rational points on algebraic curves, optimal in the degree, and dimension growth}, IMRN 2024, 9256--9265, \href{https://doi.org/10.1093/imrn/rnae034}{doi:10.1093/imrn/rnae034}.
+\bibitem{Mat} E. M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izv. Math. 64 (2000), 1217--1269.
+\end{thebibliography}
+\end{document}
