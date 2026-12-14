@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XIX: Optimality of the single-function approximation exponent}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} An obstruction to a class of effective-height strategies, not an impossibility proof. We prove a geometric bound using exact finite-field linear algebra, with a reproducible verifier. No integral-point search is extended, and no priority claim is made.
+
+Let \(X\) be the smooth projective plane quintic \(P(x)=4P(y)\), \(P(T)=T^5-5T^3+4T\). The involution \(\iota(x,y)=(-x,-y)\) fixes the origin and five points \(I_j\) at infinity, which form one degree-five closed point. Its genus-two quotient is
+\[
+ C:z^2=G(t)=9t^6+64t^5-200t^3+64t+144,\quad t=x/y.
+\]
+Write \(Q_j=\pi(I_j)\), with \(t(Q_j)^5=4\) and \(z(Q_j)=5(t(Q_j)^3-4)\). These form one degree-five closed point \(Q\) of \(C\). The covering \(\pi:X\to C\) is simply ramified at the \(I_j\).
+
+\begin{theorem}
+For every nonconstant rational function \(f\in\mathbb Q(X)\), let \(d=\deg(f:X\to\mathbb P^1)\) and \(e=e_{I_j}(f)\) be its ramification index at any of the five conjugate infinity points. Then
+\[
+                         \boxed{5e/d\le 5/2.}
+\]
+Equality holds for \(f=x/y\). In particular no fixed rational function on \(X\) improves the single-rational-approximant exponent furnished by \(x/y\).
+\end{theorem}
+
+\section{Reduction to the quotient}
+After a rational fractional-linear change of \(f\), its cusp values are finite: if one is a pole, all are poles, and \(1/f\) suffices. At each fixed point \(I_j\), both \(f-f(I_j)\) and \(f\circ\iota-f(I_j)\) vanish to order \(e\), so \(f-f\circ\iota\) has at least \(5e\) zeros counted with multiplicity unless identically zero. Its poles have total degree at most \(2d\). Thus
+\[
+ 5e>2d\ \Longrightarrow\ f=f\circ\iota .
+\]
+Any function which could improve \(5/2\) therefore factors through \(C\). For a quotient function \(F\) of degree \(D\) and cusp ramification index \(m\), we have \(d=2D\), \(e=2m\), so \(5e/d=5m/D\).
+
+\section{The finite list of possible improvements}
+Riemann--Hurwitz on the genus-two quotient gives \(5(m-1)\le2D+2\). If \(5m/D>5/2\), then \(2m>D\). For even \(D=2k\), these inequalities force \(k\le2\); for odd \(D=2k+1\), they force \(k\le4\). As degree one is impossible, the only candidates (with minimal required ramification) are
+\[
+ (D,m)=(2,2),(3,2),(4,3),(5,3),(7,4),(9,5).
+\]
+Degree two is the unique hyperelliptic pencil; \(t\) is unramified at \(Q_j\), since \(z(Q_j)\ne0\). We rule out degrees three, four, five and seven uniformly at the good prime 11 and degree nine by a theta-characteristic obstruction.
+
+\section{A specialization test for pencils}
+Let \(\mathcal C/\mathbb Z_{11}\) be the smooth proper curve with the given good reduction. The cusp divisor \(Q\) extends to an effective Cartier divisor finite etale of degree five: \(t^5-4\) is separable and irreducible over \(\mathbb F_{11}\), and \(z\) is nonzero at the indicated points. A characteristic-zero degree-\(D\) pencil is a line bundle \(L\) and a two-dimensional subspace of its sections. For \(D\ge3\), extend \(L\) by taking the closure of its pole divisor in the regular model. By Riemann--Roch, \(H^1(L)=0\) on both fibers; the module of sections is free of rank \(D-1\) and commutes with base change. Intersect the generic pencil with this lattice and saturate. Its special fiber is a two-dimensional subspace of the sections of a degree-\(D\) line bundle. It is not necessary for the reduced pencil to be basepoint free.
+
+For local sections \(s_0,s_1\), the Wronskian \(s_0ds_1-s_1ds_0\) is a well-defined section of \(L^{\otimes2}\otimes\Omega^1\). A generic pencil with cusp ramification at least \(m\) has Wronskian vanishing on the \((m-1)\)-fold cusp divisor. The same vanishing holds after reduction: the restriction to this thickening vanishes on the generic fiber, and the thickening is flat over \(\mathbb Z_{11}\), as follows locally from the smooth etale cusp divisor and its Cartier ideal. Equivalently, the corresponding first \(m-1\) local coefficients of the Wronskian are zero on the special fiber. If the reduction acquires base points or even has identically zero Wronskian it still satisfies the necessary linear equations. We test all reduced pencils, including these degenerations.
+
+\section{The exact finite-field calculation}
+Over \(\mathbb F_{11}\), the polynomial \(G\) has its unique rational root \(6\). Put \(T=1/(t-6)\), \(Z=z/(t-6)^3\); the odd monic model becomes
+\[
+ Z^2=T^5+5T^4+10T^3+4T^2+3T+9=:F_0(T).
+\]
+It is squarefree. Denote its unique infinity point by \(W\). By reduced Mumford representation, every degree-\(D\) rational line bundle is represented by
+\[
+ E+(D-r)W,\qquad r\in\{0,1,2\},
+\]
+where \(E\) is the unique reduced divisor of degree \(r\) encoded by monic \(u(T)\) of degree \(r\), \(\deg v<r\), and \(u\mid F_0-v^2\). For \(r=0\), \(u=1,v=0\). All such pairs are enumerated over \(\mathbb F_{11}\). There are exactly 197, consistent with the previously checked Jacobian order. The representation has no missing class, by the standard uniqueness of reduced divisors on an odd-degree hyperelliptic curve.
+
+A basis of \(H^0(E+(D-r)W)\) consists of
+\[
+ T^i\quad(0\le i\le\lfloor(D-r)/2\rfloor),\qquad
+ T^i(Z+v)/u\quad(0\le i\le\lfloor(D+r-5)/2\rfloor).
+\]
+Indeed the latter functions cancel at the conjugate divisor of \(E\), including the simple Weierstrass case, and the pole orders at \(W\) are respectively \(2i\) and \(2i+5-2r\). The parity and increasing pole orders prove independence; the count is \(D-1\), as required by Riemann--Roch. At the degree-five cusp, \(u\) is nonzero because \(\deg u\le2\).
+
+Use the field \(k_5=\mathbb F_{11}[\lambda]/(\lambda^5-4)\). The cusp in these coordinates is \(T_0=(\lambda-6)^{-1}\), \(Z_0=5(\lambda^3-4)T_0^3\), with \(Z_0\ne0\). The parameter \(h=T-T_0\) is uniformizing. Compute each basis function to order \(h^3\) by expanding \(T=T_0+h\) and solving \(Z^2=F_0(T_0+h)\) recursively with initial term \(Z_0\), dividing by \(2Z_0\) at each step. For the quotient by \(u\), invert its power series. All operations occur in \(k_5\), exactly.
+
+Write the basis as \(s_i\). The coefficient of \(h^a\) in \(s_i s_j'-s_j s_i'\), for \(0\le a<m-1\), is linear in the wedge coordinate \(p_{ij}\). Expand each \(k_5\) coordinate in its five-dimensional basis over \(\mathbb F_{11}\). This gives a matrix with \(5(m-1)\) rows and \(\binom{D-1}{2}\) columns, for each of the 197 line bundles. A pencil requires a nonzero decomposable element of the kernel. Its coordinates necessarily obey
+\[
+ p_{ij}p_{kl}-p_{ik}p_{jl}+p_{il}p_{jk}=0\quad(i<j<k<l).
+\]
+The accompanying verifier \texttt{verify.py} computes the entire kernel by exact elimination and checks its dimension against a second finite-field matrix-rank implementation (SymPy DomainMatrix). For nontrivial kernels it checks every projective vector. The results are
+\[
+\begin{array}{c|c|c|r|r}
+D&m&\text{matrix size}&\text{kernel dimension counts}&\text{nonzero projective vectors}\\\hline
+3&2&5\times1&197\text{ of dimension }0&0\\
+4&3&10\times3&197\text{ of dimension }0&0\\
+5&3&10\times6&197\text{ of dimension }0&0\\
+7&4&15\times15&196\text{ of dimension }1,\ 1\text{ of dimension }2&208
+\end{array}
+\]
+Every one of the 208 vectors violates at least one Pluecker equation. There is no decomposable nonzero element. Thus none of these four characteristic-zero pencils can exist. In particular the degree-seven case cannot be decided merely from the dimensions of the kernels.
+
+\section{Degree nine}
+For \(D=9,m\ge5\), Riemann--Hurwitz is an equality at \(m=5\): the complete ramification divisor is \(4Q\). If \(D_F\) is a pole divisor of the map, then \(K_C\sim4Q-2D_F\). Hence \(2Q-D_F\) would be a rational theta characteristic of degree one. This is impossible. Indeed the defining sextic \(G\) has full \(S_6\) Galois group: its factor degrees modulo 7, 11 and 37 are respectively \((6),(1,5),(1,1,1,1,2)\), all squarefree. A transitive subgroup with a 5-cycle is primitive (no nontrivial blocks of size two or three can be preserved), and a primitive subgroup with a transposition is the full symmetric group (the graph of conjugate transposition edges is connected). The six odd theta characteristics are the individual Weierstrass points; the ten even ones are the unordered partitions of the six points into two triples. This standard description is Galois equivariant, and \(S_6\) fixes none. Therefore degree nine is also impossible, proving the theorem.
+
+\section{Height interpretation and limitations}
+The function \(y:X\to\mathbb P^1\) has degree five and a simple pole at each \(I_j\). At the positive real cusp the local parameter is \(1/y\). For a fixed rational function of degree \(d\) and finite cusp value \(\alpha_f\), a local Taylor expansion gives
+\[
+ -\log|f(R)-\alpha_f|=e\log y(R)+O_f(1)
+\]
+on the real branch as \(y\to\infty\). The standard height comparison for divisors on a smooth projective curve, by Neron--Tate Cauchy--Schwarz on its Jacobian, gives
+\[
+ h(f(R))=(d/5)\log y(R)+O_f(\sqrt{\log y(R)}+1)
+\]
+for rational points \(R\) on that branch. Thus the geometric exponent for this method is \(5e/d\). This is a statement about the asymptotic bounds for a hypothetical unbounded family, not an assertion that such a family exists. For irrational finite cusp values, the algebraic degree is five, since the residue field has prime degree five. A rational cusp value has \(5e\le d\) simply by its zero divisor.
+
+The maximum \(5/2\) is attained by \(x/y\), which descends to the degree-two hyperelliptic map, unramified at \(Q\). This theorem excludes any improvement of that exponent by a fixed rational function on the curve, whether invariant or not. It does not rule out simultaneous approximation, functions varying with height, an effective irrationality measure for a suitable cusp value below \(5/2\), or the abelian logarithm strategy of the existing independent height certificate. The height comparison includes the degree-zero error; we do not claim a uniform \(q^{-5/2}\) estimate with a fixed constant.
+
+\paragraph{Verification boundary.} The full finite-field calculation and its Pluecker tests are computer-assisted exact arithmetic. The specialization of linear series, reduced-divisor theorem, Riemann--Hurwitz, theta-characteristic classification and height comparison are mathematical inputs, not Lean-formalized. The Lean additions isolate the elementary degree restriction and Pluecker identity. No complete impossibility theorem follows from this result.
+\end{document}

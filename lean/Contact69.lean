@@ -350,6 +350,44 @@ theorem ratio_four_contact43 {m n g : ℤ} (h : RatioFour 5 m n)
   rw [he,centeredFive_odd,centeredFive_odd,ratio_four_centered h]
   ring
 
+
+/-! Part XX: exact integer interval endpoints.
+The point-to-box and termwise inequality proofs are separate mathematical inputs. -/
+def boxQ : ℤ := 10^9
+def boxH : ℤ := 10^10
+def boxl : ℤ := 1319507910
+def boxL : ℤ := boxl-1
+def boxU : ℤ := boxl+2
+
+def boxTerm (s t : ℕ) (c : ℤ) : ℤ × ℤ :=
+  let hi := boxU^s*boxQ^(4-s)*boxH^(s+t)
+  if s+t=15 then
+    let lo := boxL^s*boxQ^(4-s)*boxH^15
+    if 0 ≤ c then (c*lo,c*hi) else (c*hi,c*lo)
+  else (-|c|*hi,|c|*hi)
+
+def boxPairAdd (a b : ℤ × ℤ) : ℤ × ℤ :=
+  (a.1+b.1,a.2+b.2)
+
+def boxRow (s t : ℕ) : List ℤ → ℤ × ℤ
+  | [] => (0,0)
+  | c::cs => boxPairAdd (boxTerm s t c) (boxRow s (t+1) cs)
+
+def boxRows (s : ℕ) : List (List ℤ) → ℤ × ℤ
+  | [] => (0,0)
+  | row::rows => boxPairAdd (boxRow s 0 row) (boxRows (s+1) rows)
+
+theorem contact_box_root_checks :
+    boxl^5 < 4*boxQ^5 ∧ 4*boxQ^5 < (boxl+1)^5 ∧
+    20*boxQ^5 < (4*boxQ^5-boxl^5)*boxH^2 ∧ 2*boxQ ≤ boxH := by
+  native_decide
+
+theorem contact_box_sign1 : 0 < (boxRows 0 contactRows1).1 := by
+  native_decide
+
+theorem contact_box_sign2 : (boxRows 0 contactRows2).2 < 0 := by
+  native_decide
+
 end Erdos686
 
 #print axioms Erdos686.checked_scaled_contact
@@ -367,3 +405,7 @@ end Erdos686
 #print axioms Erdos686.ratio_four_contact23
 #print axioms Erdos686.ratio_four_contact43
 #print axioms Erdos686.ratio_four_contact53
+
+#print axioms Erdos686.contact_box_root_checks
+#print axioms Erdos686.contact_box_sign1
+#print axioms Erdos686.contact_box_sign2

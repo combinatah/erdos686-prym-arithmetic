@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\title{Part XX: Integer-only separation of the order-69 local contact polynomials}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} This replaces the real-root interval and derivative estimates in Part XI by exact integer comparisons. The bound is unchanged, but the proof is more amenable to formalization. No new search range or impossibility claim is made.
+
+Write \(x=m+3,y=n+3,N=n+5\), and \(g_{ij}=\gcd(m+i,n+j)\) at a positive disjoint solution. Assume \(y\ge H=10^{10}\). The monotonicity argument in Part XI gives \(1<x/y<4^{1/5}<4/3\), and the equation gives
+\[
+ 0<4y^5-x^5=5(4y^3-x^3)-4(4y-x)<20y^3 .
+\]
+Alternatively, positivity follows from \(x^3<3y^3\), \(y\ge3\), and the displayed identity. Take
+\[
+ Q=10^9,\quad l=1319507910,\quad L=l-1,\quad U=l+2.
+\]
+The exact integer comparisons
+\[
+ l^5<4Q^5<(l+1)^5,\qquad
+ (4Q^5-l^5)H^2>20Q^5,\qquad H\ge2Q
+\]
+are checked in the verifier. If \(Qx\le ly\), raising to the fifth power gives
+\[
+ Q^5(4y^5-x^5)\ge(4Q^5-l^5)y^5>20Q^5y^3,
+\]
+a contradiction. Similarly \(Qx<(l+1)y\). Thus for any \(u=x+j\), \(|j|\le2\), \(v=y\), we have \(u,v>0\) and \(Lv<Qu<Uv\).
+
+For either saved polynomial \(B_i(u,v)=\sum c_{st}u^sv^t\), \(0\le s\le4,\ s+t\le15\), set \(S=Q^4H^{15}\). The integer interval bounds on each term are
+\[
+ 0\le S u^sv^t\le U^sQ^{4-s}H^{s+t}v^{15}.
+\]
+This follows by raising \(Qu\le Uv\) and \(H\le v\) to the appropriate nonnegative powers. For \(s+t=15\) there is the additional lower bound
+\[
+ L^sQ^{4-s}H^{15}v^{15}\le S u^sv^t.
+\]
+For highest-degree terms, multiply the endpoints by \(c_{st}\), reversing them for a negative coefficient. For lower-degree terms, use symmetric bounds \(\pm |c_{st}| U^sQ^{4-s}H^{s+t}v^{15}\). Add these bounds. They apply to both \(B_i(u,v)\) and \(-B_i(-u,-v)\) because the degree is 15 and the top homogeneous part is unchanged by reflection and negation. Denote the resulting integer endpoints, before multiplication by \(v^{15}\), by \(b_i^-,b_i^+\).
+
+The exact saved-vector checker gives
+\[
+                       b_1^->0,\qquad b_2^+<0.
+\]
+Thus the four noncentral contact values in Part XI are all nonzero, with no real-root evaluation or derivative bounds. The remaining coefficient bound is immediate from \(u\le2N,v\le N\): if \(H_i=\sum|c_{st}|\), then \(0<|B_i(\pm u,\pm v)|\le16H_iN^{15}\). Using the already verified divisibility \(g_{i3}^{69}\mid A^{138}B_i\), the exact caps \(16|A|^{138}H_i<10^{1211},10^{1516}\), respectively, and the reflected cases gives the four noncentral upper estimates. The center-column coverage and multiplication argument then yield
+\[
+ \boxed{(n+5)^9<2^{69}10^{5454}g_{33}^{69}}.
+\]
+In particular \(g_{33}>10^{181}\) for \(n>10^{2000}\), by the previously checked integer comparison. The statement already occurred in Part XI; this is a simpler proof of its nonvanishing step, not a new lower-bound exponent.
+
+The finite interval computations are implemented independently in \texttt{verify.py} and in the new integer definitions in \texttt{Contact69.lean}. The Lean finite computations use the disclosed \texttt{native\_decide} evaluator trust boundary. The elementary implication from the actual solution to the interval and termwise inequalities is proved here in mathematical prose; until those are connected in Lean, the unconditional central lower bound is not a fully Lean-verified theorem.
+\end{document}

@@ -1316,6 +1316,20 @@ def prymSquareIntersection : List (ℕ × ℕ) :=
 theorem prym_global_local_intersection :
     prymSquareIntersection = [(0,0),(5,2)] := by decide
 
+
+/-! Part XIX: elementary arithmetic and Pluecker identity.
+The curve-theoretic specialization and rank computations remain external. -/
+theorem quotient_degree_candidates (D m : ℕ) (hD : 2 ≤ D)
+    (hm : 1 ≤ m) (hRH : 5*(m-1) ≤ 2*D+2) (himp : D < 2*m) :
+    (D=2 ∧ 2≤m) ∨ (D=3 ∧ 2≤m) ∨ (D=4 ∧ 3≤m) ∨
+    (D=5 ∧ 3≤m) ∨ (D=7 ∧ 4≤m) ∨ (D=9 ∧ 5≤m) := by
+  omega
+
+theorem pencil_plucker_identity {R : Type*} [CommRing R]
+    (a b c d e f g h : R) :
+    (a*f-b*e)*(c*h-d*g) - (a*g-c*e)*(b*h-d*f) +
+      (a*h-d*e)*(b*g-c*f) = 0 := by ring
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -1386,3 +1400,6 @@ end Erdos686
 #print axioms Erdos686.prym_fiber_half_identity
 #print axioms Erdos686.prym_half_square_unit
 #print axioms Erdos686.prym_global_local_intersection
+
+#print axioms Erdos686.quotient_degree_candidates
+#print axioms Erdos686.pencil_plucker_identity

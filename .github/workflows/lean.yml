@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'lean/**'
+      - 'ratio4/cusp-pencils/verify.py'
+      - 'lengths/part20/verify.py'
       - 'ratio4/prym-rank/verify.py'
       - 'ratio4/prym-descent/verify.py'
       - 'ratio4/prym-descent/verify_exact.py'
@@ -12,6 +14,8 @@ on:
   pull_request:
     paths:
       - 'lean/**'
+      - 'ratio4/cusp-pencils/verify.py'
+      - 'lengths/part20/verify.py'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +35,10 @@ jobs:
           python3 -m pip install --disable-pip-version-check sympy==1.14.0
           python3 ratio4/prym-descent/verify.py
           python3 ratio4/prym-descent/verify_exact.py
+      - name: Replay cusp pencil and integer interval certificates
+        run: |
+          python3 ratio4/cusp-pencils/verify.py
+          python3 lengths/part20/verify.py
       - name: Install elan
         shell: bash
         run: |
