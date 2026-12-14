@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XVI: Four independent rational Prym classes from tiny integrals at seven}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} An independently derived lower bound, using no enlargement of integral-point searches. The finite computations were reproduced by two different exact local-arithmetic implementations. The arithmetic and line expansions are submitted to Lean; the $p$-adic integration, geometry, and rank arguments are written proofs rather than formalized results. No priority or complete impossibility claim is made.
+
+Let \(P(t)=t^5-5t^3+4t\), \(X\) the projective plane quintic \(P(x)=4P(y)\), \(\iota(x,y)=(-x,-y)\), and \(A=\operatorname{im}(1-\iota_*)\subset J(X)\). Thus \(\dim A=4\).
+
+\begin{theorem}
+There are four explicitly specified independent rational classes in \(A(\mathbb Q)\). Moreover their $7$-adic logarithms span \(\operatorname{Lie}(A)(\mathbb Q_7)\). The $7$-adic logarithms of rational points of \(J(X)\) span its entire six-dimensional Lie algebra.
+\end{theorem}
+
+\begin{proof}
+Use the good prime \(p=7\). For completeness, over \(\mathbb F_7\), the polynomial \(R(U)=3U^4+2U^2+1\) satisfies \(P'(T)\mid R(P(T))\), checked by polynomial division in the verifier. If an affine singular point existed over \(\overline{\mathbb F}_7\), then \(P'(x)=P'(y)=0\), \(P(x)=4P(y)\), so \(R(u)=R(4u)=0\) for \(u=P(y)\). But \(R(4u)-2R(u)=-(u^4+1)\) forces \(u^4=-1\), and substituting into \(R(u)=0\) forces \(u^2=1\), a contradiction. The leading binary form \(x^5-4y^5\) is squarefree at seven, so infinity is smooth as well.
+
+Put \(R_{xy}=(x,y)\) for \(-2\le x,y\le2\), all rational grid points. Let \(H\) be the hyperplane divisor class on \(X\). Use the following four lines \(L:x=ay+b\), and effective degree-five grid divisors \(E\):
+\[
+\begin{array}{c|l}
+(a,b)&E\\ \hline
+(1,1)&R_{-1,-2}+2R_{0,-1}+R_{1,0}+R_{2,1}\\
+(3,1)&R_{2,-2}+R_{-2,-1}+R_{1,0}+2R_{0,2}\\
+(3,2)&R_{-1,-1}+2R_{2,0}+R_{-2,1}+R_{1,2}\\
+(4,1)&R_{0,-2}+R_{1,0}+R_{-2,1}+2R_{2,2}
+\end{array}
+\]
+Write \(D_i=[E_i-H]\in J(X)(\mathbb Q)\) and \(D_i^-=(1-\iota_*)D_i\in A(\mathbb Q)\). Each actual line intersection \(X\cap L\) is a degree-five divisor representing \(H\). Its reduction is exactly the indicated \(E_i\) with multiplicities: the polynomial \(F(T)=P(aT+b)-4P(T)\) has degree five with unit leading coefficient at seven, and the listed distinct residue roots have multiplicities one or two summing to five. Thus no point of the line section reduces to infinity. These facts are checked explicitly.
+
+The regular differentials on the smooth plane quintic have basis
+\[
+ \omega_H=H(x,y)\frac{dy}{P'(x)},\quad
+ H\in(1,x^2,xy,y^2,x,y).
+\]
+Here \(H\) denotes a polynomial numerator, not the hyperplane class. The first four forms are anti-invariant under \(\iota\); the last two are invariant. This follows from adjunction and the evenness of \(P'\). On every grid disk \(P'(x)\) is a unit at seven. The abelian logarithm of \(D_i\) can therefore be computed by summing the negatives of the tiny integrals from each grid point to the points of the line section reducing to it, counted with multiplicity. This uses only the local primitive identity for regular differentials and additivity of the abelian logarithm (equivalently tiny Coleman integration), not a choice of integration constants between residue disks. The sections may be defined over ramified extensions, and the sum within each residue disk is Galois invariant.
+
+Here is a precise local computation, including the precision when roots coalesce. Fix a grid point \(R_{xy}\) with multiplicity \(e=1\) or \(2\), and put \(t=T-y\). Write \(F(y+t)=\sum c_jt^j\). The monic Hensel factor corresponding to the roots in this disk is
+\[
+ t^e+7\sum_{j=0}^{e-1}b_jt^j\pmod {49}.
+\]
+Hensel factorization applies since the different disk factors are coprime; the leading coefficient is a unit. Comparing low coefficients after multiplying by the remaining factor, whose reduction is \(c_e+c_{e+1}t+\cdots\), gives
+\[
+ b_0=c_0/(7c_e)\pmod7,\quad
+ b_1=(c_1/7-c_3b_0)/c_2\pmod7\quad(e=2).
+\]
+These expressions involve division by 7 on the integer coefficients before reduction, and division by units modulo seven. In particular a double factor need not split over \(\mathbb Q_7\).
+
+Each root displacement \(t_i\) has \(v_7(t_i)\ge1/e\), by its monic factor with all lower coefficients divisible by seven. The local implicit solution \(x(t)\in\mathbb Z_7[[t]]\) has \(x(0)=x\), \(x'(0)=4P'(y)/P'(x)\). Write the differential as \((a_0+a_1 t+\cdots)dt\) with integral coefficients. The tiny integral to \(t_i\) is \(\sum_{n\ge1}a_{n-1}t_i^n/n\). For \(n>e\), \(n/e-v_7(n)>1\): this is immediate for \(7\nmid n\), while \(n\ge7^k\) implies \(n/e-k\ge7^k/2-k>1\). Summing each term over the roots produces a rational \(7\)-adic number, so these terms have integer valuation at least two, and the convergent tail is zero modulo 49. Thus no missing precision from ramification or denominators occurs.
+
+Newton sums of the Hensel factor give \(\sum_i t_i^n\equiv-7n b_{e-n}\pmod {49}\) for \(1\le n\le e\); for \(e=2\) the possible \(49b_1^2\) term vanishes. Consequently the contribution to \(\log(D_i)/7\), after its minus sign, is \(a_0b_0\) for \(e=1\), or \(a_0b_1+a_1b_0\) for \(e=2\), modulo seven. Explicitly set
+\[
+ d=P'(x)^{-1},\quad u=4P'(y)d,\quad
+ a_0=H(x,y)d,\quad
+ a_1=(H_xu+H_y)d-H(x,y)P''(x)u d^2
+ \quad\text{in }\mathbb F_7.
+\]
+Summing these contributions for each line gives the six-column matrix of normalized logarithms:
+\[
+ M=\begin{pmatrix}
+ 1&0&0&1&0&6\\
+ 5&6&3&5&4&2\\
+ 5&4&0&1&2&2\\
+ 6&3&0&5&3&1
+ \end{pmatrix}\pmod7.
+\]
+The companion verifier reconstructs these rows from the line coefficients and derivatives. Its first four columns have determinant \(-24\equiv4\pmod7\); the last two columns in the first two rows have determinant \(-24\equiv4\pmod7\) as well. The anti-invariant logarithms of \(D_i^-\) are twice those of \(D_i\), and the invariant logarithms vanish. The invariant logarithms of \(D_i^+=(1+\iota_*)D_i\), for the first two lines, are twice their last two coordinates and the anti-invariant coordinates vanish. Since two is a unit, the resulting four and two logarithm vectors respectively span the anti-invariant and invariant Lie subspaces. Their independence over \(\mathbb Q_7\) implies independence over \(\mathbb Q\) of the corresponding rational divisor classes modulo torsion: any rational relation would induce a logarithm relation. This proves the theorem.
+\end{proof}
+
+\section*{Consequences and a constructive alternative}
+In particular
+\[
+ \operatorname{rank}A(\mathbb Q)\ge4,\qquad
+ \operatorname{rank}J(X)(\mathbb Q)\ge9
+\]
+where the second bound uses the earlier rank-five lower bound for the genus-two quotient. This invalidates the proposed rank-at-most-three Prym route in Part XIV. The actual logarithm rank at seven excludes classical abelian Chabauty there, not at every other prime by itself. The genus-two and Prym endomorphism results of Parts XII--XIV give rational and geometric Neron--Severi rank two, all geometric classes fixed rationally. The standard projective quadratic Chabauty sufficient inequality \(r<g+\rho-1=7\) fails. This does not disprove all quadratic or nonabelian methods.
+
+A more promising route for the actual integral-point problem is the affine criterion of Leonhardt, L\"udtke and M\"uller \cite{LLM}, Theorem A(2) and Remark 1.4 (Balakrishnan--Dogra variant). For \(Y=X\setminus D\), \(D\) consists of the five roots of \(T^5-4\) at infinity; it is a single closed point, with one real root and two conjugate complex pairs. Thus their \(b=\#|D|+n_2-1=2\), and their \(\rho_f=2\) since complex conjugation fixes the geometric Neron--Severi group rationally. For integral points \(s=0\) the unconditional modified sufficient inequality is
+\[
+ \alpha'_2(Y,0)=g-r+b+\rho_f=10-r>0.
+\]
+Here one may choose a regular model resolving the projective plane model, remove the closure of the boundary, and use properness of the resolution to lift integral sections of the original affine model; the boundary closure maps into the original infinity divisor. Seven is good for the model and its reduced boundary. The result is conditional on certifying \(r\le9\); given the new lower bound and the external exact rank-five result for \(J(C)\), it asks for \(\operatorname{rank}A(\mathbb Q)=4\), not at most three. Even then the theorem only supplies finiteness of the modified depth-two locus, not an explicit computed list of integral points. Its separate small-weight numerical bound criterion is not satisfied at \(r=9\). No rank upper bound or impossibility claim is made here.
+
+\paragraph{Next concrete targets.} (i) A Prym polarization-isogeny descent: certify both isogeny Selmer groups and their local images at the bad primes, rather than infer an upper bound from the four independent classes. (ii) Audit the reported exact genus-two rank and effective logarithm calculation in Julsgaard's external proof. (iii) If the total rank is nine, construct affine depth-two Coleman functions and a complete residue-disk exclusion. An arbitrary finite modular sieve is not a substitute. The external open-math-agents title-filtered search on December 13 returned the same relevant PRs 285655, 178542, 272586, 269348 and 275641 as the previous audit; no new relevant merged proof was identified in that limited search.
+
+\begin{thebibliography}{9}
+\bibitem{LLM} M. Leonhardt, M. L\"udtke, J. S. M\"uller, \emph{Linear and Quadratic Chabauty for Affine Hyperbolic Curves}, IMRN 2023, 18752--18780, \href{https://doi.org/10.1093/imrn/rnad185}{DOI}.
+\bibitem{KK} E. Katz and E. Kaya, \emph{$p$-adic Integration on Bad Reduction Hyperelliptic Curves}, IMRN 2022, 6038--6106, \href{https://doi.org/10.1093/imrn/rnaa272}{DOI}; see the introduction and local integration discussion for the standard abelian logarithm/tiny integration background.
+\end{thebibliography}
+\end{document}

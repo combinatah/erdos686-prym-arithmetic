@@ -1100,6 +1100,106 @@ theorem ratio_four_center_lower_from_bounds {m n K1 K2 : ℤ} (h : RatioFour 5 m
     (center_column_gcd_pos h 3) (center_column_gcd_pos h 4)
     (center_column_gcd_pos h 5) hK1 hK2 (center_column_gcd_coverage h) h1 h2 h4 h5
 
+
+/-! ## Part XVI: finite arithmetic in the Prym logarithm certificate
+
+The local integration argument is external to Lean. These definitions
+check the actual finite Hensel/Newton-sum arithmetic, not assumed rows.
+-/
+
+def prymP1 (x : ℤ) : ℤ := 5*x^4-15*x^2+4
+def prymP2 (x : ℤ) : ℤ := 20*x^3-30*x
+def inv7 (x : ℤ) : ℤ := x^5 % 7
+
+def lineC0 (a b y : ℤ) : ℤ := centeredFive (a*y+b)-4*centeredFive y
+def lineC1 (a b y : ℤ) : ℤ := a*prymP1 (a*y+b)-4*prymP1 y
+def lineC2 (a b y : ℤ) : ℤ :=
+  a^2*(10*(a*y+b)^3-15*(a*y+b))-4*(10*y^3-15*y)
+def lineC3 (a b y : ℤ) : ℤ :=
+  a^3*(10*(a*y+b)^2-5)-4*(10*y^2-5)
+
+theorem line_taylor (a b y t : ℤ) :
+    centeredFive (a*(y+t)+b)-4*centeredFive (y+t) =
+      lineC0 a b y+lineC1 a b y*t+lineC2 a b y*t^2+lineC3 a b y*t^3+
+        (5*a^4*(a*y+b)-20*y)*t^4+(a^5-4)*t^5 := by
+  unfold centeredFive lineC0 lineC1 lineC2 lineC3 prymP1
+  ring
+
+def logH (j : ℕ) (x y : ℤ) : ℤ :=
+  match j with
+  | 0 => 1
+  | 1 => x^2
+  | 2 => x*y
+  | 3 => y^2
+  | 4 => x
+  | _ => y
+
+def logHderiv (j : ℕ) (x y xp : ℤ) : ℤ :=
+  match j with
+  | 0 => 0
+  | 1 => 2*x*xp
+  | 2 => y*xp+x
+  | 3 => 2*y
+  | 4 => xp
+  | _ => 1
+
+def localLog7 (a b x y : ℤ) (e j : ℕ) : ℤ :=
+  let d := inv7 (prymP1 x)
+  let xp := (4*prymP1 y*d)%7
+  let H := logH j x y
+  let Hp := logHderiv j x y xp
+  let A := H*d
+  let B := Hp*d-H*prymP2 x*xp*d*d
+  if e=1 then (A*(lineC0 a b y/7)*inv7 (lineC1 a b y))%7
+  else
+    let b0 := ((lineC0 a b y/7)*inv7 (lineC2 a b y))%7
+    let b1 := ((lineC1 a b y/7-lineC3 a b y*b0)*inv7 (lineC2 a b y))%7
+    (A*b1+B*b0)%7
+
+abbrev LogPoint := ℤ × ℤ × ℕ
+def lineLog7 (a b : ℤ) (pts : List LogPoint) : List ℤ :=
+  (List.range 6).map fun j =>
+    (pts.foldl (fun s pt => s+localLog7 a b pt.1 pt.2.1 pt.2.2 j) 0)%7
+
+def logPts1 : List LogPoint := [(-1,-2,1),(0,-1,2),(1,0,1),(2,1,1)]
+def logPts2 : List LogPoint := [(2,-2,1),(-2,-1,1),(1,0,1),(0,2,2)]
+def logPts3 : List LogPoint := [(-1,-1,1),(2,0,2),(-2,1,1),(1,2,1)]
+def logPts4 : List LogPoint := [(0,-2,1),(1,0,1),(-2,1,1),(2,2,2)]
+
+def validLogPoint (a b : ℤ) (pt : LogPoint) : Bool :=
+  let x := pt.1
+  let y := pt.2.1
+  let e := pt.2.2
+  decide (centeredFive x = 0 ∧ centeredFive y = 0 ∧
+    (a*y+b-x)%7=0 ∧ prymP1 x%7≠0 ∧ lineC0 a b y%7=0 ∧
+    ((e=1 ∧ lineC1 a b y%7≠0) ∨
+      (e=2 ∧ lineC1 a b y%7=0 ∧ lineC2 a b y%7≠0)))
+
+def validLogLine (a b : ℤ) (pts : List LogPoint) : Bool :=
+  decide ((a^5-4)%7≠0 ∧ (pts.map (fun pt => pt.2.2)).sum=5 ∧
+    (pts.map (fun pt => pt.2.1%7)).Nodup) &&
+  pts.all (validLogPoint a b)
+
+theorem log7_line_checks :
+    validLogLine 1 1 logPts1 = true ∧ validLogLine 3 1 logPts2 = true ∧
+    validLogLine 3 2 logPts3 = true ∧ validLogLine 4 1 logPts4 = true := by
+  decide
+
+theorem log7_rows :
+    lineLog7 1 1 logPts1 = [1,0,0,1,0,6] ∧
+    lineLog7 3 1 logPts2 = [5,6,3,5,4,2] ∧
+    lineLog7 3 2 logPts3 = [5,4,0,1,2,2] ∧
+    lineLog7 4 1 logPts4 = [6,3,0,5,3,1] := by
+  decide
+
+-- Laplace expansion on the first row of the displayed 4 by 4 matrix.
+theorem log7_anti_det_unit :
+    (1*(6*(0*5-1*0)-3*(4*5-1*3)+5*(4*0-0*3))-
+      1*(5*(4*0-0*3)-6*(5*0-0*6)+3*(5*3-4*6)) : ℤ) % 7 = 4 := by
+  decide
+
+theorem log7_invariant_det_unit : ((0*2-6*4 : ℤ) % 7) = 4 := by decide
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -1151,3 +1251,9 @@ end Erdos686
 #print axioms Erdos686.center_column_lower_assembly
 #print axioms Erdos686.center_column_gcd_coverage
 #print axioms Erdos686.ratio_four_center_lower_from_bounds
+
+#print axioms Erdos686.line_taylor
+#print axioms Erdos686.log7_line_checks
+#print axioms Erdos686.log7_rows
+#print axioms Erdos686.log7_anti_det_unit
+#print axioms Erdos686.log7_invariant_det_unit

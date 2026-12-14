@@ -19,3 +19,6 @@ The four noncentral coefficient certificates retain their disclosed
 Lean.ofReduceBool dependency. The analytic upper estimates remain explicit
 hypotheses of the lower-bound assembly. No theorem statement or audit is
 removed by the offset-normalization fix. No global impossibility is claimed.
+
+
+Verified resolution: run [49186985377](https://github.com/combinatah/erdos686-prym-arithmetic/actions/runs/49186985377) passed at commit 3d4e2463bd4c52057e9e0302781c564b84bc8a11. All eight historical root causes are resolved on that source; 55 dependency audits, no sorryAx, 12 disclosed Lean.ofReduceBool dependencies.

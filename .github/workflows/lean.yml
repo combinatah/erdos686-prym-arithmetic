@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'lean/**'
+      - 'ratio4/prym-rank/verify.py'
       - 'lengths/part11/contact69-certificates.json'
       - 'lengths/part11/verify_saved_contact69.py'
       - '.github/workflows/lean.yml'
@@ -21,6 +22,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replay exact saved contact certificates
         run: python3 lengths/part11/verify_saved_contact69.py
+      - name: Replay exact Prym logarithm certificate
+        run: python3 ratio4/prym-rank/verify.py
       - name: Install elan
         shell: bash
         run: |
