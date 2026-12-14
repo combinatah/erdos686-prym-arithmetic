@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Part XXXV: Polynomial modular length thresholds, cubic fragmentation height, and the Runge-tail scale}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} Two quantitative improvements of Part XXXIII, and a rigorous limitation of the direct positive-tail Runge argument. We preserve the independently contributed Part XXXIV rank-six result and its successful PARI replay. The global constant-energy inequality and unrestricted impossibility remain open. No new solution-search range is asserted. The proofs below use Part XXXIII's established geometric and integral contact arguments; no effective abc or Vojta result is needed.
+
+Write \(F_k(T)=\prod_{i=1}^k(T+i)\), and assume \(F_k(m)=4F_k(n)\), \(m\ge n+k,n>0\). Put \(L=\log n,\ g_{ij}=\gcd(m+i,n+j)\).
+
+\begin{theorem}[Polynomial length cutoff]\label{contact}
+There are effective absolute constants \(C,C'>0\) such that for every integer \(D\ge1\),
+\[
+ k\ge C(D+1)^5\log^6(2D)
+ \quad\Longrightarrow\quad
+ \operatorname{ord}_{(-i,-j)}P\le C'D^2\log(2D)
+\]
+for every grid cell and every nonzero complex polynomial \(P\) of total degree at most \(D\), with contact measured along the smooth local branch of the defining curve.
+\end{theorem}
+\begin{theorem}[Cubic height budget]\label{arith}
+There is an effective absolute \(C>0\) such that for every integer \(t\ge2\), the conditions
+\[
+ k\ge C(t+1)^5\log^6(2t),\qquad
+ L\ge Ckt^3\log^2(2t)
+ \tag{1}
+\]
+imply
+\[
+ \boxed{\max_{i,j}g_{ij}<n^{1/(2t)}.}
+\]
+Every exact prime-power factor of either block and of the two centered gaps \(m-n,m+n+k+1\) is then less than \(n^{1/t}\). In particular every original factor has more than \(t\) distinct primes. In the regime \(L\ge ck\log k\), with \(c>0\) fixed and \(k\) sufficiently large, the minimum number of distinct primes among all \(2k\) original factors is at least
+\[
+ \gg_c\frac{(\log k)^{1/3}}{(\log\log k)^{2/3}}.
+\]
+\end{theorem}
+
+\section{Avoid bad primes, rather than exceed the bad integers}
+Part XXXIII uses \(A=16(D+1)\) and \(H=\lceil C_1 A\log(2A)\rceil\), with a sufficiently large absolute \(C_1\). For every short length \(b\in[A,H+1]\), define its centered polynomial \(E_b\), and \(P_b=E_b\) at odd \(b\), \(E_b(Z)=P_b(Z^2)\) at even \(b\). The critical-value resultant is
+\[
+ R_b(T)=\operatorname{Res}_Z(P_b'(Z),T-P_b(Z)).
+\]
+Writing its coefficients as \(r_0,r_1,\ldots\) in decreasing degree, the nonzero integer tests are
+\[
+ r_0,\quad R_b(0),\quad \operatorname{disc}(R_b),\quad
+ r_1^2-2r_0r_2,
+\]
+and, for even \(b\), \(\operatorname{Res}(R_b(T),R_b(-T))\). Their nonvanishing and individual logarithmic size \(O(H^3\log(2H))\) were proved in Part XXXIII by the real critical values and the Sylvester determinant. Define the positive integer \(\mathcal B\) as the product of their absolute values for all the indicated lengths. Thus
+\[
+                   \log\mathcal B=O(H^4\log(2H)).
+ \tag{2}
+\]
+Every prime \(p>H+2\) not dividing \(\mathcal B\) satisfies all the necessary finite-characteristic critical-value conditions simultaneously. It need not exceed the integers in this product.
+
+We require
+\[
+             k\ge C_2 H^5\log(2H)
+ \tag{3}
+\]
+for a sufficiently large effective absolute \(C_2\), so all primes in \((k/H,k/A)\) exceed \(H+2\) and have \(p^2>k\). The weak effective prime product estimate \(\sum_{x/2<p<x}\log p>x/3\) for all sufficiently large \(x\), used in Part XXXIII from Broadbent et al., applies in each of the two windows
+\[
+ I_s=(k/H,2k/H),\qquad I_\ell=(k/(2A),k/A).
+\]
+Their log products exceed \(2k/(3H)\) and \(k/(3A)\), respectively. By (2)--(3) we may arrange \(\log\mathcal B<k/(6H)\). In particular \(I_s\) contains a prime not dividing \(\mathcal B\). In \(I_\ell\) we may also avoid any nonzero integer \(N\) with \(\log|N|<k/(6A)\), since the log product of primes in that interval is greater than \(\log\mathcal B+\log|N|\).
+
+Here are the complete changes to the prime selection of Part XXXIII. Let \(c=4F_k'(-j)/F_k'(-i)\). If \(|c|\ne1\), let \(\Delta=\min(|i-j|,|i+j-k-1|)\). For \(\Delta\ge2k/H\) choose the allowed prime from \(I_s\); both symmetry-line possibilities are excluded by the distance condition. Otherwise use the nearer orientation, write the reduced binomial ratio \(\binom{k-1}{i-1}/\binom{k-1}{j-1}=a/b\), and take \(N=16a^2-b^2\ne0\). Its logarithmic magnitude is at most \(\log17+2\Delta\log(ek/\Delta)\), with the separate constant bound at \(\Delta=0\). If \(c=\pm1\), orient the second index by reflection for the negative sign, and take \(\Delta\) to be the distance of the resulting indices. These are distinct. At large distance the same small prime window excludes the only possible symmetry line. At small distance choose \(N\) to be the nonzero reduced numerator of their harmonic-sum difference. The bound in Part XXXIII is
+\[
+ \log|N|\le2\Delta\log(ek/\Delta)+O(\Delta)+\log(2\Delta).
+\]
+For both small-distance cases, choose \(C_1\) large enough that these bounds are \(<k/(6A)\) when \(\Delta<2k/H\). The large prime window therefore contains a prime avoiding both \(N\) and \(\mathcal B\).
+
+For completeness, the remaining argument from Part XXXIII is unchanged: scaling by \(p\) reduces the local equation to short consecutive blocks of lengths between \(A\) and \(H+1\). Unequal sizes give a polynomial graph; equal sizes have no components of degree at most \(D\) except symmetry lines, by the ordinary-node critical-value classification. When the exact slope is not \(\pm1\), the avoided binomial numerator excludes the low-degree line modulo the chosen prime. When it is \(\pm1\), in the oriented cell on a symmetry line the transverse change \(U=V+pW\) gives
+\[
+ S'(V)\overline W=(H_j-H_i)V S(V)
+\]
+with \(S\) the common short-block polynomial. The avoided harmonic numerator ensures its right coefficient is nonzero; the denominator \(S'\) is coprime to \(VS\). This rational graph has degree \(>D\) and contact order at most \(D(H+2)\). In every case the local formal inverse has an integral unit-linear recursion and full jet rank modulo the selected prime transfers to characteristic zero. No independence of exceptional sets is required.
+
+Since \(H=O((D+1)\log(2D))\), condition (3) follows from the polynomial cutoff in Theorem \ref{contact}. All thresholds are effective, with constants from the same published prime estimates and elementary determinant bounds as Part XXXIII.
+
+\section{Track the actual degree of the vanishing factor}
+We recall the precise arithmetic inputs of Part XXXIII. For \(D\le k\) and \(a\le\frac12\binom{D+2}{2}\), integral pigeonhole interpolation gives a nonzero polynomial of degree at most \(D\), logarithmic coefficient norm \(O(k(D+1)^2)\), and contact order at least \(a\) at any selected grid point. Its evaluation at \((m,n)\) is divisible by \(h^a\), where
+\[
+ h=\frac{g_{ij}}{\gcd(g_{ij},M_0Q_0)},\quad
+ M_0=\operatorname{lcm}(1,\ldots,k),\quad
+ Q_0=\text{positive reduced denominator of }4F_k'(-j)/F_k'(-i).
+\]
+In particular \(\log h\ge\log g_{ij}-O(k)\). The divisibility statement holds for every integer polynomial of the given contact, and the logarithmic norm budget persists for integral factors and quotients by Mahler's coefficient bound. Finally coprime polynomials of degrees bounded by \(D_0\le D_1\), with respective logarithmic norms \(O(k(D_0+1)^2),O(k(D_1+1)^2)\), cannot both vanish at \((m,n)\) if
+\[
+                         L>C_3 k(D_0+1)(D_1+1)^2 .
+ \tag{4}
+\]
+This is the asymmetric Sylvester determinant and integer root bound.
+
+Assume \(g_{ij}\ge n^{1/(2t)}\). Take \(D_0=16t\), \(a_0=D_0^2/4\), and construct the first contact polynomial \(P_0\). The divisor logarithm is at least \(a_0 L/(2t)-O(ka_0)\), whereas any nonzero evaluation has logarithm at most \(D_0L+O(k(D_0+1)^2)\). As \(a_0/(2t)=2D_0\), it vanishes under (1). Select a primitive irreducible integer factor \(F\) vanishing there; write \(d=\deg F\), so \(1\le d\le D_0\). Theorem \ref{contact} at degree \(d\), not merely at \(D_0\), gives
+\[
+                       \operatorname{ord} F\le C'd^2\log(2d).
+\]
+Choose an integer \(J\ge C'D_0\log(2D_0)\) with \(J=O(t\log(2t))\). Take \(D_1=8(J+4t)\) and \(a_1=D_1^2/4\). Construct \(P_1\) of degree at most \(D_1\) and contact at least \(a_1\), with its stated norm budget. Remove all powers \(F^e\) from \(P_1\), leaving an integer polynomial \(Q\) coprime to \(F\). The improvement is the inequality \(ed\le D_1\), not the looser bound \(e\le D_1\). Thus
+\[
+ e\operatorname{ord} F\le C'D_1d\log(2d)\le D_1 J .
+\]
+The quotient \(Q\) has contact at least \(a_1-D_1J\ge4tD_1\). Its divisor logarithm forces \(Q(m,n)=0\) by the same comparison, since its degree is at most \(D_1\) and its logarithmic norm \(O(k(D_1+1)^2)\). But (4) excludes this. Here \(D_1=O(t\log(2t))\), so the resultant threshold is \(O(kt^3\log^2(2t))\), and it also absorbs the coefficient and valuation losses in both comparisons. The length condition ensures the contact theorem for every \(d\le D_0\) and \(D_1\le k\); no contact theorem for \(D_1\) is needed. This proves the common-divisor bound. The prime-power and factor-count consequences follow from the block maximal-valuation deletion estimate and the two exact gap divisibilities of Parts XXVIII--XXXIII, with error at most \(k\log2+\log5<L/(2t)\). Take \(t\) of order \((\log k)^{1/3}/(\log\log k)^{2/3}\) with a sufficiently small constant depending on \(c\), giving the last assertion.
+
+\section{The leading Runge tail is genuinely of factorial scale}
+The sharper claimed even-length cap must not be silently assumed. We can quantify why the positive Laurent tail of Part IX alone gives a different leading constant when \(k\equiv2\pmod4\).
+
+\begin{proposition}
+Let \(k=2h\ge10\) with \(h\) odd, \(F(Z)=\prod_{j=1}^k(Z-(2j-k-1))\), and \(E(Z)=P(Z)-\sqrt{F(Z)}=\sum_{\ell\ge0}a_\ell Z^{-\ell-1}\) the positive Runge tail of Part IX. Then
+\[
+              a_0\ge \frac{2^{h-2}}{\pi}\sqrt{(k-2)!},
+       \qquad \log a_0=\tfrac12 k\log k+O(k).
+\]
+\end{proposition}
+\begin{proof}
+In Part IX's alternating cut-integral formula, write \(I_1\) for the unsigned integral of \(\sqrt{|F(z)|}\) over the outermost positive cut \([k-3,k-1]\), \(I_2\) for the next positive cut. The remaining integrals form an alternating sum with decreasing magnitudes inward, including the central half-cut. Therefore \(a_0\ge (2/\pi)(I_1-I_2)\).
+
+The outermost cut is the translate of the next by 4. For \(z\in[k-7,k-5]\), the shift identity twice gives
+\[
+ \frac{|F(z+4)|}{|F(z)|}
+ =\frac{z+k+1}{k-1-z}\frac{z+k+3}{k-3-z}
+ \ge\frac{(k-3)(k-2)}{6}.
+\]
+Thus \(I_2\le\sqrt{6/((k-3)(k-2))}\,I_1\le I_1/2\) for \(k\ge10\). In \(I_1\), restrict to \(v=(z+k-1)/2\in[k-2+1/4,k-2+3/4]\), an interval of \(z\)-length one. The two factors \(|v-(k-2)|,|v-(k-1)|\) are each at least \(1/4\); the other \(k-2\) factors have product at least \((k-2)!\). Hence \(I_1\ge2^{h-2}\sqrt{(k-2)!}\). Combining proves the lower bound. The upper bound from Part IX and Stirling prove the logarithmic assertion.
+\end{proof}
+This is not a disproof of the claimed \((1/4+o(1))k\log k\) upper cutoff at every even length. It establishes that simply improving the upper estimate on the leading tail coefficient cannot obtain it in the odd-\(h\) case. An additional arithmetic lower bound on the nonzero integer discrepancy, or a different approximant, would be needed. Under the independently established Part IX cap, the required normalized energy bound is \(<8\) for \(4\mid k\) and \(<4\) for \(k\equiv2\pmod4\). The larger Part IV enumeration still lacks the original complete code and logs; neither this proposition nor its existing necessary band validates that enumeration.
+
+\section{Literature and the remaining global implication}
+The immediate energy consequence of Theorem \ref{arith} is only \(E/L^2=O(k/t)\), with \(L\) replaceable by \(\log(n+k)\) in the height window. In the even Runge-scale window this remains weaker than Part VIII's \(O(\sqrt{k})\) estimate. Combining maximum-entry and total-mass estimates does not give constant energy.
+
+Shorey and Tijdeman's survey \cite{ST} discusses abc implications for consecutive integers, in particular a stronger explicit abc hypothesis for the termwise equal-prime-support problem. That is not an available uniform theorem for the present aggregate-support problem. Tao's March 2026 anti-sieve work \cite{Tao} gives powerful density estimates for unusual products of intervals; a density result does not exclude one exceptional pair. The recent AI-assisted Venkat preprint \cite{Venkat} reports Pell families with identical prime support for lengths three then four, refuting the broader unequal-length finiteness prediction; it does not refute the modern ordered version or the equal-length exact quotient. Do not use the older unrestricted equal-radical conjecture as a black box. The degree-uniform point-counting theorem of Binyamini--Cluckers--Novikov \cite{BCN} is already used in Part VIII; its numerical bound alone does not improve the separation budget at degrees proportional to \(k\).
+
+The December 12 OpenAI abc release has substantially stronger verification evidence than an untested manuscript: Andrew Sutherland's independently reported Lean build, kernel replay, and statement-comparison checks accept the classical, effective and sharp higher abc challenges; the separate four-term exception failed the comparator. This note does not treat all of the December release as validated or import a new uniform-in-\(k\) constant from it. Even a verified effective abc statement at fixed \(\epsilon\) is not by itself the required length-uniform implication. The Vojta approach must control its exceptional loci and coefficient/degree dependence as the arrangement of \(2k\) lines grows. Those are open steps here.
+
+The parallel Part XXXIV rank-six result gives exact \(\phi,\psi\) Selmer dimensions five and one, and the independent PARI/GP replay passed. Its explicit six classes generate an odd-index subgroup of \(A(\mathbb Q)\); odd saturation and a height pairing remain necessary for full generators. This is valuable but does not change the global energy obstacle. The companion independent dyadic certificate supplies another verification of local norm surjectivity, using a fixed integral basis rather than the external local image code.
+
+\begin{thebibliography}{9}
+\bibitem{ST} T. N. Shorey, R. Tijdeman, \emph{Arithmetic properties of blocks of consecutive integers}, \href{https://arxiv.org/abs/1612.05438}{arXiv:1612.05438}.
+\bibitem{Tao} T. Tao, \emph{Products of consecutive integers with unusual anatomy}, \href{https://arxiv.org/abs/2603.27990}{arXiv:2603.27990}.
+\bibitem{Venkat} S. Venkat, \emph{Equal prime divisors in disjoint blocks of consecutive integers}, AI-assisted preprint, 19 November 2026, \href{https://hexagonmath.org/2611.00599v1}{Hexagon manuscript}.
+\bibitem{BCN} G. Binyamini, R. Cluckers, D. Novikov, \emph{Bounds for rational points on algebraic curves, optimal in the degree, and dimension growth}, IMRN 2024, 9256--9265.
+\bibitem{abc} OpenAI, \emph{The abc conjecture}, \href{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}{source}; A. Sutherland, \href{https://math.mit.edu/~drew/abc/}{independent verification status}, 12 December 2026.
+\end{thebibliography}
+\end{document}

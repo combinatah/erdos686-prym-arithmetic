@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Independent dyadic validation of the polarization norm}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+This appendix is an independent exact check of a constituent of Part XXXIV. It does not replace the global class group/local image certificate or add a new rank theorem. Let \(K\) be the sextic field, \(\alpha\) the root of \(G\), and \(x=9\alpha\). Its integral monic equation is
+\[
+ x^6+64x^5-16200x^3+419904x+8503056=0.
+\]
+The field is irreducible (use reduction modulo seven). Newton's polygon for \(G\) at two has one slope \(-2/3\), so every factor degree over \(\mathbb Q_2\) is a multiple of three, by the valuation of its constant term. Therefore there is no invariant even subset of size two or four of the six roots, giving \(B[2](\mathbb Q_2)=0\). The local doubling index has dimension two.
+
+The following rational matrix has columns an integral power-basis change for \(1,x,\ldots,x^5\):
+\[
+ \begin{pmatrix}
+1&0&0&1/2&1/2&3/5\\
+0&1&5/9&4/9&83/108&20/81\\
+0&0&1/18&7/162&4/81&103/5832\\
+0&0&0&1/648&5/17496&37/26244\\
+0&0&0&0&1/34992&5/472392\\
+0&0&0&0&0&1/9447840
+ \end{pmatrix}.
+\]
+The companion exact checker verifies that the span is a ring containing 1 by all basis multiplication constants. Its elements are therefore integral. To certify maximality at two, test the characteristic polynomial of multiplication by each of the 63 nonzero half-basis representatives \(\frac12\sum e_i b_i\), \(e_i\in\{0,1\}\). In each case some coefficient has even denominator. Hence none is 2-adically integral. If the local ring were nonmaximal, the finite-index larger maximal order would contain a nonzero class of order two modulo it, contradicting these checks. This proves local maximality without assuming a class group computation or the output of an integral-basis routine.
+
+Consider the norm classes of \([(-2,1)-(0,0)]\) and \([(0,1)-(0,0)]\) in \(B(\mathbb Q_2)/2B(\mathbb Q_2)\). The fake descent images are
+\[
+ u=\frac{-2-\alpha}{4-\alpha},\qquad v=\frac{-\alpha}{4-\alpha}
+ \quad\bmod K^{\times2}\mathbb Q_2^\times
+\]
+in the local etale algebra. They are local units (every root of \(G\) has valuation \(2/3\)). The evaluation map kills doubles: \(\operatorname{div}(t-\alpha)=2W_\alpha-D_\infty\), and Weil reciprocity with the rational infinity divisor shows principal changes contribute a square times a rational scalar. It is enough to show the two images and their product nontrivial.
+
+In the displayed basis modulo 8 their vectors are
+\[
+ u=(1,1,7,0,0,4),\quad
+ v=(1,6,2,0,0,0),\quad
+ uv=(1,5,1,0,0,4).
+\]
+Enumerating the squares of all \(4^6\) residue vectors modulo 4 gives 1408 distinct residues modulo 8; these are all squares in the latter ring, since changing an element by \(4w\) does not change its square modulo 8. For each of \(u,v,uv\), and each rational squareclass representative in \(\{1,-1,2,-2,5,-5,10,-10\}\), the scalar multiple is not in that set. These products are integral in every local factor. If one were a square in the etale algebra, its square root would be integral and give a square residue modulo 8, contradiction. Consequently the two norm classes are independent. They span the two-dimensional doubling quotient, and the norm contains \(2B(\mathbb Q_2)\), so it is surjective.
+
+The checker also verifies two independent local norm-square test vectors and the discriminant of the exhibited order. This is a redundant independent certificate alongside Part XXXIV's verified PARI computation, not a substitute for the remaining odd-prime or global arguments.
+\end{document}

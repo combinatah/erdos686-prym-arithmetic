@@ -2018,3 +2018,26 @@ end Erdos686
 #print axioms Erdos686.prym_infinity_lift_signs
 #print axioms Erdos686.prym_dyadic_norm_lift_one
 #print axioms Erdos686.prym_dyadic_norm_lift_two
+
+
+/-! Part XXXV: degree-weighted factor removal. The analytic and arithmetic
+bounds in the manuscript are not formalized here. -/
+namespace Erdos686
+theorem degree_weighted_contact_loss {e d D J K : ℤ}
+    (he : 0 ≤ e) (hd : 0 ≤ d) (hJ : 0 ≤ J)
+    (hed : e*d ≤ D) (hK : K ≤ d*J) :
+    e*K ≤ D*J := by
+  calc
+    e*K ≤ e*(d*J) := mul_le_mul_of_nonneg_left hK he
+    _ = (e*d)*J := by ring
+    _ ≤ D*J := mul_le_mul_of_nonneg_right hed hJ
+
+theorem runge_outer_cut_ratio_budget (k : ℤ) (hk : 10 ≤ k) :
+    24 ≤ (k-3)*(k-2) := by
+  have h : 0 ≤ (k-10)*(k+5) :=
+    mul_nonneg (by omega) (by omega)
+  nlinarith
+end Erdos686
+
+#print axioms Erdos686.degree_weighted_contact_loss
+#print axioms Erdos686.runge_outer_cut_ratio_budget
