@@ -1985,8 +1985,8 @@ theorem half_interpolation_first_budget (t : ℤ) (h : 0 ≤ t) :
   constructor <;> nlinarith
 
 theorem transverse_graph_degree_budget (D b i j : ℤ)
-    (hD : 0≤D) (hb : 1≤b) (hi : 0≤i) (hj : 0≤j)
-    (hij : i+j≤D) :
+    (hD : 0 ≤ D) (hb : 1 ≤ b) (hi : 0 ≤ i) (hj : 0 ≤ j)
+    (hij : i+j ≤ D) :
     i*(b+1)+j+(D-i)*(b-1) ≤ D*(b+1) := by
   nlinarith
 
@@ -1996,3 +1996,25 @@ end Erdos686
 #print axioms Erdos686.modular_resonant_bad_integer
 #print axioms Erdos686.half_interpolation_first_budget
 #print axioms Erdos686.transverse_graph_degree_budget
+
+
+/-! Part XXXIV: finite arithmetic for the local lifts of the quotient.
+The isogeny Selmer comparison is a written cohomological argument. -/
+namespace Erdos686
+
+theorem prym_infinity_lift_signs :
+    (2 : ℤ)*1^2-5 = -3 ∧ (2 : ℤ)*2^2-5 = 3 := by decide
+
+theorem prym_dyadic_norm_lift_one :
+    ((236197 : ℤ)-1181385+971028) % 8 = 0 ∧
+    ((2 : ℤ)*236197-1181385) % 2 = 1 := by decide
+
+theorem prym_dyadic_norm_lift_two :
+    ((59041 : ℤ)-294435+223074) % 8 = 0 ∧
+    ((2 : ℤ)*59041-294435) % 2 = 1 := by decide
+
+end Erdos686
+
+#print axioms Erdos686.prym_infinity_lift_signs
+#print axioms Erdos686.prym_dyadic_norm_lift_one
+#print axioms Erdos686.prym_dyadic_norm_lift_two

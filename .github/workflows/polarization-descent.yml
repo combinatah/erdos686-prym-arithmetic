@@ -1,0 +1,47 @@
+name: Polarization descent replay
+on:
+  push:
+    paths:
+      - 'ratio4/index/rank.gp'
+      - 'ratio4/prym-descent/Polarization-Rank-Six.tex'
+      - 'ratio4/prym-descent/verify_polarization.py'
+      - '.github/workflows/polarization-descent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify finite local lift certificates
+        run: |
+          python3 -m pip install --disable-pip-version-check sympy==1.14.0
+          python3 ratio4/prym-descent/verify_polarization.py
+      - name: Build pinned PARI GP release
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev libreadline-dev build-essential
+          curl -fsSL --retry 3 https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.19.1.tar.gz -o /tmp/pari.tar.gz
+          echo '419553b11ff8c3ecb8e9031b7d91d7cee003a5d721e685fcb499565c96fe2943  /tmp/pari.tar.gz' | sha256sum -c -
+          tar xzf /tmp/pari.tar.gz -C /tmp
+          cd /tmp/pari-2.19.1
+          ./Configure --prefix="$HOME/pari"
+          make -j2 gp
+          make install
+          echo "$HOME/pari/bin" >> "$GITHUB_PATH"
+      - name: Replay pinned genus-two class-group and local-image certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          gp -fq -s 512M ratio4/index/rank.gp < /dev/null 2>&1 | tee polarization-gp.log
+          grep -F 'Verified rank 5 at ratio 4.' polarization-gp.log
+      - name: Archive GP replay log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: polarization-gp-replay
+          path: polarization-gp.log

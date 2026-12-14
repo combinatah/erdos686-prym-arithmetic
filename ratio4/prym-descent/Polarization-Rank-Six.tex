@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XXXIV: The fifth polarization class, local norm surjectivity and a rank-six Prym}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status and dependency.} The fifth independent polarization class and hence the rank-six lower bound are proved using only the earlier complementary descent and exact finite calculations. The matching upper bound and full polarization Selmer computation below use the explicitly identified number-field and local-image certificate of Thomas Julsgaard (the ratio-four extract \texttt{ratio4/index/rank.gp}). We explain why that certificate bounds the \emph{true} genus-two Selmer group and why the Prym local conditions coincide with it; a rank bound alone would not suffice. A fresh PARI/GP replay is submitted separately to CI, not asserted completed at the time of writing. No conjectural finiteness of Tate--Shafarevich groups, numerical height search, or global length exclusion is used. The algebraic geometry and cohomology are written proofs, not a complete Lean formalization.
+
+\section{Setup and the independent sixth Prym direction}
+Let \(X:P(x)=4P(y)\) with \(P(z)=z^5-5z^3+4z\). Write \(J=J(X)\), \(C=X/\iota\) for \(\iota(x,y)=(-x,-y)\), \(B=J(C)\), \(A=\ker(\pi_*:J\to B)\), and \(A^\vee=J/\pi^*B\). The quotient model and map are
+\[
+ C:z^2=G(t)=9t^6+64t^5-200t^3+64t+144,\quad
+ t=x/y,\quad z=2(t^5-4)y^2-5(t^3-4).
+\]
+The two points \(\infty_\pm\) have \(z/t^3\to\pm3\).
+Both lift rationally: at \((x,0)=(1,0),(2,0)\), respectively, \(z/t^3\to2x^2-5=-3,+3\). This identity extends along the smooth branches, since \(x\ne0\) and \(y\) is a local parameter there. Put
+\[
+ j_\infty=[(1,0)-(2,0)],\qquad b_\infty=\pi_*j_\infty=[\infty_--\infty_+].
+\]
+As in Parts XVII--XVIII let \(\phi:A\to A^\vee\) be the induced polarization, \(\psi:A^\vee\to A\) the complementary isogeny with \(\psi\phi=[2]\). Their kernels have order 16 and \(\ker\phi=\pi^*B[2]\). Part XVIII gives \(\ker\psi(\mathbb Q)=0\) and
+\[
+ \dim A(\mathbb Q)/\psi A^\vee(\mathbb Q)=
+ \dim\operatorname{Sel}^{\psi}(A^\vee/\mathbb Q)=1.
+\]
+
+\begin{lemma}
+The class \(b_\infty\) is nonzero in \(B(\mathbb Q)/2B(\mathbb Q)\).
+\end{lemma}
+\begin{proof}
+Let \(\Omega\) be the six Weierstrass points and let \(M=\mathbb F_2^\Omega/\langle{\bf 1}\rangle\). The even-subset description gives an exact Galois sequence
+\[
+ 0\longrightarrow B[2]\longrightarrow M
+   \xrightarrow{\text{parity}}\mathbb F_2\longrightarrow0 .
+\]
+The connecting class of 1 is the Kummer class of \(b_\infty\) (sign irrelevant): for a Weierstrass point \(W\), twice \([W-\infty_+]\) is \(b_\infty\), and changing \(W\) gives precisely the difference of two singleton labels. Consequently this class vanishes exactly when there is a Galois-invariant odd subset modulo complement. There is none. The sextic is irreducible modulo 7 and has factor degrees \(1,5\) modulo 11, with squarefree reductions. Thus its Galois action is transitive and contains a five-cycle. A fixed odd subset modulo complement has smaller representative of size 1 or is a partition of type \(3+3\). The former is impossible by transitivity; in the latter a five-cycle would have to fix each of the two triples, impossible. These factor degrees are checked in \texttt{verify_polarization.py}.
+\end{proof}
+
+Take the four classes \(j_t=[(t,1)-(0,0)]\), \(t=-2,-1,0,2\), and \(b_t=\pi_*j_t\), of Part XVIII. The four local quadratic characters used there have the nonsingular binary matrix
+\[
+ \begin{pmatrix}0&0&1&1\\1&0&1&0\\1&0&0&0\\0&1&1&1\end{pmatrix}.
+\]
+All vanish on \(b_\infty\): each is evaluation of a monic degree-two polynomial in \(t\) whose divisor is twice a degree-zero divisor. At both infinities its leading unit, using the parameter \(1/t\), is one. Equivalently, move divisors away from the poles and use Weil reciprocity; the value on the difference of the two infinities is the ratio of their leading units. The orders of those poles are even, so the leading-unit evaluation modulo squares is well defined. It follows that the four \(b_t\) together with \(b_\infty\) are independent modulo 2. We use no class-group computation here.
+
+For any \(j\in J(\mathbb Q)\), the \(\phi\)-Kummer class of its quotient \(q_J(j)\in A^\vee(\mathbb Q)\) is the ordinary 2-Kummer class of \(\pi_*j\) in \(H^1(\mathbb Q,B[2])\), by the lift \(j-\pi^*(\pi_*j/2)\). Thus there are five independent rational polarization classes. Since \(\ker\psi(\mathbb Q)=0\), the composition exact sequence gives
+\[
+ 0\to A^\vee(\mathbb Q)/\phi A(\mathbb Q)
+ \xrightarrow{\psi} A(\mathbb Q)/2A(\mathbb Q)
+ \to A(\mathbb Q)/\psi A^\vee(\mathbb Q)\to0.
+\]
+With \(A[2](\mathbb Q)=0\), this proves the independent bounds
+\[
+ \boxed{\operatorname{rank} A(\mathbb Q)\ge6,\qquad
+ \operatorname{rank}J(\mathbb Q)\ge11.}
+\]
+
+\section{Comparison of local Kummer conditions}
+\begin{lemma}\label{local}
+For a completion \(K\) of \(\mathbb Q\), let \(L_\phi(K)\) and \(L_2(K)\) be the images of the polarization and of multiplication by two on \(B\), respectively, in \(H^1(K,B[2])\) using \(\ker\phi=\pi^*B[2]\). If the norm \(J(K)\to B(K)\) is onto, then \(L_\phi(K)=L_2(K)\).
+\end{lemma}
+\begin{proof}
+The lift calculation above works over every \(K\), showing \(L_2(K)\subseteq L_\phi(K)\) if the norm is onto. Both isogenies are self-dual, and local Tate duality identifies each Kummer image with its own annihilator for its respective perfect local pairing on the finite group \(H^1(K,B[2])\). Hence each image has order the square root of the order of that group, and inclusion implies equality. The same assertion uses Tate cohomology at the real place; in the present case we can alternatively use \(H^1(\mathbb R,B[2])=0\) as below. The dimensions argument does not require comparing signs of the two pairings.
+\end{proof}
+
+The norm contains \(2B(K)\), by \(\pi_*\pi^*=[2]\). Hence surjectivity modulo two suffices. At good odd primes the ramified double cover reduces tamely, and its norm on the special-fiber Jacobians is onto with connected kernel. Lang's theorem gives surjectivity on residue-field points, and the smooth norm lifts them by Hensel's lemma. At 139 and 349 the corresponding assertion follows from the regular one-node/two-node models and connected special-fiber norm kernel established in Part XVII. In particular both \(J\) and \(B\) have trivial geometric component groups there. All other bad primes are 2,3,5.
+
+Here is an explicit argument that the standard fake descent witnesses at those three primes suffice for the true norm. Put \(K=\mathbb Q_p\), \(E=K[T]/(G(T)/9)\) (or the monic integral model after \(T=9t\)). The standard even-degree fake descent map takes \(B(K)/2B(K)\) to \(E^\times/(K^\times E^{\times2})\). Its kernel has dimension at most one and is generated, when nonzero, by \([\infty_--\infty_+]\). This follows either from the even-genus descent comparison \cite{Stoll}, or from the exact parity sequence above: its connecting class is the infinity difference and is the only possible kernel of \(H^1(K,B[2])\to H^1(K,M)\). The square-class quotient injects into \(H^1(K,M)\) by the diagonal \(\mu_2\) sequence. Consequently it suffices to lift the local witnesses spanning the fake image, along with the infinity difference. The two infinities already lift over \(\mathbb Q\).
+
+The local-image certificate in \texttt{ratio4/index/rank.gp}, extracted from the cited Julsgaard code, uses the monic model with abscissa \(T=9t\). Its witnesses at \(2,3,5\) are respectively
+\[
+ \begin{array}{c|c|c}
+ p&T&t\\\hline
+ 2&-1,2&-1/9,2/9\\
+ 3&9,-9,-18&1,-1,-2\\
+ 5&\text{none}&\text{none}
+ \end{array}
+\]
+The GP script proves that their fake images span by computing their dimension in the local square-class vector space, not just testing that these are points. We use that complete-image check as an external computational input.
+
+At 3, all the witnesses lift via the grid points \((1,1),(-1,1),(-2,1)\). At 2, for \(t=-1/9,2/9\), the equation for \(U=y^2\) after clearing denominators is respectively
+\[
+ \begin{split}
+ 236197U^2-1181385U+971028&=0,\\
+ 59041U^2-294435U+223074&=0 .
+ \end{split}
+\]
+Both left sides vanish at \(U=1\) modulo 8 and have odd derivative there. Hensel gives \(U\in1+8\mathbb Z_2\), which is a nonzero square in \(\mathbb Q_2\). Taking a square root and putting \(x=ty\) gives an actual local lift. For any witness, the two possible \(z\)-signs on \(C\) differ in their degree-zero classes by the hyperelliptic-conjugation relation \(b+\bar b=b_\infty\) relative to \(\infty_+\); thus the choice of sign does not affect norm membership modulo 2 or the fake class. At 5 the fake image is zero by the same certificate, and its possible kernel is already in the norm. This proves local norm surjectivity at all three primes, subject to the stated local-image computation. The polynomial identities and the dyadic congruences are independently replayed by the exact verifier.
+
+At the real place, Sturm's theorem gives exactly two real roots of \(G\) (the signs at the two infinities of its Sturm sequence are recorded by the verifier). There is one connected component of the real hyperelliptic curve, and its real Jacobian is connected, so \(B(\mathbb R)/2B(\mathbb R)=0\). Equivalently the Galois involution has root cycle type \(1,1,2,2\); direct even-subset linear algebra gives \(H^1(\mathbb R,B[2])=0\). The norm contains \(2B(\mathbb R)\), so is onto. This completes the local comparison.
+
+\section{Why the external certificate bounds the true Selmer group}
+We distinguish a bound for \(\operatorname{rank}B\) from the stronger bound required here. The exact parity sequence gives a kernel of dimension at most one for
+\[
+ H^1(\mathbb Q,B[2])\to H^1(\mathbb Q,M).
+\]
+The latter group receives the injective image of \(E^\times/(\mathbb Q^\times E^{\times2})\), where now \(E\) is the global sextic root field. Any true 2-Selmer class maps into that square-class quotient: its obstruction to lifting through the diagonal \(\mu_2\) sequence is in \(\operatorname{Br}(\mathbb Q)[2]\), and is zero in every completion because the local class is a Jacobian Kummer class. The Brauer local-global injectivity proves its vanishing. The image also has square norm, by the parity sequence. At odd primes outside \(S=\{2,3,5\}\), all local Jacobian points become divisible by 2 over the maximal unramified extension, by connected special fiber and Hensel (including 139,349 as above). Thus the local square-class image has all valuations even after multiplication by a rational uniformizer to a suitable power: restricting to the maximal unramified extension does not change the valuation in each factor, and triviality of the fake class there means square up to a scalar with valuation in the base field. This works also for ramified local factors, where the valuation of the scalar is multiplied by their ramification index. A global rational scalar adjusts the finitely many odd parities outside \(S\). The resulting square-class representative lies in the group unramified outside \(S\) used by Stoll's descent \cite{Stoll}.
+
+The script \texttt{ratio4/index/rank.gp} checks the root field, certified class group and units, odd \(S\)-class number, the norm conditions, and the intersection with the complete local fake images at \(2,3,5\). It computes an upper bound of four for the dimension of the resulting fake candidate space: its formula for the kernel dimension quotients by the \(1+\#S\) rational square classes and adds one for the possible true kernel, returning five. The rational square classes are independent in this field, since the \(S_6\) Galois group of the sextic implies its degree-six root field has no quadratic subfield. One may therefore use that calculation directly for the true 2-Selmer upper bound, not merely for the rank. No equality between true and fake Selmer groups is presumed. We retain the external PARI/GP certification of this finite calculation as a dependency and submit a fresh replay of the pinned script.
+
+\begin{theorem}[Rank-six Prym via the external descent certificate]
+Using the class-group and complete local-image certificate of Julsgaard in \texttt{ratio4/index/rank.gp}, one has
+\[
+ \begin{split}
+ \operatorname{Sel}^{\phi}(A/\mathbb Q)
+ &=\operatorname{Sel}^{2}(B/\mathbb Q)
+   \simeq(\mathbb Z/2)^5,\\
+ A^\vee(\mathbb Q)/\phi A(\mathbb Q)&\simeq(\mathbb Z/2)^5,\\
+ \operatorname{rank} A(\mathbb Q)&=6,\qquad
+ \operatorname{rank}J(\mathbb Q)=11,\qquad
+ \Sha(A/\mathbb Q)[\phi]=0.
+ \end{split}
+\]
+\end{theorem}
+\begin{proof}
+By Lemma \ref{local} the local conditions coincide everywhere. The true genus-two Selmer dimension is at most five by the preceding certificate and at least five by our five rational independent classes. Thus both Selmer groups have dimension five. Their classes are all accounted for by the rational \(\phi\)-Kummer classes already exhibited. The composition exact sequence with the exact complementary quotient of dimension one gives rank six. Since \(B(\mathbb Q)[2]=0\), the same argument gives rank five for \(B\), and the isogeny decomposition gives rank eleven for \(J\). The Selmer exact sequence gives the stated vanishing of the \(\phi\)-kernel on \(\Sha\), without assuming finiteness.
+\end{proof}
+
+\section{Explicit six independent Prym classes}
+Let
+\[
+ \begin{split}
+ a_t&=[(t,1)-(-t,-1)]\quad (t=-2,-1,0,2),\\
+ a_\infty&=[(1,0)-(-1,0)-(2,0)+(-2,0)],\\
+ a_*&=[(-1,1)+(-2,2)-(1,1)-(2,2)].
+ \end{split}
+\]
+The first five are \((1-\iota)j_t,(1-\iota)j_\infty\), respectively, and the last is the nonzero complementary Kummer class of Part XVIII. The exact composition sequence proves their independence in \(A(\mathbb Q)/2A(\mathbb Q)\), including without the external upper-bound computation. With rank six, they generate a subgroup of finite odd index. No odd saturation is claimed. The five lifts \(j_t,j_\infty\) together with these six classes also generate a subgroup of odd index in \(J(\mathbb Q)\): the norms span \(B(\mathbb Q)/2B(\mathbb Q)\), hence generate the norm modulo two; the norm is onto since it contains \(2B(\mathbb Q)\). As \(B(\mathbb Q)[2]=0\), the exact sequence on rational groups stays injective on \(A/2A\). This proves the assertion about the full Jacobian.
+
+\section{Consequences and other requested priorities}
+The earlier proposed rank-four affine quadratic Chabauty inequality is even further from holding: the full Jacobian rank is at least eleven, whereas the previously computed sufficient affine criterion requires rank less than ten. Exact rank does not itself give higher-depth Chabauty, a canonical-height pairing on the Prym, or a saturation certificate at odd primes. It does give explicit input for those computations.
+
+For the variable-length problem the current all-grid bound of Part XXXIII implies only \(E/L^2=O(k/t)\), since \(\sum w_{ij}\le kL\). In the even Runge window \(t\) grows as a power of \(\log k\), so this is not an improvement over Part VIII's \(O(\sqrt k)\) estimate and cannot yield \(B<8\) or \(B<4\). The full constant-energy argument and the stronger Runge cap remain open in this work. The larger Part IV numerical claims are still not certified by the repository; the required source/logs are not in the intake record. No new effective abc or Vojta implication is asserted. The fixed-length-five exclusion in Julsgaard is external, not a new impossibility theorem here.
+
+At length seven there is relevant external work: the pinned Julsgaard manuscript \cite{Julsgaard}, section on the length-seven barrier and its separate verifiers, reports quotient Jacobian rank at least six and Prym rank at least nine for all its 22 ratios, with larger ranks at ratio five. It reports no full length-seven exclusion (only a finite-height range). These are external results and have not been independently replayed in this note; they should be audited before repeating the length-seven lower-bound work. In particular an upper bound or a new method, rather than an elementary lower-bound computation alone, is the high-value target.
+
+\begin{thebibliography}{9}
+\bibitem{Stoll} M. Stoll, \emph{Implementing 2-descent for Jacobians of hyperelliptic curves}, Acta Arith. 98 (2001), 245--277, Section 5 and local images in Section 6.
+\bibitem{Julsgaard} T. Julsgaard, \emph{Erdos's least common multiple problem for block lengths five and six}, pinned manuscript and verifiers at \href{https://github.com/T-Julsgaard/Erdos677/tree/a81ae3e2cba9c05200dad6be2e576f235a57fd03}{commit a81ae3e}. See also the MIT-licensed ratio-four extract in \texttt{ratio4/index/rank.gp}.
+\end{thebibliography}
+\end{document}

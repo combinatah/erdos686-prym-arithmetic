@@ -20,6 +20,7 @@ on:
       - 'ratio4/prym-rank/verify.py'
       - 'ratio4/prym-descent/verify.py'
       - 'ratio4/prym-descent/verify_exact.py'
+      - 'ratio4/prym-descent/verify_polarization.py'
       - 'lengths/part11/contact69-certificates.json'
       - 'lengths/part11/verify_saved_contact69.py'
       - '.github/workflows/lean.yml'
@@ -59,6 +60,7 @@ jobs:
           python3 -m pip install --disable-pip-version-check sympy==1.14.0
           python3 ratio4/prym-descent/verify.py
           python3 ratio4/prym-descent/verify_exact.py
+          python3 ratio4/prym-descent/verify_polarization.py
       - name: Replay cusp pencil and integer interval certificates
         run: |
           python3 ratio4/cusp-pencils/verify.py
