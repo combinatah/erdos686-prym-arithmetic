@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XXXIII: Eliminating modular contact exceptions by critical values and transverse reduction}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} We eliminate all modular exceptions of Part XXXII by allowing a larger interval of auxiliary primes and a new transverse reduction in the exact derivative resonance. A critical-value classification supplies degree-uniform finite-characteristic contact bounds. We further sharpen integer interpolation by a pigeonhole argument and use an asymmetric resultant budget. The conclusions are uniform in every grid cell, with a singly exponential length threshold and a substantially improved height exponent. They are not a global impossibility proof or a new solution search. No effective abc, Vojta or Matveev result is invoked. No priority or full Lean formalization is claimed.
+
+Write \(F_k(T)=\prod_{\ell=1}^k(T+\ell)\), \(f=F_k(X)-4F_k(Y)\), and suppose \(m\ge n+k,n>0,f(m,n)=0\). Set \(L=\log n,\ g_{ij}=\gcd(m+i,n+j)\). Contact means the order of restriction to the smooth formal branch at \((-i,-j)\), in its local parameter \(Y+j\).
+
+\begin{theorem}[All-grid modular contact]\label{contact}
+There exist effectively computable absolute constants \(C,C'>0\) such that for every integer \(D\ge1\),
+\[
+                 \log k\ge C D^3\log^4(2D)
+\]
+implies that every nonzero complex polynomial of total degree at most \(D\) has contact order at most \(C'D^2\log(2D)\) at every grid cell of \(f=0\).
+\end{theorem}
+\begin{theorem}[Improved fragmentation at every length]\label{arith}
+There exists an effectively computable absolute \(C>0\) such that, for each integer \(t\ge2\),
+\[
+ \log k\ge C t^3\log^4(2t),\qquad
+ L\ge Ckt^5\log^2(2t) \tag{1}
+\]
+imply
+\[
+ \boxed{\max_{i,j}g_{ij}<n^{1/(2t)},\quad
+ p^{v_p(m+i)},\ p^{v_p(n+j)}<n^{1/t}}
+\]
+for every prime and every factor. Hence all \(2k\) factors have strictly more than \(t\) distinct prime divisors. The same prime-power bound holds for \(m-n,m+n+k+1\), as in Part XXVIII. In the window \(L\ge c k\log k\), \(c>0\) fixed, this forces the minimum number of distinct prime divisors of the \(2k\) factors to be
+\[
+          \gg_c \frac{(\log k)^{1/5}}{(\log\log k)^{2/5}}
+\]
+for sufficiently large \(k\).
+\end{theorem}
+
+\section{Critical-value classification of short blocks}
+For a length \(b\), center and double the variable, writing
+\[
+ E_b(Z)=\prod_{\ell=1}^b(Z+2\ell-b-1).
+\]
+For odd \(b\) let \(P_b(Z)=E_b(Z)\). For even \(b=2h\), write \(E_b(Z)=P_b(Z^2)\), so \(P_b\) is monic of degree \(h\) with integer coefficients and roots the positive odd squares \(1,9,\ldots,(b-1)^2\).
+
+All critical points of \(P_b\) are simple, and their critical values are nonzero and distinct over \(\mathbb C\). Indeed the roots of \(E_b\) are real and simple, and its derivative has exactly one simple root in each gap. The absolute maximum in successive gaps on the positive side strictly increases: shifting a maximizing point by 2 towards the next gap multiplies the absolute value by \(|(Z+b+1)/(Z-b+1)|>1\). Opposite gaps have opposite critical values for odd \(b\); for even \(b\), they have the same values. In the even case the derivative identity \(E_b'(Z)=2ZP_b'(Z^2)\) identifies the noncentral critical point pairs with the critical points of \(P_b\). Its critical values have distinct absolute values; in particular its critical-value set is disjoint from its negative. These arguments include the first positive gap and require only real Rolle and the shift identity.
+
+Let \(d=\deg P_b\). Define the critical-value polynomial
+\[
+ R_b(T)=\operatorname{Res}_Z(P_b'(Z),T-P_b(Z))=\sum_{j=0}^{d-1}r_jT^{d-1-j}.
+\]
+In the lengths used below \(d\ge3\). The integers \(r_0,\ R_b(0),\ \operatorname{disc}(R_b)\) and \(r_1^2-2r_0r_2\) are all nonzero. For the last, dividing by \(r_0^2\) gives the positive sum of squares of the real critical values. For even \(b\), \(\operatorname{Res}_T(R_b(T),R_b(-T))\ne0\) as well. Their nonvanishing modulo an odd prime \(p>b\) implies that \(P_b'\) has simple roots, the corresponding critical values are distinct and nonzero, the sum of their squares is nonzero, and in the even case the critical set is disjoint from its negative. For simplicity, simplicity of the derivative and distinctness of critical values both follow from the squarefreeness of \(R_b\), using the resultant product formula since \(p>d\).
+
+These integer tests have a uniform elementary size bound. For \(b\le H+1\), the logarithmic coefficient norm of \(P_b\) is \(O(H\log(2H))\), by its product of monic linear factors (roots have absolute value at most \((H+1)^2\)); its derivative has the same bound. The Sylvester determinant gives \(\log\|R_b\|_1=O(H^2\log(2H))\); applying it again to \(R_b,R_b'\) or \(R_b,R_b(-T)\) gives \(O(H^3\log(2H))\) for the logarithm of the absolute values of the corresponding nonzero resultants. The same bound applies to its discriminant and the other listed integers. Thus for every \(p>\exp(C_0 H^3\log(2H))\) these properties hold simultaneously for each \(b\in[5,H+1]\); one need only bound each nonzero integer separately, not their product over lengths. All implied constants can be made absolute and explicit from the determinant bounds.
+
+We record the geometric consequence over an algebraic closure of such a finite field. Let \(P=P_b\) and let \(\mathcal C\) be its critical-value set. For any \(\gamma\ne0\) consider \(P(x)-\gamma P(y)\). Its projective leading form \(x^d-\gamma y^d\) is squarefree and all points at infinity are smooth, since \(p>d\). Its affine singularities are ordinary nodes: the critical points are simple and the quadratic term at a singular point has nonzero coefficients in \(x^2,y^2\). The number of nodes is \(\#(\mathcal C\cap\gamma\mathcal C)\), since each critical value comes from exactly one critical point. In particular if the two critical sets differ, the number is at most \(d-2\). A reducible curve of degree \(d\) would have two relatively prime nonconstant factors of degrees \(a,d-a\), after grouping the irreducible components. There are no repeated factors because the singular locus is finite. B\'ezout would give at least \(a(d-a)\ge d-1\) intersections counted with multiplicity; they must all be at the affine nodes, and at a node two components meet with multiplicity one. This is impossible. So the curve is absolutely irreducible in that case.
+
+If \(\gamma\mathcal C=\mathcal C\), the nonzero sum of squares implies \(\gamma^2=1\). In the even-\(b\) case \(-1\) cannot preserve \(\mathcal C\). For \(\gamma=1\), the curve factors as the line \(x=y\) and the absolutely irreducible residual curve of degree \(d-1\). Indeed on the line the residual polynomial restricts to \(P'(x)\), and all \(d-1\) nodes are exactly those intersections. If the residual were reducible, intersections between its components would necessarily occur at one of those nodes already occupied by the line, contradicting the ordinary-node property. The residual is not repeated and does not contain the line. B\'ezout also rules out an intersection only at infinity, since those points are smooth. For odd \(b,\ \gamma=-1\), use \(P(-y)=-P(y)\) to obtain the reflected line and an irreducible residual of the same degree.
+
+For even \(b\) return to \(E_b(x)-\gamma E_b(y)=P_b(x^2)-\gamma P_b(y^2)\). The finite coordinate-squaring map sends any irreducible component to an irreducible component of \(P_b(u)-\gamma P_b(v)\). For \(\gamma\ne1\) its image is the degree-\(h\) curve just proved irreducible; for \(\gamma=1\) the line preimage consists of \(x=\pm y\), and all other components map onto the degree-\((h-1)\) residual. In the latter two nonline cases the image has function-field degree at least \(h-1\) over the first coordinate: the defining polynomial in the second coordinate has degree \(h\) or \(h-1\), respectively, with constant nonzero leading coefficient, and is absolutely irreducible. The finite map implies
+\[
+ 2[K(\text{component}):K(x)]
+   =[K(\text{component}):K(x^2)]\ge h-1
+\]
+over the algebraically closed field \(K\). Here \(x\) is nonconstant, and \([K(x):K(x^2)]=2\). The component's total degree is at least its degree in \(y\), which equals \([K(\text{component}):K(x)]\). Thus each nonline component has degree at least \((h-1)/2=(b-2)/4\).
+
+We have proved: for \(b\ge16(D+1)\) and sufficiently large \(p\) as above, all components of \(E_b(x)-\gamma E_b(y)\) have degree \(>D\), except possibly the symmetry lines \(x=y\) or \(x=-y\), when present. This statement is geometric over the algebraic closure, not just rational irreducibility. The method uses the same critical-value principle that occurs in the separated-variable literature (see \cite{KT}), but the node count and degree estimates above give the proof needed here.
+
+\section{Modular reduction and identifying the only bad slopes}
+Set \(A=16(D+1)\). Choose an integer
+\[
+             H=\left\lceil C_1 A\log(2A)\right\rceil
+\]
+with \(C_1\) a sufficiently large effective absolute constant. Consider primes \(k/H<p<k/A\). We will require \(k\) large enough that every such prime exceeds \(H+2\) and \(\exp(C_0 H^3\log(2H))\), and has \(p^2>k\). All are ensured by \(\log k\ge C D^3\log^4(2D)\) after increasing \(C\).
+
+Use the residue-class reduction of Part XXXII. Write \(k=hp+r\), \(0\le r<p\). Index \(i\) belongs to a residue class of size \(b_i=h\) or \(h+1\), and let \(a_i\) be its ordinal, starting with one. Scaling \(u=X+i=pU,v=Y+j=pV\) gives
+\[
+ F_k(-i+pU)=p^{b_i}L_i(U),\qquad
+ \overline L_i(U)=K_i F_{b_i}(U-a_i),
+ \quad K_i\in\mathbb F_p^\times.
+\]
+This follows by dividing each factor with index congruent to \(i\bmod p\) by \(p\) and reducing all the other factors to units. We have \(A\le b_i\le H+1\); all \(L_i'(0)\) are units. If \(b_i\ne b_j\), after interchange as necessary and an additional scaling by \(p^{|b_i-b_j|}\) the reduced formal branch is a polynomial graph of degree \(\max(b_i,b_j)>D\), as proved in Part XXXII. Substitution into a nonzero polynomial of degree at most \(D\) cannot be identically zero: the graph has its irreducible equation of degree \(>D\). Its order is at most \(D(H+1)\).
+
+If \(b_i=b_j=b\), the reduced curve is a short ratio equation
+\[
+ F_b(U-a_i)=\gamma F_b(V-a_j),\quad \gamma\ne0.
+\]
+The preceding classification after centering and doubling shows that its local branch at the origin is on a component of degree \(>D\), except possibly on \(U=V\) or \(U=-V\). The origin is smooth because the short factors have distinct roots and the multiplier is nonzero. B\'ezout gives contact at most \(bD\) with every nonzero polynomial of degree at most \(D\) over the algebraic closure, in all nonline cases. These bounds imply full rank of the integral local jet matrix through order \(D(H+2)\): a polynomial in the kernel modulo \(p\) would give a contact exceeding the bound. All the variable changes made so far are invertible over \(\mathbb Q\) in the original local coordinates. The scaled formal branches have \(p\)-integral coefficients by their unit inverse recursion, so reduction of the jet matrix is valid. Full rank modulo \(p\) implies full rank over \(\mathbb Q\) and therefore over \(\mathbb C\).
+
+Let
+\[
+ A_i=F_k'(-i)=(-1)^{i-1}(i-1)!(k-i)!,\qquad
+ c=4A_j/A_i,\qquad H_i=\sum_{\ell\ne i}1/(\ell-i).
+\]
+For equal class sizes, \(v_p(A_i)=v_p(A_j)=b-1\), since \(p^2>k\). The actual slope in \(U,V\) is the \(p\)-unit \(c\), and the reduced slope is its residue. Thus a low-degree symmetry line requires \(c\equiv1\pmod p,\ a_i=a_j\), or \(c\equiv-1\pmod p,\ a_i+a_j=b+1\). In the first case \(|i-j|<p\). In the second case \(|i+j-k-1|<p\): if the residue representatives \(e_i,e_j\) lie in \([1,r]\), then \(b=h+1\) and the difference is \(e_i+e_j-r-1\); if both lie in \([r+1,p]\), then \(b=h\) and the difference is \(e_i+e_j-p-r-1\). Both absolute values are \(<p\). Reflection of the second original index \(j\mapsto k+1-j\) preserves its class size and reverses its ordinal in the reflected residue class. It also replaces \(c\) by \(-c\) under the change \(v\mapsto-v\), by the exact polynomial reflection. This may change the original multiplier from \(4\) to \((-1)^k4\), which does not affect the normalized slope or the classification of the short equation.
+
+\section{Transverse reduction in the exact resonance}
+Suppose a reduced symmetry line occurs and \(c=1\) exactly, or after the just-described reflection of the second variable \(c=1\) exactly. Denote the oriented second index again by \(j\), so \(a_i=a_j,\ b_i=b_j=b\). Write
+\[
+ G_i(z)=F_k(-i+z)/A_i,\quad
+ G_i(pU)/p=S(U)B_i(U),
+\]
+where
+\[
+ S(U)=U\!\!\prod_{\substack{\ell\ne i\\\ell\equiv i\ (p)}}(1+U/((\ell-i)/p)),\qquad
+ B_i(U)=\!\!\prod_{\ell\not\equiv i\ (p)}(1+pU/(\ell-i)).
+\]
+The short polynomial \(S\) is the same for \(j\), since both size and ordinal agree. It has \(b\) simple roots modulo \(p\), \(S'(0)=1\) and degree \(b\). The actual equation is \(S(U)B_i(U)=S(V)B_j(V)\) with unit linear coefficient. Its branch reduces to \(U=V\) modulo \(p\), by uniqueness of formal inversion. Hence \(U=V+pW(V)\) with \(W\in\mathbb Z_p[[V]]\). The first-order expansion of the equation, divided by \(p\) and reduced, is
+\[
+ \boxed{S'(V)\overline W(V)=(H_j-H_i)V S(V)\pmod p .} \tag{2}
+\]
+Here \(H_j-H_i\in\mathbb Z_p\) because the reciprocal sums over the matching short classes cancel exactly, and all other denominators are units. Formula (2) follows from
+\(B_i(V)=1+pV\sum_{\ell\not\equiv i(p)}(\ell-i)^{-1}\pmod {p^2}\)
+and the Taylor expansion of \(S(V+pW)\). If \(H_j-H_i\not\equiv0\pmod p\), the reduced graph is rational with numerator a nonzero multiple of \(V S(V)\) and denominator \(S'(V)\). These are coprime, since \(S\) is squarefree and \(S'(0)=1\). The graph equation is irreducible (linear in \(W\) with coprime coefficients), of total degree \(b+1>D\). Clearing \(S'(V)^D\), a unit at the origin, in a degree-at-most-\(D\) polynomial restricted to the graph gives a nonzero polynomial of degree at most \(D(b+1)\): a term \(W^a V^j\) contributes degree at most \(a(b+1)+j+(D-a)(b-1)\le D(b+1)\). Thus contact order is at most \(D(H+2)\). The change \(U=V+pW\) is invertible linear over \(\mathbb Q\) and preserves contact order. Again rank modulo \(p\) transfers to the actual branch. Unlike a nonresonant reduction, this step uses the equation modulo \(p^2\) and not just modulo \(p\).
+
+\section{Selecting a prime for every cell}
+We use an elementary height bound for near indices. If \(u<v\) and \(\Delta=v-u\ge1\), then
+\[
+ \frac{\binom{k-1}{v-1}}{\binom{k-1}{u-1}}
+     =\frac{\binom{k-u}{\Delta}}{\binom{v-1}{\Delta}},
+ \qquad H_u-H_v=\sum_{\ell=u}^{v-1}(1/\ell+1/(k-\ell)).
+ \tag{3}
+\]
+The binomial ratio in lowest terms therefore has numerator and denominator at most \(\binom{k}{\Delta}\). For the harmonic difference, the denominator divides the product of the lcm's of the two intervals of length \(\Delta\) appearing in (3). For a positive interval \(a+1,\ldots,a+\Delta\), its lcm divides
+\(\binom{a+\Delta}{\Delta}\operatorname{lcm}(1,\ldots,\Delta)\).
+Indeed for each prime \(q\) and every \(q^r\le\Delta\), the interval has at least \(\lfloor\Delta/q^r\rfloor\) multiples of \(q^r\); for each larger power up to its maximum valuation it has at least one. Subtracting \(v_q(\Delta!)\) from the interval's total valuation shows that the quotient binomial coefficient contains the maximum valuation less at most \(\lfloor\log_q\Delta\rfloor\). This proves the divisibility. The nonzero harmonic numerator in lowest terms is thus at most \(2\Delta\binom{k}{\Delta}^2\operatorname{lcm}(1,\ldots,\Delta)^2\), since each summand in (3) has magnitude at most one. In particular its logarithm is at most
+\[
+          2\Delta\log(ek/\Delta)+C_2\Delta+\log(2\Delta)
+ \tag{4}
+\]
+with an effective absolute constant \(C_2\), by the elementary Chebyshev lcm bound. Reflection does not affect the binomial coefficient at an index.
+
+We also use the unconditional effective prime number theorem in the weak form
+\[
+ \sum_{x/2<p<x}\log p>x/3,\qquad
+ \text{there exists a prime in }(x,2x)
+\]
+for all sufficiently large real \(x\), with effective absolute threshold. This follows, for example, from the published explicit bounds for \(\vartheta(x)\) in \cite{Theta}; no assumption of RH is needed. In our application \(x=k/A\) or \(k/H\), and the length condition absorbs these thresholds. Set \(H=\lceil C_1 A\log(2A)\rceil\) as above, with \(C_1\) chosen sufficiently large that, whenever \(1\le\Delta\le2k/H\), both the right side of (4) and \(\log17+2\Delta\log(ek/\Delta)\) are less than \(k/(3A)\). Such an effective absolute \(C_1\) exists: \(x\log(ek/x)\) is increasing for \(0<x\le k\); at \(x=2k/H\) these bounds divided by \(k/A\) are \(O(A\log H/H)\), which can be made less than \(1/3\) uniformly for \(A\ge32\). The small additive logarithms are absorbed by the length condition. There is no dependence on the individual cell.
+
+Case 1: \(|c|\ne1\). Set \(\Delta=\min(|i-j|,|i+j-k-1|)\). If \(\Delta\ge 2k/H\), take a prime \(k/H<p<2k/H\). Neither symmetry line can contain the reduced branch, by the two distance conditions above. If \(\Delta<2k/H\), use the nearer orientation to bound the ratio \(B_i/B_j\), where \(B_i=\binom{k-1}{i-1}\); reflection preserves \(B_j\). Write \(B_i/B_j=a/b\) in lowest terms. If \(\Delta=0\) then \(a=b=1\); otherwise (3) gives \(a,b\le\binom{k}{\Delta}\). The nonzero integer
+\[
+                         N=16a^2-b^2
+\]
+has absolute logarithmic size at most \(\log17+2\Delta\log(ek/\Delta)\), interpreted as \(\log17\) if \(\Delta=0\). Choose a prime \(k/(2A)<p<k/A\) not dividing \(N\), which exists because the log product of those primes exceeds \(k/(3A)>\log|N|\). If the class sizes differ, the polynomial graph case applies. If they agree, \(c\) is a \(p\)-unit and \(a,b\) are units because the ratio is in lowest terms. Its square is \(16a^2/b^2\), not one modulo the chosen prime. Thus neither low-degree line occurs. This certifies the bound in every subcase.
+
+Case 2: \(c=1\) or \(-1\) exactly. The slope modulo every equal-size reduction is the exact sign. The only possible low-degree line has that slope. Orient the second index by reflection for the negative sign and otherwise leave it unchanged; call the oriented index \(j'\). Set \(\Delta=|i-j'|\), which is nonzero, since a symmetric original or reflected cell has \(|c|=4\). If \(\Delta\ge2k/H\), choose the same small-range prime \(k/H<p<2k/H\), excluding the only possible line by its distance. If \(\Delta<2k/H\), choose a prime \(k/(2A)<p<k/A\) not dividing the nonzero numerator of \(H_i-H_{j'}\). This exists by (4) and the same prime-product bound. In the event that a low-degree line still occurs, the oriented indices have equal class sizes and ordinals, so the harmonic difference is \(p\)-integral and its reduced numerator is nonzero. Apply (2) to the reflected or unreflected actual equation with normalized multiplier one. The transverse graph now certifies the bound.
+
+All primes selected lie in the allowed range. All rank arguments give contact at most \(D(H+2)=O(D^2\log(2D))\), with no exceptions. The bound on \(p\) from the critical polynomial integers and the prime-distribution conditions are all ensured by \(\log k\ge C H^3\log(2H)=O(D^3\log^4(2D))\) with sufficiently large effective constant. This completes Theorem \ref{contact}. In particular we did not infer independence of modular exceptional sets.
+
+\section{A sharper integer interpolation budget}
+Recall the all-prime transfer of Part XXVIII, with \(M_0=\operatorname{lcm}(1,\ldots,k)\), \(Q_0\) the reduced positive denominator of \(4A_j/A_i\), and
+\[
+ h=g_{ij}/\gcd(g_{ij},M_0Q_0),\quad
+ \log h\ge\log g_{ij}-O(k).
+\]
+For an integer polynomial of contact order \(a\) at the grid point, its evaluation is divisible by \(h^a\). In the integral coordinates \(u=M_0 U,v=M_0Q_0 V\) the formal branch has integer coefficients. Part XXXI gives its monomial coefficient matrix through order \(a-1\) with entries bounded by \(\exp(O(ka))\), from its fixed-radius inverse estimate (the radius there has logarithm \(O(k)\)).
+
+Instead of using pivot minors with rank potentially comparable to \(D^2\), impose only \(a\le\lfloor\binom{D+2}{2}/2\rfloor\) homogeneous equations. Let \(M=\binom{D+2}{2}\), and \(T\ge1\) be an integer bound on the entries, \(\log T=O(ka)\). Integer coefficient vectors in \(\{0,\ldots,H_0\}^M\) have at most \((3MTH_0)^a\) images under the matrix. Take \(H_0=(4MT)^2\). Then \((H_0+1)^M>(3MTH_0)^a\) (also for \(a=0\)). A collision gives a nonzero kernel vector with maximum coefficient at most \(H_0\). Its log norm is \(O(ka+\log M)\). Undoing the integral scaling and translation costs \(O(kD)\) in log norm, by multiplication by \((M_0Q_0)^D\). For \(D\le k\) and \(a\le M/2\), we have therefore constructed an integer contact polynomial of degree at most \(D\) satisfying
+\[
+                         \log\|P\|_1=O(k(D+1)^2). \tag{5}
+\]
+By the Mahler-measure factor inequality of Part VIII the same estimate holds for any integral divisor or quotient. This is a quadratic, rather than quartic, degree budget. All constants are effective.
+
+If \(P,Q\) are coprime integer polynomials of degree at most \(D_0,D_1\), respectively, with log norms \(O(k(D_0+1)^2), O(k(D_1+1)^2)\), and \(1\le D_0\le D_1\le k\), the Sylvester determinant bound and integer root bound imply they cannot both vanish at the solution for
+\[
+                 L>C_3 k(D_0+1)(D_1+1)^2. \tag{6}
+\]
+Indeed their nonzero resultant in \(X\) has norm at most
+\((D_0+D_1)!\|P\|_1^{D_1}\|Q\|_1^{D_0}\); the exponent in (6) absorbs both terms, as well as the factorial. A degree-zero-in-\(X\) polynomial causes no problem by the resultant power convention, and if both are independent of \(X\), coprimality directly excludes a common root. Nonzero constant polynomials cannot vanish. The essential improvement is not to replace \(D_0\) by \(D_1\) in the asymmetric determinant budget.
+
+\section{Arithmetic proof of Theorem \ref{arith}}
+Suppose \(g_{ij}\ge n^{1/(2t)}\). Let \(D_0=16t,\ a_0=D_0^2/4\); then \(a_0\le\binom{D_0+2}{2}/2\) and \(a_0/(2t)=2D_0\). Use (5) to construct \(P_0\) of order at least \(a_0\) at the cell. Its value is either zero or has logarithm at most \(D_0 L+O(k(D_0+1)^2)\), by \(m\le2(n+k)\) and \(n\ge k\). On the other hand the contact divisor has logarithm at least \(a_0 L/(2t)-O(ka_0)\). Under (1) this forces \(P_0(m,n)=0\). Select a primitive irreducible factor \(F\) vanishing there, of degree at most \(D_0\) and log norm \(O(k(D_0+1)^2)\).
+
+Let \(J_0=D_0(H+2)+1\) be the bound in Theorem \ref{contact} for \(D_0\), with \(H\) chosen there for \(D_0\). It is \(O(t^2\log(2t))\). Take
+\[
+ D_1=8(J_0+4t),\quad a_1=D_1^2/4.
+\]
+Then \(a_1\le\binom{D_1+2}{2}/2\) and \(a_1-D_1J_0\ge4t D_1\). Construct another integer contact polynomial \(P_1\) of degree at most \(D_1\), log norm \(O(k(D_1+1)^2)\), order at least \(a_1\). Divide all powers \(F^e\) out of \(P_1\), obtaining a nonzero integer polynomial \(Q\), coprime to \(F\), degree at most \(D_1\), retaining (5). The division is integral by Gauss's lemma. Its contact order is at least \(a_1-D_1J_0\), because \(e\le D_1\) and \(F\)'s order is less than \(J_0\). The length condition ensures the contact theorem for \(D_0\) and \(D_1\le k\); we do not need the contact theorem for \(D_1\). The same divisor/evaluation comparison forces \(Q(m,n)=0\), since the contact order divided by \(2t\) is at least \(2D_1\). The errors \(O(k(D_1+1)^2)\) and \(O(ka_1)\) are absorbed by (1). But (6) excludes this, since
+\[
+ k(D_0+1)(D_1+1)^2=O(kt^5\log^2(2t)).
+\]
+This contradiction proves the first bound. As in Part XXX, the total prime valuation on the opposite block, after deleting one maximum, loses at most \(v_p((k-1)!)\) and possibly \(v_p(4)\). Hence each individual prime-power logarithm is at most \(\max\log g_{ij}+k\log2+\log4\). The additional loss is less than \(L/(2t)\) under (1). Thus each factor has more than \(t\) distinct primes. The symmetric gap powers follow using \(m-n\mid3F_k(n)\) and \(m+n+k+1\mid(4-(-1)^k)F_k(n)\) exactly as in Part XXVIII. Finally one may choose \(t\) to be the integer part of a sufficiently small positive multiple (depending on \(c\)) of \((\log k)^{1/5}/(\log\log k)^{2/5}\) in the asserted window: its fifth power times \(\log^2(2t)\) is \(O_c(\log k)\), and \(t^3\log^4(2t)=o(\log k)\). This completes the proof.
+
+\section{Limits and verification}
+The precise obstacle removed is the common intersection of modular exceptions: the appropriate auxiliary prime and, in the exact resonance, the first transverse reduction give full rank at every cell. No prime distribution assumption beyond unconditional effective prime-counting estimates was used. The finite verifier checks critical-value certificates at ten short lengths, 10660 exact binomial/harmonic interval identities, 1255 transverse formal congruences modulo squares of primes, 187 denominator coprimality checks and 98 interpolation degree budgets. These are constituents, not a full formal proof or integral-point search. The Lean additions cover elementary derivative-expansion and degree-budget identities. The geometric B\'ezout, effective prime selection and all-grid arithmetic proof remain written mathematics.
+
+This still does not prove impossibility: in the Runge-scale height window the number of primes required per factor is much smaller than \(k\), and the known prime-count ceiling on occupied cells and the Part XXIX seven-quotient gcd certificate do not contradict it. In particular the energy bound directly obtained from the maximum entry, \(O(k/t)\) after normalizing by \(L^2\), is not better than the earlier \(O(\sqrt k)\) bound in that window. A further genuine arithmetic obstruction, not just a larger auxiliary search or a claim of independent modular events, is needed.
+
+\begin{thebibliography}{9}
+\bibitem{KT} D. Kreso and R. F. Tichy, \emph{Diophantine equations in separated variables}, Period. Math. Hungar. 76 (2018), 47--67, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6314277/}{open article}.
+\bibitem{Theta} S. Broadbent et al., \emph{Sharper bounds for the Chebyshev function \(\theta(x)\)}, Math. Comp. 90 (2021), 2281--2315, \href{https://arxiv.org/abs/2002.11068}{arXiv:2002.11068}, \href{https://doi.org/10.1090/mcom/3643}{DOI}. Used only for the weak unconditional effective prime-counting inequalities.
+\end{thebibliography}
+\end{document}

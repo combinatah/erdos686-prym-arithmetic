@@ -1961,3 +1961,38 @@ end Erdos686
 #print axioms Erdos686.modular_partial_factorial_gap_two
 #print axioms Erdos686.uniform_contact_quotient_value
 #print axioms Erdos686.row_contact_quotient_value
+
+
+/-! Part XXXIII: algebraic transverse and degree-budget constituents.
+The critical-value, prime selection and all-grid theorem are written proofs. -/
+namespace Erdos686
+
+theorem modular_transverse_product_linear (s sp v w p a b : ℤ) :
+    (s+p*sp*w)*(1+p*a*(v+p*w))-s*(1+p*b*v) =
+      p*(sp*w+s*(a-b)*v)+p^2*(s*a*w+sp*w*a*(v+p*w)) := by ring
+
+theorem modular_resonant_bad_integer {a b : ℤ} (h : (4*a)^2≠b^2) :
+    16*a^2-b^2≠0 := by
+  intro hz
+  apply h
+  nlinarith
+
+theorem half_interpolation_first_budget (t : ℤ) (h : 0 ≤ t) :
+    let D := 16*t
+    let a := 64*t^2
+    4*t*D ≤ a ∧ 4*a ≤ (D+1)*(D+2) := by
+  dsimp
+  constructor <;> nlinarith
+
+theorem transverse_graph_degree_budget (D b i j : ℤ)
+    (hD : 0≤D) (hb : 1≤b) (hi : 0≤i) (hj : 0≤j)
+    (hij : i+j≤D) :
+    i*(b+1)+j+(D-i)*(b-1) ≤ D*(b+1) := by
+  nlinarith
+
+end Erdos686
+
+#print axioms Erdos686.modular_transverse_product_linear
+#print axioms Erdos686.modular_resonant_bad_integer
+#print axioms Erdos686.half_interpolation_first_budget
+#print axioms Erdos686.transverse_graph_degree_budget
