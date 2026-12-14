@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XXXVII: Square-root rectangles without energy bounds, and radical saturation}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} The rectangle estimate below is unconditional. Its application to exclusion requires a uniform truncated-height inequality and exceptional-set avoidance, neither established here. The separate radical-saturation result uses the classical fixed-polynomial consequence of abc as an external input. No impossibility proof, new search range, or priority claim is made.
+
+\section{Notation and normalization}
+Write \(F_k(t)=\prod_{i=1}^k(t+i)\), and consider \(F_k(m)=4F_k(n)\), \(m\ge n+k,\ n\ge1,\ k\ge3\). Let \(L=\log(n+k)\), \(r_{ij}=\gcd(m+i,n+j)_{>k}\), and \(z_{ij}=\log r_{ij}/L\). A prime greater than \(k\) occurs in at most one factor of each block, and its exponent agrees in the two blocks. Hence the rough labels are pairwise coprime, column sums are at most one, and row sums are at most
+\[
+ b=1+\frac{\log 2}{L}.
+\]
+Indeed \((m+k)/(n+k)\le 4^{1/k}\le2\), since all \(k\) factor ratios are at least that ratio.
+
+Put \(w_{ij}=z_{ij}/b\). The resulting nonnegative matrix has all row and column sums at most one. Its mass defect is
+\[
+ D=k-\sum_{ij}w_{ij}\ge0.
+\]
+Along any sequence of putative solutions with \(k\to\infty\), \(L/\log k\to\infty\), we have \(D/k\to0\). For completeness, for each prime \(p\le k\), choose a factor \(n+j\) of maximal \(p\)-adic valuation. Every other valuation is at most that of the index difference from \(j\). Their sum is at most \(v_p((j-1)!(k-j)!)\le v_p((k-1)!)\). The maximal term contributes at most \(L\) after multiplication by \(\log p\). Thus
+\[
+ \sum z_{ij}\ge
+ \frac{k\log(n+1)-\log((k-1)!)}{L}-\pi(k).
+\]
+Using \(\pi(k)=o(k)\), \(b\to1\), and \(\log(n+1)/L\to1\) proves the assertion. The growth assumption can alternatively be supplied by the repository's earlier Vinogradov--Korobov gap deduction; it is retained explicitly here.
+
+\section{Exponential lower tail for a random rectangle}
+\begin{theorem}
+Let \(z\) be any nonnegative \(k\times k\) matrix such that \(w=z/b\) has row and column sums at most one, where \(b\ge1\). Write \(D=k-\sum w_{ij}\). Independently choose uniform \(s\)-subsets \(I,J\) of the row and column indices, \(1\le s\le k\). Put \(W=\sum_{I\times J}z_{ij}\) and \(\mu=s^2/k\). Then
+\[
+ \boxed{\Pr(W<\mu/4)\le e^{-\mu/8}+4D/k.} \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Let \(a_i=1-\sum_jw_{ij}\), \(c_j=1-\sum_iw_{ij}\). Both deficit sums equal \(D\). For \(D>0\) set \(d_{ij}=a_ic_j/D\); for \(D=0\) set \(d=0\). The matrix \(v=w+d\) is doubly stochastic, while \(\sum d_{ij}=D\). Define \(V=\sum_{I\times J}v_{ij}\) and \(R=\sum_{I\times J}d_{ij}\). Then
+\[
+ W=b(V-R),\qquad \mathbb E R=(s/k)^2D,\qquad
+ \Pr(R>\mu/4)\le 4D/k.
+\]
+By the Birkhoff--von Neumann theorem \(v\) is a convex combination of permutation matrices. For any one permutation, its rectangle sum \(H\) has the hypergeometric distribution for \(s\) draws without replacement from \(k\) items of which \(s\) are marked; this holds conditional on \(I\). For \(t>0\), Jensen's inequality applied pointwise to the permutation decomposition gives
+\[
+ \mathbb E e^{-tV}\le \mathbb E e^{-tH}.
+\]
+The latter expectation equals the elementary symmetric mean of order \(s\) of a vector of \(s\) copies of \(e^{-t}\) and \(k-s\) copies of one. Maclaurin's inequality bounds it by the \(s\)th power of the arithmetic mean. Therefore
+\[
+ \mathbb E e^{-tH}
+ \le (1-(s/k)(1-e^{-t}))^s
+ \le \exp(-\mu(1-e^{-t})).
+\]
+For \(t=\log 2\), Markov's inequality gives
+\[
+ \Pr(V<\mu/2)\le \exp(-\mu(1-\log 2)/2)\le e^{-\mu/8}.
+\]
+If neither bad event occurs, \(W=b(V-R)\ge\mu/4\). The union bound proves (1).
+\end{proof}
+
+In particular, for any fixed \(C>0\), \(s=\lceil C\sqrt k\rceil\) (for sufficiently large \(k\)) makes the failure probability at most \(e^{-C^2/8}+o(1)\), with no use of Part VIII's energy estimate. Taking any slowly divergent \(C=C(k)\) with \(s\le k\) makes the failure probability tend to zero, again without any energy hypothesis. This improves the general-height \(k^{3/5}\) rectangle scale of Part XXXVI; its high-height concentration at a fixed scale \(2\sqrt k\) is a separate, stronger statement for that particular constant.
+
+There is a sharp scale obstruction at the level of these numerical hypotheses: \(z_{ij}=1/k\) has \(W=s^2/k\) for every rectangle, so \(s=o(\sqrt k)\) cannot yield a fixed positive mass. Conversely, a permutation matrix at \(s=\lceil C\sqrt k\rceil\) has
+\[
+ \Pr(W=0)=\frac{\binom{k-s}{s}}{\binom{k}{s}}\longrightarrow e^{-C^2}.
+\]
+This follows by expanding the logarithm of \(\prod_{j=0}^{s-1}(1-s/(k-j))\), with total quadratic error \(O(s^3/k^2)=o(1)\). Thus a fixed \(C\) does not in general give a failure probability tending to zero. Neither matrix is claimed to arise from an actual integer solution.
+
+\section{Strengthened conditional Vojta target}
+Part XXXVI proves, for the divisor determined by the selected \(s\) vertical and \(s\) horizontal lines on the blowup of the two infinity pencils, that its chosen log canonical height and truncated count satisfy
+\[
+ h_{K_V+D_{I,J}}(P)-N^{(1)}(D_{I,J},P)
+ \ge LW-\log m-\log n-2sk/n.
+\]
+Here the letter \(D_{I,J}\) denotes the divisor, not the matrix mass defect. Under the above growth hypothesis the right side is at least \(L(W-2-o(1))\), uniformly in \(s\le k\). The height presentations and count are exactly those of Part XXXVI.
+
+\begin{theorem}[Conditional criterion]
+Fix a fraction \(0<\delta\le1\) and a constant \(A\ge0\). Choose \(C\) so that \(e^{-C^2/8}<\delta/2\) and \(C^2/4>5/2+A\). Suppose that for every sufficiently large \(k\) and every putative solution in the growing-height regime, at least a \(\delta\) fraction of the pairs of \(s=\lceil C\sqrt k\rceil\) subsets satisfy the truncated-height inequality
+\[
+ h_{K_V+D_{I,J}}(P)\le N^{(1)}(D_{I,J},P)
+      +\tfrac12 h_H(P)+A L
+\]
+in those presentations. Then no such sequence of solutions can exist.
+\end{theorem}
+Indeed (1) shows that fewer than \(\delta\) of the pairs fail \(W\ge \mu/4\) for sufficiently large \(k\). At a pair satisfying both properties the height discrepancy is at least \((C^2/4-2-o(1))L\), but the assumed bound is at most \((1/2+A+o(1))L\), a contradiction. This argument eliminates the need for a separate energy bound in the conditional square-root-scale reduction. It does not supply uniformity or nonexceptionality for even one arrangement. The external Vojta theorem with data-dependent constants and exceptional loci does not by itself imply the hypothesis.
+
+\section{Radical saturation from a fixed-polynomial abc input}
+A distinct observation isolates the role of repeated prime powers. Use the fixed-polynomial radical inequality (the classical consequence of abc due to Langevin/Granville; also the moving-binary-form statement in \cite{ABC} applied with fixed degree):
+\[
+ \log\operatorname{rad}\left(\prod_{j=1}^r(u+j)\right)
+ \ge (r-1-\eta)\log u-B_{r,\eta}
+ \quad(u\ge1), \tag{2}
+\]
+for each fixed \(r\ge2,\eta>0\), with a constant \(B_{r,\eta}\). No uniformity in \(r\) or effectivity is required.
+
+\begin{theorem}[Consequence of (2)]
+Along the growing-height sequence above,
+\[
+ \sum_{i,j}\ \sum_{\substack{p^a\parallel r_{ij}\\a\ge2}} a\log p=o(kL).
+\]
+Thus restricting \(z_{ij}\) to the logarithms of primes occurring with exponent exactly one still gives total mass \((1-o(1))k\). In particular (1) and the conditional Vojta criterion remain valid for those restricted weights.
+\end{theorem}
+\begin{proof}
+Fix \(r\ge2\) and \(\eta=1/2\). Partition the earlier block into \(\lfloor k/r\rfloor\) consecutive chunks of size \(r\) and a remainder of size less than \(r\). For a full chunk starting after \(u\), we have \(u\ge n\) and its log product is at most \(rL\). Hence by (2) its log product minus log radical is at most
+\[
+ (1+\eta)L+(r-1-\eta)(L-\log n)+B_{r,\eta}.
+\]
+A rough prime \(p>k\) occurs in at most one term of the whole block. Its contribution to the defect of its own chunk is precisely \((a-1)\log p\), and \(a\log p\le2(a-1)\log p\) if \(a\ge2\). The remainder contributes at most \(rL\) even without taking radicals. Summing and dividing by \(kL\), the limsup of the desired normalized mass is at most \(2(1+\eta)/r=3/r\), since \(L-\log n=o(L)\) and \(B_{r,\eta}\) is fixed. Now let the fixed \(r\) tend to infinity. All the rough valuations agree across blocks, so the result counts exactly the indicated labels. Removing those powers preserves all upper row and column constraints and loses only \(o(k)\) normalized mass. The radical-count saving in Part XXXVI remains valid after deleting any labels.
+\end{proof}
+
+This is a statement about logarithmic mass, not the proportion of factors that are squarefree. Its arithmetic content is that, under the fixed-polynomial input, repeated rough prime powers cannot account for a positive fraction of the total matching mass along any growing-height sequence. It does not bound the energy of the remaining squarefree labels or the number of prime factors at any single cell. The classical and effective abc statements in the recent formal release have reported independent acceptance \cite{S}; (2) is used as a cited consequence rather than claimed to have been independently formalized or imported into this repository. The stronger moving-form theorem explicitly does not claim effective error constants.
+
+\section{Verification and remaining obstruction}
+The exact Python companion checks the deficit completion, correction expectation, a rational convex stop-loss inequality and the hypergeometric moment bound at \(t=\log 2\) for finite test matrices. These are constituent tests, not a proof by sampling. The universal proof above is a written argument; no new Lean acceptance is claimed. The core unresolved step is a genuinely uniform truncated-height inequality on enough arrangements or a different arithmetic bound that controls prime incidence without such an inequality. The two numerical models above delimit what can be deduced from row and column sums alone.
+
+\begin{thebibliography}{9}
+\bibitem{ABC} OpenAI, \emph{The abc conjecture}, manuscript dated 11 December 2026, moving binary forms theorem and its discussion of fixed forms, \href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex}{source}.
+\bibitem{G} A. Granville, \emph{ABC allows us to count squarefrees}, Int. Math. Res. Not. 1998, no. 19, 991--1009.
+\bibitem{S} A. Sutherland, \emph{The abc conjecture: verification status}, updated 12 December 2026, \url{https://math.mit.edu/~drew/abc/}. This records independent checks of the formal classical and effective abc statements and a distinct failed comparator check for the four-term exception statement; no higher-dimensional Vojta verification is inferred here.
+\end{thebibliography}
+\end{document}
