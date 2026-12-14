@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XXXVIII companion: a mixed-tensor depth-two Chabauty criterion}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} We give conditional finiteness of a depth-two Chabauty--Kim locus, not a computation of its points. This is an alternative to the N\'eron--Severi quotient obstruction discussed in Part XXXIV. The new Selmer group has not been computed. The rank-five/rank-six calculation and good reduction at $7$ are imported from the existing repository.
+
+Let $X$ be the smooth projective curve associated to $P(x)=4P(y)$, $P(t)=t(t^2-1)(t^2-4)$, with rational basepoint $(0,0)$. Put $B=J(C)$ for the genus-two quotient and $A=\operatorname{Prym}(X/C)$. Write $J=J(X)$, $p=7$, $V=V_pJ=V_A\oplus V_B$ using the rational isogeny. Part XXXIV gives $\operatorname{rank}J(\mathbb Q)=11$. The Prym is geometrically simple, so $\operatorname{Hom}_{\overline{\mathbb Q}}(A,B)=0$ by dimension.
+
+\begin{theorem}
+If
+\[
+h=\dim_{\mathbb Q_7}H^1_f(\mathbb Q,\operatorname{Hom}(V_A,V_B))\le11,
+\]
+there is a Galois-stable depth-two quotient of the projective fundamental group whose refined Chabauty--Kim locus in $X(\mathbb Q_7)$ is finite.
+\end{theorem}
+\begin{proof}
+The central graded piece of the projective depth-two group is $\wedge^2 V/\mathbb Q_7(1)$, the quotient by the surface relation. The two isogeny factors are orthogonal for the Jacobian polarization (the involution eigenspaces), so the surface relation is contained in the pure wedge summands. Retain the full abelianization $V$ and push out the central extension to
+\[
+W=(V_A\otimes V_B)\oplus\mathbb Q_7(1).
+\]
+The Tate quotient exists because the two polarization contractions give two independent Tate quotients before imposing the single surface relation, leaving one. This is a quotient of the depth-two group, not a claim that the mixed commutator survives a quotient killing the $V_B$ abelianization.
+
+For $W_0=V_A\otimes V_B$, $\dim W_0=32$. Complex conjugation has equal positive and negative multiplicities on $V_A$ and $V_B$, giving $\dim W_0^+=16$. The dimension of $F^0D_{\rm dR}W_0$ is $4\cdot2=8$, hence $t_{W_0}:=\dim D_{\rm dR}W_0/F^0=24$. Good reduction and the Frobenius weights give $H^0(\mathbb Q_7,W_0)=0$. Polarization identifies $W_0^*(1)$ with $\operatorname{Hom}(V_A,V_B)$; its global invariants vanish by Faltings's isogeny theorem.
+
+The Poitou--Tate formula for Bloch--Kato Selmer groups over $\mathbb Q$ reads
+\[
+h^1_f(M)-h^1_f(M^*(1))
+=h^0(M)-h^0(M^*(1))+t_M-\dim M^+.
+\]
+Applied to $W_0$ it gives $h^1_f(W_0)=8+h$. The Tate summand has global finite Selmer dimension zero (the rational unit group has rank zero), local crystalline dimension one. Thus $t_W=25$ and $h^1_f(W)=8+h$.
+
+We use the refined Selmer scheme with abelian projection in the rational Mordell--Weil span, of dimension $11$, and with the local path-torsor images imposed at the other places. For a smooth proper curve these non-$p$ local images are finite. On each fixed non-$p$ local stratum, fibers of the abelian projection have dimension at most $h^1_f(W)$: the difference of two central liftings with equal abelianization is a class in $H^1(\mathbb Q,W)$; local equality away from $p$ forces trivial central difference there, and the crystalline condition at $p$ forces crystalline difference there. The central action is free in the relevant fibers since $H^0(G_v,V)=0$ at the finite places (by the local torsion finiteness for abelian varieties). This is the standard refined depth-two dimension bound. No assumption on $\Sha(J)[7]$ is needed because the abelian projection is restricted to the rational Mordell--Weil span.
+
+The local crystalline variety is identified with $D_{\rm dR}(U)/F^0$, giving dimension $6+25=31$. The global dimension is at most $11+8+h=19+h$. If $h\le11$, the global dimension is strictly smaller. The nonabelian Chabauty dimension criterion then gives a finite locus on the proper curve containing all rational points.
+\end{proof}
+
+\section*{Full depth-two alternative}
+Let $W_{\rm full}=\wedge^2 V/\mathbb Q_7(1)$ and $h_{\rm full}=\dim H^1_f(\mathbb Q,W_{\rm full}^*(1))$. Its dimension is $65$, its real positive eigenspace dimension is $30$, and $t_{W_{\rm full}}=65-\binom{6}{2}=50$. There are no global invariants in $W_{\rm full}$, while $W_{\rm full}^*(1)$ has at least one invariant from the independent polarizations. Poitou--Tate gives $h^1_f(W_{\rm full})\le19+h_{\rm full}$. The global refined dimension is at most $30+h_{\rm full}$ and the local dimension is $56$. Consequently $h_{\rm full}\le25$ is sufficient for finiteness. This is the full quadratic criterion, not a deeper-than-two construction.
+
+\section*{Finite residual certificate for the mixed target}
+Take $T=\operatorname{Hom}_{\mathbb Z_7}(T_7A,T_7B)$ and $\bar T=T/7T$. Let $S=\{2,3,5,7,139,349,\infty\}$, containing all bad primes and $7$. Let
+\[
+\mathcal R=\{c\in H^1(G_{\mathbb Q,S},\bar T):
+\operatorname{loc}_7(c)\in L_{\rm FL}\}.
+\]
+Here $L_{\rm FL}$ is the image of the extension classes of the two corresponding torsion Fontaine--Laffaille modules in the local Galois extension group. These are in the Fontaine--Laffaille range (the two Tate modules have weights $0,-1$ up to convention and common twist). Dropping all local restrictions at the other bad primes is intentional and safe for an upper bound.
+
+Then $h\le\dim_{\mathbb F_7}\mathcal R$. Indeed, in the finitely generated module $H^1(G_{\mathbb Q,S},T)$ take the preimage $M$ of the rational Bloch--Kato subspace under rationalization. It is saturated, and its rank equals $h$, since continuous rational cocycles can be multiplied by a power of $7$ to take values in the lattice. Thus $M/7M$ injects into $H^1(G_{\mathbb Q,S},T)/7$, which injects into $H^1(G_{\mathbb Q,S},\bar T)$ by the long exact sequence. At $7$ the integral extension associated with a class in $M$ has crystalline rationalization, so its reduction is a torsion Fontaine--Laffaille extension by the lattice comparison theorem. The image therefore lies in $\mathcal R$. The dimension of $M/7M$ is at least its rank. This proves the bound without asserting equality of residual and rational Selmer dimensions.
+
+A verification route is to compute the finite Galois representation on $\bar T$, the maximal elementary abelian $7$-extension of its splitting field unramified outside $S$ by class field theory, and the inflation--restriction sequence and local extension subspace. The resulting matrix ranks can be certified by finite field arithmetic. No such field or matrix computation has been performed here, and its size may be prohibitive. One can first test the coarser bound obtained by omitting $L_{\rm FL}$.
+
+If $\dim\mathcal R\le11$ is established, the mixed quotient yields finiteness; explicit $7$-adic comparison/height functions, certified local zero isolation, and a Mordell--Weil sieve would still be required to classify the finite locus. Sha$[2]$ vanishing for the abelian varieties neither computes this tensor Selmer group nor establishes those last steps. The previously imported external length-five height bound and bounded search are not re-proved or claimed as new.
+
+\section*{References and status}
+The dimension formula and refined quadratic criterion are as in Balakrishnan--Dogra, \emph{Quadratic Chabauty and rational points II: generalised height functions on Selmer varieties}, IMRN 2021, \url{https://doi.org/10.1093/imrn/rnz362}, especially Section 2.3; see also the 2026 ICM survey \emph{Chabauty and beyond}, \url{https://doi.org/10.1137/25M1805011}. The Fontaine--Laffaille lattice comparison is a standard external theorem, not a new descent computation. This written criterion is conditional; no Lean formalization, finite Selmer certificate, new height bound, or new integral-point exclusion is claimed.
+\end{document}
