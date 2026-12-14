@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XXII: Saturated contact lattices and exceptional abc triples}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The contact and radical deductions are unconditional.
+The final effective height bound imports an external effective abc theorem;
+it is not an independent impossibility proof. The finite certificates were
+generated with exact GMP arithmetic and verified by reconstructing the
+homogeneous identity, without relying on the correctness of LLL.
+No integral-point search range has been extended.
+
+\section{Setting and contact divisibility}
+Let \(P(T)=T^5-5T^3+4T\) and suppose
+\(P(x)=4P(y)\), \(x\ge y+5,\ y\ge3\).
+Put \(m=x-3,n=y-3,g=\gcd(x,y)\).
+For \(i=1,2\) define
+\[
+ F_i(u,v)=\prod_{l=1}^5(u+l-i)-4P(v).
+\]
+At \(u=m+i,v=y\) this vanishes. Its linear part is
+\(A_i u-16v\), with \(A_1=24,A_2=-6\).
+Use respectively the unimodular substitutions
+\[
+ (u,v)=(w+2t,w+3t),\qquad (u,v)=(-3w+8t,w-3t).
+\]
+The transformed linear parts are \(8w,2w\).
+If a polynomial \(B\) vanishes to order \(a\) on the formal branch of
+\(F_i=0\) through the origin, over \(\mathbb Q\) there is a formal quotient
+with \(B=F_i Q\pmod{(w,t)^a}\).
+One can determine the quotient homogeneous component of degree \(j-1\)
+by subtracting the previously determined components from degree \(j\)
+and dividing by the linear term \(d w\).
+Multiplication by a suitable power of \(d\) clears denominators.
+The verifier instead computes a small multiplier \(D_i\) recursively
+and checks every coefficient in
+\[
+ D_iB_i=F_i Q_i\pmod{(w,t)^{110}}
+\]
+with \(D_i,Q_i\) integral. The linear substitutions have integral
+inverses. Thus for every common positive divisor \(r\) of \(u,v\)
+at a zero of \(F_i\), \(r^{110}\mid D_i B_i(u,v)\).
+No prime is discarded.
+
+\section{Saturated lattice certificates}
+Use the 115 monomials \(u^s v^t\) with \(0\le s<5,\ s+t\le24\).
+The 110 contact equations have rank 110 in each cell.
+The rational kernel has dimension five. Intersect it with the integer
+coefficient lattice by solving the pivot denominator congruences,
+then reduce the resulting integral basis by exact LLL.
+This is a generation method only; all conclusions use the direct checks.
+The selected vectors give the following values:
+\[
+\begin{array}{c|r|r|r|r}
+i& \text{degree}&\text{order}&D_i&\text{decimal cap}\\\hline
+1&24&110&2^{154}&571\\
+2&24&110&2^{87}&746
+\end{array}
+\]
+The observed SHA-256 digests of the generated JSON are
+\begin{verbatim}
+23d011b9716099ac15561eacaf0bb88286fcb6928f01bee6d61cbb5928c1bf4d
+38d7d8046c1d437c9f5a802fe5b76c698b25962f8e56d0ee23a665762cb28a00
+\end{verbatim}
+Run \texttt{python3 verify.py --generate} in this directory with
+g++ and GMP development libraries. The exact mathematical check
+accepts any certificate meeting the caps, even if a different
+valid lattice basis is returned by another compiler.
+
+\section{Integer interval and common-divisor bound}
+Let \(\lambda=4^{1/5}\). Since \(P(T)/T^5\) increases for \(T\ge3\),
+\(1<x/y<\lambda<4/3\); also
+\(0<4-(x/y)^5<20/y^2\).
+For \(Q=10^{50},H=10^{100}\) put
+\(\ell=\lfloor Q\lambda\rfloor\).
+The checker verifies
+\(\ell^5<4Q^5<(\ell+1)^5\),
+\((4Q^5-\ell^5)H^2>20Q^5\), and \(H\ge2Q\).
+Hence for \(y\ge H\), the four offsets \(u=x\pm1,x\pm2\)
+satisfy \((\ell-1)/Q<u/y<(\ell+2)/Q\).
+Evaluate \(B_i(u,y)/y^{24}\) with outward integer bounds, using
+\(Q^4 H^{24}\) as a common denominator. For top degree monomials
+use both endpoints of the ratio interval; for lower degree monomials
+use the absolute upper bound with \(y^{s+t-24}\le H^{s+t-24}\).
+Since 24 is even, the bounds also apply to \(B_i(-u,-y)\).
+The verifier certifies that the interval excludes zero and
+\[
+ 0<|D_1 B_1(\pm u,\pm y)|<10^{571}y^{24},\quad
+ 0<|D_2 B_2(\pm u,\pm y)|<10^{746}y^{24},
+\]
+where the simultaneous signs are chosen to match the corresponding
+cell, and the bounds apply throughout the box.
+
+By reflection \(F_{6-i}(u,v)=-F_i(-u,-v)\), this supplies the
+four noncentral column bounds. For \(g_{ij}=\gcd(m+i,n+j)\),
+the earlier column coverage follows directly from \(y\mid
+\prod_{i=1}^5(m+i)\): for each prime the sum of the truncated
+valuations \(\sum_i\min(v_p(y),v_p(m+i))\) is at least \(v_p(y)\).
+Therefore \(y\mid\prod_i g_{i3}\), and raising to order 110 gives
+\[
+ \boxed{y^{14}<10^{2634}g^{110}}\quad(y\ge10^{100}).
+\]
+At \(y>10^{2000}\), \(g>10^{230}\).
+For comparison the previous Part XI bound gave \(g>10^{181}\).
+
+\section{Exceptional primitive abc triple}
+Write \(x=gp,y=gq\) with \(p,q\) coprime positive integers. Expansion
+of the equation gives
+\[
+ \Delta=4q^5-p^5>0,\qquad
+ g^4\Delta=5g^2(4q^3-p^3)-4(4q-p),
+ \qquad \Delta<20q^3/g^2.
+\]
+Set \(d=\gcd(p^5,4q^5)\in\{1,4\}\),
+\(a=p^5/d,b=\Delta/d,c=4q^5/d\). Then \(a+b=c\) and the triple is
+pairwise coprime, with \(c\ge q^5\). Its radical \(R\) satisfies
+\(R\le2pq\Delta<54q^5/g^2\).
+Consequently for every integer \(j\ge1\),
+\[
+ \frac{c^j}{R^{j+1}}>\frac{g^{2j+7}}{54^{j+1}y^5}.
+\]
+At \(j=20\) the contact bound gives
+\[
+ \left(\frac{c}{R^{21/20}}\right)^{2200}>
+ \frac{y^{108}}{10^{123798}54^{2310}}.
+\]
+Since \(10^{4202}>54^{2310}\) (checked using integers), any hypothetical
+solution with \(y>10^{2000}\) has \(c/R^{21/20}>10^{40}\).
+
+In particular, an effective abc bound \(c\le K R^{21/20}\)
+implies, for \(y\ge10^{100}\),
+\[
+ \boxed{y^{108}<10^{123798}54^{2310}K^{2200}.}
+\]
+If \(K\le10^{40}\), the prior exact finite exclusion through
+\(n=10^{2000}\) suffices to finish the length-five case.
+The effective theorem in OpenAI's December 11 release gives a
+much larger constant. We have inspected its stated bound and
+the independent verification report, not locally rebuilt that
+formal development. Thus the displayed reduction is not a practical
+exclusion using the present external constant.
+
+\section{Fixed odd lengths}
+For each odd \(k\ge3\) a qualitative effective version of this
+strategy works. Write \(h=(k-1)/2,\ y=n+h+1,\ x=m+h+1\),
+\(P_k(T)=T\prod_{r=1}^{h}(T^2-r^2)\). Suppose \(P_k(x)=4P_k(y)\).
+Take \(D=k^2,b_0=(k-1)(k-2)/2,a=kD-b_0\).
+In each noncentral cell of the central column there are \(a+1\)
+monomials of degree at most \(D\) with \(u\)-degree below \(k\).
+Imposing \(a\) contact equations yields a nonzero rational polynomial,
+which is scaled to be integral. The smooth formal branch exists
+because the two first derivatives at the cell origin are nonzero.
+The same homogeneous division, with the primitive linear form
+straightened by an integral unimodular change of coordinates,
+gives a finite computable multiplier for each polynomial.
+
+For odd \(k\), \(\lambda=4^{1/k}\) has degree \(k\):
+\(\lambda^{(k+1)/2}/2=2^{1/k}\), and the latter has degree \(k\)
+by Eisenstein. Thus the nonzero highest-degree form of each contact
+polynomial evaluated at \((\lambda,1)\) cannot vanish.
+The centered product ratio and ordinary rational root enclosures
+give \(x/y\to\lambda\) effectively as \(y\to\infty\).
+Indeed \(P_k(T)/T^k\) increases for \(T>h\), so
+\(0<4-(x/y)^k\le4\sum_{r=1}^h r^2/y^2\).
+The cell offsets are bounded by \(h\). It follows, using interval
+bounds on the highest-degree form and the remaining terms, that
+there are computable constants \(Y_k,C_k\ge1\) such that every
+noncentral contact polynomial is nonzero and each
+\(g_{i,h+1}^{a}\le C_k y^D\) for \(y>Y_k\).
+Column coverage then gives
+\(y^{D-b_0}\le C_k^{k-1}g^a\).
+Since \(2k(D-b_0)\ge a\), a computable \(M_k\ge1\) satisfies
+\(y\le M_k g^{2k}\) for \(y>Y_k\).
+
+For \(p=x/g,q=y/g\), the primitive triple from
+\(p^k+(4q^k-p^k)=4q^k\) has
+\(c\ge q^k\), \(R\le 16 k^3 q^k/g^2\), by the preceding
+centered product bound and \(p/q<2\).
+Write \(L_k=16k^3\), \(\epsilon=1/(2k^2)\).
+An effective abc constant \(K_\epsilon\ge1\) gives
+\[
+ g^{2k(1+\epsilon)}\le K_\epsilon^k
+ L_k^{k(1+\epsilon)}q^{k^2\epsilon}
+ \le K_\epsilon^k L_k^{k(1+\epsilon)}y^{1/2}.
+\]
+Since \(g^{2k}\ge y/M_k\), this proves
+\(y\le M_k^3 L_k^{3k}K_\epsilon^{2k}\) for \(y>Y_k\).
+This is a computable cap for each fixed odd length, conditional only
+on importing effective abc. It is not uniform in \(k\) and does not
+resolve the unrestricted ratio-four conjecture.
+
+\section{External work and limitations}
+OpenAI, \emph{The abc conjecture}, December 11, 2026, repository
+commit \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}, theorem A
+states an enormous explicit effective constant.
+See \url{https://github.com/openai/math} and
+Andrew Sutherland's verification report \url{https://math.mit.edu/~drew/abc/}.
+The verification report is not a local replay by this project.
+The joint Dickman and Jacobsthal manuscripts concern density and
+coprimality intervals, not a pointwise obstruction at our heights.
+Anthropic-assisted effective results were announced but no complete
+proof of the relevant announced statements was inspected.
+Recent open-math-agents title search for 686 found no new complete
+merged ratio-four proof; the already known Julsgaard length-five
+exclusion is distinct from the independent route here.
+An exploratory higher-degree lattice reduction did not finish;
+no conclusion relies on it.
+\end{document}

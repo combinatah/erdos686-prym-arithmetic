@@ -1,0 +1,20 @@
+name: Saturated contact certificates
+on:
+  push:
+    paths: ['lengths/part22/**', '.github/workflows/contact-lattice.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - run: python3 lengths/part22/verify.py --generate
+      - run: python3 lengths/part22/verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: degree24-contact-certificates
+          path: lengths/part22/generated/*.json
