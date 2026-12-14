@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'lean/**'
+      - 'lengths/part11/contact69-certificates.json'
+      - 'lengths/part11/verify_saved_contact69.py'
       - '.github/workflows/lean.yml'
   pull_request:
     paths:
@@ -17,6 +19,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Replay exact saved contact certificates
+        run: python3 lengths/part11/verify_saved_contact69.py
       - name: Install elan
         shell: bash
         run: |

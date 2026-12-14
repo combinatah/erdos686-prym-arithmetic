@@ -1004,6 +1004,95 @@ theorem contact_certificate_transport (a : ℕ) (cs U : List ℤ) (B : ContactEx
   exact Int.modEq_zero_iff_dvd.mp
     (hcong.trans (Int.modEq_zero_iff_dvd.mpr hdiv))
 
+
+/-! ## Center-column lower-bound assembly
+
+This is independent of the specific contact vectors. It isolates the
+remaining archimedean obligations as the four strict upper bounds.
+-/
+
+theorem center_column_lower_assembly
+    {N v g1 g2 g3 g4 g5 K1 K2 : ℤ}
+    (hN : 0 < N) (hv : 0 < v) (hNv : N < 2*v)
+    (hg1 : 0 < g1) (hg2 : 0 < g2) (hg3 : 0 < g3)
+    (hg4 : 0 < g4) (hg5 : 0 < g5) (hK1 : 0 < K1) (hK2 : 0 < K2)
+    (hcov : v ∣ g1*g2*g3*g4*g5)
+    (h1 : g1^69 < K1*N^15) (h2 : g2^69 < K2*N^15)
+    (h4 : g4^69 < K2*N^15) (h5 : g5^69 < K1*N^15) :
+    N^9 < 2^69*K1^2*K2^2*g3^69 := by
+  obtain ⟨q,hq⟩ := hcov
+  have hqpos : 0 < q := by
+    by_contra! hqneg
+    have hh : v*q ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hv.le hqneg
+    have hp : 0 < g1*g2*g3*g4*g5 := by positivity
+    linarith
+  have hcover : v ≤ g1*g2*g3*g4*g5 := by
+    rw [hq]
+    nlinarith only [mul_nonneg hv.le (show 0 ≤ q-1 by omega)]
+  have hbase : N < 2*(g1*g2*g3*g4*g5) := by linarith
+  have hpower : N^69 < (2*(g1*g2*g3*g4*g5))^69 := by
+    gcongr
+  have hp : N^69 < 2^69*(g1^69*g5^69)*(g2^69*g4^69)*g3^69 := by
+    convert hpower using 1 <;> ring
+  have h15 : g1^69*g5^69 < K1^2*N^30 := by
+    calc
+      _ < (K1*N^15)*g5^69 := mul_lt_mul_of_pos_right h1 (by positivity)
+      _ < (K1*N^15)*(K1*N^15) := mul_lt_mul_of_pos_left h5 (by positivity)
+      _ = _ := by ring
+  have h24 : g2^69*g4^69 < K2^2*N^30 := by
+    calc
+      _ < (K2*N^15)*g4^69 := mul_lt_mul_of_pos_right h2 (by positivity)
+      _ < (K2*N^15)*(K2*N^15) := mul_lt_mul_of_pos_left h4 (by positivity)
+      _ = _ := by ring
+  have hpair : (g1^69*g5^69)*(g2^69*g4^69) < (K1^2*N^30)*(K2^2*N^30) := by
+    calc
+      _ < (K1^2*N^30)*(g2^69*g4^69) := mul_lt_mul_of_pos_right h15 (by positivity)
+      _ < _ := mul_lt_mul_of_pos_left h24 (by positivity)
+  have hupper : N^69 < (2^69*K1^2*K2^2*g3^69)*N^60 := by
+    calc
+      _ < 2^69*(g1^69*g5^69)*(g2^69*g4^69)*g3^69 := hp
+      _ = 2^69*((g1^69*g5^69)*(g2^69*g4^69))*g3^69 := by ring
+      _ < 2^69*((K1^2*N^30)*(K2^2*N^30))*g3^69 :=
+        mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hpair (by positivity)) (by positivity)
+      _ = _ := by ring
+  by_contra! hh
+  have hm := mul_le_mul_of_nonneg_right hh (show 0 ≤ N^60 by positivity)
+  have hprod : N^9*N^60=N^69 := by rw [← pow_add]
+  rw [hprod] at hm
+  exact (not_lt_of_ge hm) hupper
+
+def columnGcd (m n i : ℤ) : ℤ := GCDMonoid.gcd (n+3) (m+i)
+
+theorem center_column_gcd_coverage {m n : ℤ} (h : RatioFour 5 m n) :
+    n+3 ∣ columnGcd m n 1*columnGcd m n 2*columnGcd m n 3*
+      columnGcd m n 4*columnGcd m n 5 := by
+  have hc := ratio_four_column_coverage (k := 5) (j := 2) h.2.2.2 (by decide)
+  norm_num [Finset.prod_range_succ, Finset.prod_range_zero, columnGcd, ← add_assoc] at hc ⊢
+  exact hc
+
+theorem center_column_gcd_pos {m n : ℤ} (h : RatioFour 5 m n) (i : ℤ) :
+    0 < columnGcd m n i := by
+  unfold columnGcd
+  rw [← Int.coe_gcd]
+  have hn : n+3 ≠ 0 := by have := h.2.1; omega
+  exact_mod_cast Int.gcd_pos_of_ne_zero_left (m+i) hn
+
+/-- The lower bound on the actual original curve, conditional only on
+the four noncentral analytic upper estimates, with constants kept abstract
+to avoid expanding thousands of decimal digits in symbolic proofs. -/
+theorem ratio_four_center_lower_from_bounds {m n K1 K2 : ℤ} (h : RatioFour 5 m n)
+    (hK1 : 0 < K1) (hK2 : 0 < K2)
+    (h1 : (columnGcd m n 1)^69 < K1*(n+5)^15)
+    (h2 : (columnGcd m n 2)^69 < K2*(n+5)^15)
+    (h4 : (columnGcd m n 4)^69 < K2*(n+5)^15)
+    (h5 : (columnGcd m n 5)^69 < K1*(n+5)^15) :
+    (n+5)^9 < 2^69*K1^2*K2^2*(columnGcd m n 3)^69 := by
+  have hn := h.2.1
+  exact center_column_lower_assembly (v := n+3) (by omega) (by omega) (by omega)
+    (center_column_gcd_pos h 1) (center_column_gcd_pos h 2)
+    (center_column_gcd_pos h 3) (center_column_gcd_pos h 4)
+    (center_column_gcd_pos h 5) hK1 hK2 (center_column_gcd_coverage h) h1 h2 h4 h5
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -1051,3 +1140,7 @@ end Erdos686
 #print axioms Erdos686.contact_jet_zero_dvd
 #print axioms Erdos686.jet_scaled_unique
 #print axioms Erdos686.contact_certificate_transport
+
+#print axioms Erdos686.center_column_lower_assembly
+#print axioms Erdos686.center_column_gcd_coverage
+#print axioms Erdos686.ratio_four_center_lower_from_bounds
