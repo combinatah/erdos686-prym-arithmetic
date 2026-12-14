@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XXXIX: Fixed divisors of the Runge polynomial and integer-valued interpolation}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} An unconditional refinement of the even-length Runge bound, with exact denominator and prime-by-prime fixed-divisor bounds, and an improved weighted coefficient budget for the simple-support interpolation of Part XXXVIII. We also delimit the previous modular covering criterion. No global energy bound, new exclusion range, mixed tensor Selmer computation, or complete impossibility theorem is claimed.
+
+\section{External work and attribution}
+We incorporate the March 2026 discussion of Erd\H{o}s 686, accessible in indexed excerpts at \url{https://www.erdosproblems.com/forum/thread/686}; direct full-thread retrieval was blocked. In particular vilc's Pell classification of length two, the concurrent square-quotient restrictions developed with Nat Sothanaphan, and the forum's square-root expansion method for even lengths are prior work. The research wiki \url{https://erdosproblems.ai/wiki/problems/diophantine_problems/E0686} also records the merged AlphaProof non-square result and the square classification note. The December preprint index \url{https://aixiv.online/problems/erdos-686} lists Yi Yu's prime-power and gap estimates (including aiXiv:2612.00821 and 2612.01971) and square-quotient reductions at lengths four, six and eight (2612.02121). Julsgaard's aiXiv:2612.03214 is the independent fixed-length-five/six work already discussed and used with explicit attribution in the repository. This review does not establish that all forum claims have been fully audited or independently replayed. The following proof uses Part IX's positive-tail theorem, not a new external finiteness or height assertion.
+
+\section{Exact denominator and fixed divisor}
+Let $k=2h$, $F(T)=\prod_{j=1}^h(T^2-(2j-1)^2)$, and let $P_h(T)$ be the polynomial part of the Laurent series $\sqrt{F(T)}\sim T^h$. Put $\nu=1$ if $h$ is odd, $\nu=2$ if $h$ is even. Write $a=\lfloor h/2\rfloor$, and let $s_2(a)$ denote the binary digit sum, including $s_2(0)=0$. Define
+\[
+D_h=\begin{cases}1&2\mid h,\\2^{2a-s_2(a)}&2\nmid h,\end{cases}
+\quad G_h=D_hP_h,\quad
+g_h=\gcd_{0\le n\le h}|G_h(2n+2h+1)|.
+\]
+The gcd is positive.
+
+\begin{theorem}
+The integer $D_h$ is the minimal positive coefficient denominator of $P_h$. The integer $g_h$ is the exact fixed divisor of $G_h$ on odd integers. For any even-length ratio-four solution with $Y=2n+k+1$, $X=2m+k+1$, $m\ge n+k$, $n\ge0$, we have, if $Y\ge2k$,
+\[
+\boxed{Y^\nu< \frac{2^{h+1}D_h k^{\nu-1}\sqrt{(k-1)!}}{g_h}.}
+\tag{1}
+\]
+The alternative $Y<2k$ is retained separately. Furthermore:
+\begin{enumerate}
+\item If $h$ is odd, $g_h$ is odd. If $h$ is even, $v_2(g_h)\ge h/2+s_2(h/2)$; when $8\mid h$, $v_2(g_h)\ge3h/2$.
+\item For every odd prime $p\mid h$,
+\[
+\min(2v_p(h),v_p(h!))\le v_p(g_h)\le v_p(h!).
+\]
+\item For every odd prime $p\nmid h$, putting $b=\lfloor(h-\nu)/2\rfloor$, one has
+\[
+\boxed{v_p(g_h)\le v_p(b!).}\tag{2}
+\]
+In particular the odd part of $g_h$ divides
+\[
+b!\prod_{\substack{p\mid h\\p\ {\rm odd}}}p^{v_p(h!)-v_p(b!)}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Pair any two factors $T^2-u^2,T^2-v^2$ with $u,v$ odd. Their formal square root is, putting $Z=T^2$, $M=(u^2+v^2)/2$, $c=(u^2-v^2)/2$,
+\[
+(Z-M)\left(1-\frac{c^2}{(Z-M)^2}\right)^{1/2}.
+\]
+Here $M$ is integral and $4\mid c$. The binomial denominators divide $2^{2j}$ at index $j$, so the entire Laurent series has integer coefficients. For even $h$ all factors can be paired. For odd $h$ one leftover factor has expansion $T(1-u^2/T^2)^{1/2}$. Its coefficient of index $j\ge1$ has exact valuation $-2j+s_2(j)$, by $v_2(j!)=j-s_2(j)$. These valuations strictly decrease, so multiplication by the integral monic Laurent series of all paired factors cannot cancel the unique term of lowest valuation at each index. The largest denominator in the polynomial part is the index $a$. If $h$ is odd and $a>0$, the normalized last coefficient is odd and all preceding ones are even; the conclusion that $G_h$ takes odd values at odd arguments also holds for $h=1$. This proves the denominator assertions.
+
+The function $n\mapsto G_h(2n+2h+1)$ is an integer polynomial of degree $h$. Its Newton finite-difference expansion at zero in the basis $\binom{n}{j}$ shows that the gcd of its first $h+1$ values is the gcd of all integer values: its difference coefficients are integer linear combinations of the first values, and $\binom{n}{j}$ is integral for all integer $n$. This establishes the fixed-divisor assertion.
+
+By Part IX, $E(T)=P_h(T)-\sqrt{F(T)}$ is positive and strictly decreasing for $T>k-1$, and $E(Y)<2M_0k^{\nu-1}/Y^\nu$ when $Y\ge2k$, where $M_0=2^{h-1}\sqrt{(k-1)!}$. Since $F(X)=4F(Y)$, the integer $\Delta=2G_h(Y)-G_h(X)=D_h(2E(Y)-E(X))$ is positive, divisible by $g_h$, and strictly less than $4D_hM_0 k^{\nu-1}/Y^\nu$. This proves (1).
+
+For even $h$, put $Z=(T^2-1)/8$ and $b_j=j(j-1)/2$. Then $F(T)=8^h\prod_{j=1}^h(Z-b_j)$. Polynomial part commutes with this affine change in $T^2$, so $P_h(T)=8^{h/2}$ times the polynomial part of the formal square root of the monic integral polynomial $\prod(Z-b_j)$. The coefficients of the latter have denominators dividing $2^{h-s_2(h/2)}$: expand the square root at infinity by the binomial theorem and use the monotone denominator exponent up to index $h/2$. At odd $T$, $Z$ is integral, giving the first dyadic lower bound. When $8\mid h$, pair $b_j$ with $b_{h+1-j}$. Their difference is $h(h+1-2j)/2$, divisible by four, so the same pair square-root expansion (now with roots $b_j,b_{h+1-j}$, not their squares) is integral: its half-difference is even, and binomial denominators divide $2^{2j}$. Thus the entire polynomial part in $Z$ is integral and the bound $3h/2$ follows.
+
+For odd $p\mid h$, split the consecutive roots of $F$ into two halves, giving monic degree-$h$ polynomials $A,B$ with $B-A$ coefficientwise divisible by $p^{v_p(h)}$ since corresponding roots differ by $2h$. The formal expansion
+\[
+\sqrt{AB}=\frac{A+B}{2}\left(1-\frac{(A-B)^2}{(A+B)^2}\right)^{1/2}
+\]
+shows that $P_h-(A+B)/2$ is coefficientwise divisible in $\mathbb Z_p[T]$ by $p^{2v_p(h)}$. Both $A(T)$ and $B(T)$ for odd integer $T$ are products of $h$ consecutive integers times $2^h$, hence have $p$-valuation at least $v_p(h!)$ (zeros permitted). Since $D_h$ is a $p$-unit, this gives the lower bound. The $h$th finite difference of $G_h(2n+2h+1)$ is $2^hD_h h!$, so every odd prime's fixed-divisor valuation is at most $v_p(h!)$.
+
+For the stronger upper bound when $p\nmid h$, let $v=v_p(g_h)$. Because odd integers represent all residue classes modulo $p^v$, $p^v$ divides $G_h(t)$ for every integer $t$. For each $r\ge0$, expand the $r$th forward difference of step $p$ at $t$, using Hasse derivatives:
+\[
+\Delta_p^r G_h(t)=
+\sum_{j\ge r}p^jG_h^{[j]}(t)\,r!\,S(j,r),
+\]
+where $S(j,r)$ is the integer Stirling number of the second kind and $S(r,r)=1$. (For $r=0$ use the ordinary evaluation.) If $v\ge r+1+v_p(r!)$, the right side implies $G_h^{[r]}(t)\equiv0\bmod p$. Put $u=\lfloor(h-\nu)/(2p)\rfloor$. If $v\ge u+1+v_p(u!)$, all Hasse derivatives through order $u$ vanish modulo $p$ at every residue. Thus $(T^p-T)^{u+1}$ divides $G_h$ modulo $p$. If $p(u+1)>h$, this contradicts its $p$-unit leading coefficient. Otherwise the reduction of $F$ is divisible by $(T^p-T)^{2(u+1)}$, since the $2h$ consecutive roots in progression of step two give each residue at least $\lfloor2h/p\rfloor$ times. Hence
+\[
+(T^p-T)^{2(u+1)}\mid G_h^2-D_h^2F\pmod p.
+\]
+The latter polynomial has degree at most $h-\nu$, by Part IX's tail expansion. It is nonzero modulo $p$ because the root multiplicities of $F$ modulo $p$ include two successive integers, as $p\nmid2h$, so $F$ is not a square. The displayed divisibility contradicts $2p(u+1)>h-\nu$. This proves $v\le u+v_p(u!)=v_p(b!)$ by Legendre's formula, as asserted.
+\end{proof}
+
+Thus (1) is an exact, cheaply computable improvement to the former cap, not an enumeration of solutions. For $4\mid k$, the uniform dyadic improvement alone replaces the old numerator by a factor at most $2^{-3h/2-s_2(h/2)}$ times it; if $16\mid k$ the factor is at most $2^{-5h/2}$. The leading $k\log k$ term is unchanged by these guaranteed dyadic improvements. For $k\equiv2\bmod4$, one cannot infer the sharper quarter cap from these bounds: the available lower bounds for the odd fixed divisor do not reach that scale. The upper bound (2) and the elementary estimate $\sum_{p\mid h}\log p/(p-1)=O(\log\log(3h))$ show that $\log g_h\le(h/2)\log h+O(h\log\log(3h))$ for odd $h$ (split the primes at $\log h$ and use the usual prime estimates). This is a limitation on what a fixed-divisor argument can guarantee, not an upper bound on the actual discrepancy $\Delta$.
+
+\section{Newton interpolation: exponential, rather than $k^{O(k)}$, normalized coefficient bounds}
+Use $F_k(T)=\prod_{i=1}^k(T+i)$ and the original transport variables $r_{ij},w_{ij},L$ from Part XXXVIII. Let $c=1/4$ when $4\mid k$ and $c=1/2$ when $k\equiv2\bmod4$, as in Part IX. Along any growing even-length hypothetical sequence, the previous Vinogradov--Korobov gap and Part V imply $L/\log k\to\infty$, total rough mass $(1-o(1))kL$, and support size $T\le(c/2+o(1))k^2$. Set $d=\lceil4ck/3\rceil$, $M=\binom{d+2}{2}$, $q=\min(T,\lfloor.9M\rfloor)$, and take the $q$ heaviest occupied cells $S$. As in Part XXXVIII their total mass is at least $(1.2-o(1))dL$.
+
+\begin{theorem}
+For every sufficiently large member of such a sequence there are at least $\lfloor M/20\rfloor$ independent integer polynomials $Q$ of degree $r\le d$, all vanishing at $(m,n)$ and at the cells in $S$, with
+\[
+\boxed{|[X^aY^b]Q|\le 2^{63k}k^{r-a-b}\quad(a+b\le r).}\tag{3}
+\]
+In particular each leading homogeneous part has coefficient maximum at most $2^{63k}$, and the archimedean evaluation budget is $rL+O(k)$ rather than $rL+O(k\log k)$.
+\end{theorem}
+\begin{proof}
+Take the rational polynomial basis
+\[
+B_{ab}(X,Y)=\binom{X+k}{a}\binom{Y+k}{b},\qquad a+b\le d.
+\]
+At every grid cell its values are integers of absolute value at most $2^{2k}$. Impose simple vanishing at $S$ on integer coefficients $c_{ab}$. Map the box $[0,H]^M$ for $H=2^{60k}$ through the resulting integer matrix. A fiber has at least $(H+1)^M/(3MH2^{2k})^q$ elements. For large $k$, $3M\le2^k$, so the base-two logarithm of this number is at least $3.3kM$. Differences from a fixed element of the fiber are kernel vectors of coordinate maximum at most $H$. If their rational span has dimension $s$, projection onto $s$ coordinates is injective, bounding the fiber cardinality by $(2H+1)^s$. Therefore $s\ge M/20$ for sufficiently large $k$.
+
+For a nonzero such vector let $r$ be the largest total index with nonzero coefficient, which equals the degree of $\sum c_{ab}B_{ab}$ by the independent leading monomials. Put $Q=r!\sum c_{ab}B_{ab}\in\mathbb Z[X,Y]$. For one basis summand of total index $a+b\le r$, its coefficient of $X^iY^j$ after multiplication by $r!$ is bounded by
+\[
+\frac{r!}{a!b!}\binom ai\binom bj k^{a+b-i-j}
+\le4^r k^{r-i-j},
+\]
+since $r\le k$ and $r!/(a!b!)=\binom{a+b}{a}r!/(a+b)!$. Summing proves (3), as $M\le2^k$ for large $k$. The normalization by $r!$ preserves linear independence of the chosen vectors. Because each $Q$ vanishes at the selected grid cells, their pairwise coprime rough labels have product dividing $Q(m,n)$. If nonzero its log absolute value is at least $(1.2-o(1))dL$. But (3), $k\le n+k$, and $m+k\le2(n+k)$ give $\log|Q(m,n)|\le rL+O(k)$, a contradiction.
+\end{proof}
+
+For $4\mid k$, $r\le\lceil k/3\rceil< h=k/2$, so for any of these polynomials the nonzero leading form $G(T) = Q_r(T,1)$ does not vanish at $\lambda=2^{1/h}$, by Eisenstein. The extreme ratio bounds give $|m/n-\lambda|=O(1/n)$ in this regime. Using (3), the equation $Q(m,n)=0$, and the geometric sum of lower-degree terms gives
+\[
+0<|G(\lambda)|\le \frac{k\,2^{O(k)}}{n}.
+\]
+This is a genuine improvement of the leading-form budget at proportional degree. It does not supply uniform separation: a lower bound for \emph{all} polynomials of this degree and coefficient size would be false at the required scale. Indeed for degree $d<h$ and height $H_0=2^k$, the $(H_0+1)^{d+1}$ distinct evaluations of coefficient vectors in $[0,H_0]^{d+1}$ lie in a real interval of length at most $H_0(d+1)2^d$. Two adjacent evaluations give a nonzero difference polynomial of coefficient maximum $H_0$ and value at most $\exp(-\Omega(k^2))$ when $d\asymp k$. Hence arithmetic separation must exploit the actual interpolation constraints, not only coefficient size and degree.
+
+\section{Audit of Part XXXVIII's modular covering condition}
+For each fixed admissible array, the full short-polynomial family is finite and has at least one nonzero member of degree $<k$. By the irreducibility result used in Part VI, its intersection with $C_k=0$ is zero-dimensional. The common integer zeros in the target height/disjointness domain are effectively decidable by exact resultants and rational-root computations.
+
+The unrestricted-prime version of the covering condition allowing saturation is in fact equivalent to the absence of such integer zeros, not an independently weaker uniform conjecture. One implication is Part XXXVIII's prime-product argument. Conversely, suppose there are no such integer zeros. For each of the finitely many geometric common zeros, choose a rational polynomial vanishing there but nonzero on the target integer domain: for a nonrational coordinate take its minimal polynomial, and for a rational pair $(a,b)$ use $(X-a)^2+(Y-b)^2$ (it vanishes at a real point only at that pair). Multiply these polynomials and clear denominators to obtain $D$. The Nullstellensatz over $\mathbb Q$ gives $D^s$ in the rational ideal generated by $C_k$ and the short polynomials. After clearing denominators there is an identity $N D^s=\sum V_jQ_j+V_0 C_k$ with nonzero integer $N$. Taking the saturated polynomial $R=N$ makes every prime $p>k$ not dividing $N$ a valid certificate, so the required prime product can be obtained. This argument does not give a bound on certificate primes (in particular, not $p\le k^3$), nor a tractable uniform proof of absence of the common integer zeros. The previously proposed finite-field condition is a checkable certificate, but should not be treated as a new independent source of impossibility absent a structural theorem about these specific arrays.
+
+\section{Remaining work}
+The useful new target is separation of the \emph{specific} Newton interpolation spaces at proportional degree, or an arithmetic lower bound on the actual Runge discrepancy beyond its fixed divisor. The mixed-tensor residual Selmer calculation of Part XXXVIII has not been performed: the relevant residual representation and its global extension field still need to be constructed, and the abelian Sha$[2]$ calculation is not a substitute. No new use of an unaudited abc or Vojta theorem is made. The companion checker, independently run in Python, passed 128 half-length denominator/fixed-divisor cases and 177075 Newton coefficient checks, as well as finite-difference identities. The general proofs are written mathematics, not Lean-formalized. These are constituent tests, not searches for solutions or priority claims.
+\end{document}
