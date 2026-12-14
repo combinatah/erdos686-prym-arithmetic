@@ -371,43 +371,17 @@ theorem centered_fifth_dvd {x y r : ℤ}
   rw [ha,hb] at h ⊢
   linear_combination h
 
-/-- Numerical Part X implication. The contact-derived power bound is a hypothesis. -/
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem partX_large_gcd {N g : ℤ} (hN : (10:ℤ)^2000<N) (hg : 0≤g)
-    (hpow : N < 2^29*10^1880*g^29) : 6000<g := by
-  by_contra! h
-  have hp : g^29 ≤ (6000:ℤ)^29 := by gcongr
-  have hm := mul_le_mul_of_nonneg_left hp (show (0:ℤ)≤2^29*10^1880 by norm_num)
-  have hsmall : (2:ℤ)^29 * 6000^29 < 10^120 := by norm_num
-  have hc : (2:ℤ)^29*10^1880*6000^29 < 10^2000 := by
-    calc
-      _ = (2:ℤ)^29 * 6000^29 * 10^1880 := by ring
-      _ < 10^120 * 10^1880 := mul_lt_mul_of_pos_right hsmall (by positivity)
-      _ = 10^2000 := by rw [← pow_add]; norm_num
-  exact (not_lt_of_ge ((hm.trans hc.le).trans hN.le)) hpow
-
-/-- Numerical Part XI implication, conditional on the new central contact bound. -/
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem partXI_large_center_gcd {N g : ℤ} (hN : (10:ℤ)^2000<N) (hg : 0≤g)
-    (hpow : N^9 < 2^69*10^5454*g^69) : (10:ℤ)^181<g := by
-  by_contra! h
-  have hp : g^69 ≤ ((10:ℤ)^181)^69 := by gcongr
-  have hm := mul_le_mul_of_nonneg_left hp (show (0:ℤ)≤2^69*10^5454 by norm_num)
-  have hsmall : (2:ℤ)^69 < 10^21 := by norm_num
-  have hc : (2:ℤ)^69*10^5454*(10^181)^69 < (10^2000)^9 := by
-    calc
-      _ < (10:ℤ)^21 * 10^5454 * (10^181)^69 := by
-        exact mul_lt_mul_of_pos_right
-          (mul_lt_mul_of_pos_right hsmall (by positivity)) (by positivity)
-      _ = (10:ℤ)^17964 := by rw [← pow_mul, ← pow_add, ← pow_add]; norm_num
-      _ < (10:ℤ)^18000 := by gcongr <;> norm_num
-      _ = (10^2000)^9 := by rw [← pow_mul]; norm_num
-  have hn : (10^2000:ℤ)^9 ≤ N^9 := by gcongr
-  exact (not_lt_of_ge ((hm.trans hc.le).trans hn)) hpow
-
-
+/-- Shared monotone-power step for Parts X and XI. The large integer
+constant comparison is a separate explicit hypothesis, checked by Python. -/
+theorem power_threshold {N g C M T : ℤ} {a b : ℕ}
+    (hg : 0 ≤ g) (hC : 0 ≤ C) (hM : 0 ≤ M)
+    (hN : M ≤ N) (hpow : N^b < C*g^a)
+    (hconst : C*T^a ≤ M^b) : T < g := by
+  by_contra! ht
+  have hp : g^a ≤ T^a := by gcongr
+  have hm := mul_le_mul_of_nonneg_left hp hC
+  have hn : M^b ≤ N^b := by gcongr
+  exact (not_lt_of_ge ((hm.trans hconst).trans hn)) hpow
 
 /-- The integer determinant of two pairs with respective common divisors
 is divisible by their product. -/
@@ -433,7 +407,9 @@ theorem center_gap_integer {x1 y1 x2 y2 g1 g2 : ℤ}
   obtain ⟨b,hb⟩ := center_determinant_dvd hx1 hy1 hx2 hy2
   have hbase : 0 < g1*g2 := mul_pos hg1 hg2
   have hprod : 0 < (g1*g2)*b := by rwa [← hb]
-  have hbpos : 0 < b := pos_of_mul_pos_left hprod hbase.le
+  have hbpos : 0 < b := by
+    by_contra! hbneg
+    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos hbase.le hbneg)) hprod
   have hle : g1*g2 ≤ (g1*g2)*b := by
     nlinarith only [mul_nonneg hbase.le (show 0 ≤ b-1 by omega)]
   have hle' : g1*g2 ≤ x2*y1-x1*y2 := by rwa [hb]
@@ -447,14 +423,80 @@ theorem center_primitive_identity {g p q : ℤ} (hg : g ≠ 0)
     unfold centeredFive at h
     linear_combination -h
   have hz := (mul_eq_zero.mp he).resolve_left hg
-  linarith
+  linear_combination hz
 
 /-- Exact square divisor of the primitive linear form (without prime claims). -/
 theorem center_primitive_square_dvd {g p q : ℤ} (hg : g ≠ 0)
     (h : centeredFive (g*p) = 4*centeredFive (g*q)) :
     g^2 ∣ 4*(4*q-p) := by
   refine ⟨5*(4*q^3-p^3)-g^2*(4*q^5-p^5), ?_⟩
-  linear_combination -center_primitive_identity hg h
+  have hh := center_primitive_identity hg h
+  linear_combination hh
+
+
+/-! ## Part XII: an explicit integral contact certificate -/
+
+def centerContact (x y : ℤ) : ℤ :=
+  313469*x^3 + 394372*x^2*y - 513988*x*y^2 - 312500*x -
+  878516*y^3 + 1250000*y
+
+def centerContactQ (x y : ℤ) : ℤ :=
+  1060*x^8 - 1375*x^7*y - 271125*x^6*y^2 - 57776*x^6 +
+  262760*x^5*y^3 + 104004*x^5*y - 301500*x^4*y^4 -
+  462500*x^4*y^2 - 293120*x^4 + 1582760*x^3*y^5 +
+  1081200*x^3*y^3 + 542480*x^3*y - 1068000*x^2*y^6 -
+  1100000*x^2*y^4 - 1250000*x^2*y^2 - 1234496*x^2 -
+  22000*x*y^7 + 615504*x*y^5 + 1172480*x*y^3 + 1371968*x*y -
+  1993040*y^8 - 2028416*y^6 - 2169920*y^4 - 2735936*y^2 - 5000000
+
+def centerContactR11 (x y : ℤ) : ℤ :=
+  63076*x^11 - 110879*x^10*y - 893125*x^9*y^2 + 211400*x^8*y^3 -
+  380000*x^7*y^4 + 12489692*x^6*y^5 - 8150768*x^5*y^6 +
+  4070000*x^4*y^7 - 37295600*x^3*y^8 + 16960000*x^2*y^9 +
+  2902016*x*y^10 + 31747136*y^11
+
+def centerContactR13 (x y : ℤ) : ℤ :=
+  -1060*x^13 + 1375*x^12*y + 271125*x^11*y^2 - 262760*x^10*y^3 +
+  301500*x^9*y^4 - 1578520*x^8*y^5 + 1062500*x^7*y^6 -
+  1062500*x^6*y^7 + 3044080*x^5*y^8 - 1206000*x^4*y^9 +
+  6331040*x^3*y^10 - 4272000*x^2*y^11 - 88000*x*y^12 -
+  7972160*y^13
+
+theorem center_contact_identity (x y : ℤ) :
+    64*centerContact x y =
+      centerContactQ x y*(centeredFive x-4*centeredFive y) +
+      centerContactR11 x y + centerContactR13 x y := by
+  unfold centerContact centerContactQ centeredFive centerContactR11 centerContactR13
+  ring
+
+/-- An unconditional polynomial divisibility theorem on the length-five curve.
+No formal power series or valuation hypothesis is required. -/
+theorem center_contact_eleven_dvd {x y r : ℤ}
+    (h : centeredFive x = 4*centeredFive y) (hx : r ∣ x) (hy : r ∣ y) :
+    r^11 ∣ 64*centerContact x y := by
+  obtain ⟨a,ha⟩ := hx
+  obtain ⟨b,hb⟩ := hy
+  refine ⟨centerContactR11 a b+r^2*centerContactR13 a b, ?_⟩
+  rw [center_contact_identity, h, sub_self, mul_zero, zero_add, ha, hb]
+  unfold centerContactR11 centerContactR13
+  ring
+
+/-- The finite arithmetic part of the infinity-divisor torsion certificate.
+The geometric reduction-injection theorem and point counts are external. -/
+theorem split_field_torsion_prime_excluded {l : ℕ} (hp : Nat.Prime l)
+    (h7 : l ≠ 7 → l ∣ 5888025)
+    (h11 : l ≠ 11 → l ∣ 25792976752)
+    (h13 : l ≠ 13 → l ∣ 818380800) : False := by
+  by_cases e7 : l = 7
+  · subst l
+    exact (by decide : ¬ (7 : ℕ) ∣ 25792976752) (h11 (by decide))
+  by_cases e11 : l = 11
+  · subst l
+    exact (by decide : ¬ (11 : ℕ) ∣ 818380800) (h13 (by decide))
+  have hd := Nat.dvd_gcd (h7 e7) (h11 e11)
+  have hg : Nat.gcd 5888025 25792976752 = 1 := by decide
+  rw [hg] at hd
+  exact hp.ne_one (Nat.dvd_one.mp hd)
 
 end Erdos686
 
@@ -472,10 +514,13 @@ end Erdos686
 #print axioms Erdos686.private_prime_unique
 #print axioms Erdos686.centered_cube_dvd
 #print axioms Erdos686.centered_fifth_dvd
-#print axioms Erdos686.partX_large_gcd
-#print axioms Erdos686.partXI_large_center_gcd
+#print axioms Erdos686.power_threshold
 
 #print axioms Erdos686.center_determinant_dvd
 #print axioms Erdos686.center_gap_integer
 #print axioms Erdos686.center_primitive_identity
 #print axioms Erdos686.center_primitive_square_dvd
+
+#print axioms Erdos686.center_contact_identity
+#print axioms Erdos686.center_contact_eleven_dvd
+#print axioms Erdos686.split_field_torsion_prime_excluded

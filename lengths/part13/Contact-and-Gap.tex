@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XIII: Integral contact certificates and a superlinear gap principle}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} Two elementary refinements of Parts X--XI, with no enlarged search. The Part XI degree-15 kernel vectors and all displayed arithmetic inequalities were independently replayed with SymPy 1.14.0. The gap result uses that proved estimate; it does not assert a global impossibility theorem. The integral central contact certificate is checked separately and its ring identity and divisibility are submitted to Lean.
+
+Write \(P(t)=t^5-5t^3+4t\), \(x=m+3\), \(y=n+3\), \(g=\gcd(x,y)\), and \(\lambda=4^{1/5}\). Assume \(x>y\ge3\) and \(P(x)=4P(y)\).
+
+\section{An explicit central contact certificate}
+Define
+\[
+ B(x,y)=313469x^3+394372x^2y-513988xy^2-878516y^3
+             -312500x+1250000y.
+\]
+\begin{theorem}
+For any common divisor \(r\mid x,y\), one has \(r^{11}\mid64B(x,y)\).
+For positive solutions as above,
+\[
+ \boxed{g^{11}<43818432\,y^3.}
+\]
+\end{theorem}
+\begin{proof}
+The companion polynomial identity checker supplies \(Q\in\mathbb Z[x,y]\) and homogeneous \(R_{11},R_{13}\in\mathbb Z[x,y]\) of degrees 11 and 13, respectively, satisfying
+\[
+ 64B=Q(P(x)-4P(y))+R_{11}+R_{13}.
+\]
+This identity follows by homogeneous division by \(4x-16y\) through total degree ten; the full coefficients are in the checker and Lean definitions. The certificate is verified by polynomial multiplication, rather than by a numerical Taylor approximation. On substituting \(x=ra,y=rb\), it gives \(64B=r^{11}(R_{11}(a,b)+r^2R_{13}(a,b))\).
+
+Set \(t=x/y\), so \(1<t<\lambda<4/3\), using monotonicity of \(P(u)/u^5\) for \(u>2\). Write
+\[
+ W(t)=313469t^3+394372t^2-513988t-878516 .
+\]
+It is strictly increasing for \(t\ge1\) since \(W'(t)=940407t^2+788744t-513988>0\). Direct evaluation gives \(W(1)=-684663\) and \(W(4/3)=-3231628/27<-119000\). Also
+\[
+ B(x,y)=y^3W(t)+312500y(4-t).
+\]
+The latter term is positive and less than \(937500y\). As \(y\ge3\), \(B<0\) and \(|B|<684663y^3\). The nonzero integer \(64B\) is divisible by \(g^{11}\), proving the estimate.
+\end{proof}
+
+This replaces the crude cubic-modulus upper bound on the central gcd by an exponent \(3/11\) using a small certificate with only integer polynomial identities. It complements, but does not contradict, the lower bound in Part XI. The homogeneous-division approach also gives a route to eliminate the formal-series proof dependency from other contact certificates: in scaled variables the defining equation has linear part \(U-4b_1V\). If a contact polynomial vanishes modulo \(V^a\) after substitution of the implicit jet, its least nonzero homogeneous term vanishes on \(U=4b_1V\) and is divisible by that monic linear form over \(\mathbb Z\). Subtracting an appropriate multiple of the defining equation increases its least degree. Iteration through degree \(a-1\) yields an integral polynomial identity modulo the ideal \((U,V)^a\). Clearing denominators back in the original coordinates gives an explicit integer certificate, possibly with a different multiplier than the valuation bound. Only the central cubic certificate is constructed here.
+
+\section{A gap principle for all large hypothetical solutions}
+\begin{theorem}
+Suppose \((x_1,y_1),(x_2,y_2)\) are two positive solutions with \(10^{2000}+3<y_1<y_2\). Then
+\[
+ \boxed{y_2>g_1g_2y_1,\qquad
+ 2^{23}10^{1818}y_2^{10}>y_1^{13},\qquad y_2>y_1^{6/5}.}
+\]
+\end{theorem}
+\begin{proof}
+For fixed \(t>1\), the function \(P(ty)/P(y)\), for \(y>2\), is strictly decreasing in \(y\). Indeed it equals
+\[
+ t^5\prod_{a=1,4}\frac{1-a/(t^2y^2)}{1-a/y^2};
+\]
+each factor is strictly increasing in \(1/y^2\). For fixed \(y\) the ratio is strictly increasing in \(t\), since \(P\) is strictly increasing above 2. Thus \(t_i=x_i/y_i\) satisfy \(t_1<t_2<\lambda\). Part XI proves \(0<\lambda-t_i<1/y_i^2\) for \(y_i\ge8\). The positive integer determinant \(x_2y_1-x_1y_2\) is divisible by \(g_1g_2\), so
+\[
+ \frac{g_1g_2}{y_1y_2}\le t_2-t_1<1/y_1^2.
+\]
+This proves the first inequality. Using \(g_i^{69}>y_i^9/(2^{69}10^{5454})\) from Part XI and raising \(y_2>g_1g_2y_1\) to the 69th power gives
+\(2^{138}10^{10908}y_2^{60}>y_1^{78}\).
+Take the positive sixth root. Finally \(y_1>10^{2000}>2^{23}10^{1818}\) gives \(y_2^{10}>y_1^{12}\).
+\end{proof}
+
+Thus even an isolated exceptional solution is not excluded, but any subsequent one has a center with at least 20 percent more decimal logarithmic height. More generally, the Part XI degree-\(D\) family gives, for every fixed integer \(D>6\), an effective constant \(c_D>0\) such that \(y_2>c_Dy_1^{3/2-3/D}\) at sufficiently large heights. The proof substitutes \(g_i\ge C_Dy_i^{(D-6)/(5D-6)}\) in the determinant gap and isolates \(y_2\). Quantitative Roth theory can bound the number of exceptional rational approximants, but does not provide an effective bound on their maximum denominator. A gap theorem between two solutions cannot exclude the first or only solution.
+
+\section*{Primitive congruence}
+Writing \(x=gp,\ y=gq\), with \(\gcd(p,q)=1\), the original equation is exactly
+\[
+ g^4(4q^5-p^5)=5g^2(4q^3-p^3)-4(4q-p).
+\]
+Consequently \(g^2\mid4(4q-p)\). For a prime \(\ell>5\) with \(e=v_\ell(g)>0\), \(\ell\nmid q\) and \(p\equiv4q\bmod\ell\), so \(4q^3-p^3\equiv-60q^3\not\equiv0\bmod\ell\). The two terms on the right after rearranging \(4(4q-p)=5g^2(4q^3-p^3)-g^4(4q^5-p^5)\) have valuations exactly \(2e\) and at least \(4e\). Hence
+\[
+ v_\ell(4q-p)=2v_\ell(g) \quad(\ell>5,\ \ell\mid g).
+\]
+In particular \(g_{>5}^2\) is an exact square divisor of the linear form at all its own prime factors. This is stronger than mere divisibility, but does not constrain the cofactor to a fixed prime set.
+
+\section*{Literature and external review}
+Bennett's \href{https://personal.math.ubc.ca/~bennett/paper8.pdf}{1997 paper}, Corollary 1.2 (page 3), was checked; the tabulated fifth-root bounds do not supply the needed measure below \(5/2\) for \(4^{1/5}\). The arithmetic-holonomy approach of Calegari--Dimitrov--Tang (\href{https://arxiv.org/abs/2510.04156}{arXiv:2510.04156}) remains a possible direction, but no applicable numerical bound was established. The \href{https://aixiv.online/abs/2612.01971}{superpolynomial-gap preprint} concerns the distance between blocks as the length tends to infinity; it is not the inter-solution gap proved here. The latest title-filtered external GitHub search on 13 December returned PRs 285655, 178542, 272586, 269348; these were already in the Part IX--XI audit, with no new merged solution to the relevant ratio-four question. This is a limited search, not a claim to have exhausted external work. Julsgaard's reported independent exclusion remains the important fixed-length arithmetic input to audit.
+
+The exact integer identity, determinant implication, primitive equation, and divisibility are supplied as Lean proof source. The archimedean estimates, valuation assertion, and Part XI certificates remain external. A successful CI run is needed before claiming kernel acceptance.
+\end{document}

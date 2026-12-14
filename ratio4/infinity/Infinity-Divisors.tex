@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Part XII: Independence of the infinity divisors and an obstruction to direct unit methods}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} An arithmetic-geometric theorem for the length-five ratio-four curve. It rules out the direct Baker--Bilu unit approach on the original affine curve, not every approach through finite covers. It is not an impossibility proof for integral solutions. The exact point counts and resultant calculations were independently executed with Python/SymPy 1.14.0. The geometric arguments are proof drafts and have not been formally verified or independently refereed. No priority claim is made.
+
+Let \(P(t)=t^5-5t^3+4t\), let \(X\) denote the smooth projective plane quintic \(P(x)=4P(y)\), and let \(X^\circ\) be its affine part. Smoothness in characteristic zero was established in the earlier critical-value computation. Its five points at infinity are \(I_i=[\lambda_i:1:0]\), where \(\lambda_i^5=4\). Put \(K=\mathbb Q(\lambda_1,\ldots,\lambda_5)\).
+
+The simultaneous-sign quotient \(\pi:X\longrightarrow C\) has genus two and affine model
+\[
+ C:\quad z^2=9t^6+64t^5-200t^3+64t+144.
+\]
+In the function field, \(t=x/y\) and \(z=2(t^5-4)y^2-5(t^3-4)\). The defining equation gives
+\[
+ (t^5-4)y^2=5(t^3-4)-4(t-4)/y^2.
+\]
+At \(I_i\), \(y\) has a simple pole (the leading homogeneous form has distinct roots), so \(\pi(I_i)=Q_i=(\lambda_i,5(\lambda_i^3-4))\). These five points of \(C(K)\) are distinct.
+
+\begin{theorem}
+The group \(J(C)(K)\) has trivial torsion. The four classes
+\[
+ [Q_i-Q_5]\quad(1\le i\le4)
+\]
+are linearly independent over \(\mathbb Z\), as are the corresponding four classes \([I_i-I_5]\) on \(J(X)\).
+\end{theorem}
+\begin{proof}
+The splitting field is unramified outside \(2,5\) by the discriminant of \(T^5-4\). At \(p=7,13\), raising to the fifth power is a bijection of \(\mathbb F_p^\times\), and the primitive fifth roots of unity first appear in degree four, since \(p\) has order four modulo five. Thus the residue degree of \(K\) is four. At \(p=11\), the fifth roots of unity already lie in \(\mathbb F_{11}\), but \(4^2\not\equiv1\pmod{11}\), so \(4\) is not a fifth power. The Frobenius permutes the five roots cyclically and the residue degree is five.
+
+For \(p=7,11,13\), the sextic on the right of the equation of \(C\) has nonzero leading coefficient and is squarefree modulo \(p\); the companion script checks these facts by exact gcd. Hence \(C\) and its Jacobian have good reduction. Counting points over \(\mathbb F_p,\mathbb F_{p^2}\) gives the following table. The reciprocal Frobenius polynomial is \(F_p(T)=T^4-t_1T^3+(t_1^2-t_2)T^2/2-pt_1T+p^2\), where \(t_r=p^r+1-\#C(\mathbb F_{p^r})\).
+\[
+\begin{array}{c|r|r|l|r}
+ p&f&(\#C_p,\#C_{p^2})&F_p(T)&\#J(C)(\mathbb F_{p^f})\\ \hline
+ 7&4&(16,44)&T^4+8T^3+29T^2+56T+49&5888025\\
+ 11&5&(17,127)&T^4+5T^3+15T^2+55T+121&25792976752\\
+ 13&4&(22,182)&T^4+8T^3+38T^2+104T+169&818380800
+\end{array}
+\]
+The final column is the absolute resultant of \(F_p(T)\) and \(T^f-1\). The script reconstructs the quadratic extension fields, counts squares, and checks the resultant orders. The first two orders are coprime. For any torsion prime other than \(7,11\), prime-to-residue-characteristic reduction at these two places would require divisibility of both orders, an impossibility. For \(7\), use the order at \(11\), which is not divisible by \(7\); for \(11\), use the order at \(13\), which is not divisible by \(11\). This argument avoids assuming injectivity on the residue-characteristic primary part. Thus the torsion is trivial.
+
+Since \(\lambda_1\) has degree five over \(\mathbb Q\), the Galois group of \(K/\mathbb Q\) has a subgroup of order five by Cauchy's theorem. Its nonidentity elements act as five-cycles on the roots. The rational augmentation representation
+\[
+ V=\{(a_1,\ldots,a_5)\in\mathbb Q^5:\sum a_i=0\}
+\]
+is irreducible for that cyclic subgroup: the generator acts with characteristic polynomial \(\Phi_5(T)=T^4+T^3+T^2+T+1\), irreducible over \(\mathbb Q\) by Eisenstein after translating by one.
+
+The equivariant linear map \(V\to J(C)(K)\otimes_{\mathbb Z}\mathbb Q\) taking degree-zero sums to their divisor classes is nonzero. Indeed distinct points \(Q_1,Q_5\) on a genus-two curve cannot have principal difference (a function with one simple pole would give a degree-one map to \(\mathbb P^1\)), and this nonzero class is not torsion by the preceding calculation. Its kernel is invariant under the cyclic subgroup and therefore zero. The four claimed classes on \(C\) are independent. Pushforward under \(\pi\) sends \([I_i-I_5]\) to \([Q_i-Q_5]\), so the independence also holds on \(X\).
+\end{proof}
+
+\begin{corollary}
+Over an algebraic closure of \(\mathbb Q\), every invertible regular function on \(X^\circ\) is constant:
+\[
+ \overline{\mathbb Q}[X^\circ]^\times=\overline{\mathbb Q}^{\times}.
+\]
+Moreover \(\operatorname{rank}J(C)(K)\ge\operatorname{rank}J(C)(\mathbb Q)+4\).
+\end{corollary}
+\begin{proof}
+The divisor of a unit on \(X^\circ\) is supported on the five infinity points, with integer coefficients summing to zero. Independence on \(X\) forces every coefficient to vanish. A rational function with zero divisor on a projective curve is constant. Although the unit might be defined over an extension of \(K\), principality there still gives a relation in \(J(X)(\overline{\mathbb Q})\); the map on rational points of an abelian variety under field extension is injective. The rank inequality follows because the four-dimensional irreducible cyclic representation above has no invariant vectors, whereas \(J(C)(\mathbb Q)\otimes\mathbb Q\) is invariant pointwise. Their intersection is zero.
+\end{proof}
+
+\section*{Consequence for effective integral points}
+Bilu's direct criterion uses two multiplicatively independent invertible regular functions on the affine curve (see Levin \cite{Levin}, Theorem 2). Here there is not even one nonconstant such function. This is a specific, unconditional obstruction, rather than a genericity heuristic. It does not rule out effective integral-point arguments on finite covers: the norm of a unit on a cover can be constant on the base. The works of Landesman--Poonen \cite{LP} on obstructions and Corvaja--Lombardo--Zannier \cite{CLZ} on effectivity via degree-three covers illustrate the distinction. Their results do not establish that this particular curve has, or lacks, a suitable cover. In particular, one cannot conclude that the effective Siegel problem for \(X^\circ\) is unsolvable.
+
+The result gives a concrete new Mordell--Weil submodule over the splitting field. Combining it with the previously established rank lower bound five over \(\mathbb Q\) would give rank at least nine over \(K\); no rank upper bound or complete basis is asserted. The finite arithmetic part of the torsion exclusion is supplied in Lean; the point-count theorem, specialization injection, and geometric representation argument remain external to the Lean proof.
+
+\begin{thebibliography}{9}
+\bibitem{Levin} A. Levin, \emph{Linear forms in logarithms and integral points on higher-dimensional varieties}, Algebra Number Theory 8 (2014), 647--687, \href{https://msp.org/ant/2014/8-3/ant-v8-n3-p05-s.pdf}{journal article}.
+\bibitem{LP} A. Landesman and B. Poonen, \emph{Obstructions to applying the Baker--Bilu method for determining integral points on curves}, \href{https://arxiv.org/abs/2306.11799}{arXiv:2306.11799}.
+\bibitem{CLZ} P. Corvaja, D. Lombardo, U. Zannier, \emph{Examples of effectivity for integral points on certain curves of genus 2}, \href{https://arxiv.org/abs/2411.17930}{arXiv:2411.17930}.
+\end{thebibliography}
+\end{document}
