@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lgx}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Part XLVIII. Testing the norm loss on the grid\\
+\large Simultaneous small values and a prescribed leading monomial}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether the factor of order $k$ from the algebraic norm
+in Part XLVII can be removed using grid interpolation. For any
+prescribed simple grid constraints with sufficient slack, a
+large independent family satisfies them while every homogeneous
+layer is simultaneously small in the real direction. In the other
+direction, a rational interpolation problem with a prescribed
+top monomial gives a sufficient exclusion test with no algebraic
+norm. We separate its denominator requirement from its real
+coefficient requirement. Neither result settles the unrestricted
+product equation.
+\end{abstract}
+
+\section{The distinction between all and some}
+Let $F_k(X)=\prod_{i=1}^k(X+i)$, $\lambda=4^{1/k}$ and
+$h=k/\gcd(2,k)$. We seek to rule out integers
+\begin{equation}\label{eq}
+ F_k(m)=4F_k(n),\qquad n\ge0,\quad m\ge n+k,\quad k\ge2 .
+\end{equation}
+For a polynomial $G\in\Z[T]$ of degree below $h$,
+$G\ne0$, the usual norm bound is
+$|G(\lambda)|\ge(4\|G\|_1)^{-(h-1)}$ by Eisenstein
+and the conjugate moduli. The question is whether the exponent
+$h-1$ can be reduced once $G$ comes from the grid.
+Here $\|\cdot\|_1$ is the sum of absolute coefficients.
+Part XXXIX treated arbitrary leading polynomials, and Part XLI
+treated many auxiliary polynomials vanishing at extra integer
+points. We impose the very same simple grid rows on each
+polynomial and require smallness separately in every homogeneous
+degree. The second half of this note looks for one well-separated
+polynomial, which those examples do not preclude.
+
+Use the integer-valued basis
+$B_{ab}(X,Y)=\binom{-X}a\binom{-Y}b$, $a+b\le d$.
+For $P=\sum c_{ab}B_{ab}$ let $P_r$ be its ordinary homogeneous
+part of degree $r$ and $G_r(T)=r!P_r(T,1)$. At the actual degree
+$r=\deg P$, $G_r$ is integral and nonzero with coefficients
+$(-1)^r\binom ra c_{a,r-a}$. At lower degrees it can be rational.
+
+\section{A simultaneous obstruction}
+\begin{theorem}\label{barrier}
+Assume $k/8\le d<h$, $0<\eps\le1$, $\eps d\ge32$,
+$M=\binom{d+2}2$, $u=\lceil64k/\eps\rceil$, $H=2^u$.
+For every set $S\subseteq\{1,\ldots,k\}^2$ of at most
+$(1-\eps)M$ cells there exist at least $\eps M/3$
+linearly independent polynomials over $\Q$ with integer Newton
+coefficients of modulus at most $H$, vanishing on all
+$(-i,-j)$ for $(i,j)\in S$, and satisfying simultaneously
+\[
+  |G_r(\lambda)|\le 2^{-kd}\qquad(0\le r\le d).
+\]
+In particular each actual leading value is nonzero.
+\end{theorem}
+\begin{proof}
+On the integer box $[0,H]^M$, each grid evaluation takes at most
+$2^{u+4k}$ integer values since basis values are at most $4^k$.
+For $a+b=t\ge r$, the absolute value of the coefficient of
+$X^iY^j$ in $r!B_{ab}$, $i+j=r$, is at most
+\[
+ \frac{r!}{a!b!}\binom ai\binom bj k^{t-r}
+ =\binom ri\frac{k^{t-r}}{(a-i)!(b-j)!}
+ \le2^r e^{2k}
+\]
+when $i\le a,j\le b$, and is zero otherwise.
+Since $\lambda^r\le4$ this gives $|G_r(\lambda)|\le 2^{u+8k}$
+for each box vector. Record the integers
+$\lfloor 2^{kd}G_r(\lambda)\rfloor$ for every $r$.
+The number of joint records, including the grid values, has
+binary logarithm at most
+\[
+ (1-\eps)M(u+4k)+(d+1)(u+10k+kd)
+ \le Mu-\eps Mu/2 .
+\]
+Indeed $(d+1)u\le\eps Mu/16$, $(d+1)d\le2M$ and
+$16kM\le\eps Mu/4$. Some fibre contains at least
+$2^{\eps Mu/2}$ vectors. Differences from one fixed member
+obey all the assertions about grid values and layer sizes.
+If their span has dimension $s$, projection on $s$ suitable
+coordinates is injective there, so $(2H+1)^s\ge2^{\eps Mu/2}$.
+This implies $s\ge\eps M/3$. Finally the actual leading
+polynomial has degree below the degree $h$ of $\lambda$.
+\end{proof}
+
+For fixed slack, $d\asymp k$ and $\lgx\|G_{\deg P}\|_1=O(k)$.
+Thus no uniform lower bound $2^{-o(k^2)}$ for every such leading
+value is possible. The construction also works with
+$\eps$ tending to zero subject to $\eps d\ge32$.
+The small evaluations occur on $(\lambda Y,Y)$, which generally
+lies off the product curve. There is no assertion that these
+polynomials vanish at a solution, or that every short vector is bad.
+The obstruction concerns simple constraints, not arbitrary prescribed
+higher contact orders.
+
+\section{A test without a field norm}
+For a hypothetical solution let $r_{ij}$ be the part of
+$\gcd(m+i,n+j)$ supported on primes greater than $k$ and put
+$R_S=\prod_{(i,j)\in S} r_{ij}$, $L=\lgx(n+k)$.
+Let $A$ have rows indexed by $S$ and columns
+$\binom ia\binom jb$ for $a+b<d$. Let $v=(\binom id)_{(i,j)\in S}$.
+
+\begin{theorem}\label{pivot}
+Let $1\le d\le k$. For \emph{every} rational solution $Ac=v$,
+write $t\ge1$ for its least common denominator and $C=\|c\|_1$.
+Any pair satisfying \eqref{eq} obeys at least one of
+\begin{equation}\label{test}
+ m\le 2^{d+1}d C,\qquad
+ R_S\le2t\binom{m+d-1}d\le 2t\,\frac{2^{d(L+1)}}{d!}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Consider $P=t(B_{d0}-\sum c_{ab}B_{ab})$. Its leading
+polynomial is exactly $(-1)^dtT^d$.
+For $a+b=s<d$,
+\[
+ |B_{ab}(m,n)|\le\binom sa\binom{m+s-1}s
+ \le\frac{2^d d}{m}\binom{m+d-1}d .
+\]
+Indeed, the product of the two rising factorials is bounded by
+the rising factorial of $m$ of order $s$, and $m\ge k\ge d$.
+If the first alternative fails, the lower terms have absolute
+sum below half the size of the leading basis term. Accordingly
+$0<|P(m,n)|<2t\binom{m+d-1}d$.
+
+At each cell the denominators in the binomial polynomials divide
+$d!$, coprime to $r_{ij}$. Evaluation modulo $r_{ij}$ gives
+$P(m,n)\equiv P(-i,-j)=0$. Distinct labels are coprime because
+a prime greater than $k$ occurs at most once in each block.
+Hence $R_S$ divides this nonzero integer. Finally
+$(m+k)/(n+k)\le4^{1/k}\le2$ by comparing factor ratios.
+\end{proof}
+
+The bound on $C$ is independent of $t$. In particular, if
+$L\asymp k\log k$, $d\asymp k$ and
+$\lgx R_S-dL\gg k^2\log\log k$ with positive implied constant,
+it suffices to find one lift with
+\[
+ \lgx(1+C)=o(k\log k),\qquad
+ \lgx t=o(k^2\log\log k).
+\]
+Here and below the asymptotic conditions refer to a sequence of
+hypothetical solutions. Their sufficiency follows by comparing \eqref{test}
+with $m\ge n+k=2^L$. In this regime the denominator can have
+far more bits than the real coefficient norm. Solvability is
+itself an issue. For example $d+1$ distinct points of a horizontal
+line make $Ac=v$ inconsistent by univariate interpolation.
+
+
+\section{Amortizing denominators across degrees}
+Use the \emph{same} set $S$ throughout, $q=|S|>0$. Let
+$\Lambda_j\subseteq\Z^q$ be the span over $\Z$ of the evaluation
+columns with $a+b\le j$. Suppose $\Lambda_{d_0}$ has rank $q$.
+For $d_0<d\le d_1\le k$ write $t_d$ for the least possible
+denominator in Theorem~\ref{pivot} at degree $d$.
+It is the order of $v$ in $\Z^q/\Lambda_{d-1}$.
+
+\begin{theorem}\label{chain}
+With $B=q(2k+\tfrac12\lgb q)$ one has
+\[
+ \prod_{d=d_0+1}^{d_1} t_d
+ \ \mid\ [\Z^q:\Lambda_{d_0}],\qquad
+ \sum_{d=d_0+1}^{d_1}\lgb t_d\le B .
+\]
+Set $J=d_1-d_0$ and $U=\lgb R_S-d_1(L+1)-1$.
+If $U>0$, then at least $J-B/U$ of the degrees have the following
+property: every rational solution of denominator less than $2^U$
+has $\|c\|_1\ge2^{L-d-1}/d$, and such a rational solution exists.
+\end{theorem}
+\begin{proof}
+The subgroup generated by $v$ modulo $\Lambda_{d-1}$ is
+contained in $\Lambda_d/\Lambda_{d-1}$. Multiply the corresponding
+divisibilities. A nonzero maximal minor at degree $d_0$ is divisible
+by the starting index, and is bounded in modulus by
+$(\sqrt q\,4^k)^q$ by Hadamard. There are at most $B/U$ degrees
+with $\lgb t_d\ge U$. For all others the second alternative of
+\eqref{test} fails whenever $t<2^U$. Use $m\ge2^L$.
+\end{proof}
+
+In particular, when $J\gg k$ and $U\gg k^2\log k$, only
+$O(k/\log k)$ degrees can fail the stated property.
+The same argument applies to any layer's full quotient exponent,
+which bounds all its individual column orders.
+The rank hypothesis and the width of the available degree range
+are important. For $J$ small the estimate can be vacuous.
+
+\paragraph{The two possible remaining obstructions.}
+For full row rank at degree $d-1$, let
+$c_0=A^\mathsf{T}(AA^\mathsf{T})^{-1}v$ be the least Euclidean
+norm real solution. Let $\mu$ be the covering radius in the
+$\ell^1$ norm of $\ker_{\Z}A$ in $\ker_{\mathbb R}A$, zero for
+the zero space. For every positive multiple $t$ of $t_d$ one can
+choose a lift of denominator dividing $t$ with
+\[
+ \|c\|_1\le\|c_0\|_1+\mu/t .
+\]
+Indeed start at an integral lift of $tv$ and subtract an integral
+kernel vector approximating its difference from $tc_0$.
+If $t_d<2^U$ one can take $2^{U-1}\le t<2^U$ by doubling.
+Consequently, with $D_d=2^{L-d-1}/d$, necessarily
+\[
+ \boxed{\quad \|c_0\|_1\ge D_d/2
+ \quad\text{or}\quad \mu\ge2^{U-2}D_d .\quad}
+\]
+The first obstruction concerns a real interpolation problem.
+The second requires an extremely long direction in the integer
+kernel. In particular, for any real basis of the kernel formed
+from integer vectors $b_i$, rounding in that basis gives
+$\mu\le\frac12\sum\|b_i\|_1$.
+The existence of many short vectors strictly below full rank,
+as in Theorem~\ref{barrier}, does not give this upper bound
+with small right side.
+
+\paragraph{A direct test using a minor.}
+A full-rank set of $q$ lower columns with matrix $B_0$ gives a
+test by taking $c=B_0^{-1}v$ there and zero elsewhere.
+For instance, at $d=3$ and
+$S=((1,1),(2,4),(3,2),(4,6),(5,3),(6,5))$, in the order
+$1,\binom j1,\binom i1,\binom j2,ij,\binom i2$, the lift has
+numerator $(476,510,-1271,-452,285,458)$ and denominator 315.
+This example is synthetic. It illustrates the test without claiming
+a solution or a heavy configuration in a solution.
+
+\section{Consequence in the even Runge range}
+The prescribed monomial test has no requirement $d<h$.
+This permits a fixed-width band even in the class $k\equiv2\pmod4$.
+For a sequence of solutions of even length tending to infinity
+with $L/k\to\infty$, take
+\[
+ S=\{(i,j):r_{ij}>1\},\quad
+ d_0=\lfloor4k/5\rfloor,\qquad d_1=\lfloor9k/10\rfloor.
+\]
+Then $q\le(1/4+o(1))k^2$, whereas there are
+$(8/25+o(1))k^2$ columns through degree $d_0$. For all sufficiently
+large members of the sequence either the evaluation matrix through
+degree $d_0$ fails to have full row rank, or at all but
+$O(k/\log k)$ degrees $d_0<d\le d_1$ at least one of
+\begin{equation}\label{large}
+ \|c_0\|_1\ge 2^{L-d-2}/d,\qquad
+ \mu\ge 2^{kL/12}
+\end{equation}
+holds. Here $c_0$ and $\mu$ use the columns strictly below degree
+$d$. This is a necessary alternative, not an exclusion.
+
+Indeed the square-ratio cutoff of Part IX gives
+$L\le(1/2+o(1))k\lgb k$. Standard small-prime deletion as in
+Part VIII gives
+\[
+ kL\ge\lgb R_S\ge k\lgb(n+1)-\lgb((k-1)!)-\pi(k)L
+            =(1-o(1))kL.
+\]
+For each prime at most $k$ remove one term of largest valuation.
+At each power $p^a$ the remaining count is at most
+$\lfloor(k-1)/p^a\rfloor$. This proves the estimate since
+$\pi(k)=o(k)$. Since the labels are pairwise coprime and exceed
+$k$ on $S$, we have $q\le kL/\lgb k$ and $q!\le R_S$.
+The latter inequality and Stirling's formula give the asserted
+$1/4$ bound (on any subsequence with $q\gg k^2$,
+$\lgb q=(2+o(1))\lgb k$).
+Now $U\ge(1/10-o(1))kL$, so $B/U=O(k/\log k)$ by the
+first estimate for $q$. The two obstructions follow from
+Theorem~\ref{chain} and its covering-radius consequence since
+$U-2+\lgb D_d\ge kL/12$ eventually.
+
+Thus a sufficient target in this range is full row rank together
+with $\lgx(1+\|c_0\|_1)=o(L)$ and
+$\lgx(1+\mu)=o(kL)$ at a fixed positive proportion of the degrees.
+The row count by itself does not establish the rank.
+Configurations with $L=O(k)$ require a separate argument.
+
+
+\section{Scope and verification}
+Part XXXIX is the source of the Newton basis approach and the
+unconstrained small-value comparison. Part XLI uses a projected
+lattice for individual supports. Here the changing degree is used
+to share the denominator budget. The integral image and index
+computations are ordinary integer linear algebra, as in the
+Smith normal form method. The motivation for trying this route
+is the remaining field-degree factor in Part XLVII.
+The needed uniform interpolation and covering estimates, or
+a replacement when the grid matrix is rank deficient, remain open.
+
+Run \texttt{python3 -B lengths/part48/check.py} from the project
+root. The checks concern finite constituent examples only.
+\texttt{Pivot.lean} checks selected algebraic inequalities, not the
+entire argument. The manuscript is unrefereed.
+\end{document}

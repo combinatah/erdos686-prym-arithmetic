@@ -446,3 +446,13 @@ When \(L\ge100000k^2\), either error is at most \(300000 k^2L\). Thus the normal
 The proof scales local coordinates by the lcm of \(1,\ldots,k\), uses products of binomial polynomials of order at most \(k\), and expresses cancellation at infinity as polynomial moment conditions. The two directions of the factorial conversion use divisibility related to [Farhi's binomial lcm identity](https://arxiv.org/abs/0906.2295). The first surviving moment gives an integer polynomial of degree below \(k\) after a common scaling. Its algebraic norm still costs a factor of order \(k\) in the logarithm. The error is too large to exclude an isolated solution in the even-length Runge range.
 
 Run `python3 -B lengths/part47/check.py` from the project root. It imports the Part XLVI test helper. Eight supporting lemmas passed with Lean and mathlib 4.36.0. The written argument remains unrefereed and only partly formalized.
+
+### Part XLVIII. A test for the factor of k in norm separation
+
+[Manuscript](lengths/part48/Grid-Separation.tex) · [Exact tests](lengths/part48/check.py) · [Lean lemmas](lengths/part48/Pivot.lean) · [Local output](lengths/part48/checks.txt)
+
+For fixed positive slack and degree proportional to \(k\) below the degree of \(4^{1/k}\), even prescribed simple grid equations admit a large independent family with simultaneous factorial-normalized values below \(2^{-kd}\) on every homogeneous layer in the slope direction. This rules out a uniform \(2^{-o(k^2)}\) lower bound for all the short leading forms in that family.
+
+Prescribing the top monomial instead gives a sufficient exclusion test using rational interpolation with no field norm. For even lengths and \(L=\log_2(n+k)\) with \(L/k\to\infty\), take the full support of primes above \(k\). Either the matrix through degree \(\lfloor4k/5\rfloor\) fails to have full row rank, or for all but \(O(k/\log k)\) degrees through \(\lfloor9k/10\rfloor\) above that threshold, the least Euclidean norm real lift has 1-norm at least \(2^{L-d-2}/d\) or the integer kernel has 1-norm covering radius at least \(2^{kL/12}\). The proof budgets denominators across the whole interval by lattice indices. The rank and metric obstructions remain unresolved. This is a necessary condition, with no new length exclusion.
+
+The checks use synthetic grids. Four constituent Lean lemmas passed locally with mathlib 4.36.0. The proof is unrefereed and only partially formalized.

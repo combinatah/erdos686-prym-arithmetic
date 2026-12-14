@@ -1,0 +1,12 @@
+Python 3.9.6
+python3 -B lengths/part48/check.py
+solved, inconsistent, dominance, nontrivial divisibility 314 6 628 72
+example [(1, 1), (2, 4), (3, 2), (4, 6), (5, 3), (6, 5)] (315, {(0, 0): 476, (0, 1): 510, (1, 0): -1271, (0, 2): -452, (1, 1): 285, (2, 0): 458})
+entropy checks PASS
+index transitions, rank deficient, nontrivial orders 219 141 45
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib 4.36.0, selected steps only
+'Erdos686.Pivot.top_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Pivot.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Pivot.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Pivot.valuation_step' depends on axioms: [propext, Quot.sound]
