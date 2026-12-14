@@ -11,6 +11,7 @@ on:
       - 'lengths/part25/verify.py'
       - 'lengths/part26/verify.py'
       - 'lengths/part27/verify.py'
+      - 'lengths/part28/verify.py'
       - 'ratio4/prym-rank/verify.py'
       - 'ratio4/prym-descent/verify.py'
       - 'ratio4/prym-descent/verify_exact.py'
@@ -28,6 +29,7 @@ on:
       - 'lengths/part25/verify.py'
       - 'lengths/part26/verify.py'
       - 'lengths/part27/verify.py'
+      - 'lengths/part28/verify.py'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
 permissions:
@@ -57,6 +59,7 @@ jobs:
           python3 lengths/part25/verify.py
           python3 lengths/part26/verify.py
           python3 lengths/part27/verify.py
+          python3 lengths/part28/verify.py
       - name: Install elan
         shell: bash
         run: |

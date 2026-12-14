@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Part XXVIII: Uniform contact on symmetric diagonals and prime-power fragmentation of the gap}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} We prove a uniform restriction on actual consecutive-block solutions, using high-order local divisibility, bounded-degree resultant separation and analytic limits of the grid branches. Unlike the numerical countermodel in Part XXVII, this uses the exact defining equation. The main diagonal and reflected diagonal common divisors are subpower at logarithmic heights much larger than the length, even for primes at most the length. The constants are effective in principle but are not numerically optimized. This is a written proof, not a full Lean formalization, an impossibility theorem, or a priority claim. No bounded solution search is expanded.
+
+Let \(F_k(T)=\prod_{\ell=1}^k(T+\ell)\). Throughout suppose \(F_k(m)=4F_k(n)\), \(m\ge n+k\), \(n>0\). Write \(L=\log n\), \(g_{ij}=\gcd(m+i,n+j)\), \(d=m-n\), and \(s=m+n+k+1\). The two symmetric diagonals are \(i=j\) and \(i+j=k+1\).
+
+\begin{theorem}[Symmetric diagonal common divisors]\label{main}
+For each rational \(\epsilon>0\) there are effectively computable constants \(C_\epsilon,K_\epsilon\) such that, for \(k\ge K_\epsilon\), \(L>C_\epsilon k\),
+\[
+ \boxed{\max_{1\le i\le k}\{g_{ii},g_{i,k+1-i}\}<n^\epsilon.}
+\]
+\end{theorem}
+\begin{corollary}[Prime powers of both gaps]\label{gap}
+With possibly enlarged effective constants, for every prime \(p\),
+\[
+ \boxed{p^{v_p(d)}<n^\epsilon,\qquad p^{v_p(s)}<n^\epsilon.}
+\]
+In particular, along hypothetical solutions with \(k\to\infty\) and \(\log n/k\to\infty\), the numbers of distinct primes dividing both \(d\) and \(s\) tend to infinity. For every fixed \(T\), bounded prime support \(\omega(d)\le T\) or \(\omega(s)\le T\) forces \(\log n=O_T(k)\) for sufficiently large \(k\).
+\end{corollary}
+The assertion for an arbitrary real \(\epsilon>0\) follows by using a smaller positive rational exponent.
+
+\section{Uniform integral contact at all grid cells}
+Let
+\[
+ A_i=F_k'(-i)=(-1)^{i-1}(i-1)!(k-i)!,
+ \quad G_i(z)=\frac{F_k(-i+z)}{A_i}
+       =z\prod_{\ell\ne i}(1+z/(\ell-i)).
+\]
+The formal branch through \((-i,-j)\), in coordinates \(u=X+i,v=Y+j\), is \(G_i(u)=cG_j(v)\), \(c=4A_j/A_i=P/Q\) in lowest terms, \(Q>0\). It is smooth and solved by a unique formal series \(u(v)\) with constant term zero. The binomial coefficient representation of \(A_i\) gives \(|P|,Q\le4\cdot2^{k-1}\). Put \(M=\operatorname{lcm}(1,\ldots,k)\); the elementary Chebyshev bound gives \(\log M=O(k)\). For example every prime power in \((\lceil k/2\rceil,k]\) contributes its prime to \(\binom{k}{\lfloor k/2\rfloor}\), by the factorial valuation formula. Summing this bound over repeated halving gives the asserted estimate. All constants here are effective.
+
+Scale \(u=MU,v=MQV\). The equation becomes
+\[
+ U\prod_{\ell\ne i}(1+MU/(\ell-i))
+ =P V\prod_{\ell\ne j}(1+MQV/(\ell-j)).
+ \tag{1}
+\]
+Both sides have integral coefficients, the left has linear coefficient one, and the formal solution \(U=\mathcal U(V)\in\mathbb Z[[V]]\) is uniquely obtained by recursive coefficient comparison. For each fixed \(a\), all coefficients of \(\mathcal U\bmod V^a\) have magnitude \(\exp(O_a(k))\), uniformly in the grid cell: coefficients of each side of (1) through fixed order are bounded by \(|P|(1+kMQ)^a\), and the fixed-length recursive solution uses only sums and products.
+
+\begin{lemma}[All-prime jet transport]\label{transport}
+Put \(h=g_{ij}/\gcd(g_{ij},MQ)\). If \(B\in\mathbb Z[X,Y]\) has contact at least \(a\) with the formal branch at \((-i,-j)\), then
+\[
+                              h^a\mid B(m,n).
+ \tag{2}
+\]
+For each fixed degree \(D\) and order \(a\), the space of rational polynomials of degree at most \(D\) with this contact has dimension at least \(\binom{D+2}{2}-a\). It has an integer basis (over \(\mathbb Q\)) of coefficient norm at most \(\exp(O_{D,a}(k))\). In particular if \(a<\binom{D+2}{2}\), a nonzero such polynomial exists with this budget.
+\end{lemma}
+\begin{proof}
+If \(p^e\Vert h\), then the actual scaled coordinates \(U=(m+i)/M,V=(n+j)/(MQ)\) lie in \(p^e\mathbb Z_p\). Truncate \(\mathcal U\) at order \(a\), writing \(W=\sum_{j<a}\mathcal U_j V^j\). The left side of (1) evaluated at \(U\) and \(W\) agrees modulo \(p^{ae}\), since both solve the same equation to that precision. Their difference is \((U-W)\) times a \(p\)-adic unit, by the integral linear coefficient one and \(U,W\in p\mathbb Z_p\). Thus \(U\equiv W\bmod p^{ae}\). Substitution of the integer polynomial \(B(MU-i,MQV-j)\), using its zero contact coefficients through order \(a-1\), yields (2). This argument includes primes dividing \(MQ\); we discard only their bounded valuation loss in \(h\), not the whole prime.
+
+For the coefficient assertion, impose the \(a\) homogeneous linear equations of vanishing coefficients after substituting the truncated series into the monomials \(U^iV^j\) of degree at most \(D\). The matrix is integral and has entries bounded by \(\exp(O_{D,a}(k))\). A rank-size pivot minor gives a spanning set of integer kernel vectors by Cramer's rule, with the same type of bound since \(D,a\) are fixed. Substitute \(U=(X+i)/M,V=(Y+j)/(MQ)\) and multiply by \((MQ)^D\); the resulting integer basis in the original variables preserves dimension and the asserted coefficient budget.
+\end{proof}
+
+The loss \(\log(g_{ij}/h)\le\log(MQ)=O(k)\) is the important point. At heights \(L\gg k\) we can use arbitrarily large \emph{fixed} contact orders without losing a positive fraction of \(L\).
+
+\section{Bounded-degree auxiliary separation}
+We recall two estimates. First, for fixed \(D,B\), if primitive coprime integer polynomials of degree at most \(D\) and coefficient norm at most \(e^{Bk}\) both vanish at \((m,n)\), then \(L=O_{D,B}(k)\). Indeed their resultant in \(X\) is a nonzero integer polynomial in \(Y\) vanishing at \(n\), and the Sylvester determinant bounds its norm by \((2D)!e^{2DBk}\); if both are independent of \(X\), coprime univariate polynomials cannot have a common root. The integer-polynomial root bound proves the estimate. Irreducible primitive factors, and quotients by such factors, retain an exponential-in-\(k\) bound for fixed \(D\), by the elementary multivariate Mahler-measure factor estimate in Part VIII, equation (4), applied after Gauss's lemma. Thus among bounded-degree, bounded-logarithmic-coefficient factors with these budgets, at heights larger than a suitable constant times \(k\) there is at most one primitive rational irreducible factor vanishing at the solution. The constant may depend on all the fixed budgets but not on the cell.
+
+Second, for fixed degree \(D\), Part VII's effective separation lemma, derived from the published Matveev two-logarithm estimate, gives \(L=O_D(\log^2(2k))\) for any nonzero polynomial of degree at most \(D<k/2\) with polynomial-in-\(k\) coefficient bound vanishing at the solution. We use this second estimate only in the optional general localization theorem below, not for Theorem \ref{main} or Corollary \ref{gap}. The latter two results use only the elementary resultant bound, the jet transport and the analytic arguments that follow.
+
+\begin{theorem}[General localization of large common divisors]\label{localize}
+Fix rational \(0<\epsilon<1\). At \(k\ge K_\epsilon\), \(L>C_\epsilon k\), either all \(g_{ij}<n^\epsilon\), or there is a single primitive irreducible rational auxiliary curve \(B_0=0\), containing the solution and all grid cells with \(g_{ij}\ge n^\epsilon\). Its degree \(b\) satisfies
+\[
+ b\le\lfloor1/\epsilon\rfloor,\qquad
+ \#\{(i,j):B_0(-i,-j)=0\}\le b^2.
+ \tag{3}
+\]
+The coefficient norm is \(\exp(O_\epsilon(k))\).
+\end{theorem}
+\begin{proof}
+Take \(b_*=\lfloor1/\epsilon\rfloor+1\), and choose a sufficiently large fixed \(D\ge b_*\) such that \(a=\lfloor D/\epsilon\rfloor+1\) satisfies
+\[
+ a<\binom{D+2}{2},\qquad
+ a<\binom{D+2}{2}-\binom{D-b_*+2}{2}.
+\]
+The latter difference grows as \(b_*D+O_\epsilon(1)\), so this is possible. At any cell with \(g_{ij}\ge n^\epsilon\), all the bounded basis polynomials of Lemma \ref{transport} vanish at the solution: their nonzero values would have logarithm at most \(DL+O_{D,a}(k)\), whereas the divisor in (2) has logarithm at least \(a\epsilon L-O_{D,a}(k)\). The strict margin \(a\epsilon>D\) proves the assertion for \(L>C_\epsilon k\). Each basis polynomial therefore has a primitive irreducible factor vanishing at the solution, and resultant separation shows this is the same \(B_0\) for every basis element and every large cell. The entire contact space is divisible by \(B_0\) because it is spanned by these basis elements. Its dimension is at least \(\binom{D+2}{2}-a\), while the subspace of multiples of \(B_0\) has dimension \(\binom{D-b+2}{2}\). The choice of \(a\) implies \(b<b_*\).
+
+If \(B_0\) did not pass through one of these cells, divide all its powers out of a nonzero contact polynomial for that cell. This retains the contact order because \(B_0\) has nonzero constant term along the branch there. The quotient has degree at most \(D\), retains the coefficient budget, and does not vanish at the solution (any distinct vanishing factor would contradict resultant separation). But (2) and the same size inequality force it to vanish. This contradiction proves containment.
+
+If more than \(b^2\) distinct grid points lie on \(B_0\), solve the degree-\(b\) linear interpolation problem through them using a rank-size pivot minor. Since \(B_0\) belongs to the kernel, a nonzero solution \(G\) with coefficient norm \(k^{O_b(1)}\) exists, using only the fixed-dimensional matrix with entries bounded by \(k^b\). By B\'ezout, \(G\) and \(B_0\) share a geometric component. Since both are rational and \(B_0\) is rationally irreducible, the whole irreducible rational factor \(B_0\) divides \(G\) (apply Galois conjugation to a shared component). In degree at most \(b\) this makes \(G\) a scalar multiple of \(B_0\). Thus \(G(m,n)=0\), contrary to Part VII's fixed-degree separation at \(L>C_\epsilon k\) for sufficiently large \(k\). This proves (3).
+\end{proof}
+This localization is not an energy upper bound. It restricts every individual macroscopic common divisor to the same low-degree curve; the remaining common divisors can be numerous. For example at most \(\lfloor T/\delta\rfloor^2\) disjoint grid subsets of cardinality at most \(T\) can each have product of their common divisors at least \(n^\delta\), for \(0<\delta/T<1\), since each such subset contains a cell with common divisor at least \(n^{\delta/T}\). It applies equally to families of sparse projection lines. We now eliminate all such macroscopic common divisors on the two symmetric diagonals, without the Matveev input.
+
+\section{Uniform contact bound on the symmetric diagonals}
+\begin{lemma}[Bounded-order nonalgebraicity]\label{nonalg}
+For every fixed positive integer \(D\) there are effectively computable \(J_D,K_D\) such that for all \(k\ge K_D\), all \(i\), and either \(C=4\) or \(C=-4\), the formal branch
+\[
+                 G_i(u)=C G_i(v),\quad u(0)=0
+\]
+has contact of order less than \(J_D\) with every nonzero polynomial of degree at most \(D\).
+\end{lemma}
+\begin{proof}
+We first give a compact family of analytic limits of the grid polynomials. Put
+\[
+ H_i=\sum_{\ell\ne i}1/(\ell-i),\quad S=1+|H_i|,\quad a=H_i/S,\quad b=1/S=1-|a|.
+\]
+The normalization \(S G_i(z/S)\) has derivative one at zero. Its formal logarithm after division by \(z\) is
+\[
+ az+\sum_{\nu\ge2}\frac{(-1)^{\nu+1}b^\nu z^\nu}{\nu}
+                      \sum_{\ell\ne i}(\ell-i)^{-\nu}.
+ \tag{4}
+\]
+For each fixed Taylor order, uniformly in \(i\), its coefficients approach those of the compact one-parameter family
+\[
+ G_{a,b}(z)=
+ \begin{cases}
+ e^{az}\sin(\pi b z)/(\pi b),&b>0,\\
+ ze^{az},&b=0,
+ \end{cases}
+ \qquad -1\le a\le1,\ b=1-|a|.
+ \tag{5}
+\]
+Indeed, if both \(i-1,k-i\ge\sqrt{k}\), the inner sum in (4) differs from the full signed bilateral sum by \(O_\nu(k^{(1-\nu)/2})\), by the tail integral estimate. The bilateral sums vanish for odd \(\nu\) and equal \(2\zeta(\nu)\) for even \(\nu\). The Euler product of sine gives (5). Otherwise one side is at most \(\sqrt{k}\) and the other at least \(k-1-\sqrt{k}\), so \(|H_i|\ge c\log k\) for an effective absolute \(c>0\) and sufficiently large \(k\), by harmonic sum integral estimates. Then \(b=O(1/\log k)\). All inner sums for \(\nu\ge2\) and their bilateral counterparts are bounded absolutely by \(4\). Their scaled difference tends uniformly to zero with effective rate \(O_\nu((\log k)^{-2})\). Exponentiating the fixed-order truncated series transfers these effective coefficient estimates to (5), including at \(b=0\). The inverse-series recursion, whose leading coefficient is one, likewise transfers uniform coefficient convergence to the normalized branches \(u=U(v)\) with \(G(u)=C G(v)\).
+
+We prove that every limiting branch for (5) is nonalgebraic over \(\mathbb C(v)\). It satisfies \(U(0)=0,U'(0)=C\). If it were algebraic, on the compact Riemann surface of its algebraic function field both \(U\) and \(v\) would be meromorphic. We use the elementary fact that exponentials \(e^{f_j}\) of meromorphic functions on a compact connected Riemann surface, with all pairwise differences nonconstant, are linearly independent over its meromorphic function field (as germs away from poles). To see this, take a minimal nontrivial dependence, divide by one term, and differentiate using the meromorphic derivation \(d/dv\). The constant term disappears, so minimality forces each remaining coefficient of the differentiated exponential to vanish. Each of those terms is therefore constant, which would make the exponential of a nonconstant meromorphic function meromorphic. Such a function has a pole on the compact surface, and its exponential has an essential singularity there, a contradiction. Identities of germs extend on the connected complement of the poles.
+
+For \(b>0\), the equality of (5) would imply
+\[
+ e^{(a+i\pi b)U}-e^{(a-i\pi b)U}
+ -C e^{(a+i\pi b)v}+C e^{(a-i\pi b)v}=0 .
+\]
+The four exponents have pairwise nonconstant differences: their derivatives at \(v=0\) are \(C(a\pm i\pi b)\) and \(a\pm i\pi b\), respectively, all distinct because \(|C|=4\), \(b>0\), and \(a\) is real. This contradicts the elementary exponential independence just proved. If \(b=0\), \(a=\pm1\), the relation instead says \(e^{a(U-v)}=Cv/U\), meromorphic, impossible because \(U-v\) is nonconstant by its derivative \(C-1\). Thus every limiting branch is nonalgebraic.
+
+For fixed \(D\) there are \(M_D=\binom{D+2}{2}\) monomials \(U^iv^j\) of degree at most \(D\). Their infinite jet matrix on a limiting branch has independent columns by nonalgebraicity. Hence its first \(J\) rows have full column rank for some finite \(J\), depending initially on the parameter. Full rank is an open condition and the parameter interval is compact. Thus there is one \(J_D\) for which every limiting jet matrix (for both signs \(C\)) has full column rank. Moreover this choice is effective: coefficients of the finite limiting matrices are computable polynomials in \(a,b,\pi^2\) with rational coefficients, by the normalized inverse recursion and the Taylor series of (5). For each proposed \(J\), take the sum of squared \(M_D\)-row maximal minors. Dovetail rational interval subdivisions and increasing precision in \(\pi\) over \(J\) and the two compact half-intervals for \(a\) on which \(b=1-|a|\) is affine. The strict positivity on the compact family for some \(J\) guarantees that an explicit positive lower bound is eventually certified. The uniform effective finite-order coefficient convergence established above then gives a computable \(K_D\) for which all actual normalized jet matrices have full column rank too. Scaling both coordinates by the nonzero \(S\) is invertible on polynomials of bounded degree and preserves contact order, so this proves the statement for the original \(G_i\). This algorithm is a termination argument; no practical numerical upper bound on \(J_D\) or \(K_D\) is claimed in general.
+\end{proof}
+
+\paragraph{Explicit quadratic limit certificate.}
+For degree two we can check the limiting jet matrix symbolically. Write \(c=(\pi b)^2\); the coefficients of \(G_{a,b}\) are obtained from \(e^{az}\sin(\sqrt c z)/\sqrt c\), understood at \(c=0\) by its series. The columns \(1,v,v^2\) give pivots in rows \(0,1,2\). In the remaining columns \(U,U^2,Uv\), the minor in rows \(4,5,6\) for \(C=4\) equals
+\[
+ \tfrac45(3657150a^{10}+1742067a^8c+941580a^6c^2+
+ 514902a^4c^3+1069470a^2c^4+89375c^5).
+\]
+This is strictly positive for \(c\ge0,(a,c)\ne(0,0)\). For \(C=-4\) the minors in rows \(3,4,5\) and \(3,4,6\) are respectively
+\[
+ 4000a(125a^6+57a^2c^2-10c^3)
+\]
+and
+\[
+ \tfrac{2000}{9}(40750a^8+3375a^6c+17959a^4c^2-2823a^2c^3-45c^4).
+\]
+If \(a=0,c>0\) the second is nonzero, and if \(c=0,a\ne0\) the first is nonzero. Otherwise divide the expressions by their nonzero homogeneous factors and set \(x=a^2/c\); the two remaining polynomials have nonzero resultant \(5279586560000000\). Therefore the first seven rows have full rank for both signs throughout the limiting parameter set. The accompanying symbolic verifier independently reconstructs the branch coefficients, minors and resultant, and also checks exact rational jets for \(5\le k\le30\) and both signs at every index (910 tests, all with full rank). These are jet tests, not solution exclusions or a numerical proof of the uniform convergence threshold.
+
+\section{Eliminating all macroscopic symmetric common divisors}
+We prove Theorem \ref{main}. For the main diagonal the local equation is \(G_i(u)=4G_i(v)\). For \(j=k+1-i\), the polynomial reflection \(F_k(-k-1-T)=(-1)^k F_k(T)\) gives \(F_k(-j+v)=(-1)^k F_k(-i-v)\). Hence the local equation is \(G_i(u)=4(-1)^kG_i(-v)\), which after reflecting \(v\) is exactly one of Lemma \ref{nonalg}'s two cases. The all-prime transport lemma applies in the original coordinates, and this reflection preserves contact order.
+
+Fix \(0<\epsilon<1\). Assume some such symmetric cell has \(g_{ij}\ge n^\epsilon\). Choose a fixed \(D_0\) and \(a_0=\binom{D_0+2}{2}-1\) with \(a_0\epsilon>D_0\). Lemma \ref{transport} gives a nonzero integer contact polynomial \(B_1\) with degree at most \(D_0\), height \(\exp(O_\epsilon(k))\), and order at least \(a_0\). Divisibility forces \(B_1(m,n)=0\) if \(L>C_\epsilon k\), by the same size argument as in Theorem \ref{localize}. Choose a primitive irreducible factor \(F\mid B_1\) vanishing at the solution, of degree at most \(D_0\).
+
+Take the uniform contact cutoff \(J=J_{D_0}\) of Lemma \ref{nonalg}. Choose a second fixed degree \(D_1\ge D_0\) so large that
+\[
+             a_1=\binom{D_1+2}{2}-1>D_1(J+1/\epsilon).
+\]
+The contact lemma supplies a second nonzero integer polynomial \(B_2\) of degree at most \(D_1\) and order at least \(a_1\), with norm \(\exp(O_{\epsilon,J}(k))\). Again \(B_2(m,n)=0\) for sufficiently high \(L/k\). Resultant separation with the new fixed budgets says \(F\) is the only primitive irreducible factor of \(B_2\) that can vanish at the solution. Divide all powers \(F^t\) out of \(B_2\), leaving a nonzero integer polynomial \(B_3\) not vanishing at the solution. The division is integral by Gauss's lemma and preserves the required exponential-in-\(k\) norm bound. Here \(t\le D_1\). Since the order of \(F\) at this symmetric branch is strictly less than \(J\) (including order zero if the grid point is not on \(F\)), the order of \(B_3\) is at least \(a_1-tJ>D_1/\epsilon\). The subtraction of orders is legitimate in the formal power series domain; the bound on \(F\) ensures its order is finite. Apply the all-prime divisibility lemma to \(B_3\) at the new order, for example at integer order \(a_1-D_1J\), and compare to \(D_1 L+O(k)\). This forces \(B_3(m,n)=0\), contradiction. Every required threshold is effectively computable from the fixed choices and Lemma \ref{nonalg}. This proves Theorem \ref{main}. No Matveev estimate is used here.
+
+\section{Transferring to prime powers of both centered gaps}
+The exact congruences are
+\[
+ d\mid3F_k(n),\qquad s\mid(4-(-1)^k)F_k(n).
+ \tag{6}
+\]
+The first follows by replacing \(m\) by \(n\) modulo \(d\); the second by replacing it by \(-n-k-1\) modulo \(s\) and using polynomial reflection. Moreover
+\[
+ g_{jj}=\gcd(d,n+j),\qquad
+ g_{k+1-j,j}=\gcd(s,n+j).
+ \tag{7}
+\]
+For any prime \(p\), after deleting a term with maximal \(p\)-valuation among \(n+1,\ldots,n+k\), the remaining valuation sum is at most \(v_p((k-1)!)\): for every power \(p^r\) occurring, the deleted term is a multiple of it and the other multiples are spaced by \(p^r\) in an interval of length \(k-1\). If \(e=v_p(d)\), (6)--(7) imply
+\[
+ e\le\max_j v_p(g_{jj})+v_p((k-1)!)+v_p(3).
+\]
+Indeed if the largest term valuation is at least \(e\), its matching gcd already contains \(p^e\); otherwise that valuation equals the corresponding gcd valuation and the preceding deletion estimate applies. The same argument for \(s\) uses the reflected gcds and \(4-(-1)^k\), equal to 3 or 5. Since \(v_p((k-1)!)\log p\le k\log p/(p-1)\le k\log2\), both exact prime-power logarithms are bounded by the corresponding maximal gcd logarithm plus \(k\log2+\log5\), uniformly even at small primes. Use Theorem \ref{main} with \(\epsilon/2\) and enlarge the height threshold, proving Corollary \ref{gap}. Finally the extreme factor ratio gives \(d>(n+1)/k\), while \(s>n\). If every prime-power factor is less than \(n^\epsilon\), then \(\omega(d)\ge (L-\log k)/(\epsilon L)\) and \(\omega(s)\ge1/\epsilon\). Arbitrarily small fixed \(\epsilon\) proves the asserted divergence and the bounded-prime-support exclusion.
+
+\section{Status and next obstruction}
+These are exact arithmetic constraints, not density heuristics. The nonalgebraicity of the symmetric limiting local branches is what allows us to remove the unique exceptional low-degree factor that blocked previous numerical/contact arguments. The proof applies to actual solutions, treats all primes, and does not assume the effective abc or Vojta preprints. The external literature on hypergeometric irrationality bounds (e.g. Bennett \cite{Bennett}) and Erd\H{o}s's question about products of disjoint intervals being powers (\#930) remains relevant context but is not used to infer an impossibility statement. The two-gap power-smoothness conclusion alone is insufficient: large integers can have many small prime-power factors. Extending the limiting contact argument to off-diagonal cells with varying derivative ratio \(4A_j/A_i\) is a distinct and difficult next step: normalized branches can degenerate to algebraic linear limits there, and the symmetric nonalgebraicity proof cannot simply be reused. Nor have we obtained the requisite uniform energy bound or ruled out intermediate heights \(\log n=O(k)\). The exact arithmetic verifier and Lean constituents do not formalize the analytic compactness, matrix-rank termination or complete prime-power theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Bennett} M. A. Bennett, Explicit Lower Bounds for Rational Approximation to Algebraic Numbers, Proc. London Math. Soc. 75 (1997), 63--78, \href{https://doi.org/10.1112/S0024611597000269}{DOI}.
+\bibitem{BMS} Y. Bugeaud, M. Mignotte, S. Siksek, Classical and modular approaches to exponential Diophantine equations I, Ann. of Math. 163 (2006), 969--1018, Theorem 9.4; used only via Part VII for Theorem \ref{localize}.
+\end{thebibliography}
+\end{document}

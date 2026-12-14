@@ -1763,3 +1763,54 @@ end Erdos686
 #print axioms Erdos686.projection_rectangular_trade
 #print axioms Erdos686.projection_same_product_trade
 #print axioms Erdos686.projection_marginal_constants
+
+
+/-! Part XXVIII: centered reflection and matching-power transfer.
+The analytic compactness and contact-order arguments are written proofs. -/
+namespace Erdos686
+
+theorem block_succ_shift (k : ℕ) (x : ℤ) :
+    block (k+1) x = (x+1)*block k (x+1) := by
+  induction k with
+  | zero => simp [block]
+  | succ k ih =>
+    change block (k+1) x * (x + ((k+1:ℕ):ℤ) + 1) =
+      (x+1)*(block k (x+1)*((x+1)+(k:ℤ)+1))
+    rw [ih]
+    push_cast
+    ring
+
+theorem block_reflect (k : ℕ) (x : ℤ) :
+    block k (-x-(k:ℤ)-1) = (-1:ℤ)^k*block k x := by
+  induction k generalizing x with
+  | zero => simp [block]
+  | succ k ih =>
+    change block k (-x-((k+1:ℕ):ℤ)-1) *
+        ((-x-((k+1:ℕ):ℤ)-1)+(k:ℤ)+1) =
+      (-1:ℤ)^(k+1)*block (k+1) x
+    rw [show -x-((k+1:ℕ):ℤ)-1 = -(x+1)-(k:ℤ)-1 by push_cast; ring]
+    rw [ih (x+1), block_succ_shift, pow_succ]
+    ring
+
+theorem antidiagonal_congruence {k : ℕ} {m n : ℤ}
+    (h : block k m = 4*block k n) :
+    m+n+(k:ℤ)+1 ∣ (4-(-1:ℤ)^k)*block k n := by
+  have he : m - (-n-(k:ℤ)-1) = m+n+(k:ℤ)+1 := by ring
+  have hd : m+n+(k:ℤ)+1 ∣ m - (-n-(k:ℤ)-1) := by rw [he]
+  have hc := block_sub_dvd k hd
+  rw [h, block_reflect] at hc
+  simpa only [sub_mul] using hc
+
+theorem matching_power_dvd_reflected_sum {m n i j k p : ℤ} {e : ℕ}
+    (hx : p^e ∣ m+i) (hy : p^e ∣ n+j) (hij : i+j=k+1) :
+    p^e ∣ m+n+k+1 := by
+  have he : (m+i)+(n+j)=m+n+k+1 := by linarith
+  rw [← he]
+  exact dvd_add hx hy
+
+end Erdos686
+
+#print axioms Erdos686.block_succ_shift
+#print axioms Erdos686.block_reflect
+#print axioms Erdos686.antidiagonal_congruence
+#print axioms Erdos686.matching_power_dvd_reflected_sum
