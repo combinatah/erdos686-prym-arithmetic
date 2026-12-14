@@ -1,0 +1,42 @@
+Python 3.9.6
+python3 -B lengths/part53/check.py
+local quadratic divisibilities 3200 nonzero norms 3200 ramified 70
+sample k 600 hits 382 first/last quarter 88 114
+sample k 1200 hits 791 first/last quarter 194 226
+sample k 2400 hits 1446 first/last quarter 343 421
+sample k 4800 hits 3332 first/last quarter 814 931
+sample k 9600 hits 6366 first/last quarter 1555 1767
+finite-field root counts 6076
+quadratic survives separate Y projections; joint projection constant
+mixed control shear 0 raw degree 8, cleaned degree 4, no roots modulo 17
+ratio-495 control keeps both integer images 8 23
+full orbit images [8, 28, -13, 7] preserved modulo 26 primes with multiplicities
+three-quadratic control gcd degree modulo 5 2
+PASS
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib 4.36.0
+lean lengths/part53/Overlap.lean
+'Erdos686.Overlap.shift_identity' depends on axioms: [propext, Quot.sound]
+'Erdos686.Overlap.discriminant' depends on axioms: [propext, Quot.sound]
+'Erdos686.Overlap.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Overlap.no_integer_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Overlap.norm_step' depends on axioms: [propext, Quot.sound]
+'Erdos686.Overlap.norm_steps' depends on axioms: [propext, Quot.sound]
+'Erdos686.Overlap.norm_anisotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Overlap.norm_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Overlap.force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Overlap.mass_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Overlap.derivative_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Overlap.persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean lengths/part53/Projection.lean
+'Erdos686.Projection.no_double_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Projection.entry_coprime' depends on axioms: [propext, Quot.sound]
+'Erdos686.Projection.block_coprime' depends on axioms: [propext, Quot.sound]
+'Erdos686.Projection.integral_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Projection.sign_normalize' depends on axioms: [propext]
+'Erdos686.Projection.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Projection.split_at_successor' depends on axioms: [propext, Quot.sound]
+'Erdos686.Projection.four_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Projection.quartic_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Projection.projected_image' depends on axioms: [propext, Quot.sound]
