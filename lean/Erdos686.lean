@@ -266,6 +266,131 @@ theorem runge_positive_integer_gap {s D ex ey : ℝ}
   rw [hq] at hq1
   nlinarith only [hq1,mul_pos hD hex]
 
+
+/-! ## Parts X–XI: elementary local contact transport and private matching -/
+
+/-- Cancellation modulo a power when the multiplier is one modulo the base.
+This proof works over the integers, with no primality hypothesis. -/
+theorem contact_cancel_unit {r x c : ℤ} (a : ℕ)
+    (h : r^a ∣ x*(1+r*c)) : r^a ∣ x := by
+  induction a with
+  | zero => simp
+  | succ a ih =>
+    have hd : r^a ∣ r^(a+1) := ⟨r, by rw [pow_succ]⟩
+    obtain ⟨b,hb⟩ := ih (dvd_trans hd h)
+    obtain ⟨q,hq⟩ := h
+    refine ⟨q-b*c, ?_⟩
+    rw [hb, pow_succ] at hq
+    rw [hb, pow_succ]
+    linear_combination hq
+
+/-- Local contact transport, with the polynomial identities supplied explicitly.
+The actual 25 coefficient certificates and denominator clearing remain external. -/
+theorem contact_transport {r U W F Fjet B Bjet c K : ℤ} {a : ℕ}
+    (hF : F = 0) (hFjet : r^a ∣ Fjet)
+    (hDiff : F-Fjet = (U-W)*(1+r*c))
+    (hBdiff : B-Bjet = (U-W)*K)
+    (hBjet : r^a ∣ Bjet) : r^a ∣ B := by
+  have hprod : r^a ∣ (U-W)*(1+r*c) := by
+    rw [← hDiff, hF]
+    simpa using dvd_neg.mpr hFjet
+  obtain ⟨q,hq⟩ := contact_cancel_unit a hprod
+  obtain ⟨b,hb⟩ := hBjet
+  refine ⟨q*K+b, ?_⟩
+  rw [hq,hb] at hBdiff
+  linear_combination hBdiff
+
+/-- A common divisor exceeding the diameter of a block cannot divide
+two distinct terms of that block. -/
+theorem large_divisor_unique_index {r z i j : ℤ}
+    (hr : 4 < r) (hi : 1 ≤ i) (hi' : i ≤ 5)
+    (hj : 1 ≤ j) (hj' : j ≤ 5)
+    (hdi : r ∣ z+i) (hdj : r ∣ z+j) : i=j := by
+  have hd : r ∣ i-j := by
+    have he : (z+i)-(z+j)=i-j := by ring
+    rw [← he]
+    exact dvd_sub hdi hdj
+  obtain ⟨q,hq⟩ := hd
+  by_cases hz : q=0
+  · rw [hz,mul_zero] at hq
+    omega
+  · by_cases hp : 0<q
+    · have hle : r ≤ r*q := by
+        nlinarith only [mul_nonneg (show 0≤r by omega) (show 0≤q-1 by omega)]
+      omega
+    · have hle : r*q ≤ -r := by
+        nlinarith only [mul_nonneg (show 0≤r by omega) (show 0≤ -q-1 by omega)]
+      omega
+
+/-- Powers of one base greater than four cannot label two different cells.
+Primality is unnecessary for the uniqueness implication. -/
+theorem private_prime_unique {m n i j i' j' p : ℤ} {a b : ℕ}
+    (hi : 1≤i) (hi5 : i≤5) (hj : 1≤j) (hj5 : j≤5)
+    (hi' : 1≤i') (hi'5 : i'≤5) (hj' : 1≤j') (hj'5 : j'≤5)
+    (ha : 4<p^a) (hb : 4<p^b)
+    (hmi : p^a∣m+i) (hnj : p^a∣n+j)
+    (hmi' : p^b∣m+i') (hnj' : p^b∣n+j') : i=i' ∧ j=j' := by
+  rcases le_total a b with hab | hba
+  · have he : b=a+(b-a) := by omega
+    have hd : p^a∣p^b := ⟨p^(b-a), by calc
+      p^b = p^(a+(b-a)) := congrArg (fun e : ℕ => p^e) he
+      _ = _ := pow_add p a (b-a)⟩
+    exact ⟨large_divisor_unique_index ha hi hi5 hi' hi'5 hmi (dvd_trans hd hmi'),
+      large_divisor_unique_index ha hj hj5 hj' hj'5 hnj (dvd_trans hd hnj')⟩
+  · have he : a=b+(a-b) := by omega
+    have hd : p^b∣p^a := ⟨p^(a-b), by calc
+      p^a = p^(b+(a-b)) := congrArg (fun e : ℕ => p^e) he
+      _ = _ := pow_add p b (a-b)⟩
+    exact ⟨large_divisor_unique_index hb hi hi5 hi' hi'5 (dvd_trans hd hmi) hmi',
+      large_divisor_unique_index hb hj hj5 hj' hj'5 (dvd_trans hd hnj) hnj'⟩
+
+def centeredFive (x : ℤ) : ℤ := x^5-5*x^3+4*x
+
+theorem centered_five_eq_block (x : ℤ) : centeredFive x = block 5 (x-3) := by
+  norm_num [centeredFive, block]
+  <;> ring
+
+/-- The odd central Taylor expansion improves the tangent modulus to a cube. -/
+theorem centered_cube_dvd {x y r : ℤ}
+    (h : centeredFive x = 4*centeredFive y)
+    (hx : r∣x) (hy : r∣y) : r^3∣4*(x-4*y) := by
+  obtain ⟨a,ha⟩ := hx
+  obtain ⟨b,hb⟩ := hy
+  refine ⟨5*(a^3-4*b^3)-r^2*(a^5-4*b^5), ?_⟩
+  unfold centeredFive at h
+  rw [ha,hb] at h ⊢
+  linear_combination h
+
+theorem centered_fifth_dvd {x y r : ℤ}
+    (h : centeredFive x = 4*centeredFive y)
+    (hx : r∣x) (hy : r∣y) : r^5∣4*(x-4*y)-5*(x^3-4*y^3) := by
+  obtain ⟨a,ha⟩ := hx
+  obtain ⟨b,hb⟩ := hy
+  refine ⟨4*b^5-a^5, ?_⟩
+  unfold centeredFive at h
+  rw [ha,hb] at h ⊢
+  linear_combination h
+
+/-- Numerical Part X implication. The contact-derived power bound is a hypothesis. -/
+theorem partX_large_gcd {N g : ℤ} (hN : (10:ℤ)^2000<N) (hg : 0≤g)
+    (hpow : N < 2^29*10^1880*g^29) : 6000<g := by
+  by_contra! h
+  have hp : g^29 ≤ (6000:ℤ)^29 := by gcongr
+  have hm := mul_le_mul_of_nonneg_left hp (show (0:ℤ)≤2^29*10^1880 by norm_num)
+  have hc : (2:ℤ)^29*10^1880*6000^29 < 10^2000 := by norm_num
+  exact (not_lt_of_ge ((hm.trans hc.le).trans hN.le)) hpow
+
+/-- Numerical Part XI implication, conditional on the new central contact bound. -/
+theorem partXI_large_center_gcd {N g : ℤ} (hN : (10:ℤ)^2000<N) (hg : 0≤g)
+    (hpow : N^9 < 2^69*10^5454*g^69) : (10:ℤ)^181<g := by
+  by_contra! h
+  have hp : g^69 ≤ ((10:ℤ)^181)^69 := by gcongr
+  have hm := mul_le_mul_of_nonneg_left hp (show (0:ℤ)≤2^69*10^5454 by norm_num)
+  have hc : (2:ℤ)^69*10^5454*(10^181)^69 < (10^2000)^9 := by norm_num
+  have hn : (10^2000:ℤ)^9 ≤ N^9 := by gcongr
+  exact (not_lt_of_ge ((hm.trans hc.le).trans hn)) hpow
+
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -276,3 +401,11 @@ end Erdos686
 
 #print axioms Erdos686.matching_grid_tangent
 #print axioms Erdos686.runge_positive_integer_gap
+
+#print axioms Erdos686.contact_cancel_unit
+#print axioms Erdos686.contact_transport
+#print axioms Erdos686.private_prime_unique
+#print axioms Erdos686.centered_cube_dvd
+#print axioms Erdos686.centered_fifth_dvd
+#print axioms Erdos686.partX_large_gcd
+#print axioms Erdos686.partXI_large_center_gcd

@@ -43,3 +43,7 @@ The proposition RatioFourImpossible is a definition of the full conjecture, not 
 4. Audit and formalize the imported analytic results or keep their exact statements as explicit theorem parameters (not untracked axioms): Matveev, Binyamini–Cluckers–Novikov, and the sharper Runge cap. Parts VII–VIII are not yet formalized.
 
 No computational search ranges were expanded. Do not mark manuscript theorems Lean-verified until the matching statement, proof and dependency audit are accepted by the kernel.
+
+## Parts X–XI source (new; CI acceptance pending)
+
+The new source adds contact_cancel_unit, contact_transport, large_divisor_unique_index, private_prime_unique, centered_five_eq_block, centered_cube_dvd, centered_fifth_dvd, partX_large_gcd and partXI_large_center_gcd. The transport lemma assumes the two polynomial difference identities, the jet divisibilities and the unit form explicitly. The private-prime lemma proves uniqueness of already-supplied powers, not their existence. The two numerical implications assume the contact-derived power bounds. These do not constitute a complete formal proof of Part X or XI. The local runtime has no Lean binary and cannot resolve github.com to install one. Use the existing GitHub Actions build and dependency audit before marking the additions kernel-accepted. The previous successful run 49166959028 pertains to earlier source only.

@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XI: Effective center-gcd separation and exceptional approximants}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope and status.} This note strengthens Part X by avoiding its coarse norm-based nonvanishing bound. The 25 Part X coefficient identities were independently replayed in SymPy 1.14.0. The two degree-15 contact vectors and their exact kernel identities were computed, and the coefficient digit counts and rational interval lower bounds inspected. The standalone new checker includes exact comparisons for every displayed constant; its full clean replay and the new Lean source build must be checked separately. No global impossibility or new search range is claimed.
+
+Put \(f(t)=\prod_{\ell=1}^{5}(t+\ell)\), \(m\ge n+5\), \(n\ge0\), \(f(m)=4f(n)\), \(N=n+5\), \(g_{ij}=\gcd(m+i,n+j)\), \(x=m+3,\ y=n+3,\ \lambda=4^{1/5}\). Thus \(P(x)=4P(y)\) for \(P(t)=t^5-5t^3+4t\).
+
+\begin{theorem}[Effective center restriction]
+For \(n>10^{10}\),
+\[
+ g_{33}^{69}>\frac{N^9}{2^{69}10^{5454}}.
+\]
+Consequently if \(n>10^{2000}\), then \(g=\gcd(x,y)>10^{181}\). The reduced fraction \(p/q=(x/g)/(y/g)\) is a continued-fraction convergent of \(\lambda\) and its next partial quotient \(a_{\rm next}\) satisfies
+\[
+ a_{\rm next}+2>10^{362}.
+\]
+\end{theorem}
+\begin{proof}
+Use the Part X scaled local contact argument for \(i=1,2,\ j=3\), with \(u=m+i,\ v=n+3\) and \(A=f'(-i)\). The 70 monomials \(u^s v^t\) with \(0\le s<5,\ s+t\le15\) permit 69 contact conditions. The accompanying checker constructs nonzero primitive integer polynomials \(B_i\) with these monomials and verifies the formal contact identities through order 68. The same scaled implicit equation and valuation proof as Part X give
+\[
+ g_{i3}^{69}\mid A^{138}B_i(u,v).
+ \tag{1}
+\]
+Here \(A=24,-6\), respectively.
+
+We replace the previous norm estimate by an explicit evaluation interval. Write \(H_i=\|B_i\|_1\), \(e_i=\deg B_i\), and \(W_i(T)=(B_i)_{e_i}(T,1)\) for the highest homogeneous part evaluated at \((T,1)\). Let \(Q=10^{100}\), \(l=\lfloor(4Q^5)^{1/5}\rfloor\). The integer checks \(l^5<4Q^5<(l+1)^5\) give \(l/Q<\lambda<(l+1)/Q\). Because the degree in \(T\) is at most four, the derivative on \([1,2]\) is at most \(32H_{i,\mathrm{top}}\) in absolute value, where \(H_{i,\mathrm{top}}\) is the coefficient sum of the highest homogeneous part. The exact rational comparisons in \texttt{check\_center.py} certify
+\[
+ |W_i(\lambda)|\ge |W_i(l/Q)|-32H_{i,\mathrm{top}}/Q
+ >336H_i/10^{10}.
+ \tag{2}
+\]
+In contrast, if \(B_i(u,v)=0\) at a solution with \(v\ge20\), the Part X argument using \(|u-\lambda v|<10,\ 1<u/v<2\) bounds \(|W_i(\lambda)|\le336H_i/v\). The lower terms contribute at most \(16H_i/v\) and the derivative estimate contributes \(320H_i/v\). Thus (2) excludes vanishing for \(n>10^{10}\). This separation does not rely on a large algebraic norm constant.
+
+Since \(u\le2N,\ v\le N\), the bound \(0<|B_i(u,v)|\le16H_iN^{15}\) and (1) give
+\[
+ g_{13}^{69}<10^{1211}N^{15},\qquad
+ g_{23}^{69}<10^{1516}N^{15},
+ \tag{3}
+\]
+using the checked inequalities \(16|A|^{138}H_i<10^{1211},10^{1516}\), respectively.
+Reflection \(f(-6-t)=-f(t)\) maps the grid cell \((i,3)\) to \((6-i,3)\) and the two local variables to their negatives. The reflected contact polynomials have identical coefficient norms and absolute leading evaluations at \(\lambda\). The same divisibility and nonvanishing proof therefore gives (3) for \(g_{53},g_{43}\), respectively.
+
+Part X proves \(n+3\mid\prod_{i=1}^5g_{i3}\) by prime valuations, including at 2. As \(n+3>N/2\), raise to the 69th power and apply the four bounds (3):
+\[
+ (N/2)^{69}<g_{33}^{69}\,10^{2(1211+1516)}N^{60}.
+\]
+This gives the first assertion. If \(n>10^{2000}\), the exact integer inequality
+\(2^{69}10^{5454+181\cdot69}<10^{18000}\)
+gives \(g>10^{181}\).
+
+For \(y\ge8\) the centered equation gives \(1<t=x/y<\lambda\) and
+\[
+ (4-t^5)y^2=5(4-t^3)-4(4-t)/y^2<20.
+\]
+It follows that \(t>5/4\) and by the mean-value theorem \(0<y^2(\lambda-t)<(4-t^3)/t^4<1\). Therefore
+\[
+ 0<\lambda-p/q<1/(g^2 q^2).
+\]
+Legendre's continued-fraction criterion applies since \(g>10^{181}\). The standard two-sided convergent estimate
+\(1/((a_{\rm next}+2)q^2)<|\lambda-p/q|\)
+then gives the claimed partial quotient restriction.
+\end{proof}
+
+\section{Independent approximation route and its precise missing input}
+The preceding argument works for any integer \(D>6\): with \(a=5D-6\) contact conditions and total degree at most \(D\), there exist computable nonzero contact polynomials at the four noncentral positions in the center column. Their degree in the first variable is at most four. The leading-form norm argument of Part X proves nonvanishing beyond a computable threshold (the interval check is not needed for this general statement). The same full-gcd divisibility argument then yields computable \(c_D>0\) such that
+\[
+ g_{33}\ge c_D N^{(D-6)/(5D-6)}
+\]
+for all sufficiently large solutions. As \(q=y/g_{33}\), this yields
+\[
+ 0<\lambda-p/q<C_D q^{-5/2+3/D}
+\]
+with effective \(C_D>0\). In particular an \emph{effective} irrationality measure with exponent strictly below \(5/2\) for \(\lambda\) would give an independent effective upper bound on all length-five solutions, by choosing \(D\) sufficiently large. To see this, if the lower bound is \(c q^{-\mu}\) and \(\mu<5/2-3/D\), then \(q^{5/2-3/D-\mu}<C_D/c\); for each bounded reduced denominator, the centered approximation inequality also bounds \(y\) effectively, since the nonzero distance from \(\lambda\) to that rational is computable. A bound on \(y\) is not itself an exclusion; the resulting range still needs certification. Roth implies finiteness by this route, but not an effective cutoff. No suitable effective measure is proved here.
+
+Bennett's explicit Pad\'e estimates \cite{Bennett}, in particular Corollary 1.2, do not give the required estimate for \(4^{1/5}\). Calegari, Dimitrov and Tang's arithmetic holonomy approach \cite{CDT} supplies asymptotic effective sub-Liouville bounds for high-order roots; we did not find a numerical bound there that meets the threshold for this specific fifth root. These are relevant approaches, not imported conclusions. The literature search was not exhaustive.
+
+\section{Central higher-order congruence}
+For any common divisor \(r\mid x,y\), expanding the centered equation gives
+\[
+ r^3\mid4(x-4y),\qquad
+ r^5\mid4(x-4y)-5(x^3-4y^3).
+\]
+The cubic modulus is stronger than the generic quadratic tangent modulus at the central cell because the polynomial is odd. These identities and the elementary uniqueness/cancellation implications are supplied as Lean proof source in \texttt{lean/Erdos686.lean}. The actual certificate transport with denominator clearing, prime existence, product coverage, real-root estimates and continued-fraction argument are not yet fully formalized. Kernel acceptance of the new source must be reported from a successful CI run, not inferred from its existence.
+
+\section{External progress and limits}
+Julsgaard's \cite{J} reported length-five exclusion uses abelian logarithms and lattice reduction; the present note is an independent structural approach, not a replacement for that proof. The external open-math-agents PR 269348 (merged December 13) closes the already-proved rational-power bound hypothesis; PR 272586 is a duplicate closed without merge. PR 260475 was closed without merge and invokes the existing even-cutoff lemma. The rational-power hypothesis of PR 257665 does not apply to ratio four at length five. The fixed-gap reduction in PR 178542 does not settle the remaining existence assertion. No external result is misrepresented as solving the variable-length ratio-four problem. See the earlier external audit.
+
+The new restriction does not prove that the continued fraction lacks such a partial quotient. Doing so by inspecting more digits alone would still be a bounded computation. The effective irrationality-measure route, or independent verification of the global arithmetic inputs in Julsgaard's approach, is the outstanding target.
+
+\begin{thebibliography}{9}
+\bibitem{Bennett} M. A. Bennett, \emph{Explicit lower bounds for rational approximation to algebraic numbers}, Proc. London Math. Soc. 75 (1997), 63--78, \href{https://doi.org/10.1112/S0024611597000269}{DOI}.
+\bibitem{CDT} F. Calegari, V. Dimitrov, Y. Tang, \emph{Arithmetic Holonomy Bounds and Effective Diophantine Approximation}, ICM 2026 proceedings, \href{https://doi.org/10.1137/25M1806776}{DOI}.
+\bibitem{J} T. Julsgaard, \emph{Erd\H{o}s's least common multiple problem for block lengths five and six}, \href{https://aixiv.online/abs/2612.03214}{aiXiv:2612.03214}, \href{https://github.com/T-Julsgaard/Erdos677/tree/a81ae3e2cba9c05200dad6be2e576f235a57fd03}{source at audited head}.
+\end{thebibliography}
+\end{document}
