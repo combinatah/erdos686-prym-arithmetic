@@ -486,3 +486,13 @@ For all sufficiently large \(k\), fix a set \(S\) of at most \(k^2/3\) grid cell
 We impose order two along the curve at each cell and use sections of degree \(\lfloor7k/4\rfloor\). The factorials in the binomial basis let the small-value argument use the normalized height \(\log_2((n+k)/k)\). [Stacks, Lemma 53.22.1](https://stacks.math.columbia.edu/tag/0E3A) gives independent conditions at additional points, so the codimension lost by using short vectors bounds the number of remaining common zeros. A joint resultant projects them to the earlier start. Every genuine candidate must also survive the deletion of any \(\lfloor k/96\rfloor\) or fewer occupied cells.
 
 The all-height construction can require very large enumeration. An LLL variant is given for \(\log_2(n+k)\ge128k\). No proof of uniform emptiness or new length exclusion is claimed. The paper is unrefereed. Lean checks constituent results, and the finite controls test the matrices, congruences and projection on synthetic configurations.
+
+### Part LII. Polynomial tests from two prescribed column intervals
+
+[LaTeX manuscript](lengths/part52/Windows.tex) · [Lean lemmas](lengths/part52/Windows.lean) · [Exact controls](lengths/part52/check.py) · [Local output](lengths/part52/checks.txt)
+
+For sufficiently large even lengths, Part LII constructs polynomials from \(k\) alone. The unknown occupied grid from Part LI is no longer an input. Every disjoint ratio-four solution forces the same earlier start \(n\) to be a root in at least one fifth of every interval of \(32\pi(k)\) columns. At \(L=\log_2(n+k)\ge200k\) every column must have the root. A gcd of one for the products in the first and last such intervals suffices for exclusion. The degree bound \(2^{O(k/\log k)}\) concerns the projections, with no comparable total runtime claim.
+
+A second construction assigns unequal orders within each block. For each fixed \(0<\varepsilon<1\) it gives the interval test at both parities up to \(L\le(2-\varepsilon)k\log_2 k\) for sufficiently large \(k\). With slowly varying parameters, any sequence escaping the repeated-root test must eventually have odd lengths, \(L\ge(2-o(1))k\log_2 k\), and almost uniform normalized log labels on average. If in addition \(L/(k\log_2 k)\to c<4\), all but \(o(k^2)\) cells have exactly one shared prime above \(k\), to exponent one on both sides. These primes are distinct.
+
+The common-root obstruction remains open. The finite-field version retains the same pair of coordinates across columns. No additional length is excluded. Lean 4.36.0 checked 22 constituent lemmas. The full proof is unrefereed and only partially formalized. The local controls include deliberately overlapping blocks and do not certify the asymptotic threshold.

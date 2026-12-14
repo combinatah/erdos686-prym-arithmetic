@@ -1,0 +1,38 @@
+Python 3.9.6
+python3 -B lengths/part52/check.py
+finite-field complement checks 1009
+clamped block budgets 180
+unequal-order budgets 2010 including LLL range 1906
+weighted window tests 1500
+scaled high-order substitution checks 97923
+unplanted 3 degrees 21 21 gcd 0
+unplanted 4 degrees 44 44 gcd 0
+unplanted 5 degrees 75 75 gcd 0
+unplanted 6 degrees 114 114 gcd 0
+planted overlapping ratio-four pair recovered; gcd degree 1
+PASS
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib 4.36.0, lean lengths/part52/Windows.lean
+'Erdos686.Windows.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.window_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.gain_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.weight_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.repeated_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.lower_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.vanish_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.interval_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.column_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.two_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.window_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.clamp_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.box_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.variable_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.weighted_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.square_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.rounded_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Windows.variable_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]

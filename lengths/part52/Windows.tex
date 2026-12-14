@@ -1,0 +1,756 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lb}{\log_2}
+\newcommand{\Res}{\operatorname{Res}}
+\setlength{\emergencystretch}{2em}
+\title{Part LII. Polynomial tests from two prescribed column intervals\\
+\large High contact on small subsets for the disjoint ratio-four problem}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For sufficiently large even $k$ we construct nonzero rational
+polynomials indexed by the columns of the $k$ by $k$ grid, from
+$k$ alone. A disjoint ratio-four solution forces the same earlier
+start to be a root in at least a fifth of every interval of
+$32\pi(k)$ columns. At logarithmic height at least $200k$ every
+column must have this root. Each column uses $2^{O(k/\log k)}$
+local systems of degree $4k$, each involving only $O(k/\log k)$
+cells. This removes the input of the unknown support in Part LI
+\cite{LI}. Allowing unequal contact orders gives a second family
+at both parities. It forces a repeated root up through height
+$(2-\varepsilon)k\log_2 k$ for fixed $0<\varepsilon<1$. At
+higher heights it gives an alternative in terms of how evenly
+the primes must be distributed.
+The price is a larger degree and potentially very expensive
+enumeration. We give a sufficient gcd criterion and do not prove
+that it always holds.
+\end{abstract}
+
+\section{The reduction}
+Set $F(X)=\prod_{i=1}^k(X+i)$ and $f(X,Y)=F(X)-4F(Y)$.
+A solution means
+\[
+ f(m,n)=0,\quad m,n\in\Z,\qquad n\ge0,\quad m\ge n+k .
+\]
+Put $L=\lb(n+k)$ and $h=\lfloor\lb k\rfloor$.
+Throughout the statements on solutions assume $k\ge2$.
+We use the geometric integrality of $f$ from the Part V
+addendum \cite{V} and the even-length bound from Part IX
+\cite{IX},
+\begin{equation}\label{cap}
+ L\le \tfrac12 k\lb k+O(k).
+\end{equation}
+The latter is used to bound the number of occupied cells in
+a column. The argument also applies to either parity in the
+explicit range $L\le 0.51 k\lb k$.
+
+\begin{theorem}\label{main}
+For all sufficiently large even $k$ there is a construction
+from $k$ alone of nonzero $P_1,\ldots,P_k\in\Q[Y]$ with
+$\deg P_j\le 2^{O(k/\log k)}$ having the following properties.
+\begin{enumerate}
+\item For every solution, in \emph{every} consecutive interval
+$I\subseteq\{1,\ldots,k\}$ of length $a\ge32\pi(k)$,
+at least $\lceil a/5\rceil$ distinct indices satisfy $P_j(n)=0$.
+In the full set of columns at least $\lceil k/4\rceil$ do.
+\item If $L\ge200k$, then $P_j(n)=0$ for every $j$.
+\end{enumerate}
+Each $P_j$ uses only local contact conditions in its own column
+$\{(-i,-j):1\le i\le k\}$, the curve $f$ and choices specified
+independently of $m,n$ and of their prime factors.
+\end{theorem}
+
+In particular, let $\pi(k)$ count primes up to $k$ and take the first and last $32\pi(k)$ indices as
+$I_1,I_2$. They are disjoint eventually. Set
+\[
+ D_a(Y)=\prod_{j\in I_a}P_j(Y)\quad(a=1,2).
+\]
+A sufficient certificate for exclusion at this length is
+\begin{equation}\label{gcd}
+                 \gcd_{\Q[Y]}(D_1,D_2)=1.
+\end{equation}
+It is enough to rule out nonnegative integer roots of that gcd.
+One can strengthen the test by taking the gcd of the derivatives
+$D_a^{(v)}$ for both groups and $0\le v<\lceil32\pi(k)/5\rceil$,
+including the polynomials themselves. In the high range in
+Theorem~\ref{main}(2) any two prescribed columns suffice for the
+test. These implications do not assert that a common root gives
+a solution.
+
+The aim is an obstruction from independent choices of local data.
+The constructions for two intervals can still be correlated
+through $f$. No probabilistic independence, general improvement
+in search time over rational approximation, or bound on the
+first applicable $k$ is claimed.
+
+\section{Labels and the supply of good columns}
+Write $M=\operatorname{lcm}(1,\ldots,k)$, so $\lb M\le4k$ by
+Part XLVII \cite{XLVII}. Put
+\[
+ g_{ij}=\gcd(m+i,n+j),\qquad
+ c_{ij}=\frac{g_{ij}}{\gcd(g_{ij},M^2)},\qquad
+ r_{ij}=\begin{cases}c_{ij}&c_{ij}>k,\\1&c_{ij}\le k.\end{cases}
+\]
+The $c_{ij}$ are pairwise coprime. A prime surviving the division
+has a common prime power above $k$ at the cell, with exponent
+at least $2v_p(M)+1$, singling out both indices. Retaining the
+large tails of small primes will be useful. The labels are only
+used in the proof, never in the construction.
+
+In column $j$ let $b$ denote the number of $r_{ij}>1$ and
+$W=\sum_i\lb r_{ij}$. Their product divides $n+j$, hence
+\begin{equation}\label{bounds}
+ b h\le b\lb k\le W\le L,\qquad b\le0.51 k
+\end{equation}
+eventually by \eqref{cap}. Call the column good if either
+\[
+ 10b\le k,\quad W\ge L/4,
+ \qquad\text{or}\qquad
+ 10b>k,\quad W\ge9L/10 .
+\]
+In a good column $b>0$.
+
+\begin{lemma}\label{good}
+The lower bounds on the numbers of indices in
+Theorem~\ref{main} hold with good columns in place of root conditions.
+\end{lemma}
+\begin{proof}
+Every prime $p>k$ of $n+j$ occurs to exactly the same power
+in one term of the later block. Its full contribution occurs
+in $W$. Over any interval of $a$ columns the total weight is
+at least
+\[
+ a\lb(n+1)-\lb((a-1)!)-\pi(k)L.
+\]
+Indeed for each prime at most $k$ remove a term of maximum
+valuation in that interval. The other valuations sum to at most
+$v_p((a-1)!)$ by comparison with the differences from its index.
+The removed term costs at most $L$ bits for that prime.
+
+Disjointness gives $4\ge(1+k/(n+k))^k\ge1+k^2/(n+k)$.
+Thus $L\ge2\lb k-\lb3$ and $\lb(n+1)\ge L-O(1/k)$.
+When $L\le k\lb k/10$, every $b\le k/10$. For $a\ge32\pi(k)$
+the mean weight is at least $(1/2-1/32-o(1))L\ge0.43L$.
+If $g$ columns are good, their total together with all others
+is at most $gL+(a-g)L/4$, so $g\ge a/5$.
+For $L>k\lb k/10$ the mean is at least
+$(1-1/32-o(1))L\ge0.95L$. Use $gL+0.9(a-g)L$ instead.
+For $a=k$ the corresponding lower bounds are $0.49L$ and $0.99L$
+eventually since $\pi(k)/k=o(1)$. Both imply $g\ge k/4$.
+
+For the final assertion fix $j$ and a prime $p\le k$. Let
+$\mu=v_p(M)$ and $z=v_p(n+j)$. We claim the retained loss at
+this prime, meaning $z-\sum_i v_p(r_{ij})$, is at most $4\mu$.
+Only $z>4\mu$ needs proof. At each of the first $\mu$ powers of $p$
+the block counts of multiples differ by at most one. The total
+valuation of the later block is at least that of the earlier
+block, since the ratio is four. Its excess above the first $\mu$
+levels is therefore at least $z-2\mu$. This excess occurs in
+one term $m+i$, giving $v_p(m+i)\ge z-\mu$.
+After division by the common part with $M^2$, at least $z-3\mu>\mu$
+remains. Hence $c_{ij}>k$ and this prime survives.
+Summing over primes yields
+\[
+ W\ge\lb(n+j)-4\lb M\ge L-O(1/k)-16k .
+\]
+For $L\ge200k$ every column is good.
+\end{proof}
+
+\section{Finding one small block without the labels}
+Take $C_0=2^{22}$. For each column enumerate
+$1\le b\le\lfloor0.51k\rfloor$ and put
+\[
+ B=\max(1,\lfloor\min(h,bh^2/k)/C_0\rfloor),\qquad
+ A=\begin{cases}24&10b\le k,\\6&10b>k.\end{cases}
+\]
+Partition the $k$ positions into $B$ consecutive blocks with
+sizes differing by at most one, placing the larger blocks first.
+In each block enumerate every nonempty set $T$ of size
+$s\le b$. Use the integer order
+\begin{equation}\label{order}
+ t=\left\lfloor\frac{A k b}{s+b/(8B)}\right\rfloor .
+\end{equation}
+For every enumerated set, $s t\le A k b\le3.06 k^2$ and
+$t\le192kB$. Also $t\ge 5k$ for large $k$.
+
+\begin{lemma}\label{select}
+For a good column, at its true $b$ at least one enumerated $T$
+consists of occupied cells and satisfies
+\[
+ t\sum_{i\in T}\lb r_{ij}\ \ge\ (19/4) kL.
+\]
+\end{lemma}
+\begin{proof}
+For each block $v$ let $s_v,w_v$ be its number of occupied
+positions and the sum of their weights. The costs $s_v+b/(8B)$
+sum to $9b/8$. Therefore some block satisfies
+$9b w_v\ge8W(s_v+b/(8B))$. It has positive weight. Take all its
+occupied positions for $T$. By \eqref{order},
+\[
+ t w_v\ge (8/9)A k W-w_v
+          \ge (24/5) kL-L\ge (19/4) kL
+\]
+for $k\ge20$, since $AW\ge(27/5)L$.
+\end{proof}
+
+For $b\ge k/h$ a block has length $O(k/h)$, hence at most
+$2^{O(k/h)}$ subsets. For $b<k/h$ a block has length $w\le 1+2 C_0 k^2/(bh^2)$, using
+$\max(1,\lfloor x\rfloor)\ge x/2$. Thus
+$bw=O(k^2/h^2)$, and $s\le\sqrt{bw}=O(k/h)$.
+In this latter case the number of subsets in one block is at most
+$2^{O(\sqrt{bw})}$. For $b\ge w/2$ use $2^w$ and otherwise
+use $(b+1)(ew/b)^b$ and $\log(ex)=O(\sqrt{x})$ for $x\ge1$.
+Polynomial factors from the choices of $j,b,v$ are absorbed
+into $2^{O(k/\log k)}$.
+
+
+\section{Local conditions with a uniform coefficient budget}
+For background on the height cost of Pad\'e approximation to
+algebraic branches see Bombieri and Cohen \cite{BC}. We use an
+elementary box estimate, allowing substantial slack in the number
+of conditions. In particular we do not need a nonvanishing lower
+bound obtained from the norm of a leading form at $4^{1/k}$.
+
+For each tuple $j,b,T$ use the following basis of polynomials of
+total degree at most $4k$ and $X$-degree below $k$,
+\[
+ N_{ac}=\binom Xa\binom Yu\binom Yk^v,\qquad
+ 0\le a,u<k,\quad c=vk+u,\quad v\ge0,\quad a+c\le4k .
+\]
+They have distinct leading monomials and are integer valued.
+Their number is $N=(7k^2+3k)/2$. At every $(-i,-j)$ with
+$i\in T$ impose vanishing of the first $t$ coefficients along $f=0$,
+beginning with the constant term. We recall the details of the
+integral matrix used in Part XLVII \cite{XLVII}.
+
+Put $Y=-j+M^2 z$, $X=-i+Mv(z)$ and
+$U_i(u)=\prod_{\ell\ne i}(1+u/(\ell-i))$. The equation becomes
+\[
+ vU_i(Mv)=M\gamma z U_j(M^2z),\qquad
+ \gamma=4F'(-j)/F'(-i).
+\]
+Here $M\gamma$ is integral by the binomial formula for the
+derivative ratio, and $v\in z\Z[[z]]$ is determined recursively.
+The binomials $\binom{w+Mu}{a}$ with $w\in\Z$ and $a\le k$
+belong to $\Z[u]$ by Vandermonde convolution and
+$\binom{Mu}d=(Mu/d)\prod_{i=1}^{d-1}(Mu/i-1)$ for $d>0$.
+The row of order $\nu$ has integral entries bounded in modulus by
+\begin{equation}\label{entry}
+                         2^{40k+16k\nu}.
+\end{equation}
+This is the local coefficient bound of Part XLVII with $D=8k$.
+In brief, $|z|\le2^{-16k}$ gives $|M^2z|\le2^{-8k}$, and the
+branch has $|Mv(z)|\le2^{-3k}$ by Rouch\'e on that circle in the
+$Mv$ variable, using $|\gamma|\le4\cdot 2^k$. Each binomial
+has modulus at most $\binom{2k}k$ there. Cauchy's estimate gives
+\eqref{entry}.
+
+If $Q$ has integral coordinates in this basis and satisfies these
+conditions then
+\begin{equation}\label{divide}
+             \left(\prod_{i\in T}r_{ij}\right)^t\mid Q(m,n).
+\end{equation}
+Indeed let $p^\alpha\Vert r_{ij}$ with $\alpha>0$. Locally at $p$,
+both $(m+i)/M$ and $(n+j)/M^2$ belong to $p^\alpha\Z_{(p)}$.
+At this latter argument, the truncation of $v$ before order $t$
+solves the equation modulo $p^{t\alpha}$. Subtract from the
+equation for $(m+i)/M$. The divided difference of $vU_i(Mv)$
+is a unit since both inputs are zero modulo $p$ and its linear
+coefficient is 1. This proves equality of the two values modulo
+$p^{t\alpha}$. Substitution in the integral scaled basis, then
+coprimality, gives \eqref{divide}.
+
+\begin{lemma}\label{short}
+For all sufficiently large $k$, uniformly over the enumerated
+tuples, there is a nonzero integral kernel vector of maximum norm
+at most $2^J$, where $J=\lfloor kbh/4\rfloor$.
+\end{lemma}
+\begin{proof}
+Map the integer box $[0,2^J]^N$ by the contact matrix. The number
+of images has binary logarithm at most
+\[
+ st(J+\lb(3N)+40k)+8kst(t-1)\le stJ+10kst^2 ,
+\]
+by \eqref{entry} and $t\ge5k$. For $h\ge C_0$ we have
+$B\le h/C_0$. Thus
+\[
+ 10kst^2\le46080k^3 b B\le(46080/C_0)k^3 b h
+       <(0.44/5)k^3 b h\le(N-st)J ,
+\]
+using $st\le3.06 k^2$ and $J\ge kbh/5$. There are more
+inputs than images, so subtract two distinct inputs with
+the same image.
+\end{proof}
+
+\section{Projection and the two intervals}
+Choose the lexicographically first such nonzero vector, ordering
+the coordinates by $(a,c)$, and let $Q$ be its polynomial.
+Any deterministic choice within the same bound works.
+For $k\ge2$, $F(m)/F(n)\ge((m+k)/(n+k))^k$ gives
+$m+k\le2(n+k)$. At the tuple given by Lemma~\ref{select},
+if $Q(m,n)\ne0$, its logarithmic absolute value is at most
+\[
+ J+\lb N+4k(L+1)\le(9/2)kL
+\]
+eventually by \eqref{bounds} and $L\to\infty$. But \eqref{divide}
+and Lemma~\ref{select} give a lower bound of $(19/4)kL$.
+Thus $Q(m,n)=0$.
+
+For each tuple form $R_{jbT}(Y)=\Res_X(f,Q)$. It is nonzero by
+integrality of the curve and $\deg_X Q<k$. It has degree at most
+$4k^2$ since each of the $k$ roots of $f$ in $X$ has modulus
+$O_k(1+|Y|)$ and $f$ is monic. Whenever $Q(m,n)=0$ we have
+$R_{jbT}(n)=0$.
+For each $j$ take the product over its tuples, strip all factors
+$Y+i$ for $1\le i\le k$ and take the monic squarefree part, using
+1 for a constant. This defines $P_j$. The removal preserves the
+required roots since $n\ge0$.
+
+Now Lemma~\ref{good} and the subset count prove
+Theorem~\ref{main}. For any interval $I$ in the theorem,
+$(Y-n)^{\lceil |I|/5\rceil}$ divides $\prod_{j\in I}P_j$,
+so every derivative of smaller order vanishes at $n$ as well.
+This proves the tests following the theorem. Factors removed
+before taking the squarefree part would otherwise introduce
+spurious common roots and multiplicities.
+
+\section{A version with lattice reduction}
+If $L\ge\lceil C_0 k/h\rceil$ we can instead obtain a suitable
+vector by one LLL reduction per tuple. Define
+\[
+ W_0=\max(bh,\lceil C_0 k/h\rceil),\qquad
+ N'=\min(N,\lfloor kW_0/4\rfloor).
+\]
+Use only the first $N'$ basis elements. For the tuple of a true
+column $W_0\le L$. For every tuple the integer kernel has rank
+$\ell\ge N'-st$. If $N'=N$ this is at least $0.44 k^2$.
+Otherwise it is at least $kW_0/8$ for sufficiently large $k$,
+since $st\le24kb$ and $W_0\ge bh$.
+
+The log covolume of the integer kernel is at most $10kst^2$.
+Indeed the primitive row lattice has the same covolume as its
+integral orthogonal complement, by taking the Hodge dual of
+the wedge of a basis. Both wedges have relatively prime integral
+coordinates and span the same line after duality. The lattice
+of any maximally independent set of rows has at least this
+covolume, and Hadamard with \eqref{entry} gives the claimed
+bound. A reduced basis of the full integral kernel therefore
+supplies a first vector of log Euclidean norm at most
+\[
+ \frac{\ell-1}{4}+\frac{10kst^2}{\ell}\le\frac{kW_0}{4}
+\]
+by \cite[Proposition (1.6), inequality (1.9)]{LLL}. Indeed the
+first summand is at most $kW_0/16$. In the full case the second
+is at most $(46080/(0.44C_0))kW_0$ by $B\le h/C_0$.
+In the restricted case use $B\le W_0h/(C_0 k)$ and $bh\le W_0$
+to get $(368640/C_0)kW_0$. Both constants are less than $3/16$.
+Thus $kW_0/4$ replaces $J$ in the size argument. With a fixed
+choice of lattice algorithm this gives another family $P_j$
+on the specified height range. It does not bound the cost of
+the full enumeration by a polynomial.
+
+\section{A separate consequence for arbitrary occupied cells}
+At any sufficiently large length with $L\le0.51k\lb k$ take
+\[
+ s=\lceil 2^{16} k/h\rceil,\qquad t=\lfloor3k^2/s\rfloor .
+\]
+Specify any $s$ distinct cells, even in different columns, and
+impose order $t$ at all of them. There is a nonzero polynomial
+in $Y$ of degree at most $4k^2$ depending only on this set and
+$k$ which must vanish at $n$ if \emph{all} specified cells
+are occupied.
+
+Indeed take $J_*=\lfloor k^2h/4\rfloor$. The proof of
+Lemma~\ref{short} works because $N-st\ge k^2/2$, $t\ge5k$
+eventually and
+\[
+ 10kst^2\le90k^5/s < (N-st)J_* .
+\]
+At a solution, \eqref{divide} applies across columns by
+coprimality. The log divisor is at least $(3k^2-s)\lb k$,
+while a nonzero value has log magnitude at most
+\[
+ J_*+\lb N+4k(L+1)\le(2.29+o(1))k^2\lb k .
+\]
+Projection as before proves the assertion. In this statement
+the set is an input, whereas Theorem~\ref{main} requires no
+knowledge of the occupied cells.
+
+
+\section{Unequal orders and a bound at every height}\label{unequal}
+The preceding tests use one order at a time. The next test also
+detects uneven weights on a nearly full column. No hypothesis
+on the parity of $k$, number of occupied positions, or height
+is needed. Its constants are explicit.
+
+\begin{theorem}\label{energy}
+Let $k\ge2$, $1\le w\le k$ be integers, and choose rational
+$0<\delta\le1/4$. Put $D=\lceil8k/\delta\rceil$.
+For every column $j$ we can construct from these parameters alone
+a nonzero polynomial $A_j\in\Q[Y]$ of degree at most
+\[
+ \lceil k/w\rceil\,2^{5w}\big(1+\lfloor\lb(k/\delta)\rfloor\big)kD .
+\]
+For any solution set $z_i=(\lb r_{ij})/L$ in this column. Then
+\begin{equation}\label{energyalt}
+ A_j(n)\ne0\quad\Longrightarrow\quad
+ \sum_{i=1}^k \left(z_i-\frac{1+\delta}{k}\right)_+^2
+ \le \frac{2^{14}\lceil k/w\rceil}{\delta^2 L}.
+\end{equation}
+Here $v_+=\max(v,0)$. An individual block of at most $w$
+positions satisfies the same conclusion with the ceiling factor
+omitted, if just its own polynomial is nonzero at $n$.
+\end{theorem}
+
+\begin{proof}
+Partition the column into consecutive blocks of length $w$, allowing
+a shorter last one. Within a block of $a$ positions enumerate
+all nonnegative integer vectors $q$ with $1\le\sum_i q_i\le4a$.
+There are fewer than $\binom{5a}a\le 2^{5a}$ by stars and bars.
+For each use $p_i=q_i/\sum q_i$ and each
+$\sigma=2^u\delta\le k$ with $u$ a nonnegative integer.
+Set
+\[
+ t_i=\left\lfloor\frac{Dk\,p_i}{1+\sigma/2}\right\rfloor,
+ \qquad T=\sum t_i,\quad V=\sum t_i^2 .
+\]
+Impose order $t_i$ at position $i$. Use the basis $N_{ac}$ up to
+degree $D$, so $N=k(D+1)-k(k-1)/2$. The slack satisfies
+\[
+ N-T\ge kD\left(1-\delta/16-\frac1{1+\delta/2}\right)
+          \ge \delta kD/4 .
+\]
+The entry estimate is now $2^{5D+16k\nu}$ by the same
+circle estimate with at most $2+D/k$ binomial factors.
+For a box of side $2^J$, the binary log of the number of
+images is at most $TJ+6DT+8kV$, since $\lb(3N)\le D$.
+Choose
+\[
+ J=1+\left\lfloor (24D+32 V/D)/\delta\right\rfloor .
+\]
+Then $(N-T)J>6DT+8kV$, so a nonzero kernel vector exists
+of maximum norm at most $2^J$. Use the same deterministic
+rule and resultant projection as before. Each projected
+polynomial is nonzero of degree at most $kD$. Multiplying and
+stripping as before gives the stated degree bound.
+
+To see why one of these choices works, in the block put
+\[
+ x_i=(z_i-(1+\delta)/k)_+,\quad S=\sum x_i,\quad E=\sum x_i^2.
+\]
+Suppose $\delta^2 EL>2^{14}$. We have $0<E\le1$, $S\le1$,
+and $S^2\le aE$. Take $q_i=\lfloor 4a x_i/S\rfloor$.
+Then $3a\le\sum q_i\le4a$. Thus
+\[
+ \sum_i p_i x_i\ge E/S-S/(4a)\ge3E/(4S),
+ \qquad \sum_i p_i^2\le16E/(9S^2).
+\]
+Every nonzero $p_i$ has $x_i>0$. Select the largest listed
+$\sigma\le\delta+3kE/(4S)$. The right side is at most $k$
+since $E/S\le1$ and $k\ge2$. Consequently
+\[
+ \sigma\ge 3kE/(8S),\qquad k\sum p_i z_i\ge1+\sigma,
+ \qquad V\le\frac{4D^2 k^2}{\sigma^2}\frac{16E}{9S^2}
+             \le 51D^2/E .
+\]
+This gives $J\le 2^{11}D/(\delta E)$. Rounding the orders
+loses at most $\sum z_i\le1$, hence
+\[
+ \sum t_i z_i\ge D\frac{1+\sigma}{1+\sigma/2}-1
+                  \ge D(1+\delta/4).
+\]
+The last bound uses $\delta D\ge16$ and
+$\delta/(2+\delta)\ge\delta/3$. The log divisor in
+\eqref{divide}, with individual exponents, is therefore at
+least $DL+\delta DL/4$. A nonzero value would have logarithm
+at most
+\[
+ DL+D+\lb N+J \le DL+2D+\frac{2^{11}D}{\delta E}
+                     < DL+\delta DL/4 .
+\]
+Thus the chosen polynomial vanishes at the solution and its
+projected factor vanishes at $n$. The contrapositive for each
+block and summation give \eqref{energyalt}.
+\end{proof}
+
+On the range $L\ge 8k/\delta$ the same conclusion holds for
+a second family using LLL throughout. Indeed the log covolume
+bound $6DT+8kV$ gives log first-vector norm at most
+\[
+ (N-1)/4+(6DT+8kV)/(N-T)\le kD/2+J.
+\]
+The extra $kD/2\le\delta DL/16$ fits the strict inequality
+above, since $2D+2^{11}D/(\delta E)<3\delta DL/16$ under
+the displayed hypothesis on $E$.
+
+
+\subsection{A finite test and the odd-length consequence}
+Write $U=2^{14}\lceil k/w\rceil/\delta^2$.
+For a non-root column, let $p=W/L$ denote its mass. Then
+\begin{equation}\label{necessary}
+ p\le (1+\delta)b/k+\sqrt{bU/L},\qquad
+ b\le L/\lb k .
+\end{equation}
+Indeed, sum $z_i\le(1+\delta)/k+x_i$ over the occupied
+positions and apply Cauchy--Schwarz to the excesses. These are
+numerical tests in which a root-free column can be counted
+without identifying its occupied positions.
+
+For example, the following conditions suffice for a finite
+two-interval certificate. Choose an integer $a$ with $2a\le k$
+and heights $\ell\le L\le H$, $k\ge 6$, $\ell>0$, and put
+$H_0=k\lb k/10$, $H_1=0.51k\lb k$.
+The requirements below can be skipped for empty height ranges.
+\begin{enumerate}
+\item For $L\le H_1$ require $U<(\lb k)/64$. Require also
+\[
+ \left(1-\frac{\pi(k)}a-c\right)L_0\ge
+ 1+\frac{\lb((a-1)!)}a
+\]
+with $(c,L_0)=(0.43,\ell)$ for $L\le H_0$, and
+$(c,L_0)=(0.95,\max(\ell,H_0))$ for $H_0<L\le H_1$.
+Then each interval has at least $\lceil a/5\rceil$ good columns
+by the proof of Lemma~\ref{good}, using $\lb(n+1)\ge L-1$.
+In a good column $p-(1+\delta)b/k\ge1/8$. By \eqref{necessary}
+a non-root column would give $1/8\le\sqrt{U/\lb k}$,
+a contradiction.
+\item For $L> H_1$ put $L_0=\max(\ell,H_1)$ and
+\[
+ b_0=\max\left(0,\left\lceil
+ \frac{k}{1+\delta}\left(1-\frac{1+16k}{L_0}
+                             -\sqrt{kU/L_0}\right)\right\rceil\right).
+\]
+For some integer $1\le g\le a$ require
+\begin{equation}\label{factorial}
+                         \lb((g b_0)!)>gH .
+\end{equation}
+Then fewer than $g$ columns anywhere can have $A_j(n)\ne0$.
+Indeed the per-column lower bound in Lemma~\ref{good}
+gives $p\ge1-(1+16k)/L_0$, so \eqref{necessary} forces
+$b\ge b_0$ in each non-root column. The labels of any $g$
+such columns include at least $g b_0$ distinct integers $>1$.
+Their product is at least $(g b_0)!$ and divides the product
+of the $g$ terms $n+j$, which is at most $2^{gH}$.
+\end{enumerate}
+Consequently, under these checks two disjoint intervals of
+length $a$ suffice for the gcd test with $A_j$ replacing $P_j$.
+A known height bound is required to use this as an exclusion
+over all heights. This is a sufficient test with explicit
+inequalities, not a claim that they hold at small lengths.
+
+\begin{corollary}\label{odd}
+For each fixed $0<\varepsilon<1$, at either parity and for
+sufficiently large $k$, polynomials of degree $2^{O_\varepsilon(k/\log k)}$
+constructed from $k$ and the chosen parameters force the two
+interval conditions of Theorem~\ref{main}(1) whenever
+\[
+                         L\le (2-\varepsilon)k\lb k .
+\]
+For $L>0.51k\lb k$ in this range fewer than
+$\lceil k^{1-\varepsilon/4}\rceil$ columns can lack the root. For the counts of Theorem~\ref{main}(1), the endpoint
+can also be taken to be $(2-C h^{-1/6})kh$ for some absolute
+$C$ with degree $2^{O(k/h^{1/3})}$.
+\end{corollary}
+\begin{proof}
+Use the first family of Theorem~\ref{energy}. First fix a
+rational $\delta<\varepsilon/32$ and $w=\lceil C_\varepsilon k/h\rceil$
+with $C_\varepsilon$ sufficiently large. Then $U<h/64$ and
+$\sqrt{kU/H_1}<\varepsilon/32$ eventually, by choice of the
+constant. The low range follows by applying the good-column
+counts directly, including the full-set count. In the upper
+range $b_0\ge(1-\varepsilon/8)k$ eventually with $L_0=H_1$.
+Take $g=\lceil k^{1-\varepsilon/4}\rceil$. Stirling's estimate gives
+\[
+ \frac{\lb((g b_0)!)}{g}
+      \ge (1-\varepsilon/8)k((2-\varepsilon/4)\lb k-O(1))>
+                         (2-\varepsilon)k\lb k.
+\]
+This proves \eqref{factorial}. Since $g=o(\pi(k))$ by the
+prime number theorem, the required counts follow in every
+interval and in the full set. For the moving endpoint and the interval conditions take
+$\delta=1/\lceil h^{1/6}\rceil$ and $w=\lceil k/h^{1/3}\rceil$.
+Now $U=O(h^{2/3})$, and $b_0\ge(1-O(h^{-1/6}))k$.
+Using $g=\lceil k/h^2\rceil$ instead, the same factorial estimate gives
+the result by choosing $C$ larger than the implied error constant.
+\end{proof}
+
+The corollary extends a \emph{necessary root condition}. In
+particular its right endpoint is not a height bound for odd
+solutions. The constants in the enumeration can be large even
+for fixed $\varepsilon$.
+
+
+\section{What can escape the test at higher odd heights}
+Take the moving choices of $\delta,w$ above and put
+\[
+ A=\prod_{j=1}^k A_j,\qquad
+ B_k=\gcd_{0\le v<\lceil k/h^2\rceil} A^{(v)}.
+\]
+Both are nonzero, of degree $2^{O(k/h^{1/3})}$. If the gcd is
+constant, use 1. In the next statement the asymptotics are
+along any sequence of solutions with $k\to\infty$ and $B_k(n)\ne0$.
+
+\begin{corollary}\label{escape}
+Every such sequence has eventually odd $k$ and
+$L\ge (2-O(h^{-1/6}))kh$. Write
+$z_{ij}=\lb r_{ij}/L$ and $G=\{j:A_j(n)\ne0\}$. Then
+\begin{align}
+ k-|G| &<\lceil k/h^2\rceil,\label{few}\\
+ \sum_{j\in G}\sum_i(z_{ij}-1/k)^2 &= O(h^{-1/6}),\label{near}\\
+ \frac{1}{k^2}\sum_{i,j}|k z_{ij}-1| &= O(h^{-1/6}).\label{l1}
+\end{align}
+If $A(n)\ne0$ the sum in \eqref{near} includes every column.
+If in addition to $B_k(n)\ne0$ one has $L/(k\lb k)\to c<4$,
+then $c\ge2$ and for every fixed $\rho>0$, all but $o(k^2)$
+cells have a common prime in $[k^{c-\rho},k^{c+\rho}]$.
+At each such cell, apart from the same type of negligible set,
+this is the only common prime above $k$ and it occurs to exponent
+one in both matched integers. The primes so obtained are distinct
+across the cells.
+\end{corollary}
+\begin{proof}
+An occurrence of the root in at least $\lceil k/h^2\rceil$
+columns would imply $B_k(n)=0$. This proves \eqref{few}.
+The full-set count for the moving endpoint gives the lower
+bound for $L$, and \eqref{cap} rules out even lengths eventually.
+
+For $j\in G$, the sum of the excesses above $(1+\delta)/k$
+is at most $\sqrt{kU/L}=O(h^{-1/6})$. Thus the positive
+deviations above $1/k$ have sum at most
+$\delta+\sqrt{kU/L}=O(h^{-1/6})$, and sum of squares at most
+$2\delta^2/k+2U/L=O(h^{-1/3}/k)$. The total negative
+deviation is at most the positive one plus $(1+16k)/L$.
+Each individual deficit is at most $1/k$, giving \eqref{near}.
+The absolute deviations sum to at most 2 in each discarded
+column, so summing also gives \eqref{l1}.
+
+Now \eqref{l1} implies that $\lb r_{ij}/\lb k$ lies within
+any fixed positive distance of $c$ on all but $o(k^2)$ cells.
+Choose that distance smaller than $\rho$, $c-1$ and $4-c$.
+Take $\theta>0$ so small that the resulting upper exponent is
+less than $4-2\theta$, with $\theta<1$. Since the labels are
+pairwise coprime, at most $k^{2-\theta}$ of them can be divisible
+by a prime at most $k^{2-\theta}$. All remaining labels in the
+stated band exceed 1 and are strictly less than $k^{4-2\theta}$.
+They must be single primes exceeding $k$. No such prime was
+removed by clipping at $M^2$. Its full valuations match because
+it occurs at only one index of each block and the quotient is four.
+\end{proof}
+
+The prime conclusion concerns the part of the gcd above $k$.
+Small common factors in the original gcd are possible.
+Tao's anti-sieve in \cite[Section 6.5]{Tao} uses moments to
+control the frequency of excessive divisibility in a different
+family of intervals. The inference here is pointwise and uses
+only counting of distinct primes once \eqref{l1} is known.
+A rarity estimate for starting points would still allow an
+isolated solution.
+
+
+\section{A finite-field version retaining both coordinates}
+Here is a way to attack the remaining common-root step without
+constructing products of resultants. Use either family in a
+range where at least $d$ columns in $I$ are forced by the
+corresponding proof. For each local system $\tau$ in a column
+$j$ retain \emph{any nonempty finite collection} $\mathcal H_\tau$
+of nonzero integer kernel vectors within the specified coefficient
+bound, viewed as polynomials. In each forced column there is
+one system for which \emph{all} the retained polynomials vanish at
+$(m,n)$. Indeed the selection of the orders uses only the weights,
+and the strict size comparison works for every such vector.
+
+For a prime $p>k$ let
+\[
+ Z_j(p)=\bigcup_{\tau\ \text{in column }j}
+   \bigcap_{Q\in\mathcal H_\tau}
+       \{(x,y)\in\mathbb F_p^2:f(x,y)=Q(x,y)=0\}.
+\]
+The reductions exist since every binomial denominator has prime
+factors at most $k$, regardless of total degree. A sufficient
+certificate of exclusion in the specified range is
+\begin{equation}\label{modular}
+ \max_{(x,y)\in\mathbb F_p^2}
+        \#\{j\in I:(x,y)\in Z_j(p)\}<d .
+\end{equation}
+Reduction of a solution proves the implication. One may also
+require the separate counts for two intervals at the same
+residue pair. This keeps the same $X$ coordinate in every test.
+The usual gcd of separate projections may use different $X$
+coordinates. Within each system it is enough to evaluate a basis
+of the span modulo $p$ of the retained vectors. Substituting
+the entire modular kernel would require a proof that the
+reductions of admissibly short vectors span it.
+
+For $p> \max(k,3)$ put $e=p-k-1$. There are just the $k^2$
+grid pairs and possibly some pairs with $0\le x,y\le e$ to
+check, the latter satisfying
+\[
+                (-1)^x\binom ex=4(-1)^y\binom ey\pmod p .
+\]
+Indeed the zeros of $F$ are the other $k$ residues and
+$F(x)/k!=\binom{k+x}x\equiv(-1)^x\binom ex\pmod p$
+on the complement. In particular when $p=k+1>3$ only the grid
+pairs need testing. Forced contacts already give some zero
+values there, which must be retained in this test.
+We have no general bound on the incidence count in
+\eqref{modular} for the short vectors.
+
+\section{Verification and scope}
+The new deductions are unrefereed. The argument avoids a
+leading-form norm by allowing auxiliary polynomials to vanish
+at a putative solution. Its remaining difficulty is to rule out
+that simultaneous vanishing. Merely knowing that the ambient
+curve is integral shows that each projection is a nonzero
+polynomial. It gives no coprimality between projections. Even
+a proof of the gcd criterion in the even range would still leave
+the unbounded odd-height case of Corollary~\ref{escape} and
+the lengths below the asymptotic threshold to address.
+
+The companion \texttt{Windows.lean} checks 22 constituent results
+including weighted selection, the capped block and box estimates,
+the combination of prime-power divisibilities, repeated factors,
+derivative and two-group contradictions given certificates,
+and inequalities for unequal orders. The number-theoretic mass
+bounds, construction and size of the local matrix, geometry,
+projection, lattice reduction and complete theorems remain
+written proofs.
+
+Run \texttt{python3 -B lengths/part52/check.py} from the repository
+root. The exact controls include the finite-field complement formula,
+rational weight vectors, high-order local substitution, and two single-cell systems of order
+$5k$ for $k=3,4,5,6$. Degrees are preserved in the modular gcd
+checks. For a positive control one extra equation deliberately
+forces both systems through $(m,n)=(2,1)$ at $k=6$. This point
+satisfies the product equation but violates disjointness. The
+stripped projections recover exactly the linear gcd $Y-1$ up
+to scaling. The controls do not construct all systems for any
+length in the asymptotic range. No new length is excluded here.
+
+\begin{thebibliography}{9}
+\bibitem{V} Project, Part V, \texttt{lengths/part5/Addendum.tex}.
+\bibitem{IX} Project, Part IX,
+\texttt{lengths/part9/Positive-Runge-Tails.tex}.
+\bibitem{XLVII} Project, Part XLVII,
+\texttt{lengths/part47/Newton-Moments.tex}.
+\bibitem{LI} Project, Part LI, \texttt{lengths/part51/Residual.tex}.
+\bibitem{BC} E. Bombieri and P. B. Cohen,
+\emph{Siegel's lemma, Pad\'e approximations and jacobians},
+with an appendix by U. Zannier,
+Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 25 (1997), 155--178.
+\url{https://www.numdam.org/article/ASNSP_1997_4_25_1-2_155_0.pdf}.
+\bibitem{LLL} A. K. Lenstra, H. W. Lenstra Jr. and L. Lov\'asz,
+\emph{Factoring polynomials with rational coefficients},
+Math. Ann. 261 (1982), 515--534.
+\url{https://doi.org/10.1007/BF01457454}.
+\bibitem{Tao} T. Tao, \emph{Products of consecutive integers with
+unusual anatomy}, \url{https://arxiv.org/abs/2603.27990}.
+\end{thebibliography}
+\end{document}
