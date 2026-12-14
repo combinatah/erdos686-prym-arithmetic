@@ -1814,3 +1814,62 @@ end Erdos686
 #print axioms Erdos686.block_reflect
 #print axioms Erdos686.antidiagonal_congruence
 #print axioms Erdos686.matching_power_dvd_reflected_sum
+
+
+/-! Part XXIX: exact grid quotient and simultaneous projection identities.
+The general monic grid-ideal, interpolation and valuation arguments
+are written proofs, not formalized in these algebraic constituents. -/
+namespace Erdos686
+
+theorem integral_grid_quotient_identity (x y u v : ℤ) :
+    x*u+y*v=y*(4*u+v)+(x-4*y)*u := by ring
+
+theorem integral_grid_quotient_at_solution {x y u v G : ℤ}
+    (h : x=4*y) (hG : G=x*u+y*v) :
+    G=y*(4*u+v) := by
+  rw [hG,h]
+  ring
+
+theorem projection_tangent_combination {ci cj qp qm dp dm : ℤ}
+    (hp : ci*cj*qp=(4*cj+ci)*dp)
+    (hm : ci*cj*qm=(4*cj-ci)*dm) :
+    ci*cj*(dm*qp+dp*qm)=8*cj*dp*dm := by
+  linear_combination dm*hp+dp*hm
+
+theorem projection_tangent_nonzero_pair {ci cj qp qm dp dm : ℤ}
+    (hp : ci*cj*qp=(4*cj+ci)*dp)
+    (hm : ci*cj*qm=(4*cj-ci)*dm)
+    (hc : cj≠0) (hdp : dp≠0) (hdm : dm≠0) :
+    ¬ (qp=0 ∧ qm=0) := by
+  rintro ⟨hq1,hq2⟩
+  have h := projection_tangent_combination hp hm
+  rw [hq1,hq2] at h
+  have hz : 0=8*cj*dp*dm := by simpa using h
+  have hn : (8:ℤ)*cj*dp*dm ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) hc) hdp) hdm
+  exact hn hz.symm
+
+theorem diagonal_intersection_dvd {m n u v q : ℤ}
+    (h1 : q ∣ m+n+u) (h2 : q ∣ m-n+v) :
+    q ∣ 2*m+u+v ∧ q ∣ 2*n+u-v := by
+  obtain ⟨a,ha⟩ := h1
+  obtain ⟨b,hb⟩ := h2
+  constructor
+  · refine ⟨a+b,?_⟩
+    linear_combination ha+hb
+  · refine ⟨a-b,?_⟩
+    linear_combination ha-hb
+
+theorem shifted_row_integral_quotient {A B N M t : ℤ}
+    (h : A*B=4*N) (hM : M=N+A*t) :
+    4*M=A*(B+4*t) := by
+  linear_combination 4*hM-h
+
+end Erdos686
+
+#print axioms Erdos686.integral_grid_quotient_identity
+#print axioms Erdos686.integral_grid_quotient_at_solution
+#print axioms Erdos686.projection_tangent_combination
+#print axioms Erdos686.projection_tangent_nonzero_pair
+#print axioms Erdos686.diagonal_intersection_dvd
+#print axioms Erdos686.shifted_row_integral_quotient

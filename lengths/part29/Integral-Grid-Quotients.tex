@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XXIX: Integral grid quotients and a uniform simultaneous-divisibility certificate}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} Exact algebraic and arithmetic restrictions for every length \(k\ge2\), with no dependence on an effective abc, Vojta, or Matveev estimate. We prove integral quotient identities, a seven-function Bezout certificate with an explicit small-prime-supported constant, and a sharper bound for the simultaneous gcd of their values. We do not prove that these gcd restrictions are violated by every hypothetical solution. No bounded search is extended and no priority or impossibility claim is made.
+
+Write \(F(T)=F_k(T)=\prod_{i=1}^k(T+i)\), \(f(X,Y)=F(X)-4F(Y)\), and suppose \(m\ge n+k,\ n\ge0,\ f(m,n)=0\). Put \(N=F(n)>0\), \(A_i=m+i,\ B_j=n+j\). The following identities use the entire product, including all small prime powers.
+
+\section{An exact integral grid ideal}
+\begin{theorem}
+If \(G\in\mathbb Z[X,Y]\) vanishes to ambient order at least \(r\) at each of the \(k^2\) points \((-i,-j)\), then
+\[
+ G\in(F(X),F(Y))^r\subset\mathbb Z[X,Y].
+\]
+More precisely,
+\[
+ G=\sum_{a+b=r}F(X)^a F(Y)^b C_{ab}(X,Y),
+ \qquad \deg C_{ab}\le\deg G-kr .
+\]
+Consequently \(G(m,n)=N^r Q(m,n)\) for an integer polynomial \(Q\) of degree at most \(\deg G-kr\).
+\end{theorem}
+\begin{proof}
+Successive division by the two monic polynomials gives a finite expansion
+\[
+ G=\sum_{a,b\ge0} F(X)^a F(Y)^b T_{ab}(X,Y),
+ \quad\deg_X T_{ab},\deg_Y T_{ab}<k.
+\]
+It respects total degree: each nonzero summand has degree at most \(\deg G\), by monic division or triangular replacement of monomials. If the least \(a+b\) of a nonzero \(T_{ab}\) is \(s<r\), then the degree-\(s\) Taylor form at \((-i,-j)\) is
+\[
+ \sum_{a+b=s}T_{ab}(-i,-j) c_i^a c_j^b U^a V^b,\qquad
+ c_i=F'(-i)=(-1)^{i-1}(i-1)!(k-i)! .
+\]
+The monomials are independent and \(c_i,c_j\ne0\). Thus all these \(T_{ab}\) vanish on the entire grid, impossible for a nonzero polynomial of bidegree less than \(k\) in each variable, by univariate interpolation twice. Hence \(s\ge r\). Group terms by a factor \(F(X)^a F(Y)^b\) with \(a+b=r\), preserving the degree bound. Evaluating at the solution gives the last assertion with \(Q=\sum_{a+b=r}4^a C_{ab}\).
+\end{proof}
+For \(r=1\), choose a monic division representation \(G=F(X)U+F(Y)V\), and define \(Q_G=4U+V\). The exact identity
+\[
+ G=F(Y)Q_G+fU\tag{1}
+\]
+holds as a polynomial. The choice of representation does not affect the class of \(Q_G\) in the coordinate ring modulo \(f\): two representations differ by a syzygy of \(F(X),F(Y)\), or equivalently cancel in (1) on the curve where \(F(Y)\ne0\). The proofs below use the chosen representation and its degree bound, and do not require irreducibility of \(f\).
+
+\section{Two diagonal quotients and their tangent congruences}
+For a nonzero direction \((a,b)\in\mathbb Z^2\), let \(S_{a,b}\) be the set of distinct integers \(ai+bj\), \(1\le i,j\le k\), and put
+\[
+ P_{a,b}(T)=\prod_{v\in S_{a,b}}(T+v),\qquad
+ G_{a,b}=P_{a,b}(aX+bY).
+\]
+It vanishes on the full grid. For every direction used below, \(|S_{a,b}|\ge k\). The quotient \(Q_{a,b}\) obtained by (1) is integral with degree at most \(|S_{a,b}|-k\). At a grid point, differentiating \(G=F(X)U+F(Y)V\) in each variable gives the exact identity
+\[
+ c_i c_j Q_{a,b}(-i,-j)
+   =(4a c_j+b c_i)P'_{a,b}(-ai-bj). \tag{2}
+\]
+Thus the same equality holds modulo any integer dividing both \(A_i,B_j\), with \(Q_{a,b}(-i,-j)\) replaced by \(Q_{a,b}(m,n)\).
+
+In particular, use \(+\) and \(-\) for \((a,b)=(1,1),(1,-1)\). Write
+\[
+ G_+=\prod_{u=2}^{2k}(X+Y+u),\quad
+ G_-=\prod_{v=1-k}^{k-1}(X-Y+v),\quad Q_\pm=Q_{G_\pm}.
+\]
+Both have degree \(2k-1\), their quotients degree at most \(k-1\), and their evaluations are positive at a disjoint solution. For \(p>2k\) dividing \(N\), there is a unique matched cell \((i,j)\) with \(p\mid A_i,B_j\); the valuations of those two factors are equal. Every derivative in (2) apart from \(4c_j\pm c_i\) is a \(p\)-adic unit. Hence if \(p^e\mid A_i,B_j\),
+\[
+ \min(e,v_p(Q_\pm(m,n)))=
+ \min(e,v_p(4c_j\pm c_i)). \tag{3}
+\]
+A zero tangent constant is interpreted as valuation infinity. Since \(p\) is odd and \(p\nmid c_i c_j\), at most one of \(4c_j+c_i,4c_j-c_i\) is divisible by \(p\). In particular
+\[
+ \gcd(Q_+(m,n),Q_-(m,n),N)
+ \quad\text{is supported on primes at most }2k. \tag{4}
+\]
+This is an exact simultaneous divisibility restriction on the extra prime powers in the two diagonal products, beyond the original block product.
+
+\section{Classifying rough-prime collisions outside the block}
+Suppose \(p>2k\) and \(p^e\) divides both quotient values. Equation (4) implies \(p\nmid N\). The factors of each diagonal product have distinct residues modulo \(p\); hence there are unique \(u,v\) in the ranges above with
+\[
+ p^e\mid m+n+u,\qquad p^e\mid m-n+v .
+\]
+Put \(i_0=(u+v)/2,\ j_0=(u-v)/2\). Both are either integers or strictly half-integers. If both are integers, at least one is in \([1,k]\): if both lie below, or both above, the bound \(2\le u=i_0+j_0\le2k\) fails; if they lie on opposite sides, \(|v|\le k-1\) fails. That would give \(p\mid F(m)\) or \(p\mid F(n)\), contradicting \(p\nmid N\). Thus \(u,v\) have opposite parity.
+
+As in Part V, let \(H_v(T)=(4F(T)-F(T-v))/B_v(T)\) with \(B_v\) the monic common product of the two shifted blocks, of degree \(k-|v|\). Since \(m\equiv -i_0,\ n\equiv-j_0\pmod{p^e}\) (using the inverse of two), the equation and the unit common product imply
+\[
+ \boxed{p^e\mid 2^{|v|}H_v(-j_0),\qquad
+         p^e\le5(3k)^{|v|}.}\tag{5}
+\]
+Indeed the doubled residual value is a difference of products of \(|v|\) odd integers with multiplier four, and is therefore odd and nonzero. Every doubled factor has absolute value at most \(3k\). In the case \(v=0\), the residual is 3, so no such prime occurs. This localizes every large common prime of the diagonal quotients to a non-grid half-integer intersection and an explicit residual integer, with a much smaller bound for small offsets.
+
+The two quotient polynomials have no simultaneous zero on the affine curve \(f=0\) over \(\mathbb C\). At any common zero, (1) implies \(G_+=G_-=0\), so the coordinates are \((-i_0,-j_0)\). For integer off-grid intersections one of \(F(X),F(Y)\) vanishes and the other does not. At half-integer intersections their ratio cannot be four, since multiplying both products by \(2^k\) gives two odd integers. At an actual grid intersection the two quotient values cannot both vanish by (2). This proves the assertion without any irreducibility assumption. It does not bound common primes outside the curve in finite characteristic; (5) supplies that additional arithmetic information.
+
+\section{Five mixed covers and a uniform Bezout identity}
+For \(1\le i,j\le k\) and a positive integer \(a\), define
+\[
+ \begin{split}
+ G_{R,i,a}&=\prod_{\ell\ne i}(X+\ell)\,F(Y+a(X+i)),\\
+ G_{C,j,a}&=\prod_{\ell\ne j}(Y+\ell)\,F(X+a(Y+j)).
+ \end{split}
+\]
+These are full grid covers of degree \(2k-1\): the first covers every row except \(i\) by axis factors and covers row \(i\) by its remaining \(k\) lines; the second is analogous. Their integral quotients have degree at most \(k-1\) and at a solution satisfy
+\[
+ Q_{R,i,a}(m,n)=\frac{4F(n+aA_i)}{A_i},\qquad
+ Q_{C,j,a}(m,n)=\frac{F(m+aB_j)}{B_j}. \tag{6}
+\]
+Use the following fixed family of seven degree-at-most-\(k-1\) quotients, independent of the solution:
+\[
+ \mathcal Q=(Q_+,Q_-,Q_{R,1,1},Q_{R,k,1},
+                 Q_{C,1,1},Q_{C,k,1},Q_{R,1,2}).
+\]
+Set \(K=10k\), \(B=\operatorname{lcm}(1,\ldots,K)\), \(J=(2k-2)!\).
+
+\begin{theorem}[Integral simultaneous-divisibility certificate]
+There are explicitly computable polynomials \(U_q,V\in\mathbb Z[X,Y]\), for \(q\in\mathcal Q\), such that
+\[
+ \boxed{\sum_{q\in\mathcal Q}U_q q+V f=C_k,\qquad
+ C_k=2^{2k+2}J^3B^{2k-1}.} \tag{7}
+\]
+One can take \(\deg U_q\le5k-4,\ \deg V\le5k-5\).
+In particular the common gcd of the seven quotient values at a solution has no prime greater than \(10k\).
+\end{theorem}
+\begin{proof}
+First examine the rectangle of intersections of \(G_+,G_-\), using coordinates \(S=X+Y,\ T=X-Y\). At each point \((S,T)=(-u,-v)\) of this rectangle we select an expression equal to 1 there.
+
+At a genuine grid point, (2) gives
+\[
+ \frac{c_i}{8P_+'(-u)}Q_+
+     +\frac{c_i}{8P_-'(-v)}Q_-=1
+\]
+at that point. The denominators divide \(8J\).
+
+At an integer off-grid point, precisely one coordinate index \(i_0,j_0\) is outside \([1,k]\). If \(i_0<1\), choose the row cover \(R,k,1\); if \(i_0>k\), choose \(R,1,1\). Its axis factors are nonzero and its line factors \(j-j_0+i-i_0\) are respectively all strictly positive or all strictly negative, since \(1\le j_0\le k\). If \(j_0\) is outside, make the analogous choice among the two column covers. At a half-integer intersection use \(R,1,2\); the axis factors are nonintegral half-integers and the line factors \(j-j_0+2(1-i_0)\) are also nonintegral half-integers, so none is zero. In every case the selected mixed cover \(G\) is nonzero at the point \(P=(-i_0,-j_0)\), and the doubled factors are nonzero integers of absolute value at most \(10k\). This last estimate follows from
+\[
+ 3-k\le u+v,u-v\le3k-1
+\]
+and the displayed factor formulas; for \(R,1,2\), the doubled line factor equals \(2j-(u-v)+2(2-u-v)\), whose absolute value is at most \(9k\). Use the expression \(G/G(P)\) at the off-grid point, with denominator dividing \(B^{2k-1}\).
+
+Multiply each chosen expression by the bivariate Lagrange basis polynomial
+\[
+ L_{uv}(S,T)=
+ \prod_{\substack{2\le w\le2k\\w\ne u}}\frac{S+w}{w-u}
+ \prod_{\substack{1-k\le z\le k-1\\z\ne v}}\frac{T+z}{z-v}
+\]
+and sum to obtain an expression \(E(S,T)\) equal to 1 on the entire rectangle. The two product denominators divide \(J^2\), and the total degree of \(E\) is at most \(6k-5\). Substitution \(X=(S+T)/2,Y=(S-T)/2\) in its chosen expressions costs a factor at most \(2^{2k-1}\) in coefficient denominators. Thus \(C_k E\) has integer coefficients, as do all its scaled coefficients multiplying the selected \(Q\)'s or \(G\)'s before substitution. By the order-one grid ideal argument (applied to the rectangle of \(2k-1\) roots on each axis), monic division gives
+\[
+ C_k(1-E)=G_+ W_++G_- W_-,\qquad W_\pm\in\mathbb Z[S,T],
+ \quad\deg W_\pm\le4k-4 .
+\]
+Substitute \(S=X+Y,T=X-Y\) to obtain an identity over \(\mathbb Z[X,Y]\). Every \(G\) occurring in the identity is rewritten by (1), including \(G_\pm\). The coefficient degrees of the original expressions before multiplication by \(G\) or \(Q\) are at most \(4k-4\); multiplication by \(F(Y)\) adds \(k\) and by \(U\) adds at most \(k-1\). This yields (7) and its degree bounds.
+\end{proof}
+The construction is a direct interpolation certificate, rather than an appeal to an ineffective Nullstellensatz. All inputs are polynomials of degree linear in \(k\). The constant is not asserted optimal.
+
+\section{A sharper common-divisor bound at actual solutions}
+\begin{theorem}
+For every hypothetical positive disjoint solution,
+\[
+ \boxed{\gcd_{q\in\mathcal Q}|q(m,n)|
+                 \ \mid\ 2(2k-2)!\operatorname{lcm}(1,\ldots,10k)^2.} \tag{8}
+\]
+In particular the logarithm of this upper bound is \(O(k\log k)\), uniformly in the height.
+\end{theorem}
+\begin{proof}
+Fix a prime \(p\); let \(s=v_p(N)\), \(e=\min_{q\in\mathcal Q} v_p(q(m,n))\), \(W=v_p(J)\), \(h=\lfloor\log_p K\rfloor\). All the values are positive, so these valuations are finite. Suppose \(e>W+2h+v_p(2)\). Since both diagonal products have valuation at least \(s+e\), the spacing of multiples in \(2k-1\) consecutive terms shows that some pair \(u,v\) in the above ranges satisfies
+\[
+ v_p(m+n+u),\ v_p(m-n+v)\ge H:=s+e-W.
+\]
+For clarity, after deleting a factor of maximum valuation from a consecutive block of length \(2k-1\), the remaining valuation is at most \(\sum_{a\ge1}\lfloor(2k-2)/p^a\rfloor=W\). It follows that \(2m+u+v,2n+u-v\) are divisible by \(p^H\), and \(p^H>K\).
+
+If the intersection is a genuine grid point, \(v_p(n+j_0)\ge H-v_p(2)>s\), contrary to \(n+j_0\mid N\). Otherwise use the same nonzero mixed cover as in the proof of (7). For every linear factor \(\ell\) of that cover,
+\[
+ 2\ell(m,n)\equiv2\ell(-i_0,-j_0)\pmod{p^H}.
+\]
+The right side is a nonzero integer of absolute value at most \(K\), so the valuations agree. The doubled values of the two groups of factors in the cover are arithmetic progressions of step two (with one omitted term in the first group), of length at most \(k\). For odd \(p\), removing a maximum valuation in each group leaves valuation at most \(v_p((k-1)!)\) per group, by the same spacing argument; the removed maxima are each at most \(h\). For \(p=2\), divisibility by \(2\) of the two diagonal factors implies that \(u,v\) have the same parity. Hence \(i_0,j_0\) are integers and the undoubled values of the factors are integer progressions of step one, with the same bounds. In either case
+\[
+ v_p(G(m,n))\le 2v_p((k-1)!)+2h\le W+2h .
+\]
+But by (1) at the solution this valuation is \(s+v_p(Q_G(m,n))\ge s+e>W+2h\), a contradiction. Thus \(e\le W+2h+v_p(2)\) at every prime. This proves (8). The logarithmic estimate follows already from \(\operatorname{lcm}(1,\ldots,10k)\mid(10k)!\), without a prime number theorem.
+\end{proof}
+
+\section{An exact fixed-divisor formula for individual rows}
+The family (6) permits another exact statement, also applicable when only \(A\mid4F(n)\) is known. Let \(A>0\) divide \(4F(n)\), and let
+\[
+ g_A=\gcd_{1\le a\le k+1}\frac{4F(n+aA)}{A}.
+\]
+All these quotients are integral since \(F(n+aA)\equiv F(n)\pmod A\). For any prime \(p\), put \(s=v_p(A)\), \(b_j=v_p(n+j)\), \(t=\#\{j:b_j\ge s\}\). Then
+\[
+ \boxed{v_p(g_A)=v_p(4)+\sum_{j=1}^k\min(b_j,s)-s+v_p(t!).} \tag{9}
+\]
+To prove it, factors with \(b_j<s\) have unchanged valuation under all shifts. Those with \(b_j\ge s\) give, after division by \(p^s\), the consecutive quotients of the multiples of \(p^s\) in the original block, shifted by \(aA/p^s\). Their product is a monic polynomial of degree \(t\) in the initial consecutive-block variable, evaluated at an arithmetic progression with step \(A/p^s\) prime to \(p\). It is always divisible by \(t!\), by the integer binomial coefficient. Its \(t\)-th forward difference over \(a=1,\ldots,t+1\) is exactly \(t!(A/p^s)^t\). Thus the minimum valuation is precisely \(v_p(t!)\), attained among the allowed \(k+1\) values. This also covers \(t=0\) using the empty product.
+For \(t\ge1\), writing the truncated sum as counts of multiples and using spacing, one gets
+\[
+ \sum_j\min(b_j,s)-s\le\sum_{\ell=1}^s
+              \lfloor(k-1)/p^\ell\rfloor,\qquad
+ t-1\le\lfloor(k-1)/p^s\rfloor.
+\]
+Hence adding \(v_p((t-1)!)\) to the first bound gives at most \(v_p((k-1)!)\). The remaining \(v_p(t)\le\lfloor\log_p k\rfloor\). For \(t=0\) the first bound alone suffices. Therefore
+\[
+ g_A\mid4(k-1)!\operatorname{lcm}(1,\ldots,k).
+\]
+For the actual family of all rows \(A_i\), there is for every prime \(p\) a row with \(p\nmid A_i\), since \(k\ge2\); taking \(s=0\) in (9) gives \(v_p(g_{A_i})=v_p(4)+v_p(k!)\). The common gcd over all rows and shifts thus divides \(4k!\). Formula (9) is more precise than that uniform bound and gives the exact fixed divisor for any individual row.
+
+\section{Verification and remaining obstruction}
+The companion Python verifier constructs the full integral Bezout identity for \(2\le k\le5\), checks monic division, tangency and intersection formulas through \(k=8\), and verifies (9) on 3946 independent ordinary integer examples satisfying \(A\mid4F(n)\). These are exact arithmetic constituents, not a search for actual ratio-four solutions. The Lean additions cover algebraic quotient, congruence, and intersection identities; the general grid-ideal, valuation and Bezout proofs are not yet Lean-formalized.
+
+The projection-line trade theorem of Part XXVII required nearly saturated quotients, which its weighted countermodel need not supply. Equations (7)--(9) instead constrain exact quotient divisibilities without any saturation assumption. They do not imply that any particular rough prime must divide all seven quotients, or that the coprimality bound is contradicted by the original matching. That missing implication is substantial. A useful next target is to combine the fixed-divisor formula with the exact tangent congruences to derive a compulsory common prime outside the permitted range, or a height-sensitive relation between the quotient values with coprime numerator and denominator. Neither has been proved here. No new integral exclusion or global solution is claimed.
+\end{document}
