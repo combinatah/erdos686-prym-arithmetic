@@ -664,21 +664,34 @@ theorem large_number_prime_power {g : ℕ} (hg : 12 < g) :
     apply (Nat.factorization_prime_le_iff_dvd hg0 (by decide : (12:ℕ) ≠ 0)).mp
     intro p hp
     have hpow : p^g.factorization p ≤ 4 :=
-      h p (g.factorization p) hp (Nat.ordProj_dvd g p)
+      by
+        by_contra! hgt
+        exact h p (g.factorization p) hp hgt (Nat.ordProj_dvd g p)
     by_cases h2 : p = 2
     · subst p
       have he : g.factorization 2 ≤ 2 := by
         apply (Nat.pow_le_pow_iff_right (by decide : 1 < (2:ℕ))).mp
         exact hpow
-      exact he.trans (by decide : 2 ≤ (12:ℕ).factorization 2)
+      have hd2 : (2:ℕ)^2 ∣ 12 := by decide
+      have hh := (Nat.factorization_le_iff_dvd (by decide : (2:ℕ)^2 ≠ 0)
+        (by decide : (12:ℕ) ≠ 0)).2 hd2 2
+      rw [Nat.Prime.factorization_pow (by decide : Nat.Prime 2)] at hh
+      simp at hh
+      exact he.trans hh
     by_cases h3 : p = 3
     · subst p
       have he : g.factorization 3 ≤ 1 := by
         by_contra! hn
         have hh : 3^2 ≤ 3^g.factorization 3 :=
-          (Nat.pow_le_pow_iff_right (by decide : 1 < (3:ℕ))).mpr (by omega)
+          (Nat.pow_le_pow_iff_right (by decide : 1 < (3:ℕ))).mpr
+            (show 2 ≤ g.factorization 3 by omega)
         omega
-      exact he.trans (by decide : 1 ≤ (12:ℕ).factorization 3)
+      have hd3 : (3:ℕ) ∣ 12 := by decide
+      have hh := (Nat.factorization_le_iff_dvd (by decide : (3:ℕ) ≠ 0)
+        (by decide : (12:ℕ) ≠ 0)).2 hd3 3
+      rw [Nat.Prime.factorization (by decide : Nat.Prime 3)] at hh
+      simp at hh
+      exact he.trans hh
     have hp4 : p ≠ 4 := by
       intro he
       subst p
@@ -689,7 +702,8 @@ theorem large_number_prime_power {g : ℕ} (hg : 12 < g) :
     have he : g.factorization p = 0 := by
       by_contra hn
       have hh : p^1 ≤ p^g.factorization p :=
-        (Nat.pow_le_pow_iff_right hp.one_lt).mpr (by omega)
+        (Nat.pow_le_pow_iff_right hp.one_lt).mpr
+          (show 1 ≤ g.factorization p by omega)
       rw [pow_one] at hh
       omega
     rw [he]
@@ -766,6 +780,230 @@ theorem private_prime_cardinality {m n : ℤ}
     obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hq
     exact (hp a).1
 
+
+/-! ## Part XV: integral truncated-polynomial certificates
+
+Lists contain coefficients in ascending degree. The coefficient checker
+is executable; its soundness is proved separately in the kernel.
+-/
+
+def jetEval : List ℤ → ℤ → ℤ
+  | [], _ => 0
+  | c::cs, v => c + v * jetEval cs v
+
+def jetAdd : List ℤ → List ℤ → List ℤ
+  | [], bs => bs
+  | as, [] => as
+  | a::as,b::bs => (a+b)::jetAdd as bs
+
+def jetScale (c : ℤ) (as : List ℤ) : List ℤ := as.map (fun a => c*a)
+
+def jetMul : List ℤ → List ℤ → List ℤ
+  | [], _ => []
+  | a::as, bs => jetAdd (jetScale a bs) (0::jetMul as bs)
+
+theorem jet_eval_add (as bs : List ℤ) (v : ℤ) :
+    jetEval (jetAdd as bs) v = jetEval as v + jetEval bs v := by
+  induction as generalizing bs with
+  | nil => simp [jetAdd, jetEval]
+  | cons a as ih =>
+    cases bs with
+    | nil => simp [jetAdd, jetEval]
+    | cons b bs =>
+      simp only [jetAdd, jetEval, ih]
+      ring
+
+theorem jet_eval_scale (c : ℤ) (as : List ℤ) (v : ℤ) :
+    jetEval (jetScale c as) v = c*jetEval as v := by
+  induction as with
+  | nil => simp [jetScale, jetEval]
+  | cons a as ih =>
+    simp only [jetScale, List.map_cons, jetEval] at *
+    rw [ih]
+    ring
+
+theorem jet_eval_mul (as bs : List ℤ) (v : ℤ) :
+    jetEval (jetMul as bs) v = jetEval as v * jetEval bs v := by
+  induction as with
+  | nil => simp [jetMul, jetEval]
+  | cons a as ih =>
+    simp only [jetMul, jet_eval_add, jet_eval_scale, jetEval, ih, zero_add]
+    ring
+
+/-- Dropping all coefficients of degree at least a changes the evaluation
+by a multiple of r^a whenever r divides the argument. -/
+theorem jet_eval_take_dvd (a : ℕ) (as : List ℤ) {r v : ℤ} (hv : r ∣ v) :
+    r^a ∣ jetEval as v-jetEval (as.take a) v := by
+  induction a generalizing as with
+  | zero => simp
+  | succ a ih =>
+    cases as with
+    | nil => simp [jetEval]
+    | cons c cs =>
+      obtain ⟨q,hq⟩ := ih cs
+      obtain ⟨b,hb⟩ := hv
+      refine ⟨b*q, ?_⟩
+      simp only [List.take_succ_cons, jetEval, pow_succ]
+      calc
+        _ = v*(jetEval cs v-jetEval (cs.take a) v) := by ring
+        _ = _ := by rw [hq,hb]; ring
+
+theorem jet_eval_take_mod (a : ℕ) (as : List ℤ) {r v : ℤ} (hv : r ∣ v) :
+    jetEval (as.take a) v ≡ jetEval as v [ZMOD r^a] :=
+  Int.modEq_iff_dvd.mpr (jet_eval_take_dvd a as hv)
+
+theorem jet_eval_zeroes (a : ℕ) (v : ℤ) :
+    jetEval (List.replicate a 0) v = 0 := by
+  induction a with
+  | zero => rfl
+  | succ a ih => simp [List.replicate_succ,jetEval,ih]
+
+/-- An expression language for exact two-variable coefficient checks. -/
+inductive ContactExpr where
+  | constant : ℤ → ContactExpr
+  | u : ContactExpr
+  | v : ContactExpr
+  | add : ContactExpr → ContactExpr → ContactExpr
+  | mul : ContactExpr → ContactExpr → ContactExpr
+  | pow : ContactExpr → ℕ → ContactExpr
+  deriving Repr
+
+def contactEval : ContactExpr → ℤ → ℤ → ℤ
+  | .constant c, _, _ => c
+  | .u, u, _ => u
+  | .v, _, v => v
+  | .add f g, u, v => contactEval f u v + contactEval g u v
+  | .mul f g, u, v => contactEval f u v * contactEval g u v
+  | .pow f n, u, v => (contactEval f u v)^n
+
+def jetPow (a : ℕ) (f : List ℤ) : ℕ → List ℤ
+  | 0 => [1].take a
+  | n+1 => (jetMul (jetPow a f n) f).take a
+
+theorem jet_pow_sound (a n : ℕ) (f : List ℤ) {r v : ℤ} (hv : r ∣ v) :
+    jetEval (jetPow a f n) v ≡ (jetEval f v)^n [ZMOD r^a] := by
+  induction n with
+  | zero =>
+    simpa [jetPow,jetEval] using jet_eval_take_mod a [1] hv
+  | succ n ih =>
+    have ht := jet_eval_take_mod a (jetMul (jetPow a f n) f) hv
+    rw [jet_eval_mul] at ht
+    exact ht.trans (by simpa [pow_succ] using ih.mul_right (jetEval f v))
+
+def contactJet (a : ℕ) (U : List ℤ) : ContactExpr → List ℤ
+  | .constant c => [c].take a
+  | .u => U.take a
+  | .v => [0,1].take a
+  | .add f g => (jetAdd (contactJet a U f) (contactJet a U g)).take a
+  | .mul f g => (jetMul (contactJet a U f) (contactJet a U g)).take a
+  | .pow f n => jetPow a (contactJet a U f) n
+
+/-- Every truncated computation agrees with expression evaluation
+modulo r^a. No coefficient or matrix computation is assumed correct. -/
+theorem contact_jet_sound (a : ℕ) (U : List ℤ) (f : ContactExpr)
+    {r v : ℤ} (hv : r ∣ v) :
+    jetEval (contactJet a U f) v ≡ contactEval f (jetEval U v) v [ZMOD r^a] := by
+  induction f with
+  | constant c =>
+    simpa [contactJet,contactEval,jetEval] using jet_eval_take_mod a [c] hv
+  | u => exact jet_eval_take_mod a U hv
+  | v =>
+    simpa [contactJet,contactEval,jetEval] using jet_eval_take_mod a [0,1] hv
+  | add f g hf hg =>
+    have ht := jet_eval_take_mod a (jetAdd (contactJet a U f) (contactJet a U g)) hv
+    rw [jet_eval_add] at ht
+    exact ht.trans (hf.add hg)
+  | mul f g hf hg =>
+    have ht := jet_eval_take_mod a (jetMul (contactJet a U f) (contactJet a U g)) hv
+    rw [jet_eval_mul] at ht
+    exact ht.trans (hf.mul hg)
+  | pow f n hf =>
+    exact (jet_pow_sound a n (contactJet a U f) hv).trans (hf.pow n)
+
+theorem contact_eval_congr (f : ContactExpr) {M u w v z : ℤ}
+    (hu : u ≡ w [ZMOD M]) (hv : v ≡ z [ZMOD M]) :
+    contactEval f u v ≡ contactEval f w z [ZMOD M] := by
+  induction f with
+  | constant c => exact Int.ModEq.refl c
+  | u => exact hu
+  | v => exact hv
+  | add f g hf hg => exact hf.add hg
+  | mul f g hf hg => exact hf.mul hg
+  | pow f n hf => exact hf.pow n
+
+/-- A zero coefficient certificate gives actual divisibility at every
+integer argument divisible by r. -/
+theorem contact_jet_zero_dvd (a : ℕ) (U : List ℤ) (f : ContactExpr)
+    {r v : ℤ} (hv : r ∣ v)
+    (hcheck : contactJet a U f = List.replicate a 0) :
+    r^a ∣ contactEval f (jetEval U v) v := by
+  have hs := contact_jet_sound a U f hv
+  rw [hcheck,jet_eval_zeroes] at hs
+  exact Int.modEq_zero_iff_dvd.mp hs.symm
+
+theorem jet_eval_diff_factor (as : List ℤ) (x w : ℤ) :
+    ∃ k : ℤ, jetEval as x - jetEval as w = (x-w)*k := by
+  induction as with
+  | nil => exact ⟨0,by simp [jetEval]⟩
+  | cons c cs ih =>
+    obtain ⟨k,hk⟩ := ih
+    refine ⟨jetEval cs x+w*k,?_⟩
+    simp only [jetEval]
+    linear_combination w*hk
+
+/-- The scaled defining equation has linear coefficient one. For local
+arguments divisible by r its divided difference is one modulo r. -/
+theorem jet_unit_diff (as : List ℤ) {r x w : ℤ}
+    (hx : r ∣ x) (hw : r ∣ w) :
+    ∃ c : ℤ, (x+x^2*jetEval as x)-(w+w^2*jetEval as w)
+      = (x-w)*(1+r*c) := by
+  obtain ⟨k,hk⟩ := jet_eval_diff_factor as x w
+  obtain ⟨b,hb⟩ := hx
+  obtain ⟨d,hd⟩ := hw
+  refine ⟨(b+d)*jetEval as x+r*d^2*k,?_⟩
+  have h1 : (x+x^2*jetEval as x)-(w+w^2*jetEval as w)
+      = (x-w)*(1+(x+w)*jetEval as x+w^2*k) := by
+    linear_combination w^2*hk
+  rw [h1,hb,hd]
+  ring
+
+/-- Local transport works with a congruence, not just an exact root.
+This is the modular Hensel-uniqueness step needed for scaled certificates. -/
+theorem jet_scaled_unique (a : ℕ) (as : List ℤ) {r x w T : ℤ}
+    (hx : r ∣ x) (hw : r ∣ w)
+    (hroot : x+x^2*jetEval as x ≡ T [ZMOD r^a])
+    (hjet : w+w^2*jetEval as w ≡ T [ZMOD r^a]) :
+    x ≡ w [ZMOD r^a] := by
+  obtain ⟨c,hc⟩ := jet_unit_diff as hx hw
+  have hd := Int.modEq_iff_dvd.mp (hjet.trans hroot.symm)
+  rw [hc] at hd
+  have h := contact_cancel_unit a hd
+  exact (Int.modEq_iff_dvd.mpr h).symm
+
+theorem jet_eval_zero_const_dvd (cs : List ℤ) {r v : ℤ} (hv : r ∣ v) :
+    r ∣ jetEval (0::cs) v := by
+  simp only [jetEval,zero_add]
+  exact dvd_mul_of_dvd_left hv _
+
+/-- Given an actual modular root and a checked local jet, every checked
+contact expression vanishes modulo r^a at that root. -/
+theorem contact_certificate_transport (a : ℕ) (cs U : List ℤ) (B : ContactExpr)
+    {r x v T : ℤ} (hx : r ∣ x) (hv : r ∣ v)
+    (hzero : ∃ us, U = 0::us)
+    (hroot : x+x^2*jetEval cs x ≡ T [ZMOD r^a])
+    (hjet : jetEval U v+(jetEval U v)^2*jetEval cs (jetEval U v)
+      ≡ T [ZMOD r^a])
+    (hB : contactJet a U B = List.replicate a 0) :
+    r^a ∣ contactEval B x v := by
+  have hW : r ∣ jetEval U v := by
+    obtain ⟨us,rfl⟩ := hzero
+    exact jet_eval_zero_const_dvd us hv
+  have hu := jet_scaled_unique a cs hx hW hroot hjet
+  have hcong := contact_eval_congr B hu (Int.ModEq.refl v)
+  have hdiv := contact_jet_zero_dvd a U B hv hB
+  exact Int.modEq_zero_iff_dvd.mp
+    (hcong.trans (Int.modEq_zero_iff_dvd.mpr hdiv))
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -807,3 +1045,9 @@ end Erdos686
 #print axioms Erdos686.large_int_gcd_prime_power
 #print axioms Erdos686.private_prime_grid
 #print axioms Erdos686.private_prime_cardinality
+
+#print axioms Erdos686.jet_eval_take_dvd
+#print axioms Erdos686.contact_jet_sound
+#print axioms Erdos686.contact_jet_zero_dvd
+#print axioms Erdos686.jet_scaled_unique
+#print axioms Erdos686.contact_certificate_transport
