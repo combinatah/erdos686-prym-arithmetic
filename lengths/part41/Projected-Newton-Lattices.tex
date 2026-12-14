@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Part XLI: A simultaneous-dimension barrier and projected Newton lattices}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} We test the proposed simultaneous separation approach of Part XL. A new limitation theorem shows that its dimension and slope conditions alone do not imply separation, even with abstract distinct-prime transport satisfying the numerical row, column and diagonal capacities. Actual matching congruences yield a stronger projected-lattice obstruction and a deletion criterion which avoids a separate base-locus classification. The required uniform lattice estimates are not proved; no new search range, energy upper bound, or impossibility claim is made.
+
+\section{Simultaneous dimension alone is not a separator}
+Use the Newton basis
+\[
+B_{ab}(X,Y)=\binom{X+k}{a}\binom{Y+k}{b},\quad a+b\le d,\qquad M=\binom{d+2}{2}.
+\]
+Let $c\in\{1/4,1/2\}$, $\eta=\log\log k/\log k$ and take the high-height parameters of Part XL:
+\[
+d=\lfloor ck(1-\eta/8)\rfloor,\quad K=\lceil64k/\eta\rceil,\quad H=2^K.
+\]
+
+\begin{theorem}[Dimension barrier]
+For any set $S$ of at most $\lfloor(1-\eta/8)M\rfloor$ grid cells, and any collection of $u=o(k/\log k)$ pairs of nonnegative integers with coordinates at most $\exp(O(k\log k))$ uniformly, there are at least $\lfloor\eta M/16\rfloor$ independent nonzero integer polynomials $Q$ of actual degree $r\le d$, vanishing on $S$ and on \emph{every} one of these pairs, with
+\[
+|[X^iY^j]Q|\le2^{K+3k}k^{r-i-j}.
+\]
+The conclusion also holds with $u=\lfloor k/(4096\lceil\log_2 k\rceil)\rfloor$ if the pair coordinates are at most $\exp(k\log k)$. No product equality or matching congruences are assumed.
+\end{theorem}
+\begin{proof}
+Map the Newton coefficient box $[0,H]^M\cap\mathbb Z^M$ through the integer evaluation matrix at the selected cells and the $u$ added pairs. For $q=|S|$, the grid rows have entries at most $2^{2k}$. Each added row has entries at most $\exp(O(dk\log k))$, by the binomial formula and the assumed height. The logarithm to base two of the largest fiber cardinality is at least
+\[
+(M-q)K-3kq-u\,O(k^2\log k)
+\ge (5-o(1))kM.
+\]
+Here $\log_2(3M)\le k$ for large $k$, and $M\asymp k^2$. For the explicit $u$ in the statement, the cost per added row is at most $4k^2\lceil\log_2 k\rceil$ for large $k$. Since $M\ge k^2/128$, the log-fiber size is still at least $(9/2)kM$. Differences from one fiber point yield short integer vectors in the entire evaluation kernel. If their span has dimension $s$, the fiber size is at most $(2H+1)^s$ by injective coordinate projection. Thus $s\ge \eta M/16$ for large $k$ (in the first version also use the lower bound $(9/2)kM$). Normalize each nonzero vector by its actual degree factorial $r!$ as in Part XXXIX. The bound on coefficients and the preservation of independence follow from the same exact Newton coefficient estimate. This proves the theorem.
+\end{proof}
+
+In particular take $k=2h$ even and $\lambda=2^{1/h}$. The added pairs can be chosen disjoint and with $|m/n-\lambda|\le 2/n$, while not satisfying the ratio-four equation: for a fixed sufficiently large $n$ at most one integer $m$ solves that equation, by monotonicity of $F_k(m)$, so select a nonsolution among $\lfloor\lambda n\rfloor,\lfloor\lambda n\rfloor+1$. The degree is $d<h$ for both classes, hence each nonzero leading form evaluated at $\lambda$ is nonzero by Eisenstein. The same coefficient estimate gives the small leading-form values $k2^{O(k/\eta)}/n$ of Part XL. Thus the simultaneous dimension, degree and small-value conclusions do not distinguish arbitrary near-slope integer pairs from hypothetical solutions, even for prescribed grid sets.
+
+\section{A numerical matching model including distinct primes}
+To delimit the obstruction further, for $4\mid k$ take the subsequence $44\mid k$ and set $b=11$, $c=1/4$; for $k\equiv2\bmod4$ take $k\equiv10\bmod20$ and set $b=5$, $c=1/2$. Occupy the cells $i+2j\equiv0\bmod b$ and put upper normalized weight $z=b/(k+b)$ on each. The support has size $k^2/b$, each row and column has $k/b$ cells, and each diagonal in either direction has at most $k/b$ cells, since $1,2,3$ are invertible modulo $b$ and $b\mid k$. Every such line has mass at most $k/(k+b)<1$. The total mass is $k^2/(k+b)$ and the energy is $bk^2/(k+b)^2$. These tend to full transport mass and to normalized energies $11$ and $5$, respectively.
+
+Take $L=ck\log k-O(k)$, choosing the absolute constant in $O(k)$ sufficiently large so that the corresponding near-slope integer pairs are within the proved Part IX Runge bound. Assign distinct primes to the occupied cells from $[X/2,X]$, where $X=\exp(zL)$. By the prime number theorem there are more than $k^2/b$ such primes for large $k$, since $X=k^{cb+o(1)}$ and $cb>2$. Use their normalized logarithms as actual abstract weights. This preserves the stated upper capacities and gives total mass $k-O(k/\log k)$ and energy $b+o(1)$, with all prime labels distinct and greater than $k$. For the $q=\lfloor(1-\eta/8)M\rfloor$ heaviest cells, $q<T=k^2/b$ for large $k$ and their mass is at least $(cb/2-o(1))d$ in normalized units, strictly above the Part XL threshold. The support count is strictly below the Part XL upper bound. The diagonal mass upper bound is also below the normalized logarithm of the actual difference $m-n+i-j$ for the near-slope pairs, since that logarithm divided by $L$ is $1-1/(ck)+o(1/k)$ and $b>1/c$.
+
+All simultaneous-polynomial conclusions of the preceding theorem apply to these selected cells and near-slope nonsolutions. This is \emph{not} a counterexample to the actual problem: the assigned primes need not divide the corresponding terms of the chosen integer pairs. It proves that replacing those exact congruences by only the numerical capacities and polynomial dimension conclusion is insufficient.
+
+\section{Exact projected-lattice transport}
+Now assume the genuine product equality and use the indexing $F_k(T)=\prod_{i=1}^k(T+i)$, $F_k(m)=4F_k(n)$, $m\ge n+k$, $n\ge0$, $L=\log(n+k)$. For any set $S$ of grid cells let
+\[
+a(x,y)=(B_{ab}(x,y))_{a+b\le d}\in\mathbb Z^M,\quad
+A_S=(a(-i,-j))_{(i,j)\in S},\quad
+R_S=\prod_{(i,j)\in S}r_{ij},\quad W_S=\log R_S .
+\]
+Assume $d<k$. Let $V_S$ be the rational row space of $A_S$, $r=\dim V_S$, and let $\pi_S$ be orthogonal projection onto its real orthogonal complement. Put
+\[
+\Gamma_S=\pi_S(\mathbb Z^M).
+\]
+This is a lattice in that complement: the orthogonal complement is rational. Let $\omega_S\in\bigwedge^r\mathbb Z^M$ be the primitive Pluecker vector of $V_S$ (the wedge of independent integer grid rows divided by the gcd of its coordinates). For $r=0$ use $\omega_S=1$.
+
+\begin{theorem}[Projected matching obstruction]
+Write $C_d=\sqrt M\,4^d/d!$. Then
+\[
+\boxed{\frac{\pi_S a(m,n)}{R_S}\in\Gamma_S,\qquad
+\left\|\frac{\pi_S a(m,n)}{R_S}\right\|_2
+\le C_d\exp(dL-W_S).}\tag{1}
+\]
+In particular the primitive wedge $\omega_S\wedge a(m,n)$ is coordinatewise divisible by $R_S$.
+\end{theorem}
+\begin{proof}
+For $p^e\mid r_{ij}$, the Newton evaluations satisfy $a(m,n)\equiv a(-i,-j)\pmod{p^e}$, since $p>k>d$ makes every factorial denominator a unit. Thus the congruence holds modulo $r_{ij}$. The labels are pairwise coprime. Choose integers $c_{ij}$ equal to one modulo their own label and zero modulo all other labels by CRT, ignoring labels equal to one. The difference
+$a(m,n)-\sum c_{ij}a(-i,-j)$ is in $R_S\mathbb Z^M$. Projection proves the first assertion. Wedge with $\omega_S$ annihilates every grid row, and proves integral wedge divisibility. This argument does not require an independent grid set or any maximal-minor denominators to be prime units.
+
+For a basis entry of total index $t=a+b\le d$, use $m+k\le2(n+k)$, $1/(a!b!)\le2^t/t!$, and monotonicity of $(4(n+k))^t/t!$ up to $d$. It is bounded by $(4(n+k))^d/d!$. Taking the Euclidean norm proves (1).
+\end{proof}
+
+The factorial in (1) is retained by working in the integer-valued basis; it was lost on normalizing each polynomial by its degree factorial. In contrast to the previous short-polynomial count, (1) uses all the exact matching congruences directly.
+
+\begin{theorem}[Small exceptional projection space]
+For $0<\delta<1$, let $E_S(\delta)$ be the real span of all vectors in $\Gamma_S$ of norm at most $\delta$. Then
+\[
+\boxed{\dim E_S(\delta)\le\frac{\log\|\omega_S\|_2}{\log(1/\delta)}.}\tag{2}
+\]
+If the right side of (1) is at most $\delta$, the evaluation vector $a(m,n)$ lies in the rational row space of $A_S$ enlarged by at most the integer part of (2) additional integer rows, each of norm at most
+\[
+\delta+\tfrac12 r\sqrt M\,2^{2k}.
+\]
+The enlarged space depends only on $S$ and $\delta$, not on the particular solution or its prime labels.
+\end{theorem}
+\begin{proof}
+Let $t$ be the left side of (2) and choose independent short projected vectors with integer lifts $u_1,\ldots,u_t$. The nonzero exterior product $\omega_S\wedge u_1\wedge\cdots\wedge u_t$ is integral, so has Euclidean norm at least one. Orthogonal projection leaves this wedge unchanged, and Hadamard's inequality bounds its norm above by $\|\omega_S\|_2\delta^t$. This proves (2), including the zero-dimensional case. Choose a basis of $V_S$ consisting of $r$ original grid rows. Subtract from each integer lift a rounded integer combination of these rows so its component in $V_S$ is a combination with coefficients at most $1/2$ in absolute value. This does not change its projection and gives the stated lift norm. The span of the rows and the lifts is precisely the inverse image of $E_S(\delta)$ under projection. By (1) it contains $a(m,n)$, and it is rational.
+\end{proof}
+
+For the high-height selected cells of Part XL, $W_S\ge(1+\eta/16)dL$, $L\ge ck\log k/8$. One may use the uniform threshold
+\[
+\delta=C_d\exp(-(\eta d/16)ck\log k/8).
+\]
+For large $k$, $\log(1/\delta)\gg k^2\log\log k$, whereas $\log\|\omega_S\|_2\le r\log(\sqrt M2^{2k})=O(k^3)$ by the wedge of grid rows. Thus the possible nonzero projected evaluation is restricted to a fixed space of dimension $O(k/\log\log k)$, spanned by projections of short integer rows. This is an unconditional structural restriction, not a proof that the space is zero.
+
+\section{Deletion criterion without base-locus classification}
+For a nonzero projected lattice let $\lambda_1(\Gamma)$ be its shortest nonzero Euclidean norm, and set it to infinity for the zero lattice.
+
+\begin{theorem}[Weighted independent deletion]
+Let $I$ be a nonempty independent set of Newton grid rows of degree $d<k$, and $W_I$ its logarithmic matching mass. For every solution, at least one cell $i\in I$ satisfies
+\[
+\boxed{
+\lambda_1(\Gamma_{I\setminus\{i\}})\le
+ C_d\exp(dL-W_I+w_i).}\tag{3}
+\]
+In particular at least one deletion has
+\[
+\log\|\omega_{I\setminus\{i\}}\|_2
+\ge W_I-w_i-dL-\log C_d .\tag{4}
+\]
+\end{theorem}
+\begin{proof}
+The intersection of the row spans of all single deletions of an independent set is zero: uniqueness of the coordinates in the basis forces each coefficient to vanish. The constant coordinate of $a(m,n)$ is one, so at least one deletion has nonzero projection of this vector. Apply (1) to that deletion. Its nonzero projected lattice vector has norm at least the shortest norm, proving (3). For (4), the nonzero integral primitive wedge is a multiple of $R_{I\setminus\{i\}}$ coordinatewise, hence has norm at least that integer. The upper bound is $\|\omega_{I\setminus\{i\}}\|_2 C_d e^{dL}$. Rearrange.
+\end{proof}
+
+Thus a heavy independent set with $W_I\ge(1+\eta/16)dL$ would be excluded if every deletion had shortest projected vector strictly longer than $C_d\exp(-(\eta d/16-1)L)$. Here $w_i\le L$. In the high-height regime the latter threshold is at most $\exp(-\Omega(k^2\log\log k))$. A uniform lower bound $\lambda_1\ge\exp(-o(k^2\log\log k))$ on all those deletions would suffice. Alternatively (4) forces the height of some primitive grid wedge to have logarithm $\Omega(k^2\log\log k)$. The existence of a sufficiently heavy independent set is another unproved requirement; the largest such mass for fixed weights can be found by the greedy algorithm for the linear matroid of grid rows. Part XL does not guarantee independence of its selected cells.
+
+More generally take any family of heavy sets $S$, choose uniform rational upper thresholds $\delta_S$ in (1), and form the enlarged row spaces from (2). If their intersection contains no vector with constant coordinate one, the solution is excluded. This is a sufficient certificate that does not require any individual projected lattice to have no short vectors, or any one base locus to be classified.
+
+All lattice conditions are finite exact checks for a given set and rational threshold. Let $B$ be an integer row basis of the saturated kernel $K_S=V_S^\perp\cap\mathbb Z^M$, computable by integer normal forms. Put $G=BB^t$. Then
+\[
+\Gamma_S=\{B^tG^{-1}u:u\in\mathbb Z^{M-r}\},\qquad
+\|B^tG^{-1}u\|^2=u^tG^{-1}u .
+\]
+Indeed the pairing with $K_S$ sends the projected lattice into its dual, and every integral functional on $K_S$ extends to $\mathbb Z^M$ since $K_S$ is primitive. Enumerate the bounded rational ellipsoid $u^tG^{-1}u\le\delta_S^2$ by exact arithmetic to recover the small-vector span, or certify the shortest norm. The zero kernel is handled separately. The algorithm may be expensive; no uniform complexity or uniform lower bound is claimed.
+
+\section*{Verification and remaining target}
+The companion checker was executed locally with exact Python/SymPy arithmetic: 36 planted-congruence lattice cases, 2776 primitive wedge coordinate divisibilities, 132 deletion cases, 72 wedge/projection identities, 32 rational dimension budgets and 7 numerical capacity models passed. The planted congruences are not asserted to solve the product equality. These are constituent tests, not a proof by sampling. The general proofs are written, not Lean-formalized.
+
+The public research wiki \url{https://erdosproblems.ai/wiki/problems/diophantine_problems/E0686} and preprint index \url{https://aixiv.online/problems/erdos-686} were rechecked; the limited review located no all-length ratio-four solution. Part XL's prime-counting and earlier community Runge work are retained with their existing attribution. No new outside theorem beyond the standard prime number theorem is imported. The actual outstanding problem is a uniform separation property of the projected Newton lattices for admissible exact matching patterns (including obtaining heavy independent sets, or a family with trivial enlarged-space intersection). Neither the dimension count alone nor an unrestricted search over base loci proves this property. No mixed-tensor Selmer calculation or new length exclusion has been performed.
+\end{document}
