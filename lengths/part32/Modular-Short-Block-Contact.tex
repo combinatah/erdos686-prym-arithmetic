@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Part XXXII: Modular short-block contact and exact uniform-contact quotients}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} A different quantitative contact argument, using residue classes at primes \(p\) with \(p^2>k\), not the limiting real-analytic families of Part XXXI. It gives a quadratic contact cutoff and a singly exponential length threshold for both symmetric diagonals, for every cell at certain factorizable lengths, and for all but a controlled exceptional set in each row and column at arbitrary sufficiently large length. The global uniform energy bound and impossibility remain unresolved. The exact uniform-contact quotient lemma also explains why merely adding contact at the entire grid to weighted interpolation does not create a new degree saving. No bounded solution search is expanded and no priority claim is made.
+
+\section{Notation and statements}
+Let \(F_k(T)=\prod_{\ell=1}^k(T+\ell)\), \(f=F_k(X)-4F_k(Y)\), and suppose \(m\ge n+k,n>0,f(m,n)=0\). Set \(L=\log n,\ g_{ij}=\gcd(m+i,n+j)\). Contact order at a grid point means the order of the restriction of a polynomial to the unique smooth formal branch there, with \(Y+j\) as parameter.
+
+For each integer \(D\ge1\) define the following completely explicit constants:
+\[
+ H=4(D+1),\quad J=HD+1,\quad M=\binom{D+2}{2},\quad
+ B=(H+1)^{4H+4},\quad P_D=M!(64B^2)^{JM}+H+2 .
+\]
+In particular \(\log P_D=O(D^5\log(2D))\).
+
+\begin{theorem}[Modular contact certificate]\label{mod}
+Suppose \(p>P_D\) is prime, \(p^2>k\), and
+\[
+ 2(D+1)\le\lfloor k/p\rfloor< H .
+ \tag{1}
+\]
+Partition the indices \(1,\ldots,k\) into their residue classes modulo \(p\). Then every nonzero complex polynomial of total degree at most \(D\) has contact order at most \(HD\) at each cell for which:
+\begin{enumerate}
+\item the two index residue classes have different sizes; or
+\item the two indices have the same residue class.
+\end{enumerate}
+The same conclusion holds on the entire reflected diagonal \(i+j=k+1\). If \(p\mid k\), it holds at every cell.
+
+More generally there is an explicitly computable set of exceptional cells \(E_p\) outside which the same conclusion holds. In each row and each column its cardinality is at most
+\[
+                 4HMJp^{2/3}.
+ \tag{2}
+\]
+The exception set consists only of equal-size residue-class pairs failing the stated finite-field determinant test below. It is empty if \(p\mid k\). A failure of the sufficient test is not an assertion that the actual branch has large contact.
+\end{theorem}
+
+By Bertrand's postulate, if \(k\ge H(P_D+1)\), choose a prime strictly between \(\lfloor k/H\rfloor\) and \(2\lfloor k/H\rfloor\). Then \(k/H<p<2k/H\); \(p>P_D\), \(p^2>k\) (as \(k>H^2\)), and (1) holds. Thus the length threshold in this theorem is singly exponential, of form \(\exp(O(D^5\log(2D)))\).
+
+\begin{theorem}[Improved fragmentation for certified cells]\label{arith}
+There is an effectively computable absolute constant \(C>0\) such that, for each integer \(t\ge2\), the conditions
+\[
+        \log k\ge Ct^5\log(2t),\qquad L\ge Ckt^{10}
+ \tag{3}
+\]
+imply
+\[
+ \boxed{g_{ij}<n^{1/(2t)}}
+\]
+on both symmetric diagonals and outside an effectively computable exceptional set with \(O(t^5 k^{2/3})\) cells in every row and column. Every exact prime-power factor of \(d=m-n\) and \(s=m+n+k+1\) is less than \(n^{1/t}\). In particular \(\omega(d)\ge t,\ \omega(s)>t\).
+
+If additionally \(k\) admits a prime divisor \(p\) meeting (1) and \(p>P_D,\ p^2>k\), with \(D=8t\), the common-divisor bound holds at every cell; every prime power of every individual block factor is less than \(n^{1/t}\). Thus every integer in both blocks then has more than \(t\) distinct prime divisors.
+\end{theorem}
+For example along hypothetical solutions with \(L\ge c k\log k\), fixed \(c>0\) and sufficiently large \(k\), we may take \(t\asymp_c(\log k)^{1/10}\) in (3). This improves the quantitative bound for both gaps from the iterated logarithm of Part XXXI to a positive power of \(\log k\). It also proves that all but a vanishing proportion of cells in each row have subpower common divisors with this stronger exponent. The full all-cell theorem at arbitrary length remains the weaker Part XXXI statement.
+
+\section{Integral reduction to a shorter block}
+Write \(k=hp+r\) with \(0\le r<p\). For an index \(i\), let \(e_i\in\{1,\ldots,p\}\) denote its residue representative, \(h_i\) the size of its residue class among \(1,\ldots,k\), and \(a_i\) its ordinal position in that class (starting from one). Thus \(h_i=h+1\) for \(e_i\le r\), and \(h_i=h\) otherwise. By (1), \(2D<h_i\le H\). The integral polynomial
+\[
+ L_i(U)=p^{-h_i}F_k(-i+pU)
+\]
+has constant term zero and reduction modulo \(p\)
+\[
+ \overline L_i(U)=K(e_i)F_{h_i}(U-a_i),
+ \qquad
+ K(e)=(-1)^h\prod_{\substack{1\le\ell\le r\\\ell\ne e}}(\ell-e)
+                 \pmod p .
+ \tag{4}
+\]
+Indeed each factor with \(\ell\equiv i\bmod p\) supplies a factor of \(p\), and its reduced remaining factor is \(U+(\ell-i)/p\). Every other factor is a unit modulo \(p\) with residue \(\ell-i\). In each complete interval of \(p\) indices the product of those units is \(-1\) by Wilson's theorem; the incomplete interval gives the displayed partial product. This also proves that \(K(e)\ne0\) and \(L'_i(0)\) is a \(p\)-adic unit: all the short-block nonzero differences have magnitude \(<H<p\). Although \(p^2>k\) is a convenient assumption for the stated application, the essential point in this calculation is \(h_i<p\).
+
+In coordinates \(u=pU,v=pV\) the original formal equation is
+\(p^{h_i}L_i(U)=4p^{h_j}L_j(V)\).
+If \(h_i<h_j\), put \(U=p^{h_j-h_i}W\), divide by \(p^{h_j}\), and reduce. The left side is linear with nonzero coefficient \(L'_i(0)\) modulo \(p\); the right side is \(4\overline L_j(V)\). The formal inverse has integral coefficients by its unit linear coefficient. Its reduction is a polynomial \(W(V)\) of degree \(h_j>D\) and nonzero leading coefficient. For \(h_i>h_j\), interchange the coordinates and use multiplier \(1/4\), a unit, with the same conclusion for the inverse branch. Contact order is unchanged by interchange because both original coordinates have nonzero linear derivative along the branch.
+
+For any polynomial \(R(W,V)\) over \(\mathbb F_p\) of degree at most \(D<h_j\), the substitution \(W=\overline W(V)\) cannot yield the zero polynomial unless \(R=0\): the kernel of this substitution is the principal ideal of \(W-\overline W(V)\), a polynomial of total degree \(h_j\). Its degree in \(V\) after substitution is at most \(Dh_j\le DH\). Hence the first \(J\) jet rows on monomials of total degree at most \(D\) have full column rank modulo \(p\). An integral \(p\)-adic matrix of full rank modulo \(p\) has full rank over \(\mathbb Q_p\). Here the original formal jets and coordinate changes are rational, so the same rank assertion holds over \(\mathbb Q\) and \(\mathbb C\); it gives the desired contact bound. All local scalings are invertible linear changes before reduction.
+
+\section{Equal-size classes and explicit determinant exceptions}
+Suppose \(h_i=h_j=b\). Then the scaled branch reduces to
+\[
+ F_b(U-a_i)=\gamma F_b(V-a_j),\qquad
+ \gamma=4K(e_j)/K(e_i)\in\mathbb F_p^\times .
+ \tag{5}
+\]
+The local derivative in \(U\) is a unit. To give a uniform short-block rank certificate, fix any \(b\in[2D+1,H]\), any ordinals \(a,a'\in[1,b]\), and consider (5) first over \(\mathbb Q\) with multiplier \(\gamma=4\) or \(-4\).
+
+There is no common rational factor of positive degree at most \(D\) between \(F_b(U-a)-\gamma F_b(V-a')\) and a nonzero rational polynomial of degree at most \(D\). Indeed the leading homogeneous form is \(U^b-\gamma V^b\). Any rational factor of that binary form of degree \(d\) can be made monic after setting \(V=1\), since the form has no factor \(V\). It is then an integer monic factor of \(U^b-\gamma\) by Gauss's lemma. All its complex roots have modulus \(4^{1/b}\), so the magnitude of its nonzero integer constant coefficient is \(4^{d/b}\). Raising to power \(b\) and comparing the valuation at two gives \(b\mid2d\), whence \(d\ge b/2>D\). The same argument applies to the leading form of any rational factor of the original short-block polynomial. A common geometric factor for two rational polynomials would imply a common rational factor by taking the Galois orbit. Thus B\'ezout bounds their local intersection multiplicity by \(bD\le HD\). At the smooth local grid point the restriction order equals this intersection multiplicity, since \(V\) is a uniformizing parameter. The first \(J\) rows of the rational jet matrix therefore have full column rank for both multipliers.
+
+We now bound a nonzero integral maximal minor at each of those two special values. Put \(A=F'_b(-a)\ne0\), and scale \(U=AW,V=A^2Z\). If \(F_b(-a+u)=\sum_{q\ge1}c_q u^q\), \(F_b(-a'+v)=\sum_{q\ge1}d_q v^q\), the short equation in these coordinates is
+\[
+ W+\sum_{q\ge2} c_q A^{q-2}W^q
+      =\gamma\sum_{q\ge1}d_q A^{2q-2}Z^q .
+ \tag{6}
+\]
+All coefficients are integral in the ring \(\mathbb Z[\gamma]\), with left linear coefficient one. Its formal inverse branch has coefficients integral polynomials in \(\gamma\), of degree at most the coefficient order: this follows by first inverting the left series and then composing with the right series, whose coefficients are linear in \(\gamma\). Every coefficient of \(W^iZ^j\) in order \(\ell<J\) has degree at most \(\ell\) in \(\gamma\). Thus the determinant of any maximal jet minor is an integer polynomial in \(\gamma\) of degree at most \(MJ\).
+
+For the particular values \(\gamma=\pm4\), each coefficient of the left side in degree \(q\) has magnitude at most \(B^{q-1}\), and the right side in degree \(q\) at most \(B^q\). This follows from \(|c_q|,|d_q|,|A|\le(H+1)^H\) and the definition of \(B\). On \(|W|=1/(16B)\) the nonlinear part of the left is at most \(1/(240B)\). On \(|Z|\le1/(64B^2)\) the right has magnitude at most \(1/(63B)\). Rouch\'e's theorem supplies the unique simple root in the \(W\)-disk, holomorphic in \(Z\), since its total multiplicity is one. The modulus of any monomial \(W^i Z^j\) there is at most one. Cauchy's estimate bounds its coefficients in orders \(<J\) by \((64B^2)^J\). Consequently some nonzero maximal minor at each of \(\gamma=4,-4\) is an integer of absolute value at most \(M!(64B^2)^{JM}<P_D<p\). It remains nonzero modulo \(p\). Since \(p>H\), \(A\) is a unit modulo \(p\); the changes of coordinates in (6) are invertible. This certifies the contact bound for \(\gamma=\pm4\) in characteristic \(p\), without importing an unquantified geometric good-reduction claim.
+
+For each \(b,a,a'\) select, for example by exact row elimination at \(\gamma=4\), the indices of one of its nonzero maximal minors. The resulting polynomial \(\Delta_{b,a,a'}(\gamma)\) defined from (6) is nonzero modulo \(p\), has degree at most \(MJ\), and is nonzero at 4. If its evaluation at the scalar in (5) is nonzero, the actual local branch has the required full rank. The actual scaled equation agrees with the short equation modulo \(p\), so this follows by formal inverse recursion with unit linear coefficient and the rank transfer already explained. A cell failing this sufficient minor test can be put in the exception set, even if another minor would succeed.
+
+For equal residue classes, (4) has equal unit products and (5) has \(\gamma=4\). If \(r=0\), every residue class has the same unit product and all pairs have this scalar. Finally for \(i+j=k+1\), reflect \(Y\) to \(-Y-k-1\). The identity \(F_k(-Y-k-1)=(-1)^k F_k(Y)\) transforms the original multiplier to \(4(-1)^k\) and the cell to one with equal indices. Its reduced multiplier is therefore \(4\) or \(-4\), both separately certified. The reflection preserves degree and contact order. These prove the first assertions of Theorem \ref{mod}.
+
+\section{A sublinear bound on the partial-factorial fibers}
+For \(1\le r<p\), the map \(K(e)\) in (4) has uniformly small fibers on each interval \([1,r]\) and \([r+1,p]\). We give the elementary argument, using no equidistribution of factorial residues.
+
+If \(a,a+d\) belong to the same such interval, with \(d\ge1\), the factorial formula in the first interval and the telescoping product in the second both give
+\[
+ \frac{K(a+d)}{K(a)}
+       =\frac{\prod_{j=0}^{d-1}(a+j)}
+              {\prod_{j=0}^{d-1}(a-r+j)}
+           \pmod p .
+ \tag{7}
+\]
+The denominators are units because both endpoints are in the same interval. In the first interval the signs in the two factorial products cancel; in the second the product \(\prod_{\ell=1}^r(\ell-a)\) equals \((-1)^r(a-1)!/(a-r-1)!\). If \(K(a+d)=K(a)\), then \(a\) is a root of the polynomial
+\[
+ \prod_{j=0}^{d-1}(T+j)-\prod_{j=0}^{d-1}(T-r+j).
+\]
+Its leading coefficient in degree \(d-1\) is \(dr\ne0\bmod p\) because \(1\le d,r<p\). Hence there are at most \(d-1\) such pairs with any fixed gap \(d\) in the interval.
+
+Order the elements of any one fiber in one of the two intervals. For \(Q=\lceil p^{1/3}\rceil\) there are at most \(p/Q\) consecutive gaps greater than \(Q\), since all gaps sum to at most \(p-1\). The remaining gaps occur among at most \(\sum_{d=1}^Q(d-1)=Q(Q-1)/2\) admissible pairs. Consequently the fiber size is at most
+\[
+ 1+p/Q+Q(Q-1)/2\le4p^{2/3}.
+ \tag{8}
+\]
+For a fixed \(i\), only equal-size pairs can be exceptional. Fix the ordinal \(a_j\), of which there are at most \(H\) choices. The exceptional determinant polynomial has at most \(MJ\) roots in \(\mathbb F_p\), and each possible nonzero scalar fixes a single unit value \(K(e_j)\). The equal-size condition puts \(e_j\) in one of the two intervals. By (8) there are at most \(4MJp^{2/3}\) possible residues for this ordinal, and each specifies at most one \(j\). Thus there are at most \(4HMJp^{2/3}\) exceptional cells in the row. The same argument in the other direction, solving the scalar relation for \(K(e_i)\), bounds every column. If \(r=0\) all scalars are 4 and the exception set is empty. This proves (2) and completes Theorem \ref{mod}.
+
+\section{Arithmetic consequences}
+We spell out the quantitative dependence on the contact bound, using the proved all-prime contact transport and coefficient-budget statements of Parts XXVIII and XXXI, not a new asymptotic height theorem. For \(1\le D\le k\), integer jet-kernel interpolation of order \(a<\binom{D+2}{2}\) produces a nonzero polynomial of degree at most \(D\), logarithmic coefficient norm \(O(k(D+1)^4)\), and that contact order at the specified cell. Every such polynomial is divisible upon evaluation by
+\[
+ \left(g_{ij}/\gcd(g_{ij},M_0Q_0)\right)^a,
+ \qquad M_0=\operatorname{lcm}(1,\ldots,k),
+\]
+where \(Q_0\) is the reduced denominator of \(4F'_k(-j)/F'_k(-i)\). The logarithmic loss in the gcd is \(O(k)\). The coefficient bound is also valid for integral primitive factors and quotients, by the Mahler-measure factor bound. These facts were proved by integral scaling, inverse-series bounds, and integer matrix minors. Two coprime polynomials with these degree and coefficient budgets cannot both vanish at the solution when \(L>C_1 k(D+1)^5\), by the ordinary integer resultant root bound. All constants are absolute.
+
+Assume \(g_{ij}\ge n^{1/(2t)}\) at a cell certified by Theorem \ref{mod}, and take \(D_0=8t\), \(a_0=\binom{D_0+2}{2}-1\). Then \(a_0/(2t)\ge2D_0\). The first auxiliary polynomial must vanish at the solution, by comparing its divisor logarithm to its value bound \(D_0 L+O(k(D_0+1)^4)\). Choose a primitive irreducible factor \(F\) vanishing there, of degree at most \(D_0\). The modular contact cutoff for that degree is \(J_0=4D_0(D_0+1)+1=O(t^2)\): its contact is less than \(J_0\). Set \(D_1=4(J_0+4t)\) and \(a_1=\binom{D_1+2}{2}-1\). Then \(D_1=O(t^2)\), \(a_1-D_1J_0\ge4tD_1\), and the second auxiliary polynomial also vanishes. Under \(L\ge C kt^{10}\) for a sufficiently large effective absolute \(C\), the resultant bound at \(D_1\) guarantees that all vanishing primitive irreducible factors of either polynomial are associates of \(F\). Remove all powers of \(F\) from the second polynomial. The quotient has degree at most \(D_1\), retains the coefficient budget, and does not vanish at the solution. But its contact is at least \(a_1-D_1J_0\), whose divisor logarithm forces its vanishing, by the same evaluation comparison. This is a contradiction. The length condition in (3) absorbs the modular threshold \(H(P_{D_0}+1)\) and ensures \(D_1\le k\). The height condition absorbs all evaluation errors, divisor losses \(O(ka_i)\), and the \(O(k(D_1+1)^5)\) resultant bound. Thus the modular contact theorem gives the asserted common-divisor bound outside its exception set and on the symmetric diagonals. Bound (2) becomes \(O(t^5 k^{2/3})\).
+
+As in Part XXVIII, \(d\mid3F_k(n)\) and \(s\mid (4-(-1)^k)F_k(n)\). The main and reflected gcds are respectively \(\gcd(d,n+j)\), \(\gcd(s,n+j)\). For any prime \(p\), the valuation sum in the block excluding a factor of maximal valuation is at most \(v_p((k-1)!)\), by counting multiples of each \(p\)-power. Consequently the logarithm of every prime-power factor of \(d\) or \(s\) is bounded by the corresponding maximal symmetric gcd logarithm plus \(k\log2+\log5\). This error is less than \(L/(2t)\) under (3) with \(C\) enlarged. We obtain the claimed power bound, including all small primes. Since \(d>(n+1)/k\) and \(s>n\), we have \(\omega(d)\ge t\) (otherwise \(d<n^{1-1/t}\), contrary to \(L>t\log k\)) and \(\omega(s)>t\). When \(p\mid k\) and the modular hypotheses hold, the maximum-gcd bound applies to all cells. Comparing the total valuations of the two full blocks, and deleting one maximum from the opposite block, gives the same prime-power bound for each original factor, with error at most \(k\log2+\log4\). Each factor exceeds \(n\), so it needs more than \(t\) distinct primes. This proves Theorem \ref{arith}.
+
+\section{Exact contact quotients for simultaneous interpolation}
+The original planned attack in this iteration was to add a uniform baseline of high-order contact across the whole grid and divide by the common product. Here is an exact one-dimensional version of the integral grid-ideal assertion of Part XXIX, clarifying the limitation of that particular operation.
+
+\begin{theorem}[Integral column-contact quotient]
+Suppose \(P\in\mathbb Z[X,Y]\) has contact order at least \(c_j\ge0\) at every cell in column \(j\), where \(c_j\) are integers. Then there is an integer polynomial \(Q\) such that
+\[
+ P\equiv \left(\prod_{j=1}^k(Y+j)^{c_j}\right)Q
+                    \pmod{(f)},\qquad
+ \deg Q\le \deg P-\sum_jc_j
+ \tag{9}
+\]
+if the restriction is nonzero. The contact order of the quotient at cell \((i,j)\) is the original contact order minus \(c_j\).
+\end{theorem}
+\begin{proof}
+Reduce \(P\) by the monic polynomial \(f\) in \(X\), to a polynomial \(R\) with \(\deg_X R<k\) and total degree at most \(\deg P\). Monic division is integral and does not increase total degree, because \(f\) has total degree \(k\). If \(R=0\) the restriction was zero. Otherwise write \(R=\sum_{u=0}^{k-1}R_u(Y)X^u\). If \(c_j\ge1\), the polynomial \(R(X,-j)\) of degree \(<k\) vanishes at all \(k\) distinct integers \(-i\), so it is zero. Hence each coefficient \(R_u(Y)\) is divisible by the monic linear factor \(Y+j\) in \(\mathbb Z[Y]\). Divide by that factor. On the formal branch at any point of that column \(Y+j\) is the parameter itself, and in other columns the factor is a unit. Thus the remaining prescribed contact orders decrease by exactly one on this column and are unchanged elsewhere. Iterate to obtain (9). The degree decreases by one at every division, since total degree of a product of nonzero polynomials is additive.
+\end{proof}
+In particular if all cells have contact order at least \(r\), then \(P\equiv F_k(Y)^r Q\bmod f\), \(\deg Q\le\deg P-kr\). Evaluating at the solution divides out \(F_k(n)^r\) exactly. If row factors are desired too, one must account for the nonmonic leading coefficient \(-4\) of \(f\) in \(Y\): an integral row division is obtained after multiplying by 4. Indeed if \(P\) vanishes on row \(i\), division by \(X+i\) leaves \(P(-i,Y)\), a multiple \(F_k(Y)T(Y)\) by its \(k\) distinct zeros. Modulo \(f\), \(4F_k(Y)T=F_k(X)T\), a multiple of \(X+i\). This reduces degree by one after factoring \(X+i\), and subtracts one unit of contact in that row because \(X+i\) has nonzero derivative in the local parameter at every grid cell. Repetition gives analogous mixed row/column extraction with a factor \(4^{\sum r_i}\) on the left for the extracted row multiplicities \(r_i\). No claim of integral row division without this factor is made.
+
+Thus a uniform contact baseline pays exactly its degree cost, even when the conditions are one-dimensional along the original curve, not ambient plane multiplicities. The prospective gain must come from nonuniform residual contact conditions, not from the uniform baseline itself. This observation is not a disproof of all weighted simultaneous interpolation strategies.
+
+\section{Verification and remaining questions}
+The finite checker tests 560 short-block jet matrices modulo a fixed prime, 462 scaled residue-class product identities, 1606 residue-class matching and unequal-size reductions, 11016 exact partial-factorial fibers, and 15 monic quotient identities. These are exact constituent checks, not an enumeration of hypothetical solutions, a proof of the effective constant \(C\) by numerical sampling, or a full formalization. The proofs above use standard B\'ezout, elementary formal inverse recursion, Bertrand, Wilson, and Cauchy's coefficient estimate; no new \(abc\), Vojta, or Matveev estimate is invoked. The broader literature on simultaneous local congruences and auxiliary determinants, e.g. Salberger \cite{Salberger}, motivates using several primes, but its point-counting results are not used as a pointwise impossibility theorem. The remaining obstruction is controlling the common intersection of the modular exception sets for many eligible primes, or deriving a stronger nonuniform weighted interpolation argument from the exact quotient. A single-prime exceptional-set cardinality bound does not justify independence across primes. Nor does a large prime divisor of \(k\) always have the required cofactor. No uniform energy improvement or global impossibility is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Salberger} P. Salberger, \emph{Counting rational points on projective varieties}, Proc. Lond. Math. Soc. 126 (2023), \href{https://doi.org/10.1112/plms.12508}{doi:10.1112/plms.12508}.
+\end{thebibliography}
+\end{document}

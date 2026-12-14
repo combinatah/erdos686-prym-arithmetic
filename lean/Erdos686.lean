@@ -1930,3 +1930,34 @@ end Erdos686
 
 #print axioms Erdos686.quantitative_contact_cubic_budget
 #print axioms Erdos686.quantitative_contact_margin
+
+
+/-! Part XXXII: elementary modular-scaling and contact-quotient constituents.
+The finite field jet theorem, Bezout argument and fiber bound are written proofs. -/
+namespace Erdos686
+
+theorem modular_short_factor_scale (p d U : ℤ) :
+    p*d+p*U=p*(U+d) := by ring
+
+theorem modular_partial_factorial_gap_two (a r : ℤ) :
+    a*(a+1)-(a-r)*(a-r+1)=r*(2*a-r+1) := by ring
+
+theorem uniform_contact_quotient_value {x y P R Q : ℤ} (r : ℕ)
+    (h : x=4*y) (hP : P=(x-4*y)*R+y^r*Q) :
+    P=y^r*Q := by
+  rw [hP,h,sub_self,zero_mul,zero_add]
+
+theorem row_contact_quotient_value {x y P R Q S T : ℤ}
+    (h : x=4*y) (hP : P=S*Q+y*T) (hx : x=S*R) :
+    4*P=S*(4*Q+R*T) := by
+  calc
+    4*P=S*(4*Q)+(4*y)*T := by rw [hP]; ring
+    _=S*(4*Q)+x*T := by rw [h]
+    _=S*(4*Q+R*T) := by rw [hx]; ring
+
+end Erdos686
+
+#print axioms Erdos686.modular_short_factor_scale
+#print axioms Erdos686.modular_partial_factorial_gap_two
+#print axioms Erdos686.uniform_contact_quotient_value
+#print axioms Erdos686.row_contact_quotient_value
