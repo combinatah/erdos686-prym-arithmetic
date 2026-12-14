@@ -6,7 +6,7 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 **Length five is excluded by an external result.** In [Thomas Julsgaard's preprint](https://aixiv.online/pdf/2612.03214), Proposition 7.5 and Table 6 imply \(y<2^{6138}\) for every \(P(x)=4P(y)\) with \(x>y\ge3\). Proposition 3.2(a) gives an empty list through \(2^{23479}\). The argument requires no equality of least common multiples. The [Kummer note](ratio4/Erdos686-Ratio4.tex) already recorded this. The later references to a remaining length-five point in Parts XLIII and XLIV describe a limitation of those methods. We rely on the preprint's upper bound as an external input.
 
-**The general problem remains open in this project.** [Part XLV](lengths/part45/Height-Separation.tex) excludes ratio four at length seven for \(0\le n\le2^{134217728}\), \(m\ge n+7\), directly for the product equation. [Part XLVI](lengths/part46/Grid-Variance.tex) bounds the mean-square deviation of all cross-block log gcds for every length and height. Its error is too large to imply nonexistence in the even-length Runge range.
+**The general problem remains open in this project.** [Part XLV](lengths/part45/Height-Separation.tex) excludes ratio four at length seven for \(0\le n\le2^{134217728}\), \(m\ge n+7\), directly for the product equation. [Part XLVI](lengths/part46/Grid-Variance.tex) bounds the mean-square deviation of all cross-block log gcds for every length and height. [Part XLVII](lengths/part47/Newton-Moments.tex) removes a logarithmic loss at large heights. Its error is too large to imply nonexistence in the even-length Runge range.
 
 ## Variable block lengths
 
@@ -431,3 +431,18 @@ For any disjoint ratio-four solution put \(L=\log_2(n+k)\), \(g_{ij}=\gcd(m+i,n+
 Vanishing along the curve controls large gcds. For small gcds, a divided difference gives rational functions whose values have denominators dividing a power of one specified cell gcd. A field norm controls nonvanishing. At lower heights ordinary interpolation and fractional rounding suffice for the stated constants. The normalized full energy tends to one when \(L/(k^2\log(2k))\to\infty\). The error does not give the required constant at \(L=O(k\log k)\).
 
 The local tests checked 649 cells, 6,083 branch evaluations and 1,620 evaluations on deliberately overlapping pairs. Eight supporting lemmas passed locally in Lean and mathlib 4.36.0. The manuscripts are unrefereed and only partly formalized.
+
+### Part XLVII. Newton products and the first surviving moment
+
+[LaTeX proof](lengths/part47/Newton-Moments.tex) · [Exact checks](lengths/part47/check.py) · [Lean lemmas](lengths/part47/Layer.lean) · [Local output](lengths/part47/checks.txt)
+
+With \(L=\log_2(n+k)\), \(g_{ij}=\gcd(m+i,n+j)\) and \(x=k^2/L\), the full-grid estimate of Part XLVI improves to
+\[
+\sum_{i,j=1}^k (\log_2 g_{ij}-L/k)^2\ll k^2 L\log_2(2+x),\qquad
+\sum_{i,j=1}^k(\log_2 g_{ij})^2\le L^2+O(k^2 L\log_2(2+x)).
+\]
+When \(L\ge100000k^2\), either error is at most \(300000 k^2L\). Thus the normalized full energy tends to one already for \(L/k^2\to\infty\). The large-height proof uses Part IX to dispose of even lengths. At \(L\asymp k\log k\), Part VIII still gives the stronger upper bound.
+
+The proof scales local coordinates by the lcm of \(1,\ldots,k\), uses products of binomial polynomials of order at most \(k\), and expresses cancellation at infinity as polynomial moment conditions. The two directions of the factorial conversion use divisibility related to [Farhi's binomial lcm identity](https://arxiv.org/abs/0906.2295). The first surviving moment gives an integer polynomial of degree below \(k\) after a common scaling. Its algebraic norm still costs a factor of order \(k\) in the logarithm. The error is too large to exclude an isolated solution in the even-length Runge range.
+
+Run `python3 -B lengths/part47/check.py` from the project root. It imports the Part XLVI test helper. Eight supporting lemmas passed with Lean and mathlib 4.36.0. The written argument remains unrefereed and only partly formalized.

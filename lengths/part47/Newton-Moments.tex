@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lgb}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Part XLVII. Removing a logarithm from the gcd variance bound\\
+\large Newton products and the first nonzero moment at infinity}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We replace the factor $\log(2k)$ in Part XLVI by
+$\log(2+k^2/L)$, where $L$ is the binary logarithm of the
+earlier endpoint. The proof treats large and small gcds separately.
+On the pole side we express cancellation at infinity by a functional
+on polynomials. Products of binomial polynomials then control both
+the equations and the first surviving coefficient. The improvement
+is strongest above the even-length Runge range and leaves the
+impossibility problem open.
+\end{abstract}
+
+\section{Statement}
+Let $k\ge2$, $F(X)=\prod_{i=1}^k(X+i)$, and let $m,n$ be integers
+with $n\ge0$, $m\ge n+k$ and $F(m)=4F(n)$. Put
+\[
+ L=\lgb(n+k),\qquad g_{ij}=\gcd(m+i,n+j),\qquad
+ z_{ij}=\lgb g_{ij}/L,\qquad x=k^2/L .
+\]
+Indices run from 1 to $k$ on each side.
+\begin{theorem}\label{main}
+There is an absolute constant such that
+\[
+ \sum (z_{ij}-1/k)^2\ll x\lgb(2+x),\qquad
+ \sum z_{ij}^2\le1+O(x\lgb(2+x)).
+\]
+For $L\ge100000 k^2$ the two respective upper bounds are
+$300000 x$ and $1+300000 x$.
+\end{theorem}
+In particular $\sum z_{ij}^2\to1$ whenever $L/k^2\to\infty$,
+by the lower mass bound below. The earlier sufficient condition
+in \cite{V} was $L/(k^2\log k)\to\infty$.
+The explicit constant is deliberately loose. At $L$ comparable to
+$k\log k$ the square-root estimate in Part VIII is stronger.
+
+\section{Integer coordinates}
+Let $M=M_k=\operatorname{lcm}(1,\ldots,k)$. We use two elementary
+facts related to Farhi's identity \cite{Farhi}. Each $\binom{a}{b}$
+with $0\le b\le a\le k$ divides $M$ since every prime power
+at most $a$ contributes at most one to the factorial valuation
+difference. Also $M\le 2^{4k}$. Indeed
+$M_k/M_{\lceil k/2\rceil}$ divides $\binom{k}{\lfloor k/2\rfloor}$
+by considering the prime powers in $(\lceil k/2\rceil,k]$.
+Induction proves the estimate.
+
+Write $r_{ij}=g_{ij}/\gcd(g_{ij},M^2)$ and $z'_{ij}=\lgb r_{ij}/L$.
+The remaining labels are pairwise coprime, since a surviving
+prime has a common power greater than $k$ at that cell. Thus
+$\sum z'\le k$. As in Part XLVI, $\prod g_{ij}$ is divisible
+by $F(n)$ by summing minima of valuations over the later block.
+Consequently
+\begin{equation}\label{mass}
+ \sum z\ge k-k\lgb k/L,\quad
+ 0\le z-z'\le8k/L,\quad
+ k-9k^3/L\le\sum z'\le k,\qquad \sum z\le k+8k^3/L .
+\end{equation}
+A sharper total loss used later is
+\begin{equation}\label{smallloss}
+ L\sum(z-z')\le
+ 2k^2\sum_{a\ge2}\frac{\lgb a}{a^2-1}+4\lgb M=O(k^2).
+\end{equation}
+Indeed for each prime $p$ sum $(k/p^s+1)^2$ through
+$s=2v_p(M)$, using $(a+1)^2\le2a^2+2$.
+
+\paragraph{Products of binomial polynomials.}
+For $0\le r<k$, $b=uk+j$, $0\le j<k$, use
+\[
+ B_{rb}=\binom Xr\binom Yj\binom Yk^u,\qquad
+ d_{rb}=r!j!(k!)^u,\qquad
+ T_h=(k!)^{\lfloor h/k\rfloor}(h\bmod k)!.
+\]
+These are triangular with top term $X^rY^b/d_{rb}$.
+For $h=r+b$, both $M d_{rb}/T_h$ and $M T_h/d_{rb}$ are
+positive integers bounded by $M2^k$. In fact $T_h/d_{rb}$
+is $\binom{r+j}{r}$ if $r+j<k$, and otherwise it equals
+$\binom{k}{r}/\binom{j}{r+j-k}$. This controls both directions
+of the change of basis on one degree, even when $h$ is large.
+
+For every integer $v$ and $0\le a\le k$,
+$\binom{v+Mt}{a}\in\Z[t]$. Use Vandermonde's convolution and
+$\binom{Mt}{b}=(Mt/b)\prod_{i=1}^{b-1}(Mt/i-1)$ for $b>0$.
+This also holds for negative $v$.
+
+\paragraph{Local normalization.}
+At $(-i,-j)$ write $a_i=F'(-i)$,
+$P_i(T)=\prod_{h\ne i}(1+T/(h-i))$, and
+$\gamma=4a_j/a_i$. Then $M\gamma\in\Z$, $|\gamma|\le4\cdot2^k$
+by the factorial formula for $a_i$. The branch $X=\xi(t)$
+over $Y=-j+t$ through this cell satisfies
+\[
+ T P_i(T)=\gamma t P_j(t),\qquad T=\xi(t)+i .
+\]
+Taking $t=M^2s,\ T=Mv$ gives the integral recursion
+$vP_i(Mv)=M\gamma sP_j(M^2s)$ with $v\in s\Z[[s]]$.
+For $|t|\le2^{-8k}$ the branch has $|T|\le2^{-3k}$.
+Indeed on $|T|=2^{-3k}$ the product $|P_i(T)|$ exceeds
+$1/2$, while $|P_j(t)|<2$, so Rouch\'e's theorem isolates
+one simple root. These bounds apply for $|s|\le2^{-16k}$.
+
+Suppose $D\ge8k$ and $r+b\le2D$. For $|X|,|Y|\le k+1$
+each binomial of order at most $k$ has modulus at most
+$2^{3k}$ by bounding the factors by those of a rising factorial.
+There are at most $2+2D/k$ factors. More precisely each has
+modulus at most $\binom{2k}{k}\le2^{2k}$, using
+$\prod_{h=0}^{a-1}(k+1+h)/a!=\binom{k+a}a$. Thus
+\begin{equation}\label{jets}
+ [s^v]B_{rb}(\xi(M^2s),-j+M^2s)\in\Z,\qquad
+ \left|[s^v]B_{rb}(\xi(M^2s),-j+M^2s)\right|
+ \le2^{5D+16kv}
+\end{equation}
+by Cauchy's estimate. The precision in the exponent matters only
+up to absolute constants.
+
+If an integral polynomial vanishes along this branch to order $b$,
+its value at $(m,n)$ is divisible by $r_{ij}^b$. For a surviving
+prime put $e=v_p(g_{ij})-2v_p(M)>0$. Both $(m+i)/M$ and
+$(n+j)/M^2$ are multiples of $p^e$ in $\Z_{(p)}$.
+The series for $v$ truncated before order $b$ solves the recursion
+modulo $p^{be}$ at $s=(n+j)/M^2$. Its difference from
+$(m+i)/M$ times a unit is zero modulo $p^{be}$ by subtraction,
+since the linear coefficient is 1. Substitution proves the claim.
+
+\section{Separation in the large-height range}
+Assume $0<\delta\le1$ and
+\begin{equation}\label{range}
+ L\ge100000 k^2/\delta^2,\qquad D=\lceil8k/\delta\rceil,\quad
+ H=2^{\lceil400D/\delta\rceil}.
+\end{equation}
+Even $k$ is impossible here by Part IX \cite{Runge}, which gives
+$2n+k+1<2^{k+1} k\sqrt{(k-1)!}$ or a stronger bound.
+Thus $k$ is odd. Put $\lambda=4^{1/k}$. The extreme ratios
+give $|m/n-\lambda|\le 2k/n$ and $m/n\le3$.
+The number $\lambda$ has degree $k$ by Eisenstein on
+$2^{1/k}=\lambda^{(k+1)/2}/2$.
+
+We use the following elementary separation repeatedly. For a nonzero
+$G\in\Z[T]$ of degree below $k$ with coefficient maximum at most
+$2^{420D/\delta}$,
+\begin{equation}\label{norm}
+ |G(\lambda)|\ge2^{-425kD/\delta}.
+\end{equation}
+The algebraic norm is a nonzero integer and each other conjugate
+has modulus at most $k2^k 2^{420D/\delta}$. In particular
+a quantity equal to $G(\lambda)$ up to an absolute error
+$\le 2^{2000kD/\delta}/n$ cannot vanish by \eqref{range} and
+$D\le9k/\delta$. We give the estimates on the errors below.
+
+\subsection{Excesses}
+Suppose $V=\|(z'-1/k)_+\|_2\ge\delta$. Set $w=(z'-1/k)_+/V$,
+$S=\sum w\le k$, $u=(w+1/k)/(1+S/k)$ entrywise. Then
+$\sum u=k,\ \sum u^2\le2$ and
+$\sum uz'=1+(V-(k-\sum z')/k)/(1+S/k)\ge1+0.49\delta$.
+As in Part XLVI, $b_{ij}=\lfloor(1-\delta/8)D u_{ij}\rfloor$
+satisfy
+\[
+ q=\sum b\le (1-\delta/8)kD,\quad
+ \sum b^2\le2D^2,\qquad
+ \sum b z'\ge(1+\delta/6)D .
+\]
+The rounding loss is at most $k\le\delta D/8$.
+
+Impose these contact orders on the $N=k(D+1)-k(k-1)/2$
+basis elements of total degree at most $D$. The slack
+$N-q$ is at least $\delta kD/16$. On the integer box $[0,H]^N$,
+the number of images of the system is at most
+\[
+ H^q 2^{6Dq+8k\sum b^2}\le H^q 2^{22kD^2}
+\]
+by \eqref{jets} and $3N\le2^D$. Thus a nonzero difference gives
+$A=\sum c_{rb} B_{rb}$ with $|c_{rb}|\le H$ satisfying all orders.
+Write $h$ for its actual degree. The polynomial
+$P=M T_h A$ has integral top coefficients. To clear \emph{all}
+coefficients of $A$ one can instead use
+$Q=(k!)^{\lfloor D/k\rfloor+2}A$. Its coefficient sum in
+absolute value is bounded by $2^{500kD/\delta}$, as is that of
+$P$. Indeed the unscaled binomial of order $a$ has coefficient
+sum at most $a+1$ and both multipliers are at most
+$2^{4k} k^{D+2k}$.
+If $Q(m,n)\ne0$, its binary log magnitude is at least
+$(1+\delta/6)DL$ by divisibility and at most
+$DL+D+500kD/\delta$, a contradiction.
+
+However the leading form $G(T)=P_h(T,1)$ is nonzero of degree
+below $k$, of coefficient maximum $\le M2^k H$.
+The lower terms in $P(m,n)/n^h$ and the replacement of $m/n$
+by $\lambda$ in the leading form together cost at most
+$2^{500kD/\delta}3^D(1+2kD)/n$. This contradicts \eqref{norm}.
+Hence $V<\delta$.
+
+
+\subsection{Deficits and moments}
+Suppose $V=\|(1/k-z)_+\|_2\ge\delta$. Take
+$w=(1/k-z)_+/V,\ b_{ij}=\lfloor D w_{ij}\rfloor,\ A=\sum b$.
+Then
+\[
+ A\le kD,\quad \sum b^2\le D^2,\quad b_{ij}\le D/(k\delta),
+ \quad A/k-\sum b z\ge DV-k\ge7\delta D/8 .
+\]
+Let $R=\lfloor A/k-\delta D/4\rfloor$. Thus $1\le R\le D$
+and $R-\sum b z\ge\delta D/2$.
+
+For each cell use its branch $\xi=\xi_{ij}$ and set
+\[
+ K(X,Z)=\frac{F(X)-F(Z)}{X-Z},\quad
+ \Phi_{ij\ell}=M^{2\ell}[t^{\ell-1}]
+             \frac{K(X,\xi_{ij}(t))}{Y+j-t}\qquad(1\le\ell\le b_{ij}).
+\]
+This is the pole construction of \cite{V} with $M^{2\ell}$ in
+place of the derivative power. On the affine curve its only pole
+is at the selected cell, of order $\ell$: above $Y=-j$ the other
+branches annihilate $K$ and the chosen branch has constant value
+$F'(-i)\ne0$ in $K$. More explicitly the principal part is that of
+$M^{2\ell}K(X,\xi_{ij}(Y+j))/(Y+j)^\ell$.
+As in \cite{V},
+\[
+ g_{ij}^\ell\Phi_{ij\ell}(m,n)\in\Z .
+\]
+Indeed $M^{2\ell}$ clears the first $\ell$ coefficients of every
+integral polynomial in $\xi_{ij}(t)$ by the scaled recursion.
+Multiplying by $(Y+j)^\ell$ therefore clears denominators.
+To clear by $(X+i)^\ell$ on the curve, truncate the identity
+\[
+ (X+i)^\ell K(X,\xi)=(\xi+i)^\ell K(X,\xi)
+ +(F(X)-4F(t-j))\sum_{v=0}^{\ell-1}(X+i)^{\ell-1-v}(\xi+i)^v
+\]
+modulo $t^\ell$ after scaling. The first term on the right
+vanishes modulo $t^\ell$. Replacing the series by truncations
+gives an integral polynomial difference divisible by $t^\ell$.
+Substitute $(m,n+j)$ and take the gcd of the two multipliers.
+
+For coefficients $c_{ij\ell}$ define $f=\sum c_{ij\ell}\Phi_{ij\ell}$
+and the functional
+\[
+ \mathcal T(P)=\sum c_{ij\ell}M^{2\ell}[t^{\ell-1}]
+                     P(\xi_{ij}(t),t-j).
+\]
+Impose $\mathcal T(B_{rb})=0$ for $r+b<k-2+R$, $0\le r<k$.
+There are
+\[
+ q=\sum_{r=0}^{k-1}(k-2+R-r)
+   =kR+k(k-3)/2\le A-3\delta kD/16
+\]
+equations. In column $(i,j,\ell)$ the entries are integral
+and bounded by $2^{5D+24k\ell}$ by \eqref{jets}, since the
+scaling contributes just $M^2$ after extracting order $\ell-1$
+in $s$. Use integer boxes $0\le c_{ij\ell}\le
+\lfloor H2^{-24k\ell}\rfloor$. There are at least
+$H^A 2^{-24kD^2}$ vectors since $\sum_{ij}\sum_{\ell\le b_{ij}}
+\ell\le D^2$, and at most $H^q2^{6Dq}$ images since $3A\le2^D$.
+The slack gives a nonzero difference with the same absolute
+bounds. Thus $f$ is nonzero by the exact pole orders.
+
+\paragraph{First nonzero moment.}
+Write $F(X)=\sum F_a X^a$. Substitute $X=U Y$ with $U$ an
+indeterminate. In the Laurent series at infinity, the coefficient
+of $U^rY^{r-1-s}$, $0\le r<k,\ s\ge0$, is
+\begin{equation}\label{moment}
+ \sum_{v=0}^{k-1-r} F_{r+1+v}\,\mathcal T(X^vY^s).
+\end{equation}
+This follows by expanding the divided difference and the geometric
+series in $1/Y$. Let $h$ be the first degree with some nonzero
+moment on monomials $X^vY^s$, $v<k$. It exists since otherwise
+$f=0$, and $h\ge k-2+R$ by triangularity. The first nonzero
+layer is $Y^{k-2-h}$, whose polynomial in $U$ is
+\[
+ J(U)=\sum_{v+s=h,\ v<k}\mathcal T(X^vY^s)U^{k-1-v}.
+\]
+Indeed only $F_k=1$ contributes in \eqref{moment} at this layer.
+We have $h\le k-2+A/k<2D$. To see this, take the product of
+$f(X,Y)$ over the $k$ roots of $F(X)=4F(Y)$. This nonzero rational
+function of $Y$ has finite pole degree at most $A$ since each
+fibre above $-j$ splits into distinct branches. The roots satisfy
+$X=O(Y)$ near infinity, so its order there is at least
+$k(h+2-k)$. This proves the bound.
+
+Since lower moments vanish,
+$\mathcal T(X^vY^s)=d_{vs}\mathcal T(B_{vs})$ at $v+s=h$.
+Thus $G=M J/T_h$ is a nonzero integral polynomial of degree $<k$
+with coefficient maximum $\le M2^k A H2^{5D}\le 2^{420D/\delta}$.
+This is where it is essential to control the reciprocal factorial
+ratio as well as the direct one.
+
+\paragraph{Point evaluation.}
+For $|U|\le3$ and $|Y|=2k$ we have
+$|f(UY,Y)|\le 2^{500kD/\delta}$. For instance, on $|t|=2^{-8k}$
+the denominator in the definition of $\Phi$ has modulus at least
+1 and $|K(UY,\xi(t))|\le k(k+1)!(6k)^k$. Cauchy's estimate
+and the column bounds give the assertion upon summing.
+Put $b=h+2-k$, so $R\le b\le D$. The Laurent series for
+$Y^b f(UY,Y)$ has constant term $J(U)$, and at $Y=n$ its remaining
+terms are bounded in absolute value by
+\[
+ 2^{500kD/\delta}(2k)^b\,4k/n
+\]
+by the geometric series, since $n\ge4k$. Multiply by $M/T_h$
+and take $U=m/n$. The additional cost of replacing $G(m/n)$
+by $G(\lambda)$ is at most $2^{420D/\delta} k^2 3^k\,2k/n$.
+Together the errors are at most $2^{2000kD/\delta}/n$.
+By \eqref{norm}, $f(m,n)\ne0$. The same circle estimate
+gives $|f(m,n)|\le 2^{500kD/\delta}(2k/n)^b$ by the maximum
+principle. Hence
+\[
+ 2^{-L\sum b_{ij}z_{ij}}\le |f(m,n)|
+ \le 2^{510kD/\delta-RL}.
+\]
+This contradicts $R-\sum b_{ij}z_{ij}\ge\delta D/2$.
+Here the letter $b$ without indices denotes the Laurent order.
+
+\paragraph{Conclusion at large heights.}
+Take $\delta^2=100000k^2/L$. The positive part of $z-1/k$
+has norm at most $\delta+8k^2/L$ by \eqref{mass}. Its negative
+part has norm at most $\delta$. Since
+$\sum z^2=1+\sum(z-1/k)^2+2(\sum z-k)/k$, either error is
+bounded above by
+$(\delta+8\delta^2/100000)^2+\delta^2+16\delta^2/100000
+\le3\delta^2$.
+
+
+\section{Below the large-height range}
+Suppose $x>1/100000$. By \eqref{smallloss}, the difference
+$\sum z^2-\sum(z')^2$ is $O(x)$, since both arrays have entries
+in $[0,1]$. Write $e=\sum(z')^2\le k$. It suffices to prove
+$e\ll x\lgb(2+x)$, since the variance differs from $e-1$
+by $O(x)$ by \eqref{mass} and \eqref{smallloss}.
+For bounded $e$ there is nothing to prove, so let $e\ge64$,
+and set
+\[
+ d=\lceil16k/e\rceil,\quad 16\le d\le17k/e<k/2,\qquad
+ W=d\lgb(2k/d).
+\]
+We show $L\ll kW$. This time $\lambda$ has degree
+$k/\gcd(k,2)>d$ by Eisenstein, for either parity.
+
+\paragraph{Contact rounding.}
+Put $y_{ij}=2d z'_{ij}/e$. Round each nonzero $y_{ij}$ down
+or up to an integer $b_{ij}$ as follows. First take all the floors.
+Spend the remaining fractional mass in decreasing order of
+$z'_{ij}$ among the nonintegral entries, giving each at most
+one extra unit. Drop the last fractional unit if present.
+Only the last step can decrease the reward relative to the
+fractional vector, and it loses at most one. Thus
+\[
+ q=\sum b\le 2dk/e\le d^2/8,\qquad
+ \sum b z'\ge2d-1,\qquad
+ \sum b(b-1)\le 2\sum y^2=8d^2/e.
+\]
+Indeed $b(b-1)=0$ below $y=1$, and for $y\ge1$ we have
+$b\le2y$ and $b-1\le y$. The last estimate is essential:
+only rows beyond order zero incur a cost from scaling the branch.
+
+\paragraph{Interpolation.}
+Use the $\binom{d+2}2=N$ ordinary binomial products
+$\binom Xr\binom Ys$, $r+s\le d$. The scaled branch coefficients
+are again integral. At order $v$ their magnitudes are at most
+$2^{O(W)+16kv}$ by the circle estimate above. Indeed
+$\binom{k+a}a\le(\exp(1)(k+d)/a)^a$ for $1\le a\le d$,
+whose logarithm is $O(W)$ uniformly there.
+Consequently the sum of the binary logarithms of the row
+bounds, including $3N$ per row, is at most
+\[
+ O(qW)+8k\sum b(b-1)\ll d^2 W + k d^2/e\ll d^2W.
+\]
+Since $N-q\ge3d^2/8$, pigeonholing in boxes of side
+$2^{O(W)}$ gives a nonzero polynomial $A$ in this basis of
+coefficient maximum $2^{O(W)}$ with the prescribed contact.
+If $h=\deg A$, then $P=h! A$ has integer coefficients,
+coefficient sum at most $2^{O(d\lgb(2k))}$ and top coefficient
+maximum at most $2^{O(W)}$ since the top multiplier is
+$\binom hr$ at index $(r,h-r)$. If $P(m,n)\ne0$, then
+\[
+ (2d-1)L\le dL+O(d\lgb(2k)),
+\]
+so $L\ll\lgb(2k)$. Otherwise, assuming $n\ge2k$ as we may,
+its nonzero leading form at $(\lambda,1)$ has modulus at least
+$2^{-O(kW)}$ by the same algebraic norm argument. Its modulus
+is at most $2^{O(d\lgb(2k))}/n$ by comparison with $P(m,n)/n^h$.
+This gives $L\ll kW$ as claimed.
+
+It follows that $e\ll x\lgb(2+e)$. Setting $u=e/x$, this
+implies $u\ll\lgb(2+x)+\lgb(2+u)$, hence $u\ll\lgb(2+x)$
+by absorption for large $u$. This completes Theorem~\ref{main}.
+
+\section{What remains}
+For $L\asymp k\log k$ the new error bound is still of order $k$.
+In particular this proof does not sharpen the known square-root
+bound in that range. The algebraic norm still charges one factor
+of order $k$ in the logarithm. Its use at the first surviving
+degree only is what allows the present improvement. The result
+does not exclude an isolated solution.
+
+The accompanying \texttt{check.py} tests factorial ratios, local
+integrality, denominators on deliberately overlapping pairs,
+Laurent coefficients and rounding budgets with exact arithmetic.
+Run from the project root with
+\texttt{python3 -B lengths/part47/check.py}. The Lean file
+checks selected algebraic and numerical steps only. The full
+proof is unrefereed.
+
+\begin{thebibliography}{9}
+\bibitem{Farhi} B. Farhi, \emph{An identity involving the least
+common multiple of binomial coefficients and its application},
+\url{https://arxiv.org/abs/0906.2295}.
+\bibitem{Runge} Project, Part IX, \emph{Positive Runge tails and
+second-order diagonal congruences},
+\texttt{lengths/part9/Positive-Runge-Tails.tex}.
+\bibitem{V} Project, Part XLVI, \emph{A mean-square bound for
+the entire gcd grid}, \texttt{lengths/part46/Grid-Variance.tex}.
+\end{thebibliography}
+\end{document}

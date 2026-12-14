@@ -1,0 +1,18 @@
+14 December 2026, local constituent checks
+Python 3.9.6
+python3 -B lengths/part47/check.py
+contact rounding 147
+layers and carries 521637 255960
+Newton jets, pole values, nonintegral 13464 1350 15
+Laurent coefficients 35386
+PASS
+Lean with mathlib v4.36.0, supporting steps only
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Erdos686.Layer.index' depends on axioms: [propext, Quot.sound]
+'Erdos686.Layer.carry' depends on axioms: [propext]
+'Erdos686.Layer.remainder' depends on axioms: [propext, Quot.sound]
+'Erdos686.Layer.slope_layer' depends on axioms: [propext, Quot.sound]
+'Erdos686.Layer.lower_order' depends on axioms: [propext, Quot.sound]
+'Erdos686.Layer.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Layer.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Layer.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
