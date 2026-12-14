@@ -1,0 +1,596 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\title{Part XLIII. Quadratic separation for the quotient four\\
+\large Exceptional intervals, a two-point gap and a length-five certificate}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quadratic form can exclude every point of a long interval by one
+distance to the nearest integer. For fixed $1<\beta<2$, among the
+intervals $[N,N^\beta]$ with $N=k^{2\beta^j}$, $j\ge0$, only
+$O_\beta(\log(2k)\log\log(3k))$ can lack such a certificate. The
+bound holds for either parity, over all heights. Its proof combines
+lattice duality, Matveev separation and the interval theorem of
+Evertse and Ferretti. It does not locate the exceptional intervals.
+A separate calculation gives $Y_2\gg Y_1^{3/2}/k^{7/2}$ for two
+solutions at the same length. At length five ten integer triples,
+together with the previously verified initial range, exclude
+$n\le 10^{1\,000\,000}$. The unrestricted problem remains open.
+\end{abstract}
+
+\section{An obstruction to a single solution}
+Use the notation of Part XLII. For integer $k\ge5$ put
+$F_k(n)=\prod_{i=1}^k(n+i)$. We seek to exclude integers satisfying
+\begin{equation}\label{eq}
+ F_k(m)=4F_k(n),\qquad n\ge0,\qquad m\ge n+k .
+\end{equation}
+Set $X=2m+k+1,\ Y=2n+k+1,\ \lambda=4^{1/k}$ and
+\[
+ B=(k^2-1)/6,\qquad C=B(\lambda-\lambda^{-1}).
+\]
+Then $1<X/Y<\lambda<1+2/k$ and $Y>k^2$ by the paired factors
+and disjointness. For example each paired factor ratio exceeds
+$(X/Y)^2$, and $(1+2/k)^k>4$. We work with the disjoint
+problem throughout.
+
+Write $\|z\|_{\Z}=\dist(z,\Z)$. For real $2k\le N\le U$ call
+$P(t)=at^2+bt+c\in\Z[t]$ a certificate for $[N,U]$ if, with
+$h=\max(|a|,|b|)$,
+\begin{equation}\label{sep}
+ \boxed{\displaystyle
+  \|C P'(\lambda)\|_{\Z}>
+             U^2|P(\lambda)|+50 k^3 h/N^2 .}
+\end{equation}
+
+\begin{theorem}\label{test}
+If \eqref{sep} holds, \eqref{eq} has no solution with $N\le Y\le U$.
+\end{theorem}
+\begin{proof}
+Write $r=X/Y$, $z=k^2/Y^2\le1/4$, $s_i=(2i-k-1)/k$ and
+$\mu_j=k^{-1}\sum_{i=1}^k s_i^{2j}$. Pairing opposite offsets and
+expanding the logarithms gives
+\[
+ 2\log(\lambda/r)=\sum_{j\ge1}\frac{\mu_j z^j}{j}(1-r^{-2j}).
+\]
+Here $\mu_j\le\mu_1=(1-k^{-2})/3$ and
+$1-r^{-2j}\le j(1-\lambda^{-2})<3j/k$. Thus, using
+$\lambda\le4/3$,
+\[
+ 0<d=\lambda-r\le\lambda\log(\lambda/r)
+       \le \lambda z/(2k(1-z))< k/Y^2 .
+\]
+The terms $j\ge2$ in the sum are at most $z^2/(k(1-z))$ in total.
+Replacing $r^{-2}$ by $\lambda^{-2}$ in the first term costs
+at most $2\mu_1 z d$. Also $0\le\lambda\log(\lambda/r)-d\le d^2$
+by integration since $r>1$. As
+$\lambda\mu_1 z(1-\lambda^{-2})/2=C/Y^2$, these bounds give
+$|Y^2d-C|\le 10 k^3/Y^2$. The exact identity
+\[
+ aX^2+bXY+cY^2+C P'(\lambda)
+   = Y^2P(\lambda)-(Y^2d-C)P'(\lambda)+aY^2d^2
+\]
+and $|P'(\lambda)|\le4h$ contradict \eqref{sep} by integrality.
+\end{proof}
+
+The width $U=N^\beta$ comes from a trade-off. A small value of
+$P(\lambda)$ controls the upper endpoint, whereas the size of $a,b$
+controls the lower endpoint. The additional distance in \eqref{sep}
+is essential. Taking $b=0$ and an excellent rational approximation
+to $\lambda^2$ can give a very small distance too. For $k=5$, for
+instance, $CP'(\lambda)=8P(\lambda)-8(a+c)$ in that case.
+
+
+\begin{corollary}[Recovering a candidate on a resistant interval]\label{rec}
+For any row $(a,b,c)$ whose right side in \eqref{sep} is below
+$1/2$, let $d_P$ be the nearest integer to $-CP'(\lambda)$.
+A tie already excludes the interval. Otherwise every solution in
+the interval satisfies
+\[
+ aX^2+bXY+cY^2=d_P.
+\]
+With three linearly independent rows, solve this rational linear
+system for $(X^2,XY,Y^2)$. There is at most one positive candidate
+in the entire interval. With even one row, a nonzero $d_P$ must
+be divisible by $\gcd(X,Y)^2$.
+\end{corollary}
+\begin{proof}
+The integer in the proof of Theorem~\ref{test} is within less than
+$1/2$ of the prescribed value, so it must be the indicated integer.
+In the independent case, the first and last entries must be positive
+integer squares, and the middle entry must equal the product of
+their positive roots. One still checks parity, the bounds and
+\eqref{eq}. The divisibility follows term by term. No assumption
+about the availability of three rows is made.
+\end{proof}
+
+
+\section{How often can every certificate fail?}
+\begin{theorem}\label{windows}
+Fix $1<\beta<2$. For each integer $k\ge5$ put $N_j=k^{2\beta^j}$
+for $j=0,1,\ldots$. The number of indices $j$ for which there is no
+integer polynomial satisfying \eqref{sep} on $[N_j,N_{j+1}]$ is
+\[
+ O_\beta\bigl(\log(2k)\log\log(3k)\bigr).
+\]
+The assertion refers to all integer triples. A search that returns no
+witness does not certify that an index is exceptional.
+\end{theorem}
+
+The simultaneous approximation of a real number and its square is a
+classical problem, for instance in Roy \cite{Roy}. Here both
+coordinates have algebraic shifts, and the denominator in the dual
+problem need not be a square.
+
+\begin{lemma}\label{dual}
+Failure of every certificate on $[N,U]$ implies there are integers
+$u,v,w$ with
+\begin{equation}\label{tube}
+ |w|\le10U^2,\qquad
+ \max\{|u-\lambda^2 w+2\lambda C|,\ |v-\lambda w+C|\}
+       \le500 k^3/N^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $A=50k^3/N^2$, $D=U^2$. Use the lattice
+$\Gamma=\{(Aa,Ab,DP(\lambda)):a,b,c\in\Z\}$ and
+$\xi=(2\lambda C/A,C/A,0)$. The hypothesis gives
+\[
+ \|\langle b_0,\xi\rangle\|_{\Z}\le\sqrt 2\,|b_0|_2
+                     \qquad(b_0\in\Gamma).
+\]
+There is a basis $b_1,b_2,b_3$ with
+$\prod |b_i|_2\le 2\det\Gamma$. Indeed, project off a shortest
+nonzero vector, which is primitive and extends to a lattice basis.
+The projected lattice has covolume divided by the length of this
+vector. Lift a basis of the projection, reducing the component along
+the shortest vector to at most half its length. Each lift has length
+at most $2/\sqrt3$ times its projected length by minimality.
+Induction gives $(2/\sqrt3)^3<2$ in dimension three.
+Each dual basis vector has norm at most $2/|b_i|_2$ by the cofactor
+formula. Rounding the three pairings therefore places $\xi$ within
+$6\sqrt2<10$ of $\Gamma^*$. Its points have the form
+\[
+  ((-u+\lambda^2w)/A,(-v+\lambda w)/A,-w/D),\quad u,v,w\in\Z,
+\]
+as follows by pairing with the three generating vectors. This yields
+\eqref{tube}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{windows}]
+For each exceptional $N=N_j$, choose one point
+$\mathbf z=(u,v,w,1)$ in \eqref{tube} with $U=N^\beta$. Write
+$H=\max(|u|,|v|,|w|,1)$. We use the degree-two consequence of
+Matveev's theorem proved in Part VII, \S1, in the estimate for
+$|U(\lambda)|$ there \cite{Mat,BMS}. For any nonzero
+$G\in\Z[t]$ of degree at most two and maximum coefficient $M$,
+\begin{equation}\label{mat}
+ -\log |G(\lambda)|\ll\log(2k)\log(2M).
+\end{equation}
+The degree of $\lambda$ is $k/\gcd(k,2)>2$.
+For even $k$ use Eisenstein on $t^{k/2}-2$, and for odd $k$
+use $2^{1/k}=\lambda^{(k+1)/2}/2$.
+The second error in \eqref{tube} multiplied by $6\lambda$ is
+$6v\lambda+6(B-w)\lambda^2-6B$, a nonzero polynomial value because
+$B>0$. Hence
+\begin{equation}\label{H}
+ H\ll N^{2\beta},\qquad
+ \log N\ll\log(2k)\log(2kH).
+\end{equation}
+We may discard the first $O_\beta(\log\log(3k))$ indices with
+$\log N\le c_\beta\log^2(2k)$, choosing the fixed constant
+$c_\beta$ sufficiently large throughout. Then $H$ exceeds any
+prescribed fixed power of $2k$ needed below and
+$\log N\ll \log(2k)\log H$.
+
+Choose $1/2<\alpha<1/\beta$. On coordinates $(U_1,V_1,W,T)$ take
+the four forms
+\[
+ U_1-\lambda^2 W+2\lambda C T,\quad
+ V_1-\lambda W+C T,\quad T,\quad W.
+\]
+Their absolute values at $\mathbf z$ are at most
+$H^{-\alpha}, H^{-\alpha}, 1, H$, respectively. Indeed
+$500 k^3 H^\alpha/N^2\ll k^3 N^{-2+2\alpha\beta}$.
+We apply Evertse--Ferretti \cite{EF}, Theorem 3.3 in the arXiv
+version. In their (3.1)--(3.7) take the ground field $\Q$, $S$ the
+real place, $n=R=4$, degree bound $D=k$, determinant of absolute
+value one, and exponents
+$(-1-\alpha,-1-\alpha,-1,0)$ after dividing by $H$. Their sum
+is $-4-\eps$ with $\eps=2\alpha-1\in(0,1)$. Our vector is rational
+and primitive, so its projective height equals $H$ and the Galois
+maximum does not change the inequalities. The inhomogeneous form
+heights are $O(k^2)$ since multiplying by 24 clears algebraic
+denominators ($4/\lambda=\lambda^{k-1}$), and the conjugates of
+$\lambda$ all have modulus $\lambda$. Thus the small-height threshold
+$C_1$ in that theorem is at most a fixed power of $2k$ up to a
+constant depending on $\beta$.
+
+Outside a single proper rational subspace, the remaining $H$ belong
+to $O_\beta(\log(2k))$ intervals $[Q,Q^\omega)$ with
+$\omega\ll_\beta\log(2k)$. By \eqref{H}, the $\log N$ attached to
+one such interval lie between $c\log Q$ and
+$C_\beta\log^2(2k)\log Q$ for positive constants. As $\log N_j$
+increases geometrically, this allows just
+$O_\beta(\log\log(3k))$ indices per interval.
+
+It remains to control the one subspace, whose coefficients we need
+not know. Process its selected points in increasing order of $j$,
+starting a new group whenever the rational span increases. There
+are at most three groups. If the first index of a group has lower
+endpoint $N_*$, a basis for its span has coordinates
+$\ll N_*^{2\beta}$. The minors give a nonzero integral relation
+$au+bv+cw+d=0$ on the whole group with coefficients
+$\ll N_*^{6\beta}$, and $(a,b,c)\ne(0,0,0)$ because the last
+coordinate is one. Substitution of \eqref{tube} gives
+\[
+ |w|\,|a\lambda^2+b\lambda+c|\ll N_*^{6\beta} k^2.
+\]
+Using \eqref{mat}, then \eqref{tube} and \eqref{H}, gives
+$\log H\ll_\beta\log(2k)\log N_*$
+and $\log N\ll_\beta\log^2(2k)\log N_*$. Each group also
+accounts for $O_\beta(\log\log(3k))$ indices. This proves the claim.
+\end{proof}
+
+\begin{corollary}\label{count}
+For either parity the number of representations in \eqref{eq}
+at a fixed $k$ is $O(\log(2k)\log\log(3k))$, with no height cutoff.
+\end{corollary}
+\begin{proof}
+Take $\beta=3/2$. By Theorem~\ref{test} every solution belongs to an
+exceptional interval. For $k\ge1024$, four solutions in one such
+interval would, by Part XLII, force
+$N^{3/2}>128 N^3/k^{7/2}$. This is impossible for $N\ge k^3$.
+For the initial range $k^2\le Y\le k^3$ the count bound in
+Part XLII, Corollary 2, is $O(1)$ since the ratio of the two
+logarithms there is bounded. For each of the finitely many smaller
+lengths the two-point estimate below gives a bounded number per
+interval. Indeed $Y_3\gg_k Y_1^{9/4}$, precluding three in one
+such interval once $N$ is sufficiently large. The remaining finite
+ranges have a maximum count. Strict increase gives at most one
+$X$ per $Y$.
+\end{proof}
+Part XLII already gives the sharper $O(\log k)$ count for even $k$.
+At odd lengths this argument does not need an effective upper height.
+The interval theorem gives no numerical value for the last exceptional
+index, which prevents a deduction of impossibility by this route.
+
+
+\section{Two solutions force a power gap}
+\begin{theorem}\label{gap}
+With an absolute implied constant, two solutions of \eqref{eq} at the
+same $k\ge5$ with $Y_2>Y_1$ satisfy
+\[
+ \boxed{Y_2\gg Y_1^{3/2}/k^{7/2}.}
+\]
+\end{theorem}
+The point of using both solutions is that their multipliers cancel
+in a product identity. Work on equal products of progressions such as
+\cite{SST} motivates that comparison. The two sides there have unequal numbers of factors, whereas our product identity has equal lengths.
+
+\subsection*{The local inverse}
+Put $t=k^{-2}$ and $H=(1-t)/3$. For $x>1$ let
+\[
+ \tau(x)=\left(\prod_{i=1}^k(x+s_i)\right)^{2/k}
+        =\exp\left(\frac1k\sum_{i=1}^k\log(x^2-s_i^2)\right).
+\]
+Thus $x^2-1\le\tau(x)\le x^2$ and $\tau$ increases.
+Write $x^2=f(\tau(x))$. For $T$ sufficiently large we have
+\[
+ f(T)=T+H+J/T+K/T^2+L/T^3+\cdots ,
+\]
+where
+\begin{align*}
+ J&=2(1-t)(1-4t)/45,\\
+ K&=16(1-t)(1-4t)(1-16t)/2835,\\
+ L&=2(1-t)(1-4t)(1-9t)(1-36t)/1575 .
+\end{align*}
+Indeed with $m_j=k^{-1}\sum_i(s_i^2-H)^j$ the log expansion at
+$x^2-H$ gives $J=m_2/2$, $K=m_3/3$,
+$L=m_4/4-3J^2/2$. These evaluate by summing powers.
+
+For uniformity set $F(z)=zf(1/z)=1+\phi(z)$ and solve
+\[
+ \frac1k\sum_i\log(1+\phi-s_i^2 z)=0 .
+\]
+On $|z|\le1/16,|\phi|\le1/4$, subtracting the left side from $\phi$
+gives a contraction in $\phi$ with derivative of modulus at most
+$5/11$ and value at zero of modulus at most $1/15$. It preserves
+the disk. This gives the analytic branch at zero, agreeing with the
+real inverse since $0\le x^2-\tau(x)\le1$. In particular $F$ and
+its square root with value 1 at zero have coefficients bounded by
+$C_0^{j+1}$ at index $j$ for an absolute $C_0$.
+
+\subsection*{The two pairs}
+Let $t_i=\tau(Y_i/k)$, so $\tau(X_i/k)=\lambda^2 t_i$. Set
+\[
+ w=\sqrt{t_2/t_1},\quad T=\lambda\sqrt{t_1t_2},\quad
+ u=\lambda w+1/(\lambda w),\quad v=w/\lambda+\lambda/w.
+\]
+Define $P=u+v$ and $M=u-v$. Here $P\ge4$, $M>0$ and
+\[
+ \frac{M}{P}=\frac{\lambda-\lambda^{-1}}{\lambda+\lambda^{-1}}
+             \frac{w-w^{-1}}{w+w^{-1}}
+       <\frac{\log 4}{k},\qquad
+ \frac{P}{T}\ll k^2/Y_1^2,\quad P\asymp Y_2/Y_1.
+\]
+We used $Y_i/k>k$ and the bounds on $\tau$.
+For $q=l+l^{-1}$ with $l>0$ put
+\[
+ p(q)=\sqrt{f(Tl)f(T/l)},\quad s(q)=f(Tl)+f(T/l),\quad
+ G(q)=p(q)^2-Hs(q).
+\]
+At $u$ the two square roots of the $f$ values are
+$X_2/k,Y_1/k$ and at $v$ they are $Y_2/k,X_1/k$.
+Consequently $p,s$ are computable from the integers alone.
+Here $p_\pm=p(u)\pm p(v)$ and likewise for $s,G$.
+Put $Z=p_-$, $Q=G_-$, and introduce
+\begin{align*}
+ D&=4(1-4t)/15,&
+ a&=-32(1-4t)(3-13t)/105,\\
+ b&=\frac{64(1-4t)(1-16t)}{105(1-t)^2},&
+ c&=\frac{27(1-9t)}{28(1-4t)} .
+\end{align*}
+The rational expression used in the proof is
+\begin{equation}\label{chord}
+ E=Z(Qp_+-2D Zs_+)-aZ^2-bZ^4-cQ^2.
+\end{equation}
+In particular
+\begin{equation}\label{denom}
+ 1260 (k^2-1)^2(k^2-4) k^8 E\in\Z .
+\end{equation}
+To see this, $k^2 Z,k^2p_+,k^2s_+$ are integral and
+$3k^4Q$ is integral. Also $15 k^2D$, $105 k^4 a$,
+$105(k^2-1)^2 b$, and $28(k^2-4)c$ are integral.
+The common multiplier in \eqref{denom} clears these denominators.
+
+\subsection*{The cancellation and its sign}
+Put $x=P^2,y=M^2$. Uniformly for $P/T$ sufficiently small,
+\begin{align}
+ \frac{E}{M^2}
+ &=\frac P T\,A(t,x,y)+O(P^4/T^2), \label{lead}\\
+ A(t,x,y)&=(1-t)^2(1-4t)(1-9t)
+ \left(\frac{982t-22}{33075}
+       -\frac{1+551t}{330750}x+\frac{139-10099t}{2381400}y\right).
+ \nonumber
+\end{align}
+We give details for reproducing the coefficient identity. Write
+$z=1/T$, $\widehat p=zp$, $\widehat s=zs$, $\widehat G=z^2G$
+and similarly for their sums and differences with the same
+normalizations. Then
+\begin{align*}
+ \widehat p^2&=F(z/l)F(zl),&
+ \widehat s&=lF(z/l)+l^{-1}F(zl),&
+ \widehat G&=\widehat p^2-Hz\widehat s .
+\end{align*}
+For $F_i=[z^i]F$ let $B_0=2,B_1=q,B_{j+1}=qB_j-B_{j-1}$.
+The coefficients at index $j$ in $\widehat p^2,\widehat s$
+are respectively
+$\frac12\sum_{i=0}^j F_i F_{j-i}B_{|2i-j|}$
+and $F_j B_{|j-1|}$. The positive square root is determined by
+$2\widehat p_j=(\widehat p^2)_j-\sum_{0<i<j}\widehat p_i\widehat p_{j-i}$
+for $j>0$. For instance, writing $A_0=H/2$ and
+$B_*=(J-A_0^2)/2$ gives
+\begin{align*}
+ \widehat Z/M &= A_0 z+B_*P z^2+O(P^2 z^3),\\
+ \widehat Q/M &= JP z^2+K((3x+y)/4-3)z^3+O(P^3 z^4).
+\end{align*}
+Thus $D=J/A_0$ cancels the order-three coefficient of $z^4E$.
+For order four, $a,b,c$ are obtained by equating the constant,
+$y$ and $x$ coefficients respectively in
+\[
+ A_0\{A_0Jx+2K((3x+y)/4-3)-2D(4A_0H+B_*x)\}
+       =aA_0^2+bA_0^4y+cJ^2x.
+\]
+Applying the same recurrences through index four yields
+\[
+ \widehat Z(\widehat Q\widehat p_+-2Dz\widehat Z\widehat s_+)
+  -az^2\widehat Z^2-b\widehat Z^4-c\widehat Q^2
+     \equiv z^5 M^2 P A(t,x,y)\pmod{z^6}.
+\]
+Only indices through four are needed because $\widehat Z=O(z)$
+and $\widehat Q=O(z^2)$ for fixed $u,v$.
+
+For an exact finite verification see \texttt{verify\_chord.py}.
+The formulas for $H,J,K,L$ have degrees at most $1,2,3,4$
+respectively in $t$, including the expressions via the central
+moments. Indeed the sum of $(2i-k-1)^{2j}$ over $1\le i\le k$
+is an odd polynomial in $k$ of degree at most $2j+1$, by
+telescoping its step-two difference $2(k+1)^{2j}$ from $k=0,1$
+(or by power summation). For $j>0$ its oddness also follows by
+extending the sum to negative $k$ with reversed limits.
+After multiplying the last congruence by $(1-t)^2(1-4t)$
+the coefficients have degrees at most eight in $t$ and at most
+five separately in $u,v$. This follows from the recurrence,
+with $\widehat s_0=q$ always accompanied by a factor $z$.
+Hence the checker uses nine distinct $t$ values and a $6$ by $6$
+grid in $u,v$, including the coincident nodes. This is polynomial
+interpolation over $\Q$.
+
+The remainder stays uniform even as $M\to0$. The recurrence for
+$B_j$ bounds its coefficient sum in absolute value by $2^{j+1}$.
+The series for $\widehat p$ also comes from the product of the
+two square-root series. Thus each coefficient at index $j$ of
+$\widehat p,z\widehat s,\widehat G$ has degree at most $j$ in $q$
+and coefficient sum $\le C_1^{j+1}$ for an absolute $C_1$.
+In a difference, dividing by $M$ replaces each monomial $q^i$
+by a sum of $i$ monomials of degree $i-1$. Each term of $z^4E$
+contains at least two differences. After division by $M^2$ its
+index-$j$ coefficient is bounded by $C_2^{j+1}P^{j-2}$, absorbing
+the fixed products and polynomial factors into $C_2$. Summing from
+$j=6$ proves the error in \eqref{lead}.
+
+Now $0<t\le1/25$, $x\ge16$ and $0\le y\le2tx$ since
+$(\log4)^2<2$. The expression in parentheses in $A$ is less
+than $-x/661500$. In fact after multiplying by $330750$ it is
+at most $9820t-220-(1+512t)x$, using
+$2\cdot139\cdot330750/2381400<39$, and
+$9820t-220-(1/2+512t)16<0$.
+The prefactor is greater than $2/5$ and $|A|\ll x$.
+Thus the main term in \eqref{lead} has size $\asymp P^3/T$
+and is negative.
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+For $Y_1/k$ above an absolute constant, $E$ is nonzero since the
+relative error is $O(P/T)$. By \eqref{denom} and \eqref{lead},
+\[
+ k^{-14}\ll |E|\ll M^2P^3/T
+    \ll P^4/Y_1^2\ll Y_2^4/Y_1^6 .
+\]
+This proves the estimate. For bounded $Y_1/k$, the same conclusion
+with an adjusted absolute constant follows from $Y_2>Y_1$.
+\end{proof}
+The estimate addresses a pair only. In particular one cannot use
+a known solution with overlapping blocks as a second point in
+the large-height argument.
+
+
+\section{Ten certificates at length five}
+\begin{theorem}\label{five}
+For $k=5$, \eqref{eq} has no solution with $n\le10^{1\,000\,000}$.
+This assertion is computer-assisted.
+\end{theorem}
+\begin{proof}
+The initial result in \texttt{lengths/exact-lift/Exact-Lift.tex}
+covers $n\le10^{2000}$. Thereafter $Y=2n+6>2^{6644}$.
+Use windows $[2^l,2^r]$, starting at $l=6644$, then taking
+$l$ equal to the preceding $r$. The ten upper exponents are
+\[
+ r_i=\min(32+8192\cdot 2^i,3321930),\qquad 0\le i<10.
+\]
+The last endpoint exceeds $2\cdot10^{1\,000\,000}+6$.
+The full verification is in \texttt{verify\_five.py} and its
+output in \texttt{checks.txt}. We detail the integer test so that
+the search can be replaced freely.
+
+For a window take $p=r+9$, $s=3p+130$, $D=2^s$.
+Given integers $L,W$ verify $L>0$, $W>2$ and
+\[
+ L^5\le4D^5<(L+1)^5,\qquad
+ (W-2)(L+1)\le D^2\le(W+2)L.
+\]
+Thus $|L-D\lambda|<1$, $|W-D/\lambda|\le2$, and
+$K=\lfloor L^2/D\rfloor$ satisfies $|K-D\lambda^2|<4$.
+For a proposed triple $a,b,c$ set
+\begin{align*}
+ H&=\max(|a|,|b|,|c|),\\
+ e&=|aK+bL+cD|+5H,\qquad
+ R=2^{2r}e+6250H\,2^{s-2l},\\
+ V&=4(2a(K-D)+b(L-W)),\qquad
+ \Delta=\dist(V,D\Z)-44H.
+\end{align*}
+Then $D|P(\lambda)|\le e$. Since $C=4(\lambda-\lambda^{-1})$,
+$|V-DCP'(\lambda)|\le44H$.
+Consequently $\Delta>R$ suffices for \eqref{sep}.
+The calculation uses a recursive reduction of the lattice generated
+by $(D,0,K-D),(0,D,L-D),(0,0,D)$ with growing weight on the
+third coordinate. Its row multipliers $(a,b,j)$ propose
+$c=j-a-b$. No reduction property enters the inequalities.
+
+For a second test using the same root bracket and triples, use
+\[
+ CP'(\lambda)=8P(\lambda)-8(a+c)-4b(\lambda+\lambda^{-1}).
+\]
+For any trial integer $j$ put $d=4b(K+D)-jL$ and
+$R_*=\min(d,L-d)-16|b|-|j|-1$.
+These two endpoint estimates bound both
+$D(4b(\lambda^2+1)-j\lambda)$ and
+$D((j+1)\lambda-4b(\lambda^2+1))$ below by $R_*$.
+If $R_*>0$, division by $\lambda<2$ shows
+$D\|4b(\lambda+\lambda^{-1})\|_{\Z}\ge R_*/2$.
+Thus $R_*>2(R+8e)$ suffices on its own.
+All ten windows pass both tests. The recorded direct lower bounds
+$\Delta/D$ are at least $633/4096$, the second lower bounds
+$R_*/(2D)$ at least $417/4096$, and $R/D$ is below $6/4096$
+throughout. The hashes in the log identify the
+triples regenerated by the script. They are not evidence in place
+of the integer inequalities.
+\end{proof}
+
+\begin{corollary}\label{abc}
+Put $x=m+3$, $y=n+3$, $g=\gcd(x,y)$ in the length-five equation
+$x(x^2-1)(x^2-4)=4y(y^2-1)(y^2-4)$ with $x\ge y+5$, $y\ge3$.
+A solution would satisfy
+\[
+ g>10^{127248},\qquad
+ \frac{c}{\rad(abc)^{21/20}}>10^{49032}
+\]
+for the primitive triple $a+b=c$ constructed in Part XXII.
+\end{corollary}
+\begin{proof}
+Write $x=gp,y=gq$, $d=\gcd(p^5,4q^5)$ and set
+$(a,b,c)=(p^5,4q^5-p^5,4q^5)/d$.
+Use the two inequalities from \texttt{lengths/part22/Saturated-Contact-ABC.tex}
+for $y>10^{1\,000\,000}$,
+\[
+ g^{110}>y^{14}10^{-2634},\qquad
+ \left(\frac{c}{\rad(abc)^{21/20}}\right)^{2200}>
+   \frac{y^{108}}{10^{123798}54^{2310}} .
+\]
+Now $54^{2310}<10^{4202}$ and the claims follow by integer arithmetic.
+\end{proof}
+
+\section{Scope and remaining step}
+A proof of $c\le10^{49032}\rad(abc)^{21/20}$ even just for the
+indicated primitive fifth-power triples would suffice at length five.
+Theorem A in the December 11 preprint \cite{ABC} has an alternative
+term $\operatorname{tow}_6(21\cdot10^{15})$ at exponent $21/20$,
+where $\operatorname{tow}_0(z)=z$ and
+$\operatorname{tow}_{i+1}(z)=2^{\operatorname{tow}_i(z)}$.
+That term is too large for this deduction. We use no effective
+$abc$ theorem to establish the results above.
+
+A more specific obstruction to pursue is the simultaneous requirement
+in \eqref{tube} that $w=Y^2$ and $v^2=uw$ for the point supplied
+by an actual solution. At length five, Corollary~\ref{rec} also forces $4g^2$ to divide every rounded target, so a nonzero target gcd below $4\cdot 10^{254496}$ would suffice for exclusion in the remaining range. The lattice argument permits integer points
+without these constraints. It does not show that the point it finds
+is the actual solution. An exceptional interval can contain zero
+solutions. A finite number of unlocated intervals can also contain
+one solution, so neither sparsity nor the gap proves impossibility.
+
+The manuscript is a proof draft. The eleven lemmas in
+\texttt{Quadratics.lean} check selected algebraic steps, including
+the sign of the leading coefficient, separately from the numerical
+certificates. The analytic estimates, external theorems, and full
+implications of the programs have not been formalized. No priority
+or independent referee review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{EF} J.-H. Evertse and R. G. Ferretti,
+\emph{A further improvement of the quantitative Subspace Theorem},
+Ann. of Math. 177 (2013), 513--590.
+\href{https://arxiv.org/abs/1008.2340}{arXiv:1008.2340},
+Theorem 3.3 and (3.1)--(3.7).
+\bibitem{Mat} E. M. Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form
+in the logarithms of algebraic numbers. II},
+Izv. Math. 64 (2000), 1217--1269.
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{DOI}.
+\bibitem{BMS} Y. Bugeaud, M. Mignotte and S. Siksek,
+\emph{Classical and modular approaches to exponential Diophantine equations I.
+Fibonacci and Lucas perfect powers}, Ann. of Math. 163 (2006), 969--1018,
+Theorem 9.4. \href{https://doi.org/10.4007/annals.2006.163.969}{DOI}.
+\bibitem{Roy} D. Roy, \emph{Approximation simultan\'ee d'un nombre et
+de son carr\'e}, \href{https://arxiv.org/abs/math/0210395}{arXiv:math/0210395}.
+\bibitem{SST} N. Saradha, T. N. Shorey and R. Tijdeman,
+\emph{On values of a polynomial at arithmetic progressions with equal
+products}, Acta Arith. 72 (1995), no.~1.
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7214.pdf}{Paper}.
+\bibitem{ABC} OpenAI, \emph{The abc conjecture}, December 11, 2026,
+Theorem A. \href{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}{Preprint and supporting files}.
+\end{thebibliography}
+\end{document}

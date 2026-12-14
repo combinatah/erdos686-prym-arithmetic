@@ -383,3 +383,18 @@ A divided-difference calculation keeps the four-row determinant nonzero. Togethe
 For even \(k=2h\ge1024\), let \(C\) be \(2^h\) times the first positive Laurent coefficient of the Part IX error. Above \(Y\ge16k\lceil C^{1/3}\rceil\), of logarithmic size \((k/6)\log k+O(k)\), every solution maps to one computable integer line and there can be at most two. At \(k\equiv2\bmod4\), the range \(Y\ge16k\sqrt C\) has at most one explicitly recoverable candidate. The proof gives a distance-to-integers test, congruence and divisor restrictions, and a necessary normalized energy of at least \(12(1+\log\log k/(2\log k)-O(1/\log k))\) below the line-test threshold along growing lengths. Uniform exclusion of the upper range, an energy upper bound of 12, and an unrestricted impossibility theorem remain open.
 
 [Verification sources](lengths/part42/) and [local outputs](lengths/part42/checks.txt) include two different lower-range checks sharing a certified root bracket, and exact upper-range distances of at least 0.450870 and 0.473260 respectively against a required distance below 1/16. [Twelve supporting lemmas](lengths/part42/Gap.lean) passed locally with Lean and mathlib v4.36.0 using only standard foundational axioms, separately from the older project toolchain. The full analytic argument and executable certificates have not been formalized or independently refereed. The manuscript distinguishes the determinant method of Bombieri–Pila (via Bloom–Lichtman), Yu's square-quotient work, and Julsgaard's separate LCM problem from the deductions here.
+
+### Part XLIII. Quadratic certificates, exceptional intervals and two-point spacing
+
+[The LaTeX manuscript](lengths/part43/Quadratic-Separation.tex) addresses an isolated solution at either parity. Put \(\lambda=4^{1/k}\), \(C=(k^2-1)(\lambda-\lambda^{-1})/6\), and \(Y=2n+k+1\). One integer polynomial \(P(t)=at^2+bt+c\) excludes the entire interval \(2k\le N\le Y\le U\) if
+\[
+\operatorname{dist}(C P'(\lambda),\mathbb Z)>U^2|P(\lambda)|+50k^3\max(|a|,|b|)/N^2.
+\]
+For every fixed \(1<\beta<2\), at most \(O_\beta(\log(2k)\log\log(3k))\) intervals \([N_j,N_{j+1}]\), with \(N_j=k^{2\beta^j}\) and \(j\ge0\), can lack a certificate. This uses lattice duality, Part VII's Matveev estimate and the interval theorem of Evertse and Ferretti. The resulting all-height bound on the number of representations covers odd lengths too. Part XLII retains the stronger even-length count. Independently, two representations at any one \(k\ge5\) satisfy
+\[
+Y_2\gg Y_1^{3/2}/k^{7/2}\qquad(Y_2>Y_1).
+\]
+
+At **length five** ten triples and the existing [initial range](lengths/exact-lift/Exact-Lift.tex) exclude \(0\le n\le10^{1\,000\,000}\). With Part XXII this forces \(\gcd(m+3,n+3)>10^{127248}\) and a primitive triple satisfying \(c/\operatorname{rad}(abc)^{21/20}>10^{49032}\) for any remaining solution. Neither the last exceptional interval nor the number of solutions in it is determined. Unrestricted impossibility remains open.
+
+Run [verify_five.py](lengths/part43/verify_five.py) without flags for all ten intervals. The two tests share the triples and the fifth-root bracket. [verify_chord.py](lengths/part43/verify_chord.py) checks the gap identity by rational interpolation. Both use standard Python. [Eleven Lean lemmas](lengths/part43/Quadratics.lean) cover selected algebra and inequalities in a local Lean and mathlib 4.36.0 environment, separately from the older project toolchain. See [local results](lengths/part43/checks.txt). The full proof is unrefereed and only partly formalized.
