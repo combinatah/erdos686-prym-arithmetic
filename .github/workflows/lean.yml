@@ -18,6 +18,7 @@ on:
       - 'lengths/part32/verify.py'
       - 'lengths/part33/verify.py'
       - 'lengths/part35/verify.py'
+      - 'lengths/part36/verify.py'
       - 'ratio4/prym-descent/verify_dyadic_independent.py'
       - 'ratio4/prym-rank/verify.py'
       - 'ratio4/prym-descent/verify.py'
@@ -44,6 +45,7 @@ on:
       - 'lengths/part32/verify.py'
       - 'lengths/part33/verify.py'
       - 'lengths/part35/verify.py'
+      - 'lengths/part36/verify.py'
       - 'ratio4/prym-descent/verify_dyadic_independent.py'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
@@ -82,6 +84,7 @@ jobs:
           python3 lengths/part32/verify.py
           python3 lengths/part33/verify.py
           python3 lengths/part35/verify.py
+          python3 lengths/part36/verify.py
           python3 ratio4/prym-descent/verify_dyadic_independent.py
       - name: Install elan
         shell: bash

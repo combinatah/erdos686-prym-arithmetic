@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XXXVI: Small rectangular arrangements as a conditional uniform Vojta target}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} A precise conditional reduction of the variable-length problem to a quantitative truncated-height statement for selected line arrangements. The averaging and concentration estimates and the height and radical computations are proved below. The required uniform truncated-height statement and avoidance of its exceptional loci are not proved or assumed as available theorems. No full impossibility result or new search range is claimed.
+
+Let \(F_k(z)=\prod_{i=1}^k(z+i)\), and suppose \(F_k(m)=4F_k(n)\) with \(n\ge0,m\ge n+k\). Put \(L=\log(n+k)\), \(r_{ij}=\gcd(m+i,n+j)_{>k}\), \(z_{ij}=\log r_{ij}/L\), and \(E_0=\sum z_{ij}^2\). We restrict to \(k\ge3\). The rough labels are pairwise coprime and contain the entire rough part of the original product, as in Part VIII. Their normalized column sums are at most one and their row sums at most \(1+\log 2/L\le2\), by \(m+k\le2(n+k)\). Every entry is at most one and \(E_0\le k\).
+
+The maximal-valuation deletion estimate gives
+\[
+ \sum z_{ij}\ge
+ \frac{k\log(n+1)-\log((k-1)!)}{L}-\pi(k).
+\]
+In particular \(\sum z_{ij}=(1-o(1))k\) whenever \(k\to\infty\) and \(L/\log k\to\infty\). The independently derived Vinogradov--Korobov gap theorem in this repository implies this height condition along every sequence of hypothetical ratio-four solutions with growing \(k\). One may alternatively retain it as an explicit hypothesis.
+
+\section{A concentration theorem}
+Choose \(I,J\subseteq\{1,\ldots,k\}\) independently and uniformly among the \(s\)-element subsets, \(1\le s\le k\). Put \(q=s/k\) and \(W=\sum_{i\in I,j\in J}z_{ij}\). Then
+\[
+ \mathbb E W=q^2\sum_{ij}z_{ij},\qquad
+ \boxed{\operatorname{Var}(W)\le q^2 E_0+5q^3 k.} \tag{1}
+\]
+To prove the variance estimate, for fixed \(I\) write \(c_j=\sum_{i\in I}z_{ij}\). Sampling \(J\) without replacement gives conditional variance at most \(q\sum_j c_j^2\), since distinct selection indicators have nonpositive covariance and \(c_j\ge0\). For \(i\ne i'\), the joint selection probability \(s(s-1)/(k(k-1))\) is at most \(q^2\). Consequently
+\[
+ \mathbb E_I\sum_j c_j^2
+ \le q E_0+q^2\sum_j(\sum_i z_{ij})^2
+ \le qE_0+q^2 k.
+\]
+The conditional expectation is \(q\sum_{i\in I}R_i\), \(R_i=\sum_j z_{ij}\le2\); its variance is at most \(q^3\sum_i R_i^2\le4q^3 k\). The law of total variance proves (1).
+
+Two useful choices follow. In the high-height window \(L\ge c k\log k\), Part VIII proves \(E_0=O_c(\sqrt k)\). Take \(s=\lceil2\sqrt k\rceil\), for \(k\ge4\). Then the expectation tends to four and variance is \(O_c(k^{-1/2})\). For any fixed \(\eta>0\), all but \(O_{c,\eta}(k^{-1/2})\) of the pairs of subsets have \(4-\eta<W<4+\eta\), for sufficiently large \(k\).
+
+More generally take \(s=\lceil k^{3/5}\rceil\), using the elementary \(E_0\le k\). If \(L/\log k\to\infty\), the mean is \((1-o(1))s^2/k\) and the variance divided by the squared mean is \(O(k/s^2+1/s)=O(k^{-1/5})\). Thus all but an \(O(k^{-1/5})\) fraction of these pairs have \(W\ge s^2/(2k)\) for sufficiently large \(k\). These are deterministic conclusions about the fraction of subarrangements of any hypothetical solution, not probabilistic assertions about its prime factors.
+
+\section{Exact log canonical height and truncated counting}
+Fix \(I,J\) of equal size \(s\). Let \(V\) be the blowup of \(\mathbb P^2\) at \([1:0:0]\) and \([0:1:0]\). Denote the pullback of a line by \(H\), the corresponding exceptional curves by \(E_x,E_y\). Take the reduced divisor \(D_{I,J}\) formed by the strict transforms of
+\[
+ X+iZ=0\ (i\in I),\qquad Y+jZ=0\ (j\in J),\qquad Z=0,
+\]
+and both exceptional curves. This divisor has geometric normal crossings: the affine intersections involve two lines, and blowing up the two infinity pencils separates all their distinct directions. Its log canonical class is exactly
+\[
+ K_V+D_{I,J}=(2s-2)H-(s-1)(E_x+E_y).
+\]
+At the integral affine point \(P=[m:n:1]\), assume \(n\ge1\), as holds in the growing-height regime. Use the explicit height presentations \(h_H=\log m\), \(h_{H-E_x}=h([n:1])=\log n\), \(h_{H-E_y}=h([m:1])=\log m\). These are the two base-point-free pencils after blowing up. Taking differences gives
+\[
+                    h_{K_V+D_{I,J}}(P)=(s-1)(\log m+\log n).
+ \tag{2}
+\]
+There is no unspecified growing-in-\(s\) height constant in this chosen presentation.
+
+On the natural blowup model, every integral affine point reduces in the affine chart. The truncated counting function at finite primes is bounded above by
+\[
+ N^{(1)}(D_{I,J},P)\le
+ \log\operatorname{rad}\left(\prod_{i\in I}(m+i)\prod_{j\in J}(n+j)\right).
+\]
+Allowing excluded primes only decreases the right count. Each rough prime common to a chosen pair of factors occurs exactly once in each selected block, with equal exponent \(a\), by the equation. The sum of logarithmic sizes of the two selected products counts \(2a\log p\); the radical counts only \(\log p\). Their difference is at least \(a\log p\), the contribution to \(L W\). Distinct matched cells have disjoint rough prime support. All other primes contribute a nonnegative difference. It follows from (2) and \(\log(1+u)\le u\) that
+\[
+ \boxed{h_{K_V+D_{I,J}}(P)-N^{(1)}(D_{I,J},P)
+ \ge L W-\log m-\log n-2sk/n.} \tag{3}
+\]
+If \(L/\log k\to\infty\), then \(n\gg k^A\) for every fixed \(A\) eventually, \(\log m+\log n=(2+o(1))L\), and \(2sk/n=o(1)\). In particular the normalized discrepancy on the arrangements of Section 1 is at least \(2-o(1)\) for almost all pairs at \(s=2\sqrt k+O(1)\) in the high-height window, and at least \((s^2/(2k))-2-o(1)\to\infty\) at \(s=k^{3/5}+O(1)\) in the general growing-height regime.
+
+\section{Precisely sufficient additional input}
+The claimed effective truncated Vojta theorem in the December 2026 OpenAI manuscript \cite{V} has the form
+\[
+ h_{K_V+D}(P)\le N^{(1)}_S(D,P)+\epsilon h_A(P)+C
+\]
+for rational points outside a proper exceptional set \(Z_D\). We would use the big line bundle \(A=H\), the presentations of (2), and the natural model. Its stated constant and exceptional set depend on all fixed data, including \(D\) and height presentations. It does not state the uniform property in the next theorem.
+
+\begin{theorem}[Conditional uniform exclusion criterion]
+Suppose that for every sufficiently large length and any hypothetical ratio-four solution there is a fixed positive fraction of the \(I,J\) pairs of size \(s=\lceil k^{3/5}\rceil\) for which the above truncated-height inequality, with \(\epsilon=1/2\), applies to \(P\) with the displayed presentations and a bound \(C\le L\). Then no such solutions exist for sufficiently large lengths, of either parity.
+
+For the high-height window \(L\ge ck\log k\), the same conclusion in that window follows with \(s=\lceil2\sqrt k\rceil\) using Part VIII.
+\end{theorem}
+Indeed (1) shows that for all sufficiently large \(k\) the positive fraction on which the hypothesized estimate holds intersects the pairs with large discrepancy (3), since the complementary low-discrepancy fraction tends to zero. The estimate would bound that discrepancy by \(1.5L+o(L)\); the lower bound is \(2L-o(L)\) in the high-height case, and diverges after division by \(L\) in the other case. This is a contradiction.
+
+The actual missing arithmetic input is a uniform bound on the error and nonexceptionality for enough arrangements with varying line coefficients and growing cardinality. Even a computable \(C\) for every fixed arrangement is not a bound \(C\le L\) uniformly in \(k\). Prescribing \(C\) while enlarging \(Z_D\) likewise does not guarantee that any of our points avoid \(Z_D\). Thus this criterion is not a proof from the presently available effective abc/Vojta statements. It does clarify that an arrangement of \(O(k^{3/5})\), not all \(2k\), factors suffices for all large lengths under the stated uniformity, and that the existing square-root energy bound reduces the size to \(O(\sqrt k)\) in the Runge window. The finite verifier checks exact variance inequalities on sample matrices; the universal probability and geometric height arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{V} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026 manuscript, Theorem A, \href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{source}. Used only to identify the form and stated dependencies of the claimed inequality, not as a length-uniform theorem.
+\end{thebibliography}
+\end{document}
