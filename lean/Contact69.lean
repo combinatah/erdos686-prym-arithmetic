@@ -364,7 +364,7 @@ def boxTerm (s t : ℕ) (c : ℤ) : ℤ × ℤ :=
   if s+t=15 then
     let lo := boxL^s*boxQ^(4-s)*boxH^15
     if 0 ≤ c then (c*lo,c*hi) else (c*hi,c*lo)
-  else (-|c|*hi,|c|*hi)
+  else (-|c| * hi, |c| * hi)
 
 def boxPairAdd (a b : ℤ × ℤ) : ℤ × ℤ :=
   (a.1+b.1,a.2+b.2)

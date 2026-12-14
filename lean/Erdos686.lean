@@ -1330,6 +1330,111 @@ theorem pencil_plucker_identity {R : Type*} [CommRing R]
     (a*f-b*e)*(c*h-d*g) - (a*g-c*e)*(b*h-d*f) +
       (a*h-d*e)*(b*g-c*f) = 0 := by ring
 
+
+/-! ## Part XXI: primitive cofactor and mixed local restrictions.
+The quadratic ideal class group argument is written separately. -/
+
+def cofactorResidual (g p q : ℤ) : ℤ :=
+  5*(p^2+4*p*q+16*q^2) -
+    g^2*(p^4+4*p^3*q+16*p^2*q^2+64*p*q^3+256*q^4)
+
+theorem center_cofactor_formula {g p q h : ℤ} (hg : g ≠ 0)
+    (he : centeredFive (g*p)=4*centeredFive (g*q))
+    (hh : g^2*h=4*(4*q-p)) :
+    h=5*(4*q^3-p^3)-g^2*(4*q^5-p^5) := by
+  have hp := center_primitive_identity hg he
+  have hz : g^2*(h-5*(4*q^3-p^3)+g^2*(4*q^5-p^5))=0 := by
+    linear_combination hp + hh
+  have hz' := (mul_eq_zero.mp hz).resolve_left (pow_ne_zero 2 hg)
+  linarith only [hz']
+
+theorem cofactor_residual_identity (g p q : ℤ) :
+    5*(4*q^3-p^3)-g^2*(4*q^5-p^5) =
+      60*q^3*(17*(g*q)^2-5)+(4*q-p)*cofactorResidual g p q := by
+  unfold cofactorResidual
+  ring
+
+/-- This is the actual cofactor divisibility on the original equation. -/
+theorem center_cofactor_norm_dvd {g p q h : ℤ} (hg : g ≠ 0)
+    (hc : IsCoprime p q)
+    (he : centeredFive (g*p)=4*centeredFive (g*q))
+    (hh : g^2*h=4*(4*q-p)) :
+    h ∣ 240*(17*(g*q)^2-5) := by
+  have hres := (center_cofactor_formula hg he hh).trans
+    (cofactor_residual_identity g p q)
+  have hd : (4*q-p) ∣ q^3*(60*g^2*(17*(g*q)^2-5)) := by
+    refine ⟨4-g^2*cofactorResidual g p q, ?_⟩
+    linear_combination hh - g^2*hres
+  obtain ⟨s,t,hst⟩ := hc
+  have hcop : IsCoprime (4*q-p) q :=
+    ⟨-s,4*s+t,by linear_combination hst⟩
+  obtain ⟨u,v,huv⟩ := hcop.pow_right (n := 3)
+  obtain ⟨k,hk⟩ := hd
+  have hd2 : (4*q-p) ∣ 60*g^2*(17*(g*q)^2-5) := by
+    refine ⟨u*(60*g^2*(17*(g*q)^2-5))+v*k,?_⟩
+    linear_combination -(60*g^2*(17*(g*q)^2-5))*huv+v*hk
+  obtain ⟨w,hw⟩ := hd2
+  refine ⟨w,?_⟩
+  have hz : g^2*(240*(17*(g*q)^2-5)-h*w)=0 := by
+    linear_combination 4*hw-w*hh
+  have hz' := (mul_eq_zero.mp hz).resolve_left (pow_ne_zero 2 hg)
+  linarith only [hz']
+
+theorem center_cofactor_cubic_dvd {g p q h : ℤ} (hg : g ≠ 0)
+    (he : centeredFive (g*p)=4*centeredFive (g*q))
+    (hh : g^2*h=4*(4*q-p)) :
+    g^2 ∣ 64*(h+300*q^3) := by
+  have hf := center_cofactor_formula hg he hh
+  refine ⟨80*h*(p^2+4*p*q+16*q^2)-64*(4*q^5-p^5),?_⟩
+  linear_combination 64*hf-80*(p^2+4*p*q+16*q^2)*hh
+
+/-- Uniform common-divisor restriction, without a parity case split.
+The manuscript sharpens 1200 to 300 by an elementary dyadic argument. -/
+theorem center_cofactor_common_dvd {g q h r : ℤ}
+    (hh : h ∣ 240*(17*(g*q)^2-5))
+    (hr : r ∣ h) (hg : r ∣ g^2) :
+    r ∣ 1200 := by
+  obtain ⟨k,hk⟩ := dvd_trans hr hh
+  obtain ⟨s,hs⟩ := hg
+  refine ⟨4080*s*q^2-k,?_⟩
+  linear_combination -hk+4080*q^2*hs
+
+/-- Outside the fixed multiplier, a prime factor of the cofactor must
+admit the explicit square root 17*y of 85 in its residue field. -/
+theorem center_cofactor_local_square {h y r : ℤ}
+    (hh : h ∣ 240*(17*y^2-5)) (hr : r ∣ h)
+    (hc : IsCoprime r 240) :
+    r ∣ (17*y)^2-85 := by
+  obtain ⟨k,hk⟩ := dvd_trans hr hh
+  obtain ⟨u,v,huv⟩ := hc
+  refine ⟨17*(u*(17*y^2-5)+v*k),?_⟩
+  linear_combination -17*(17*y^2-5)*huv+17*v*hk
+
+theorem center_cofactor_not_seventeen {h y : ℤ}
+    (hh : h ∣ 240*(17*y^2-5)) :
+    ¬ (17:ℤ) ∣ h := by
+  intro hd
+  have hdiv := dvd_trans hd hh
+  obtain ⟨k,hk⟩ := hdiv
+  have hz : (1200:ℤ)=17*(240*y^2-k) := by linear_combination -hk
+  have hn : (17:ℤ) ∣ 1200 := ⟨_,hz⟩
+  norm_num at hn
+
+/-- Mixed determinant divisibility for any two primitive pairs.
+This is independent of the archimedean gap estimate. -/
+theorem cofactor_mixed_determinant {p1 q1 p2 q2 r : ℤ}
+    (h1 : r ∣ 4*q1-p1) (h2 : r ∣ 4*q2-p2) :
+    r ∣ p2*q1-p1*q2 := by
+  obtain ⟨a,ha⟩ := h1
+  obtain ⟨b,hb⟩ := h2
+  refine ⟨a*q2-b*q1,?_⟩
+  linear_combination q2*ha-q1*hb
+
+theorem cofactor_quadratic_constants :
+    9^2-85 = (-4:ℤ) ∧ 11^2-85 = (36:ℤ) ∧
+    (85:ℤ) % 8 = 5 ∧ (85:ℤ)%3=1 ∧
+    (12:ℤ)%5=2 ∧ (-12:ℤ)%5=3 ∧ 255< (256:ℤ) := by decide
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -1403,3 +1508,13 @@ end Erdos686
 
 #print axioms Erdos686.quotient_degree_candidates
 #print axioms Erdos686.pencil_plucker_identity
+
+#print axioms Erdos686.center_cofactor_formula
+#print axioms Erdos686.cofactor_residual_identity
+#print axioms Erdos686.center_cofactor_norm_dvd
+#print axioms Erdos686.center_cofactor_cubic_dvd
+#print axioms Erdos686.center_cofactor_common_dvd
+#print axioms Erdos686.center_cofactor_local_square
+#print axioms Erdos686.center_cofactor_not_seventeen
+#print axioms Erdos686.cofactor_mixed_determinant
+#print axioms Erdos686.cofactor_quadratic_constants
