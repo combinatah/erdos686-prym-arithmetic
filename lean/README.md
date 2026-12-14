@@ -44,7 +44,7 @@ The proposition RatioFourImpossible is a definition of the full conjecture, not 
 
 No computational search ranges were expanded. Do not mark manuscript theorems Lean-verified until the matching statement, proof and dependency audit are accepted by the kernel.
 
-## Parts X–XI source (new; CI acceptance pending)
+## Parts X–XI source (historical pre-repair status)
 
 The new source adds contact_cancel_unit, contact_transport, large_divisor_unique_index, private_prime_unique, centered_five_eq_block, centered_cube_dvd, centered_fifth_dvd, partX_large_gcd and partXI_large_center_gcd. The transport lemma assumes the two polynomial difference identities, the jet divisibilities and the unit form explicitly. The private-prime lemma proves uniqueness of already-supplied powers, not their existence. The two numerical implications assume the contact-derived power bounds. These do not constitute a complete formal proof of Part X or XI. The local runtime has no Lean binary and cannot resolve github.com to install one. Use the existing GitHub Actions build and dependency audit before marking the additions kernel-accepted. The previous successful run 49166959028 pertains to earlier source only.
 
@@ -52,3 +52,8 @@ The new source adds contact_cancel_unit, contact_transport, large_divisor_unique
 ## Parts XII–XIII and build repair
 
 Run 49182349728 failed on the private-prime declaration syntax and large integer normalization. Run 49183248087 failed by stack overflow. The specialized huge-number lemmas have been replaced by power_threshold, which proves the generic implication given the constant comparison as a hypothesis; the actual numerical comparisons are independently checked in the Python certificates. No untracked axiom is introduced. The new source includes center_determinant_dvd, center_gap_integer (conditional on the determinant bound), center_primitive_identity, center_primitive_square_dvd, center_contact_identity, center_contact_eleven_dvd, and split_field_torsion_prime_excluded (finite integer arithmetic given prime-to-characteristic reduction divisibilities). The geometric, analytic, and valuation arguments remain outside Lean. Check the latest Actions build and axiom audit.
+
+
+### Verified Lean build (Parts X–XIII)
+
+[GitHub Actions run 49183950767](https://github.com/combinatah/erdos686-prym-arithmetic/actions/runs/49183950767) completed successfully at commit `ba0bdde1bf4e74e1195c141e4cff94dc1e4c6bc8`. All twenty printed dependency audits contain only standard foundational axioms and no `sorryAx`. In particular the exact central contact identity and eleventh-power divisibility, primitive identity, determinant divisibility, conditional gap implication, and finite torsion-prime exclusion are kernel-accepted. The analytic bounds, coefficient certificate transport at actual solution points, and geometric arguments are not all formalized. The earlier failure reports above are historical. No Lean source was changed by the documentation update.
