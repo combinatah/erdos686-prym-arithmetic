@@ -651,6 +651,121 @@ theorem ratio_four_center_upper_bound {m n r : ℤ} (h : RatioFour 5 m n)
   exact center_contact_upper_bound (by omega) (by omega) hr
     (ratio_four_centered h) hm hn
 
+
+/-! ## Prime-power existence and the full matching grid -/
+
+/-- A natural number greater than twelve has a prime-power divisor
+greater than four. This proves the existence step used in Part X. -/
+theorem large_number_prime_power {g : ℕ} (hg : 12 < g) :
+    ∃ p e : ℕ, p.Prime ∧ 4 < p^e ∧ p^e ∣ g := by
+  by_contra! h
+  have hg0 : g ≠ 0 := by omega
+  have hd : g ∣ 12 := by
+    apply (Nat.factorization_prime_le_iff_dvd hg0 (by decide : (12:ℕ) ≠ 0)).mp
+    intro p hp
+    have hpow : p^g.factorization p ≤ 4 :=
+      h p (g.factorization p) hp (Nat.ordProj_dvd g p)
+    by_cases h2 : p = 2
+    · subst p
+      have he : g.factorization 2 ≤ 2 := by
+        apply (Nat.pow_le_pow_iff_right (by decide : 1 < (2:ℕ))).mp
+        exact hpow
+      exact he.trans (by decide : 2 ≤ (12:ℕ).factorization 2)
+    by_cases h3 : p = 3
+    · subst p
+      have he : g.factorization 3 ≤ 1 := by
+        by_contra! hn
+        have hh : 3^2 ≤ 3^g.factorization 3 :=
+          (Nat.pow_le_pow_iff_right (by decide : 1 < (3:ℕ))).mpr (by omega)
+        omega
+      exact he.trans (by decide : 1 ≤ (12:ℕ).factorization 3)
+    have hp4 : p ≠ 4 := by
+      intro he
+      subst p
+      exact (by decide : ¬ Nat.Prime 4) hp
+    have hp5 : 5 ≤ p := by
+      have ht := hp.two_le
+      omega
+    have he : g.factorization p = 0 := by
+      by_contra hn
+      have hh : p^1 ≤ p^g.factorization p :=
+        (Nat.pow_le_pow_iff_right hp.one_lt).mpr (by omega)
+      rw [pow_one] at hh
+      omega
+    rw [he]
+    exact Nat.zero_le _
+  have hle := Nat.le_of_dvd (by decide : 0 < (12:ℕ)) hd
+  omega
+
+/-- Prime-power existence for an actual integer gcd. -/
+theorem large_int_gcd_prime_power {x y : ℤ} (h : 12 < Int.gcd x y) :
+    ∃ p e : ℕ, p.Prime ∧ 4 < (p:ℤ)^e ∧
+      (p:ℤ)^e ∣ x ∧ (p:ℤ)^e ∣ y := by
+  obtain ⟨p,e,hp,hlarge,hd⟩ := large_number_prime_power h
+  have hdi : (p:ℤ)^e ∣ (Int.gcd x y : ℤ) := by exact_mod_cast hd
+  exact ⟨p,e,hp,by exact_mod_cast hlarge,
+    hdi.trans Int.gcd_dvd_left, hdi.trans Int.gcd_dvd_right⟩
+
+abbrev GridCell := Fin 5 × Fin 5
+
+def rowIndex (a : GridCell) : ℤ := (a.1.val : ℤ)+1
+def colIndex (a : GridCell) : ℤ := (a.2.val : ℤ)+1
+
+theorem rowIndex_bounds (a : GridCell) : 1 ≤ rowIndex a ∧ rowIndex a ≤ 5 := by
+  unfold rowIndex
+  have h := a.1.isLt
+  omega
+
+theorem colIndex_bounds (a : GridCell) : 1 ≤ colIndex a ∧ colIndex a ≤ 5 := by
+  unfold colIndex
+  have h := a.2.isLt
+  omega
+
+/-- The entire private-prime selection theorem, conditional only on
+the actual 25 gcds exceeding 12. No distinctness hypothesis is supplied. -/
+theorem private_prime_grid {m n : ℤ}
+    (h : ∀ a : GridCell, 12 < Int.gcd (m+rowIndex a) (n+colIndex a)) :
+    ∃ p e : GridCell → ℕ, Function.Injective p ∧
+      ∀ a, (p a).Prime ∧ 4 < (p a:ℤ)^e a ∧
+        (p a:ℤ)^e a ∣ m+rowIndex a ∧ (p a:ℤ)^e a ∣ n+colIndex a := by
+  classical
+  have hc : ∀ a : GridCell, ∃ p e : ℕ, p.Prime ∧ 4 < (p:ℤ)^e ∧
+      (p:ℤ)^e ∣ m+rowIndex a ∧ (p:ℤ)^e ∣ n+colIndex a :=
+    fun a => large_int_gcd_prime_power (h a)
+  choose p e hp using hc
+  refine ⟨p,e,?_,hp⟩
+  intro a b hab
+  have ha := hp a
+  have hb := hp b
+  rw [← hab] at hb
+  have hia := rowIndex_bounds a
+  have hib := rowIndex_bounds b
+  have hja := colIndex_bounds a
+  have hjb := colIndex_bounds b
+  obtain ⟨hr,hc⟩ := private_prime_unique
+    hia.1 hia.2 hja.1 hja.2 hib.1 hib.2 hjb.1 hjb.2
+    ha.2.1 hb.2.1 ha.2.2.1 ha.2.2.2 hb.2.2.1 hb.2.2.2
+  apply Prod.ext
+  · apply Fin.ext
+    unfold rowIndex at hr
+    omega
+  · apply Fin.ext
+    unfold colIndex at hc
+    omega
+
+/-- Actual 25-element finite set of matching primes. -/
+theorem private_prime_cardinality {m n : ℤ}
+    (h : ∀ a : GridCell, 12 < Int.gcd (m+rowIndex a) (n+colIndex a)) :
+    ∃ S : Finset ℕ, S.card = 25 ∧ ∀ p ∈ S, p.Prime := by
+  classical
+  obtain ⟨p,e,hinj,hp⟩ := private_prime_grid h
+  refine ⟨Finset.univ.image p, ?_, ?_⟩
+  · rw [Finset.card_image_of_injective _ hinj]
+    decide
+  · intro q hq
+    obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hq
+    exact (hp a).1
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -687,3 +802,8 @@ end Erdos686
 #print axioms Erdos686.center_contact_sign_bound
 #print axioms Erdos686.center_contact_upper_bound
 #print axioms Erdos686.ratio_four_center_upper_bound
+
+#print axioms Erdos686.large_number_prime_power
+#print axioms Erdos686.large_int_gcd_prime_power
+#print axioms Erdos686.private_prime_grid
+#print axioms Erdos686.private_prime_cardinality
