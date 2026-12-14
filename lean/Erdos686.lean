@@ -1122,7 +1122,7 @@ theorem line_taylor (a b y t : ℤ) :
     centeredFive (a*(y+t)+b)-4*centeredFive (y+t) =
       lineC0 a b y+lineC1 a b y*t+lineC2 a b y*t^2+lineC3 a b y*t^3+
         (5*a^4*(a*y+b)-20*y)*t^4+(a^5-4)*t^5 := by
-  unfold centeredFive lineC0 lineC1 lineC2 lineC3 prymP1
+  unfold lineC0 lineC1 lineC2 lineC3 prymP1 centeredFive
   ring
 
 def logH (j : ℕ) (x y : ℤ) : ℤ :=
