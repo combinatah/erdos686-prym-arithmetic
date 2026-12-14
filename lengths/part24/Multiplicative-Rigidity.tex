@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Part XXIV: Cyclotomic moment bounds and multiplicative rigidity}
+\author{Erdos 686 ratio-four investigation}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\textbf{Status.} Written proofs using the published real two-logarithm bound of Matveev and, for an optional sharper ternary threshold, Borwein--Erdelyi--Kos. No effective abc or Vojta result is assumed. The finite checker and Lean arithmetic constituents do not formalize those analytic inputs. No search range is extended, and no impossibility theorem is asserted.
+
+\section{Setting and explicit moment bound}
+Let $k\ge4$, $m\ge n+k$, $n>0$, and suppose
+\[
+ \prod_{i=1}^k(m+i)=4\prod_{i=1}^k(n+i).
+\]
+Put $A_i=m+i$, $B_j=n+j$, $L=\log n$, $\lambda=4^{1/k}$ and use natural logarithms. For a coefficient vector $a\in\mathbb Z^k$ write $S_j(a)=\sum_{i=1}^k a_i i^j$. Let $X_k$ be the least prime such that $\sum_{p\le X_k}(p-1)>k-1$. For an integer $H\ge1$ define
+\[
+ R=R(k,H)=\max_{p\le X_k}\left\lfloor\log_p((kH)^{p-1})\right\rfloor .
+\]
+\begin{lemma}
+If $a\ne0$ and $|a_i|\le H$, its first nonzero moment has index at most $R$. Moreover
+\[
+ R\ll \sqrt{k/\log k}\,\log(kH).
+\]
+\end{lemma}
+\begin{proof}
+Let $P(Z)=\sum_i a_i Z^{i-1}$. If its multiplicity at $1$ is $r$, then $P=(Z-1)^r Q$ with $Q\in\mathbb Z[Z]$. Falling factorials and ordinary powers are related by an invertible triangular change of basis, so $r$ is exactly the first nonzero moment index. Since the distinct $\Phi_p$ for $p\le X_k$ have total degree greater than $k-1$, some $P(\zeta_p)\ne0$. Its nonzero integral norm is divisible by $p^r$, since the norm of $1-\zeta_p$ is $p$. All conjugates have absolute value at most $kH$, giving $p^r\le(kH)^{p-1}$. The prime number theorem gives $X_k\asymp\sqrt{k\log k}$ and the function $(x-1)/\log x$ increases for $x>1$. This proves the estimate.
+\end{proof}
+For $H=1$ one may instead use the bound $R=O(\sqrt k)$ of Borwein--Erdelyi--Kos \cite{BEK}, after removing leading zero coefficients and changing the sign so that the constant coefficient is $1$. In the theorem below $R$ may be replaced by any proven integer upper bound for the moment indices at the given $k,H$.
+
+\section{Uniform exclusion of bounded multiplicative relations}
+\begin{theorem}\label{rigidity}
+Assume $R<k/2$ and
+\begin{equation}\label{threshold}
+ L>10^{10}(1+\log(2k))
+       \bigl(\log(2H)+(R+2)\log(2k)\bigr).
+\end{equation}
+There is no nonzero pair $a,b\in\mathbb Z^k$ with $|a_i|,|b_j|\le H$ and equal exponent sums satisfying
+\[
+ \prod_i A_i^{a_i}=\prod_j B_j^{b_j}.
+\]
+If also $L>3H$, the equal-sum condition can be dropped.
+\end{theorem}
+\begin{proof}
+The product ratio bounds imply
+\[
+ \lambda<m/n\le \lambda+2/n,\qquad m/n\le2
+\]
+at the stated height: each factor ratio is $1+(m-n)/(n+i)$, and $\lambda-1\le2/k$. Define $F_a(t)=\sum_i a_i\log(t+i)$. Then
+\[
+ F_a(t)=S_0(a)\log t+
+ \sum_{\ell\ge1}\frac{(-1)^{\ell+1}S_\ell(a)}{\ell t^\ell}.
+\]
+The nonconstant part after the logarithmic term is bounded by $Hk^2/t$. If both sums are equal and nonzero, the main difference has magnitude at least $\log4/k$, while the error is at most $2Hk^2/n$. If sums differ, the term $(S_0(a)-S_0(b))L$ has magnitude at least $L$, while the sum of the remaining terms is less than $3H$ (use $n\ge10k^2$ and $\log(m/n)\le\log4/k+2/n$). This proves these cases.
+
+Suppose now that both sums are zero. If a vector is nonzero, its first nonzero moment $S_r$ has $1\le r\le R$, and for $t\ge2k$
+\[
+ F_a(t)=\frac{(-1)^{r+1}S_r(a)}{rt^r}(1+e_a(t)),
+ \qquad |e_a(t)|\le 2rHk^{r+2}/t .
+\]
+This follows by bounding $|S_\ell|\le Hk^{\ell+1}$ and summing the geometric majorant of the tail. The bound in \eqref{threshold} implies $n>4RHk^{R+2}$, so the leading term cannot vanish. In particular, if one vector is zero the other must be zero. Distinct orders cannot give equality: if $r<s$, the absolute value of $F_b(n)/F_a(m)$ is bounded above by $3Hk^{R+1}2^R/n<1$. In the reverse case the ratio with the larger-order term in the numerator is bounded in the same way (indeed with no factor $2^R$ needed).
+
+For equal orders, equality requires $u=S_r(a)/S_r(b)>0$. The error estimate gives
+\[
+ |u-(m/n)^r|\le 8RH2^Rk^{R+2}/n,\qquad
+ |u-\lambda^r|\le D/n,\quad D=10RH2^Rk^{R+2}.
+\]
+The second bound uses the mean-value theorem and $m/n\le2$. The rational number $u$ cannot satisfy $u^k=4^r$: its $2$-adic valuation would give $k v_2(u)=2r$, contrary to $0<2r<k$. Since $n>2kD$, the mean-value theorem also gives
+\[
+ 0<|u^k4^{-r}-1|<2kD/n.
+\]
+Apply the published real version of Matveev's theorem, in the form of Bugeaud--Mignotte--Siksek \cite[Theorem 9.4]{BMS}, to the positive rationals $u,4$, exponents $k,-r$, degree one, and
+\[
+ A_1=\log(2H)+(R+1)\log k,\quad A_2=\log4,\quad B=k.
+\]
+Both rational heights and absolute logarithms satisfy the required bounds. The standard constant $1.4\cdot30^5\cdot2^{4.5}\log4$ is less than $2\cdot10^9$. Consequently
+\[
+ L< 2\cdot10^9(1+\log k) A_1+\log(2kD).
+\]
+This contradicts \eqref{threshold}; indeed $\log(2kD)\le4(\log(2H)+(R+2)\log(2k))$. The displayed threshold also implies all elementary size inequalities used above.
+\end{proof}
+\begin{corollary}
+For every fixed $A\ge0$, all sufficiently large $k$ and $H\le k^A$, equal-sum relations of this size are excluded when $L>C_A\sqrt k(\log k)^{5/2}$. For ternary coefficients ($H=1$), all nonzero relations are excluded already at $L>C\sqrt k(\log k)^2$, using \cite{BEK}.
+\end{corollary}
+These are thresholds on logarithmic height, not on $n$ itself. They are not assertions of unrestricted multiplicative independence.
+
+\section{Near-maximal multiplicative rank}
+Let $\rho$ be the rank over $\mathbb Q$ of the prime-valuation matrix of the $2k$ factors (negating the $B$ columns does not change rank).
+\begin{theorem}
+For sufficiently large $k$, and $C_2\sqrt k(\log k)^{5/2}\le L\le k\log k$ with sufficiently large absolute $C_2$,
+\[
+ 2k-\rho=O\left(1+\frac{k^{3/2}(\log k)^{5/2}}{L}\right).
+\]
+In particular, for fixed $c>0$ and $c k\log k\le L\le k\log k$,
+\[
+ \rho\ge 2k-O_c(\sqrt k(\log k)^{3/2}).
+\]
+\end{theorem}
+\begin{proof}
+Choose $Z=L/(C_3\sqrt k(\log k)^{3/2})$ with sufficiently large absolute $C_3$, then $H=\lfloor e^Z\rfloor$. Take $C_2\ge2C_3$. We have $\log H\ge Z/2$ and $\log(kH)\le 2Z$. The cyclotomic bound gives $R=O(L/(\log k)^2)=o(k)$; increasing $C_3$ makes \eqref{threshold} hold since its right side is at most a constant times $\sqrt k(\log k)^{3/2}\log(kH)$. Append the balancing row $(1,\ldots,1,-1,\ldots,-1)$ to the signed prime matrix. Its rank $q$ is at most $\rho+1$. Choose $q$ independent rows, all of whose integer entries have absolute value at most $B=\lceil3L\rceil$ at this height. The map on integer vectors in $\{0,\ldots,H\}^{2k}$ defined by these rows is injective: a collision yields a prohibited bounded equal-sum multiplicative relation. Thus
+\[
+ (H+1)^{2k}\le(5kBH)^q,\qquad
+ (2k-q)\log H\le q\log(5kB).
+\]
+Using $L\le k\log k$ and $q\le2k$ gives the claimed deficit.
+\end{proof}
+The rough-prime incidence graph (primes $>k$) with $c_0$ connected components, including isolated vertices, has row rank $2k-c_0$. Each small prime contributes at most one further independent row. Hence
+\[
+ c_0\le \pi(k)+(2k-\rho).
+\]
+In the window $L\asymp k\log k$, $L\le k\log k$, this gives $c_0\le(1+o(1))\pi(k)$ by the prime number theorem.
+
+\section{Adaptive graph cuts and fragmentation}
+Use the all-prime transport matrix of Part XXIII, $t_{ij}$, with $A_i=e_i\prod_j t_{ij}$, $B_j=\prod_i t_{ij}$, $\prod e_i=4$. Work in the ternary nonvanishing regime of Theorem \ref{rigidity}. Its positive-weight graph is connected. Otherwise a component with ratio of its $A$ product to its $B$ product equal to $1$ gives a forbidden relation. If no component has ratio $1$, there must be exactly two, both with ratio $2$, and their quotient gives a forbidden relation.
+
+For any nontrivial vertex cut with selected rows $I$ and columns $J$, let $W$ be the sum of $\log t_{ij}$ across the cut. The rational ratio
+\[
+ z=\prod_{i\in I} A_i/\prod_{j\in J} B_j
+ =\prod_{i\in I}e_i\prod_{i,j}t_{ij}^{1_I(i)-1_J(j)}
+\]
+has reduced numerator and denominator at most $4e^W$.
+If $|I|\ne|J|$, then $|\log z|\ge L-2$ (by the same elementary logarithmic estimates), and $W\ge L-2-\log4$. If both sizes equal $s$, then $1\le s\le k-1$ and
+\[
+ |\log z-s\log\lambda|\le3k^2/n.
+\]
+When $2s\ne k$, the valuation argument shows $z^k4^{-s}\ne1$. Its absolute difference from $1$ is at most $6k^3/n$. Matveev with $A_1=W+2$, $A_2=\log4$, $B=k$ therefore gives
+\[
+ W\ge \frac{L-\log(6k^3)}{2\cdot10^9(1+\log k)}-2.
+\]
+When $2s=k$, the equality $z=2$ would make the complementary ratio $2$ as well, producing a ternary relation. Thus if $z=P/Q$ in lowest terms,
+\[
+ |\log(z/2)|\ge1/\max(P,2Q)\ge(8e^W)^{-1}.
+\]
+This yields the stronger $W\ge L-\log(24k^2)$. In particular, arbitrary balanced half-partitions (not only fixed Walsh masks) have nonzero half-product differences at these heights.
+
+\begin{theorem}[Adaptive fragmentation]
+Remove any edges of total logarithmic weight $W$ from the all-prime graph, leaving $c$ components, isolated vertices included. If an integer $r\ge1$ satisfies
+\[
+ 2^c>\prod_{j=0}^{r-1}(k^{j+1}+1)^2,
+\]
+then
+\[
+ W\ge \tfrac12\bigl(rL-(r+1)\log k-\log16\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Label each component $0$ or $1$. Record the two moment sums for orders $0,\ldots,r-1$ across the row and column vertices. There are at most the displayed number of signatures. Two different labellings therefore give a nonzero difference $a,b$ with ternary coefficients, constant on each retained component and with all the recorded moments zero. Theorem \ref{rigidity} implies that the resulting multiplicative ratio $v$ is not $1$. The transport expression shows that its reduced numerator and denominator are at most $4e^{2W}$: the only uncancelled edges were removed, and their exponents have magnitude at most two. Hence $|\log v|\ge (4e^{2W})^{-1}$. The moment cancellation and the geometric majorant at $n\ge2k$ yield $|\log v|\le4k^{r+1}/n^r$. Combining proves the bound.
+\end{proof}
+For $c/\log k\to\infty$ one may take $r$ of order $\sqrt{c/\log k}$, subject to the explicit signature inequality.
+
+\section{Limits and next tests}
+These results are necessary constraints, not contradictions. In particular, the abstract weighted cycle built from two disjoint permutations in Part XXIII has row and column masses $L$, edge weights $L/2$, and energy $kL^2/2$. It has large adaptive cut and fragmentation masses and full graph connectivity. It satisfies these necessary graph inequalities (in the asymptotic window) without giving bounded energy; it does not represent actual consecutive factors. The rank bound is also compatible with a cycle. The next target must exploit diagonal prime-power confinement, the exact additive coordinates, and moment cancellation together, rather than infer constant energy from rank or expansion alone. No full solution of Erdos 686 is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BMS} Y. Bugeaud, M. Mignotte, S. Siksek, Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers, Ann. of Math. 163 (2006), 969--1018, Theorem 9.4.
+\bibitem{BEK} P. Borwein, T. Erdelyi, G. Kos, The multiplicity of the zero at $1$ of polynomials with constrained coefficients, Acta Arith. 159 (2013), 387--395.
+\end{thebibliography}
+\end{document}

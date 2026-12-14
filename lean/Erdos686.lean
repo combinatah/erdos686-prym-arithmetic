@@ -1455,7 +1455,14 @@ theorem abc_radical_power_assembly {g q y c R C T : ℤ}
     calc
       R^21*g^47 = (R*g^2)^21*g^5 := by rw [mul_pow,mul_assoc,hpow]
       _ < (C*q^5)^21*g^5 := hm
-      _ = C^21*q^100*(g^5*q^5) := by rw [mul_pow,hqpow]; ac_rfl
+      _ = (C^21*(q^5)^21)*g^5 :=
+        congrArg (fun z : ℤ => z*g^5) (mul_pow C (q^5) 21)
+      _ = (C^21*(q^100*q^5))*g^5 :=
+        congrArg (fun z : ℤ => (C^21*z)*g^5) hqpow
+      _ = ((C^21*q^100)*q^5)*g^5 :=
+        congrArg (fun z : ℤ => z*g^5) (mul_assoc (C^21) (q^100) (q^5)).symm
+      _ = (C^21*q^100)*(q^5*g^5) := mul_assoc _ _ _
+      _ = _ := congrArg (fun z : ℤ => (C^21*q^100)*z) (mul_comm (q^5) (g^5))
   have hc20 : q^100 ≤ c^20 := by
     have ht : (q^5)^20 ≤ c^20 := by gcongr
     simpa only [← pow_mul] using ht
@@ -1484,7 +1491,7 @@ theorem abc_contact_height_assembly {y g K L : ℤ}
     calc
       _ < K^47*g^5170 := h1'
       _ < K^47*(L^110*y^550) := mul_lt_mul_of_pos_left h2' (by positivity)
-      _ = _ := by ac_rfl
+      _ = _ := (mul_assoc (K^47) (L^110) (y^550)).symm
   have hprod : y^108*y^550=y^658 := by rw [← pow_add]
   rw [← hprod] at h3
   exact lt_of_mul_lt_mul_right h3 (show 0 ≤ y^550 by positivity)
@@ -1646,3 +1653,24 @@ end Erdos686
 #print axioms Erdos686.cube_four_opposite_identity
 #print axioms Erdos686.cube_four_same_dvd
 #print axioms Erdos686.cube_four_opposite_dvd
+
+
+/-! Part XXIV: arithmetic constituents only; cyclotomic norms and
+Matveev's analytic inequality are not yet formalized in this repository. -/
+
+theorem cyclotomic_norm_power_bound {p r N B : ℕ}
+    (hn : 0 < N) (hd : p^r ∣ N) (hcap : N ≤ B) :
+    p^r ≤ B :=
+  (Nat.le_of_dvd hn hd).trans hcap
+
+theorem nonresonant_power_exponents {k r : ℕ}
+    (hr : 0 < r) (h : 2*r < k) : ¬ (k ∣ 2*r) := by
+  intro hd
+  exact (not_le_of_gt h) (Nat.le_of_dvd (by omega) hd)
+
+theorem matveev_real_constant_cap :
+    (7:ℕ)*30^5*24*2 < 5*2*10^9 := by decide
+
+#print axioms cyclotomic_norm_power_bound
+#print axioms nonresonant_power_exponents
+#print axioms matveev_real_constant_cap
