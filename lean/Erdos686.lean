@@ -1249,6 +1249,73 @@ theorem prym_bad_nodes_349 :
     nodePairs 349 [46,128,221,303] = [(128,303),(221,46)] ∧
     (nodePairs 349 [46,128,221,303]).all (nodeThicknessOne 349) = true := by decide
 
+
+/-! ## Part XVIII: the nontrivial complementary class and exact local intersection.
+These finite square-class calculations are separate from the arithmetic-geometric proof. -/
+
+def qChar (p v : ℤ) (e : ℕ) : ℤ := if v^e%p=1 then 0 else 1
+
+def normCharRow (p c d : ℤ) (e : ℕ) : List ℤ :=
+  let h := fun t : ℤ => t^2+c*t+d
+  [-2,-1,0,2].map fun t => (qChar p (h t) e+qChar p (h 4) e)%2
+
+theorem prym_norm_character_rows :
+    normCharRow 13 3 4 6 = [0,0,1,1] ∧
+    normCharRow 17 (-5) (-1) 8 = [1,0,1,0] ∧
+    normCharRow 19 (-8) (-2) 9 = [1,0,0,0] ∧
+    normCharRow 37 16 48 18 = [0,1,1,1] := by decide
+
+theorem prym_norm_character_det :
+    detRows 4 [[0,0,1,1],[1,0,1,0],[1,0,0,0],[0,1,1,1]] % 2 = 1 := by decide
+
+theorem prym_complementary_global_nontrivial :
+    (15*((4:ℤ)^4-1))%7=3 ∧
+    (List.range 7).any (fun j => decide ((j*j)%7=3)) = false := by decide
+
+theorem prym_fiber_half_identity (y : ℤ) :
+    -129*y^4+660*y^2-576 = -3*(43*y^2-48)*(y^2-4) := by ring
+
+theorem prym_half_square_unit :
+    (3*43^3 : ℤ)%8 = 1 := by decide
+
+def res5mul (a b : List ℤ) : List ℤ :=
+  (List.range 5).map fun k =>
+    ((List.range 5).foldl (fun s i =>
+      s+(a[i]?).getD 0*(b[(5+k-i)%5]?).getD 0*(if i>k then 2 else 1)) 0) %
+      (if k=0 then 8 else 4)
+
+def res5one : List ℤ := [1,0,0,0,0]
+def res5products : List (List ℤ) → List (List ℤ)
+  | [] => [res5one]
+  | a::as =>
+    let q := res5products as
+    q ++ q.map (res5mul a)
+
+def res5parities : List (List ℤ) :=
+  (List.range 16).map fun j =>
+    [1,((j%2:ℕ):ℤ),((j/2%2:ℕ):ℤ),((j/4%2:ℕ):ℤ),((j/8%2:ℕ):ℤ)]
+
+def res5squares : List (List ℤ) := res5parities.map fun a => res5mul a a
+
+def prymGlobalUnits : List (List ℤ) :=
+  [[-1,1,0,0,0],[-1,0,1,1,0],[1,-1,1,-1,1]]
+
+def prymLocalUnits : List (List ℤ) :=
+  [[-15,0,0,0,15],[-27,0,-27,0,54]]
+
+def prymGlobalProducts : List (List ℤ) := res5products prymGlobalUnits
+def prymLocalProducts : List (List ℤ) := res5products prymLocalUnits
+
+def prymSquareIntersection : List (ℕ × ℕ) :=
+  (List.range 8).flatMap fun i =>
+    ((List.range 4).filter fun j =>
+      res5squares.contains (res5mul
+        (prymGlobalProducts[i]?).getD res5one
+        (prymLocalProducts[j]?).getD res5one)).map fun j => (i,j)
+
+theorem prym_global_local_intersection :
+    prymSquareIntersection = [(0,0),(5,2)] := by decide
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -1312,3 +1379,10 @@ end Erdos686
 #print axioms Erdos686.branch_unit_residue
 #print axioms Erdos686.prym_bad_nodes_139
 #print axioms Erdos686.prym_bad_nodes_349
+
+#print axioms Erdos686.prym_norm_character_rows
+#print axioms Erdos686.prym_norm_character_det
+#print axioms Erdos686.prym_complementary_global_nontrivial
+#print axioms Erdos686.prym_fiber_half_identity
+#print axioms Erdos686.prym_half_square_unit
+#print axioms Erdos686.prym_global_local_intersection

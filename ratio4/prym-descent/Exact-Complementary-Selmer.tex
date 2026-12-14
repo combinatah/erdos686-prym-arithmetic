@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XVIII: Exact complementary descent and a Prym rank lower bound of five}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope and correction.} This result disproves the rank-four target of Parts XVI--XVII and proves that the proposed sufficient affine depth-two rank inequality cannot hold for this curve. It does not prove impossibility of positive integral solutions. The finite computations have been independently reproduced in exact integer arithmetic. The Galois cohomology, arithmetic geometry and local duality arguments are written proofs, not Lean-formalized. The finite constituent checks are submitted separately to CI.
+
+Use the notation of Part XVII: \(J=J(X)\), \(B=J(C)\), \(A=\ker\pi_*\), \(A^\vee=J/\pi^*B\), \(\phi:A\to A^\vee\), \(\psi:A^\vee\to A\), with \(\psi\phi=[2]\). Put \(F=\mathbb Q(\theta)\), \(\theta^5=2\). We use the previously proved identification
+\[
+ A^\vee[\psi]=\ker(\operatorname{Res}_{F/\mathbb Q}\mu_2\to\mu_2)
+\]
+and the three-dimensional global candidate space \(W\) of norm-square classes in \(F^\times/F^{\times2}\). The proof of that space, including the semistable exclusions at 139 and 349, is in Part XVII.
+
+\begin{theorem}
+The complementary Selmer group is exactly one-dimensional:
+\[
+ \operatorname{Sel}^{\psi}(A^\vee/\mathbb Q)
+ = A(\mathbb Q)/\psi A^\vee(\mathbb Q)\simeq\mathbb Z/2.
+\]
+In particular \(\Sha(A^\vee/\mathbb Q)[\psi]=0\).
+Moreover
+\[
+ \dim_{\mathbb F_2}(A^\vee(\mathbb Q)/\phi A(\mathbb Q))\ge4,\qquad
+ \operatorname{rank} A(\mathbb Q)\ge5,\qquad
+ \operatorname{rank}J(\mathbb Q)\ge10 .
+\]
+The rank-five lower bound on \(A\) does not require any rank upper bound or any assumption on the Tate--Shafarevich groups. The final bound uses the earlier rank-five lower bound on \(B\).
+\end{theorem}
+
+\section{Four independent polarization classes}
+The genus-two model is \(C:z^2=G(t)=9t^6+64t^5-200t^3+64t+144\), with \(t=x/y\). The origin \(O=(0,0)\) of \(X\) maps to a point \(Q_0\) with \(t=4\), from the tangent equation \(x=4y\). For each \(t\in\{-2,-1,0,2\}\), use the rational point \(R_t=(t,1)\) of \(X\) and set \(j_t=[R_t-O]\in J(\mathbb Q)\), \(b_t=\pi_*j_t\in B(\mathbb Q)\).
+
+Here is a direct, true two-divisibility test on \(B\) requiring no assertion about the kernel of fake descent. At each of the good primes \(13,17,19,37\), the corresponding monic quadratic below divides \(G\) modulo \(p\) and is squarefree:
+\[
+\begin{array}{c|l|rrrrr}
+p & q(T)&q(-2)&q(-1)&q(0)&q(2)&q(4)\\ \hline
+13&T^2+3T+4&2&2&4&1&6\\
+17&T^2-5T-1&13&5&16&10&12\\
+19&T^2-8T-2&18&7&17&5&1\\
+37&(T+4)(T+12)&20&33&11&10&17
+\end{array}
+\]
+All entries are in the appropriate residue field and nonzero. If \(W_1,W_2\) are the two Weierstrass points associated to \(q\) and \(D_\infty\) the hyperelliptic fiber at infinity, then \(\operatorname{div}(q(t))=2(W_1+W_2-D_\infty)\). Evaluation on degree-zero divisors disjoint from this divisor is a homomorphism \(B(\mathbb F_p)/2B(\mathbb F_p)\to\mathbb F_p^\times/\mathbb F_p^{\times2}\), by Weil reciprocity and moving of divisors. In particular evaluation on the reductions of \(b_t\) gives \(q(t)/q(4)\). Reduction at good primes commutes with multiplication by two. The four binary quadratic-character rows are
+\[
+ N=\begin{pmatrix}
+ 0&0&1&1\\1&0&1&0\\1&0&0&0\\0&1&1&1
+ \end{pmatrix},
+ \qquad\det N\equiv1\pmod2.
+\]
+Thus the \(b_t\) are independent modulo \(2B(\mathbb Q)\).
+
+Let \(q_J:J\to A^\vee=J/\pi^*B\). For \(j\in J(\mathbb Q)\) and \(b=\pi_*j\), choose \(\widetilde b\in B(\overline{\mathbb Q})\) with \(2\widetilde b=b\). The class \(a=j-\pi^*\widetilde b\) lies in \(A\) and \(\phi(a)=q_J(j)\). Under \(\ker\phi\simeq B[2]\) the Kummer cocycle of \(q_J(j)\) is the negative of the multiplication-by-two Kummer cocycle of \(b\), since
+\[
+ \sigma a-a=-\pi^*(\sigma\widetilde b-\widetilde b).
+\]
+Consequently the four \(q_J(j_t)\) are independent modulo \(\phi A(\mathbb Q)\). In particular the polarization Selmer group has dimension at least four, invalidating the proposed sufficient upper bound of two in Part XVII.
+
+\section{An explicit complementary Kummer map}
+We give the formula used below rather than identify this Selmer group with that of a hyperelliptic Jacobian. Let \(k\) be any characteristic-zero field containing \(\mathbb Q\) (in particular a completion). Suppose \(D\) is a \(k\)-rational degree-zero divisor on \(X\), disjoint from the ramification locus, with \(\pi_*D=\operatorname{div}(f)\) on \(C\). Its class \(a=[D]\) lies in \(A(k)\). Write \(Q_R=\pi(R)\) for the branch image of a ramification point \(R\), and \(Q_0=\pi(O)\). Under the branch square-class identification of Part XVII, the \(\psi\)-Kummer class is
+\[
+ \delta_\psi(a)=\left[\frac{f(Q_R)}{f(Q_0)}\right]_{R\ne O}
+ \quad\text{in}\quad
+ \ker\bigl((F\otimes k)^\times/(F\otimes k)^{\times2}
+               \to k^\times/k^{\times2}\bigr). \tag{1}
+\]
+Here \(f\) is nonzero and finite at the branch points, as holds for the divisors used below.
+
+To prove (1), choose a degree-zero divisor \(E\) over \(\bar k\), moved away from the branch points, with \([D]=(1-\iota)[E]\). This is possible since \(1-\iota:J\to A\) is surjective. Choose \(h\) with \(\operatorname{div}(h)=D-E+\iota E\). Its norm has divisor \(\operatorname{div}(f)\), hence \(\operatorname{Nm}(h)=c f\) for a constant \(c\ne0\). At a fixed point \(R\), \(\operatorname{Nm}(h)(Q_R)=h(R)^2\), so \(s_R=h(R)/h(O)\) is a square root of \(f(Q_R)/f(Q_0)\).
+For \(\sigma\in\operatorname{Gal}(\bar k/k)\), the invariant class \([L]=[\sigma E-E]\) represents the cocycle \(q_J(\sigma[E]-[E])\) in \(\ker\psi\). The function \(\sigma h/h\) has divisor \(\iota L-L\), hence gives a linearization of \([L]\) after scalar normalization. Its signs at the fixed fibers, normalized by the sign at \(O\), are precisely \((\sigma s)_R/s_R\). These signs are the even-subset labels modulo complement from Part XVII. They are also the square-root Kummer cocycle of the right side of (1). This proves the formula and the norm-square condition.
+
+For any \(t=c\) for which one can select a rational degree-two divisor on \(X\) mapping to the full hyperelliptic fiber of \(C\), let \(E_c\) be such a divisor. Take \(E_1=(1,1)+(2,2)\) as reference. Since
+\(\pi_*(E_c-E_1)=\operatorname{div}((t-c)/(t-1))\),
+and the five nonrational branch points have \(t=\theta_i^2\), formula (1) gives the representative
+\[
+ d_c=3(4-c)(\theta^2-c)(\theta^2-1) \pmod{F^{\times2}}. \tag{2}
+\]
+The signs of the chosen lifts do not affect this formula.
+
+\section{A nonzero rational class and the dyadic upper bound}
+At \(c=-1\), choose \(E_{-1}=(-1,1)+(-2,2)\), so \(a_0=[E_{-1}-E_1]\) is rational and
+\[
+ d=d_{-1}=15(\theta^4-1).
+\]
+This is nonsquare globally: the prime of \(F\) over seven with \(\theta\equiv4\) exists since \(4^5\equiv2\bmod7\), and the residue of \(d\) there is 3, a nonsquare. Therefore \(a_0\notin\psi A^\vee(\mathbb Q)\).
+
+We now certify the entire complementary Selmer group, using Part XVII's global space \(W\). Put
+\[
+ u=\theta-1,\quad \eta=\theta^3+\theta^2-1,\quad
+ \beta=\theta^4-\theta^3+\theta^2-\theta+1.
+\]
+The first two are units of norm 1, and \(\beta\) is the degree-four prime generator of norm 81 at three. The unit \(u\) is nonsquare at the degree-one prime over seven (its residue is 3). It is square in the local norm-one module at three: on the linear factor \(\theta=-1\bmod3\) its residue is 1, and the norm-square condition forces a square unit on the other factor as well. In contrast \(\eta\) has nonsquare residue on the linear factor at three. Thus the two units are independent modulo squares. Along with \(\beta\) they form a basis of the three-dimensional space \(W\).
+
+At 2, \(F_2=\mathbb Q_2(\theta)\) is totally ramified of degree five, with uniformizer \(\theta\). The local square-class dimension is seven for \(F_2\), three for \(\mathbb Q_2\). The split norm-one cohomology therefore has dimension four, so self-duality of \(\psi\) and local Tate duality give a two-dimensional local Kummer image.
+
+A second explicit local class comes from \(c=-1/2\). The equation for \(y\) on this fiber, with denominators cleared, is
+\[
+ -129y^4+660y^2-576=-3(43y^2-48)(y^2-4)=0.
+\]
+It has \(y^2=4\) and \(48/43=16(3/43)\), both squares in \(\mathbb Q_2\), since the odd unit \(3/43\equiv1\bmod8\). Choosing the two corresponding local lifts gives via (2), after multiplying by the square 4, the class
+\[
+ c_2=27(2\theta^2+1)(\theta^2-1).
+\]
+All five elements \(u,\eta,\beta,d,c_2\) are units at two.
+
+A unit in \(F_2\) is square if and only if its reduction modulo \(\theta^{11}\) is a square: the converse is Hensel's lemma with \(v_\theta(2)=5\). In the power basis the quotient ring is represented by coefficient moduli \((8,4,4,4,4)\), since \(\theta^5=2\) and \(\theta^{11}=4\theta\). Multiplication is ordinary polynomial multiplication reduced by these relations. The companion exact checker enumerates all 1024 units in this quotient, obtaining 16 square residues. (Equivalently the squares depend only on the four nonconstant coefficient parities when the constant coefficient is odd.) It verifies the following full equality test:
+\[
+ u^a\eta^b\beta^c \equiv d^e c_2^f
+ \quad\text{modulo local squares}
+\]
+for \(a,b,c,e,f\in\{0,1\}\) holds exactly for
+\[
+ (a,b,c;e,f)=(0,0,0;0,0),\quad(1,0,1;1,0).
+\]
+In particular the global three classes restrict injectively to the local cohomology; the two displayed local Kummer classes are independent, so they span the entire local Kummer image at two. Its intersection with the global candidate space is exactly the two-element group generated by \(u\beta\), whose local restriction is that of \(d\). This proves \(\dim\operatorname{Sel}^\psi\le1\) from the dyadic condition alone. The rational class \(a_0\) proves equality and shows that the Kummer quotient exhausts the Selmer group. The usual Selmer exact sequence gives the asserted vanishing of the isogeny-primary part of \(\Sha(A^\vee)\).
+
+\section{Rank consequence and the remaining obstruction}
+Part XVII proves \(\ker\psi(\mathbb Q)=0\) and \(A[2](\mathbb Q)=0\). The composition exact sequence therefore gives the stronger exact formula
+\[
+ \operatorname{rank}A(\mathbb Q)
+   =1+\dim_{\mathbb F_2}(A^\vee(\mathbb Q)/\phi A(\mathbb Q))\ge5.
+\]
+This is independent of the local logarithm computation in Part XVI. In particular the target \(\operatorname{rank}A=4\) is false. Since the genus-two factor has rank at least five, the total rank is at least ten, and the sufficient affine quadratic Chabauty inequality \(10-r>0\) discussed in Part XVI cannot hold. This does not rule out higher-depth Chabauty, alternative quadratic methods, or the reported external effective abelian-logarithm argument.
+
+A dimension-four upper bound on the polarization Selmer group would now prove rank exactly five, but would not give the earlier desired affine threshold. The full polarization descent remains open in this work. The relevant literature on true versus fake 2-descent includes Poonen--Schaefer and Bruin--Poonen--Stoll; this note avoids using a fake Selmer upper bound for a different isogeny. The next independent impossibility effort should audit the external effective-logarithm proof and continue the local contact/height arguments, or develop a genuinely higher-depth integral-point obstruction. No new bounded integral-point exclusion is reported.
+
+\begin{thebibliography}{9}
+\bibitem{PS} B. Poonen and E. F. Schaefer, \emph{Explicit descent for Jacobians of cyclic covers of the projective line}, J. Reine Angew. Math. 488 (1997), 141--188.
+\bibitem{BPS} N. Bruin, B. Poonen and M. Stoll, \emph{Generalized explicit descent and its application to curves of genus 3}, Forum Math. Sigma 4 (2016), e6, \href{https://doi.org/10.1017/fms.2016.1}{DOI}.
+\end{thebibliography}
+\end{document}
