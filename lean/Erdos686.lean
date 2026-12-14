@@ -1068,6 +1068,13 @@ theorem center_column_gcd_coverage {m n : ℤ} (h : RatioFour 5 m n) :
       columnGcd m n 4*columnGcd m n 5 := by
   have hc := ratio_four_column_coverage (k := 5) (j := 2) h.2.2.2 (by decide)
   norm_num [Finset.prod_range_succ, Finset.prod_range_zero, columnGcd, ← add_assoc] at hc ⊢
+  -- The range expansion leaves some integer offsets left-associated.
+  -- Normalize the offsets before comparing the gcd expressions.
+  rw [show n+2+1=n+3 by ring,
+      show m+1+1=m+2 by ring,
+      show m+2+1=m+3 by ring,
+      show m+3+1=m+4 by ring,
+      show m+4+1=m+5 by ring] at hc
   exact hc
 
 theorem center_column_gcd_pos {m n : ℤ} (h : RatioFour 5 m n) (i : ℤ) :
