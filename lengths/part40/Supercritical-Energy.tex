@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Part XL: Supercritical energy, sub-half-degree interpolation, and the local Runge barrier}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} An unconditional second-order strengthening of Part V's necessary energy bound, and a proportional-degree interpolation improvement over Parts XXXVIII--XXXIX. Both even congruence classes admit short auxiliary polynomials of degree below the algebraic degree of their limiting slope. We also prove an exact local limitation of the fixed-divisor approach. No constant-energy upper bound, uniform exclusion, new search range, or mixed-tensor Selmer computation is claimed. The results use Part IX's proved Runge cap, not the unaudited sharper cap.
+
+\section{A second-order prime-counting obstruction}
+Use $F_k(T)=\prod_{i=1}^k(T+i)$, $F_k(m)=4F_k(n)$, $m\ge n+k$, $n\ge0$, with even $k$. Set
+\[
+ L=\log(n+k),\quad r_{ij}=\gcd(m+i,n+j)_{>k},
+ \quad w_{ij}=\log r_{ij},\quad S=\sum w_{ij},
+ \quad E=\sum w_{ij}^2,\quad T=\#\{r_{ij}>1\}.
+\]
+Set $c=1/4$ for $4\mid k$, $c=1/2$ for $k\equiv2\bmod4$, and $\eta=\log\log k/\log k$ for $k>e$. Part IX and the elementary factorial estimate give $L\le c k\log k+O(k)$ with absolute implied constants.
+
+\begin{theorem}
+For every sufficiently large even length, every hypothetical solution satisfies
+\[
+\boxed{\frac{E}{L^2}\ge
+ \frac{2}{c}\left(1+\frac{\log\log k}{2\log k}
+ -O\!\left(\frac1{\log k}\right)\right).}
+\tag{1}
+\]
+In particular $E/L^2\ge(2/c)(1+\eta/3)$ for sufficiently large $k$. The upper bounds $E\le8L^2$ at $4\mid k$ and $E\le4L^2$ at $k\equiv2\bmod4$ (without a fixed strict margin) would already exclude sufficiently large even lengths.
+\end{theorem}
+\begin{proof}
+Choose one prime from every nontrivial rough label. These $T$ primes are distinct by the matching argument of Part V. If $p_j$ is the $j$th prime, Rosser's published inequality $p_j>j\log j$ for $j\ge2$ yields
+\[
+ kL\ge S\ge\sum_{j=1}^T\log p_j
+ \ge T(\log T+\log\log T-O(1))\quad(T\ge3).
+\tag{2}
+\]
+For the last inequality use $\log T!\ge T\log T-T$ and bound $\log\log j\ge\log\log T-\log2$ for $j\ge\sqrt T$; the omitted terms cost $O(T)$. In particular
+\[
+ T\le \frac c2 k^2
+   \left(1-\frac{\eta}{2}+O(1/\log k)\right).
+\tag{3}
+\]
+Indeed if $T<c k^2/4$ this holds automatically for large $k$; otherwise $\log T=2\log k+O(1)$ and $\log\log T=\log\log k+O(1)$, since $T\le k^2$. Substitute these and the Runge cap into (2), then expand the denominator. Here $\eta^2=o(1/\log k)$.
+
+We retain Part V's small-prime deletion estimate
+\[
+ S\ge k\log(n+1)-\log((k-1)!)-\pi(k)L.
+\tag{4}
+\]
+The factor ratio gives $m-n\le(4^{1/k}-1)(n+k)$, so $n+k\gg k^2$ and $\log(n+1)=L-O(1/k)$. The usual prime bound $\pi(k)=O(k/\log k)$ follows, for example, from Rosser's inequality. Thus uniformly $S\ge(1/2-o(1))kL$. When $L\ge c k\log k/8$, the stronger estimate $S\ge (1-O(1/\log k))kL$ follows directly from (4). Cauchy--Schwarz $E\ge S^2/T$ and (3) now prove (1) in this height regime.
+
+If $L<c k\log k/8$, then the original factorial inequality $T!\le e^{kL}$ gives $T\le(c/16+o(1))k^2$: if $T/k^2$ tends to zero this is automatic, and on all other subsequences Stirling gives $\log(T!)=(2+o(1))T\log k$. In this regime $E/L^2\ge(4/c-o(1))$, strictly stronger than (1) for large $k$. This argument does not require the Vinogradov--Korobov gap estimate.
+\end{proof}
+
+\section{Auxiliary polynomials below the slope degree in both classes}
+Let $\lambda=4^{1/k}=2^{1/h}$, $h=k/2$. Its minimal polynomial is $Z^h-2$ by Eisenstein. The previous Part XXXIX proportional-degree simple-support construction gives degree $\lceil k/3\rceil<h$ when $4\mid k$, but degree $\lceil2k/3\rceil>h$ in the other even class. The second-order term in (3) removes that obstruction.
+
+\begin{theorem}
+For every sufficiently large hypothetical even-length solution there exists a set of grid cells and a degree $d<h$ with the following properties. In the regime $L\ge c k\log k/8$ take
+\[
+ d=\lfloor ck(1-\eta/8)\rfloor,\quad
+ M=\binom{d+2}{2},\quad q=\min(T,\lfloor(1-\eta/8)M\rfloor).
+\]
+At least $\lfloor\eta M/16\rfloor$ independent nonzero integer polynomials $Q$ of degree $r\le d$ vanish on the selected $q$ cells and at $(m,n)$. They satisfy
+\[
+ |[X^iY^j]Q|\le 2^{\,\lceil64k/\eta\rceil+3k} k^{r-i-j}
+ \qquad(i+j\le r).
+\tag{5}
+\]
+For $L<c k\log k/8$ one may instead take $d=\lfloor ck/2\rfloor$, $q=\min(T,\lfloor9M/10\rfloor)$; there are at least $\lfloor M/20\rfloor$ independent polynomials with $2^{63k}$ replacing the power of two in (5).
+In either case the leading form $G_Q(Z)=Q_r(Z,1)$ is nonzero at $\lambda$ and satisfies
+\[
+ 0<|G_Q(\lambda)|\le \frac{k\,2^{O(k/\eta)}}{n}
+\tag{6}
+\]
+for large $k$, with an absolute effective implied constant.
+\end{theorem}
+\begin{proof}
+Select the $q$ heaviest occupied cells; write $S_q$ for their total mass, so $S_q\ge(q/T)S$. The estimates in the first section ensure for sufficiently large $k$ in the high-height regime
+\[
+ T\le(c/2)k^2(1-7\eta/16),\quad S\ge(1-\eta/32)kL.
+\]
+Also $d\ge ck(1-5\eta/32)$ and $\lfloor(1-\eta/8)M\rfloor\ge(1-5\eta/32)M$ since $1/(ck)$ and $1/M$ are $o(\eta)$. If $q=T$ then $S_q=S$, which is greater than $(1+\eta/16)dL$. Otherwise, using $M\ge d^2/2$,
+\[
+ \frac{S_q}{dL}\ge
+ \frac{(1-5\eta/32)^2(1-\eta/32)}{1-7\eta/16}
+ \ge 1+\eta/16.
+\tag{7}
+\]
+The last inequality follows from the product lower bound $1-11\eta/32$ for its numerator, for $0<\eta<1/4$. In the low-height regime, $T\le c k^2/14$, $S\ge49kL/100$, $d\ge49ck/100$, and $\lfloor9M/10\rfloor\ge89M/100$ for large $k$. If $q<T$, then
+\[
+ S_q/(dL)\ge(89/100)(49/100)^2\cdot7>7/5.
+\]
+If $q=T$, the same conclusion follows from $d\le ck/2$ and $c\le1/2$.
+
+Use the integer-valued Newton basis $B_{ab}(X,Y)=\binom{X+k}{a}\binom{Y+k}{b}$, $a+b\le d$, introduced in Part XXXIX. Its evaluation matrix on the selected cells has integer entries bounded by $2^{2k}$. Write $H=2^K$, with $K=\lceil64k/\eta\rceil$ in the first regime and $K=60k$ in the second. Map the coefficient box $[0,H]^M\cap\mathbb Z^M$ through the matrix. A fiber contains at least
+\[
+ N=(H+1)^M/(3MH2^{2k})^q
+\]
+elements. For large $k$, $\log_2(3M)\le k$. In the first regime $\log_2 N\ge M((\eta/8)K-3k)\ge5kM$; in the second it is at least $3.3kM$. Differences from one fiber point give kernel vectors of maximum at most $H$. If they span dimension $s$, injection into $s$ coordinate positions gives $N\le(2H+1)^s$. Since $\log_2(2H+1)\le K+2$, we get the two stated independence bounds.
+
+For each nonzero such vector $(b_{ab})$, let $r$ be its maximal total index and put $Q=r!\sum b_{ab}B_{ab}$. The leading monomials of the basis are distinct, so $r=\deg Q$ and independence is retained after this normalization. Part XXXIX's exact coefficient inequality for each normalized basis summand is $4^r k^{r-i-j}$. Multiplying by $H$ and summing over at most $M\le2^k$ terms proves (5) and its low-height variant. As $m+k\le2(n+k)$, these imply the archimedean bound $\log|Q(m,n)|\le rL+O(K+k)$ if the value is nonzero. By integral Taylor divisibility, the product of the pairwise coprime selected labels divides that value. In the high-height regime (7) makes the logarithm of the divisor exceed the archimedean bound because $\eta d L\gg k^2\log\log k$ while $K=O(k/\eta)$. In the low-height regime the margin is at least $2dL/5\gg k\log k$, whereas $K=60k$. Hence all the values vanish.
+
+Both degree choices satisfy $d<h$ for large $k$. By Eisenstein $G_Q(\lambda)\ne0$. Comparing the extreme factor ratios gives $|m/n-\lambda|=O(1/n)$ uniformly: the difference between $(m-n)/n$ and $\lambda-1$ is at most $k(\lambda-1)/n=O(1/n)$. At $(m,n)$ divide $Q(m,n)=0$ by $n^r$ and use (5) and $k/n=O(1/k)$ to bound the contribution of the lower homogeneous parts by $k2^{O(k/\eta)}/n$. The derivative bound for $G_Q$ on $[1,2]$ and the slope approximation give the same bound for $|G_Q(\lambda)-G_Q(m/n)|$. This proves (6).
+\end{proof}
+
+\noindent\textbf{Limitation.} The theorem closes a degree obstruction, not the arithmetic separation obstruction. The elementary norm lower bound for $G_Q(\lambda)$ still has logarithmic cost $O(k^2/\eta)$, too large in the even Runge window. Nor do many short polynomials automatically have an empty common zero locus: Part XXXIX already explains this limitation. The new energy gap (1) is a necessary lower bound, not an upper bound. An upper bound with the critical constants, or a separation theorem exploiting the selected-support evaluation spaces rather than just degree and height, remains missing.
+
+\section{Why purely local divisibility cannot improve the Runge discrepancy}
+Use Part XXXIX's centered polynomial $\mathcal F(T)=\prod_{j=1}^h(T^2-(2j-1)^2)$, its square-root polynomial part $P_h$, $G_h=D_hP_h\in\mathbb Z[T]$, and exact odd-argument fixed divisor $g_h>0$. Let $\Delta(X,Y)=2G_h(Y)-G_h(X)$.
+
+\begin{proposition}
+For every prime $p$, the least $p$-adic valuation of $\Delta$ on the local curve $\mathcal F(X)=4\mathcal F(Y)$ with $X,Y$ odd at $p=2$, even after excluding all grid points, is exactly $v_p(g_h)$. More precisely there are local points in $\mathbb Z_p^2$ arbitrarily close to grid points, not themselves grid points, realizing this valuation. For any finite set of primes and any prescribed congruence precision, there are arbitrarily large positive disjoint integer pairs satisfying the equation to those local precisions and with $\Delta/g_h$ a unit at every selected prime. These pairs need not satisfy the global equation.
+\end{proposition}
+\begin{proof}
+For $p=2$ the fixed divisor applies to all odd $p$-adic arguments by continuity and density. For odd $p$, odd integers are dense in $\mathbb Z_p$, giving the same divisibility there. Thus $v_p(\Delta)\ge v_p(g_h)$ in the indicated local domain.
+
+The $2h$ grid roots of $\mathcal F$ are consecutive odd integers. Since $2h\ge h+1$ and $G_h$ has degree $h$, the Newton finite-difference fixed-divisor identity of Part XXXIX shows that the gcd of its values on these roots is precisely $g_h$. For each $p$ pick a root $t_p$ with $v_p(G_h(t_p))=v_p(g_h)$. The diagonal grid pair $(t_p,t_p)$ is a point on the curve and $\Delta(t_p,t_p)=G_h(t_p)$. The derivative $\mathcal F'(t_p)$ is nonzero over $\mathbb Q_p$. The local inverse function theorem therefore provides actual $\mathbb Q_p$-points of the curve arbitrarily close to this pair, with both coordinates distinct from all grid roots and integral (odd at $2$). For example let $Y$ vary in a sufficiently small punctured disk and solve $\mathcal F(X)=4\mathcal F(Y)$ using the inverse branch at $t_p$. Continuity preserves the valuation of $\Delta$ in a sufficiently small neighborhood. If desired $X\ne Y$ there, since equality would force $\mathcal F(Y)=0$.
+
+For the finite-prime assertion take moduli $p^{a_p}$ with $a_p$ larger than both the requested precision and $v_p(g_h)$, and impose $X\equiv Y\equiv t_p$ at each. The Chinese remainder theorem, with oddness at two included, gives arbitrarily large positive $X,Y$ with $X-Y>2k$ and all these congruences. Then the polynomial equation holds modulo the prescribed powers and the valuation of $\Delta$ is exact at each selected prime. The pairs correspond to disjoint positive blocks via the odd centered coordinates. The assertion concerns congruences, not the exact equality in the integers.
+\end{proof}
+
+Thus a universal additional prime-by-prime divisibility of the Runge discrepancy cannot follow just from local solvability, even if one deletes the trivial grid points. Any stronger global discrepancy lower bound must combine real size and arithmetic restrictions or use global information. This does not rule out a congruence obstruction involving a prescribed \emph{small} discrepancy or actual global solutions.
+
+\section*{Verification and literature}
+The exact companion tests the rational slack inequalities (576 high-height budgets, 8 low-height budgets, 776 energy comparisons) and independently checks the gcd identity on all grid pairs at 64 half-lengths. These are constituent tests, not proofs by sampling or new searches. The universal arguments above are written proofs, not Lean-formalized.
+
+Rosser, \emph{The $n$-th prime is greater than $n\log n$}, Proc. London Math. Soc. (2) 45 (1939), 21--44, \url{https://doi.org/10.1112/plms/s2-45.1.21}. The square-quotient expansion is attributed as before to the community discussion \url{https://www.erdosproblems.com/forum/thread/686} and Yu's related papers. The current December preprint index \url{https://aixiv.online/problems/erdos-686} and public problem wiki were rechecked; no all-length ratio-four proof was located. This is a limited public literature check, not a claim of priority. The external length-five result of Julsgaard remains distinct from the independent approach. No new use of abc or Vojta and no mixed-tensor Selmer computation.
+\end{document}
