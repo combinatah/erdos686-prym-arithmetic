@@ -325,11 +325,11 @@ theorem large_divisor_unique_index {r z i j : ℤ}
 /-- Powers of one base greater than four cannot label two different cells.
 Primality is unnecessary for the uniqueness implication. -/
 theorem private_prime_unique {m n i j i' j' p : ℤ} {a b : ℕ}
-    (hi : 1≤i) (hi5 : i≤5) (hj : 1≤j) (hj5 : j≤5)
-    (hi' : 1≤i') (hi'5 : i'≤5) (hj' : 1≤j') (hj'5 : j'≤5)
-    (ha : 4<p^a) (hb : 4<p^b)
-    (hmi : p^a∣m+i) (hnj : p^a∣n+j)
-    (hmi' : p^b∣m+i') (hnj' : p^b∣n+j') : i=i' ∧ j=j' := by
+    (hi : 1 ≤ i) (hi5 : i ≤ 5) (hj : 1 ≤ j) (hj5 : j ≤ 5)
+    (hi' : 1 ≤ i') (hi'5 : i' ≤ 5) (hj' : 1 ≤ j') (hj'5 : j' ≤ 5)
+    (ha : 4 < p^a) (hb : 4 < p^b)
+    (hmi : p^a ∣ m+i) (hnj : p^a ∣ n+j)
+    (hmi' : p^b ∣ m+i') (hnj' : p^b ∣ n+j') : i=i' ∧ j=j' := by
   rcases le_total a b with hab | hba
   · have he : b=a+(b-a) := by omega
     have hd : p^a∣p^b := ⟨p^(b-a), by calc
@@ -372,24 +372,89 @@ theorem centered_fifth_dvd {x y r : ℤ}
   linear_combination h
 
 /-- Numerical Part X implication. The contact-derived power bound is a hypothesis. -/
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem partX_large_gcd {N g : ℤ} (hN : (10:ℤ)^2000<N) (hg : 0≤g)
     (hpow : N < 2^29*10^1880*g^29) : 6000<g := by
   by_contra! h
   have hp : g^29 ≤ (6000:ℤ)^29 := by gcongr
   have hm := mul_le_mul_of_nonneg_left hp (show (0:ℤ)≤2^29*10^1880 by norm_num)
-  have hc : (2:ℤ)^29*10^1880*6000^29 < 10^2000 := by norm_num
+  have hsmall : (2:ℤ)^29 * 6000^29 < 10^120 := by norm_num
+  have hc : (2:ℤ)^29*10^1880*6000^29 < 10^2000 := by
+    calc
+      _ = (2:ℤ)^29 * 6000^29 * 10^1880 := by ring
+      _ < 10^120 * 10^1880 := mul_lt_mul_of_pos_right hsmall (by positivity)
+      _ = 10^2000 := by rw [← pow_add]; norm_num
   exact (not_lt_of_ge ((hm.trans hc.le).trans hN.le)) hpow
 
 /-- Numerical Part XI implication, conditional on the new central contact bound. -/
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem partXI_large_center_gcd {N g : ℤ} (hN : (10:ℤ)^2000<N) (hg : 0≤g)
     (hpow : N^9 < 2^69*10^5454*g^69) : (10:ℤ)^181<g := by
   by_contra! h
   have hp : g^69 ≤ ((10:ℤ)^181)^69 := by gcongr
   have hm := mul_le_mul_of_nonneg_left hp (show (0:ℤ)≤2^69*10^5454 by norm_num)
-  have hc : (2:ℤ)^69*10^5454*(10^181)^69 < (10^2000)^9 := by norm_num
+  have hsmall : (2:ℤ)^69 < 10^21 := by norm_num
+  have hc : (2:ℤ)^69*10^5454*(10^181)^69 < (10^2000)^9 := by
+    calc
+      _ < (10:ℤ)^21 * 10^5454 * (10^181)^69 := by
+        exact mul_lt_mul_of_pos_right
+          (mul_lt_mul_of_pos_right hsmall (by positivity)) (by positivity)
+      _ = (10:ℤ)^17964 := by rw [← pow_mul, ← pow_add, ← pow_add]; norm_num
+      _ < (10:ℤ)^18000 := by gcongr <;> norm_num
+      _ = (10^2000)^9 := by rw [← pow_mul]; norm_num
   have hn : (10^2000:ℤ)^9 ≤ N^9 := by gcongr
   exact (not_lt_of_ge ((hm.trans hc.le).trans hn)) hpow
 
+
+
+/-- The integer determinant of two pairs with respective common divisors
+is divisible by their product. -/
+theorem center_determinant_dvd {x1 y1 x2 y2 g1 g2 : ℤ}
+    (hx1 : g1 ∣ x1) (hy1 : g1 ∣ y1) (hx2 : g2 ∣ x2) (hy2 : g2 ∣ y2) :
+    g1*g2 ∣ x2*y1-x1*y2 := by
+  obtain ⟨a,ha⟩ := hx1
+  obtain ⟨b,hb⟩ := hy1
+  obtain ⟨c,hc⟩ := hx2
+  obtain ⟨d,hd⟩ := hy2
+  refine ⟨c*b-a*d, ?_⟩
+  rw [ha,hb,hc,hd]
+  ring
+
+/-- The gap step given a positive determinant and its archimedean bound. -/
+theorem center_gap_integer {x1 y1 x2 y2 g1 g2 : ℤ}
+    (hg1 : 0 < g1) (hg2 : 0 < g2)
+    (hx1 : g1 ∣ x1) (hy1 : g1 ∣ y1)
+    (hx2 : g2 ∣ x2) (hy2 : g2 ∣ y2)
+    (hdet : 0 < x2*y1-x1*y2)
+    (hupper : (x2*y1-x1*y2)*y1 < y2)
+    (hy1pos : 0 < y1) : g1*g2*y1 < y2 := by
+  obtain ⟨b,hb⟩ := center_determinant_dvd hx1 hy1 hx2 hy2
+  have hbase : 0 < g1*g2 := mul_pos hg1 hg2
+  have hprod : 0 < (g1*g2)*b := by rwa [← hb]
+  have hbpos : 0 < b := pos_of_mul_pos_left hprod hbase.le
+  have hle : g1*g2 ≤ (g1*g2)*b := by
+    nlinarith only [mul_nonneg hbase.le (show 0 ≤ b-1 by omega)]
+  have hle' : g1*g2 ≤ x2*y1-x1*y2 := by rwa [hb]
+  exact (mul_le_mul_of_nonneg_right hle' hy1pos.le).trans_lt hupper
+
+/-- Primitive central equation: divide out the common nonzero factor. -/
+theorem center_primitive_identity {g p q : ℤ} (hg : g ≠ 0)
+    (h : centeredFive (g*p) = 4*centeredFive (g*q)) :
+    g^4*(4*q^5-p^5) = 5*g^2*(4*q^3-p^3)-4*(4*q-p) := by
+  have he : g * (g^4*(4*q^5-p^5)-5*g^2*(4*q^3-p^3)+4*(4*q-p)) = 0 := by
+    unfold centeredFive at h
+    linear_combination -h
+  have hz := (mul_eq_zero.mp he).resolve_left hg
+  linarith
+
+/-- Exact square divisor of the primitive linear form (without prime claims). -/
+theorem center_primitive_square_dvd {g p q : ℤ} (hg : g ≠ 0)
+    (h : centeredFive (g*p) = 4*centeredFive (g*q)) :
+    g^2 ∣ 4*(4*q-p) := by
+  refine ⟨5*(4*q^3-p^3)-g^2*(4*q^5-p^5), ?_⟩
+  linear_combination -center_primitive_identity hg h
 
 end Erdos686
 
@@ -409,3 +474,8 @@ end Erdos686
 #print axioms Erdos686.centered_fifth_dvd
 #print axioms Erdos686.partX_large_gcd
 #print axioms Erdos686.partXI_large_center_gcd
+
+#print axioms Erdos686.center_determinant_dvd
+#print axioms Erdos686.center_gap_integer
+#print axioms Erdos686.center_primitive_identity
+#print axioms Erdos686.center_primitive_square_dvd
