@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Part XXX: Resolution of resonant grid limits and fragmentation of every factor}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} We remove the restriction to symmetric grid cells from Part XXVIII. The new ingredient is a transverse blow-up of nearly identical local branches, whose limiting function is meromorphic and nonalgebraic. This proves a uniform subpower bound for every common divisor, including small-prime contributions, and hence for every exact prime power of every factor in the two blocks, when logarithmic height is sufficiently large relative to length. The constants are computable in principle via finite-jet rank certification, not optimized numerical thresholds. The complete proof is written mathematics, not a full Lean formalization or an impossibility theorem. No priority claim or search-range extension is made.
+
+Write \(F_k(t)=\prod_{\ell=1}^k(t+\ell)\), assume \(F_k(m)=4F_k(n)\), \(m\ge n+k\), \(n>0\), and put \(L=\log n\). Let \(g_{ij}=\gcd(m+i,n+j)\).
+
+\begin{theorem}[Uniform all-cell contact bound]\label{allcontact}
+For every fixed degree \(D\ge1\), there are effectively computable \(J_D,K_D\) such that for every \(k\ge K_D\) and every grid cell \((-i,-j)\), every nonzero polynomial of degree at most \(D\) has contact of order less than \(J_D\) with the smooth formal branch of \(F_k(X)=4F_k(Y)\) at that cell.
+\end{theorem}
+\begin{theorem}[Uniform subpower common divisors]\label{allgcd}
+For every fixed rational \(\epsilon>0\), there are effectively computable \(C_\epsilon,K_\epsilon\) such that
+\[
+ k\ge K_\epsilon,\quad L>C_\epsilon k
+ \quad\Longrightarrow\quad
+ \boxed{\max_{i,j}g_{ij}<n^\epsilon.}
+\]
+\end{theorem}
+\begin{corollary}[Fragmentation of every factor]\label{allpowers}
+After enlarging the constants, every prime-power factor of each integer in either block satisfies
+\[
+ \boxed{p^{v_p(n+j)}<n^\epsilon,\qquad p^{v_p(m+i)}<n^\epsilon.}
+\]
+In particular, for any fixed \(T\) and sufficiently large \(k\), the existence of even one factor in either block with at most \(T\) distinct prime divisors implies \(L=O_T(k)\). Along any sequence of hypothetical solutions with \(k\to\infty\) and \(L/k\to\infty\), the minimum of the numbers of distinct prime factors of all \(2k\) integers tends to infinity.
+\end{corollary}
+Real positive exponents follow from smaller rational exponents. These conclusions concern the high logarithmic height regime; they do not exclude all integers having many small prime factors.
+
+\section{Normalization of arbitrary grid branches}
+Use the notation of Part XXVIII,
+\[
+ G_i(z)=z\prod_{\ell\ne i}(1+z/(\ell-i)),\quad
+ H_i=\sum_{\ell\ne i}\frac1{\ell-i},\quad S_i=1+|H_i|,
+ \quad a_i=H_i/S_i,\quad b_i=1/S_i.
+\]
+Set \(B_i=\binom{k-1}{i-1}\). The formal branch in coordinates \(u=X+i,v=Y+j\) satisfies \(G_i(u)=cG_j(v)\) with \(c=4(-1)^{j-i}B_i/B_j\), since \(F'_k(-i)=(-1)^{i-1}(k-1)!/B_i\). If \(c<0\), replace \(v\) by \(-v\) and \(j\) by \(k+1-j\); the identity \(G_{k+1-j}(-v)=-G_j(v)\) and binomial reflection make the new coefficient positive. Such changes preserve the contact order and total degree of polynomials. Hence we may assume
+\[
+ c=\kappa B_i/B_j>0,\qquad \kappa=4.
+\]
+If necessary interchange the two variables and indices; then \(\kappa=1/4\). Normalize \(\widetilde G_i(z)=S_iG_i(z/S_i)\). In coordinates \(U=S_i u,V=S_j v\), the branch satisfies \(\widetilde G_i(U)=C\widetilde G_j(V)\), where \(C=cS_i/S_j\). Choose the interchange just mentioned so that \(0<C\le1\). Set \(U=CW\), a further invertible linear change. The resulting equation is
+\[
+                  \widetilde G_i(CW)/C=\widetilde G_j(V).
+ \tag{1}
+\]
+Both sides have linear coefficient one as functions of their respective variables, so \(W(V)\) exists uniquely with \(W(0)=0,W'(0)=1\).
+
+Recall from Part XXVIII the uniform effective finite-jet approximation
+\[
+ \widetilde G_i(z)\longrightarrow
+ \Phi_{a_i,b_i}(z)=
+ \begin{cases}e^{a_i z}\sin(\pi b_i z)/(\pi b_i),&b_i>0,\\
+ ze^{a_i z},&b_i=0,\end{cases}
+ \qquad |a_i|+b_i=1.
+ \tag{2}
+\]
+The arrow means that for each fixed order the coefficient error tends uniformly to zero with a computable bound, not that the moving parameter is fixed. For completeness, the logarithm after division by \(z\) has linear coefficient \(a_i\) and higher coefficients \((-1)^{\nu+1}b_i^\nu\sum_{\ell\ne i}(\ell-i)^{-\nu}/\nu\). If both side lengths exceed \(\sqrt k\), compare with the infinite bilateral sums by the integral tail bound. Otherwise \(b_i=O(1/\log k)\), and all the higher sums are bounded. This gives the effective uniform approximation at every fixed order. Polynomial recursion for the inverse series transfers it to the branch in (1), which is uniformly approximated by the branch of
+\[
+                 \Phi_{C a_i,C b_i}(W)=\Phi_{a_j,b_j}(V).
+ \tag{3}
+\]
+The family is compact for \(C\in[0,1]\), \(a_i,a_j\in[-1,1]\), with \(b_i=1-|a_i|,b_j=1-|a_j|\). At \(C=0\) the left side is interpreted as \(W\), consistently with its Taylor coefficients. No loss of control occurs as \(C\) tends to zero because the left coefficient of \(W^\ell\) in (1) is multiplied by \(C^{\ell-1}\).
+
+\section{Classifying algebraic limiting branches}
+\begin{lemma}
+For the compact limiting family (3), the branch \(W(V)\) is nonalgebraic except when \(C=1,a_i=a_j\) (hence \(b_i=b_j\)). In the exceptional case \(W(V)=V\).
+\end{lemma}
+\begin{proof}
+If \(C=0\), the branch is simply \(\Phi_{a_j,b_j}(V)\), nonalgebraic because it is an entire nonpolynomial function (equivalently it has an essential singularity at infinity). This uses \(|a_j|+b_j=1\).
+
+For \(C>0\) denote the left parameter pair by \((A,B)=(Ca_i,Cb_i)\) and the right by \((A',B')=(a_j,b_j)\), so \(|A|+B=C\), \(|A'|+B'=1\). Suppose \(W\) were algebraic; view \(W,V\) as meromorphic functions on a compact Riemann surface of its function field. Use the exponential-independence lemma of Part XXVIII: exponentials of meromorphic functions with nonconstant pairwise differences are linearly independent over the meromorphic function field. Its proof is by differentiating a minimal dependence after dividing out one term; each remaining term would become constant, contradicting essential singularities at poles. Exponents differing by constants may first be grouped.
+
+If \(B,B'>0\), expand both sines in exponentials. On each side the two exponents \((A\pm i\pi B)W\), \((A'\pm i\pi B')V\) have nonconstant difference. The relation requires each of the two exponents from one side to match one from the other, modulo constants, because otherwise its class would have a single nonzero coefficient. Since the functions vanish at \(V=0\), these constants must be zero. Derivatives at zero, using \(W'(0)=1\), force \(A=A'\), \(B=B'\). If exactly one of \(B,B'\) is zero, one side has just one exponential term with a nonzero meromorphic coefficient, while the other has two distinct classes, an impossibility by the same independence. If both vanish, the relation is \(We^{AW}=Ve^{A'V}\). The exponential \(e^{AW-A'V}=V/W\) would be meromorphic, forcing \(AW-A'V\) constant and hence \(A=A'\) by the derivative. Thus in every algebraic case the parameter pairs coincide. Their norms force \(C=1\), and uniqueness of the inverse series gives \(W=V\). Conversely these parameters indeed give that branch.
+\end{proof}
+
+This leaves precisely the near-resonant region \(C\to1,a_i-a_j\to0\), where the limiting branch can be algebraic. It cannot be dismissed by simply invoking compactness on (3).
+
+\section{Near resonance cannot occur at a block endpoint}
+We give an explicit interior reduction for use in the effectivity argument. Write \(r_i=\min(i-1,k-i)\), so \(B_i=\binom{k-1}{r_i}\) and \(S_i=1+\sum_{\ell=r_i+1}^{k-1-r_i}1/\ell\). For \(r<(k-1)/2\), the adjacent ratio of their product is
+\[
+ \frac{B(r+1)S(r+1)}{B(r)S(r)}
+ =\frac{k-1-r}{r+1}
+  \left(1-\frac{1/(r+1)+1/(k-1-r)}{S(r)}\right),
+ \tag{4}
+\]
+where \(S(r)=1+\sum_{\ell=r+1}^{k-1-r}1/\ell\); the formula is used only up to the central index with this sum. Now take any fixed \(0<\delta\le 1/100\) and assume \(1-C+|a_i-a_j|<\delta\). If either \(|a_i|\) or \(|a_j|\) is at least \(0.98\), both are at least \(0.97\). Thus \(|H_i|,|H_j|>32\) and \(r_i,r_j<k/100\) by the upper integral estimate of the harmonic sum. Throughout the interval of \(r\)'s between them, \(S(r)>32\), and for \(k\ge200\) the adjacent ratio (4) exceeds 10. If \(r_i\ne r_j\), their binomial-times-\(S\) ratio is therefore either greater than 10 or less than \(1/10\). Multiplying by \(\kappa\in\{4,1/4\}\) makes \(C\) either greater than \(2.5\) or less than \(0.4\), inconsistent with \(0.99<C\le1\). If \(r_i=r_j\), then \(C=\kappa\), also impossible. Consequently every near-resonant cell lies in the explicit interior regime
+\[
+ |H_i|,|H_j|<49,\qquad
+ \min(i-1,k-i,j-1,k-j)\ge c_0 k
+ \tag{5}
+\]
+for sufficiently large \(k\), with for instance \(c_0=e^{-51}\), by the lower integral estimate \(\log((k-r)/(r+1))\le |H_i|\). In particular this argument handles indices tending to either end, even at different rates.
+
+Return here to the original unscaled variables \(u,v\) after the sign and interchange changes. Set
+\[
+ \Delta=H_j-H_i,\qquad
+ \tau=\max(|\log c|,|\Delta|).
+\]
+In the near-resonant region \(i\ne j\), since otherwise \(C=\kappa\); thus \(\Delta\ne0\) by strict monotonicity of \(H_i\). In particular \(\tau>0\). The function \(a\mapsto a/(1-|a|)\) is Lipschitz with constant \(2500\) on \([-0.98,0.98]\). Also \(\log c=\log C+\log S_j-\log S_i\), with \(|\log S_j-\log S_i|\le|\Delta|\). It follows that
+\[
+                     0<\tau\le2502\delta .
+ \tag{6}
+\]
+
+\section{Transverse blow-up and its nonalgebraic limit}
+Write \(u=v+\tau w\). This is an invertible linear change for every actual near-resonant cell; the branch \(w(v)\) has constant coefficient zero. Introduce
+\[
+ A_0=(\log c)/\tau,\quad A_1=\Delta/\tau,\qquad
+ \max(|A_0|,|A_1|)=1.
+\]
+For each fixed order we prove a uniform effective approximation to the compact family
+\[
+ \boxed{w(v)\ \approx\
+ T_{H_i,A_0,A_1}(v)
+   =\frac{(A_0+A_1 v)G_{H_i}(v)}{G_{H_i}'(v)}
+   =\frac{A_0+A_1 v}{H_i+\pi\cot(\pi v)},}
+ \quad
+ G_H(z)=e^{Hz}\sin(\pi z)/\pi,
+ \tag{7}
+\]
+with \(|H_i|\le49\), as \(k\to\infty,\tau\to0\). The expression is analytic at zero and understood there by the first fraction.
+
+Here are the estimates that preserve precision despite division by an arbitrarily small \(\tau\). For the reciprocal sums \(P_\nu(i)=\sum_{\ell\ne i}(\ell-i)^{-\nu}\) the exact adjacent identity is
+\[
+ P_\nu(i+1)-P_\nu(i)=(-i)^{-\nu}-(k-i)^{-\nu}.
+ \tag{8}
+\]
+In particular \(H_i-H_{i+1}=1/i+1/(k-i)\ge 4/k\). Under (5), every intervening index is interior too. Telescoping (8) yields
+\[
+ |P_\nu(j)-P_\nu(i)|\le
+ 2c_0^{-\nu}|i-j|/k^\nu
+ \le \tfrac12c_0^{-\nu}|\Delta| k^{1-\nu}\quad(\nu\ge2).
+\]
+The formal log of \(cG_j(v)/G_i(v)\), after cancelling the initial factor \(v\), therefore has constant and linear coefficients \(\log c,\Delta\). Dividing by \(\tau\), its higher coefficients through any fixed order are \(O_\nu(k^{1-\nu})\), with effective constants, uniformly even when \(\tau\) is tiny. Exponentiation gives coefficientwise through any fixed order
+\[
+ \frac{cG_j(v)-G_i(v)}{\tau}
+ =G_{H_i}(v)(A_0+A_1v)+O_J(\tau+1/k),
+ \tag{9}
+\]
+where an \(O_J\) term refers to each of the first \(J\) coefficients, and its constant also depends on the explicit interior bound \(c_0\). Indeed \(G_i\) itself differs from \(G_{H_i}\) by \(O_J(1/k)\) in this regime using the bilateral sums and tail bounds of Part XXVIII. The exponential remainder after subtracting its linear term and dividing by \(\tau\) is \(O_J(\tau)\), because all coefficients of the divided logarithm are uniformly bounded. These estimates follow from finite sums and products and the ordinary Taylor remainder of the real exponential for its constant term.
+
+On the other hand the left side of (9) equals
+\[
+ \frac{G_i(v+\tau w)-G_i(v)}{\tau}
+ =G_i'(v)w+\sum_{\ell\ge2}
+            \tau^{\ell-1}G_i^{(\ell)}(v)w^\ell/\ell!.
+\]
+Modulo any fixed power of \(v\) only finitely many terms occur, since \(w(0)=0\). The coefficient of the new unknown \(w_j\) at each recursion step is one (from \(G_i'(0)=1\)), so all coefficients of \(w\) through order \(J\) are polynomial expressions in \(\tau\), the finitely many coefficients of \(G_i\), and those on the right side of (9). They are uniformly bounded and differ by \(O_J(\tau+1/k)\) from the recursion with \(\tau=0\), \(G_i=G_{H_i}\) and the leading expression of (9). That limiting recursion is \(G_{H_i}'(v)w=G_{H_i}(v)(A_0+A_1v)\), proving (7) with effective error. There is no uncontrolled inverse power of \(\tau\) in these estimates.
+
+Every branch (7) is nonalgebraic. The numerator is not identically zero by the normalization of \(A_0,A_1\), and \(T\) is a nonzero function. If \(T\) were algebraic over \(\mathbb C(v)\), then
+\[
+ \pi\cot(\pi v)= (A_0+A_1v)/T(v)-H_i
+\]
+would be algebraic. This is impossible for the meromorphic cotangent, which has infinitely many poles on the finite complex plane. For example, a polynomial relation for a meromorphic function forces each pole to be a zero of the polynomial's leading coefficient in the function variable, and hence only finitely many poles. The relation of germs would extend as an identity of meromorphic functions away from poles, so this argument applies directly.
+
+\section{Effective uniform contact bound}
+For any fixed degree \(D\), a nonalgebraic analytic branch has an infinite jet matrix on the \(\binom{D+2}{2}\) monomials with linearly independent columns. As in Part XXVIII, on a compact family of nonalgebraic branches some finite initial segment has full column rank uniformly, by compactness and openness of rank. The sum of squared maximal minors then has a strictly positive minimum.
+
+First use the compact family (7) with \(|H|\le49\), \(\max(|A_0|,|A_1|)=1\). All its coefficients at any fixed order are computable rational polynomials in the parameters and \(\pi^2\), since the denominator \(G_H'\) has constant term one. Dovetail interval subdivisions and precision with increasing jet orders, certifying a positive lower bound on the sum of squared minors as soon as possible. Positivity for some order guarantees termination. Choose \(\delta\le1/100\) sufficiently small and then \(K\) sufficiently large so that the uniform effective errors \(O_J(2502\delta+1/k)\) in (7) preserve full rank in the entire near-resonant region. All constants involved in those errors were obtained by fixed finite recursions and explicit tail bounds; thus this is a computable choice, though we do not claim a practical bound.
+
+Now use the compact part of (3) given by \(1-C+|a_i-a_j|\ge\delta\), with \(C\in[0,1]\), \(b_i=1-|a_i|,b_j=1-|a_j|\). By the classification it has no algebraic branch. The same finite-jet rank and interval method applies, since the inverse-series coefficients are computable polynomials in these parameters and \(\pi^2\). Subdivide the compact cube, split the two absolute-value signs as needed, and test only boxes intersecting the closed region (or a shrinking neighborhood). The strictly positive minimum ensures that this interval search terminates. The uniform approximation (2) transferred to (1) then preserves full rank for sufficiently large \(k\). Take the larger of the two finite orders and two thresholds. Every normalization, reflection, interchange, or transverse change is invertible and linear at the grid point, so it preserves total degree and contact order. This proves Theorem \ref{allcontact} for all cells. Importantly, the resonant degeneration was handled before invoking compactness, rather than incorrectly treating the entire family (3) as nonalgebraic.
+
+\section{Arithmetic consequence}
+Use the all-prime contact transport lemma of Part XXVIII: with \(M=\operatorname{lcm}(1,\ldots,k)\), \(Q\) the positive reduced denominator of \(4F'_k(-j)/F'_k(-i)\) in the original grid coordinates, and \(h=g_{ij}/\gcd(g_{ij},MQ)\), any integer polynomial of contact order \(a\) has \(h^a\mid B(m,n)\). Also at any fixed degree \(D\) and order \(a<\binom{D+2}{2}\) there exists a nonzero such polynomial with coefficient logarithmic norm \(O_{D,a}(k)\). These statements follow from the integral scaling with linear coefficient one and integer jet-kernel minors, as proved there. In particular \(\log h\ge\log g_{ij}-O(k)\), uniformly.
+
+Suppose \(g_{ij}\ge n^\epsilon\) at any cell. Choose fixed \(D_0,a_0=\binom{D_0+2}{2}-1\) with \(a_0\epsilon>D_0\). The corresponding polynomial \(B_1\) vanishes at the solution at \(L>C_\epsilon k\), by comparing \(a_0\log h\) to the logarithmic size \(D_0L+O(k)\) of a nonzero evaluation. Fix a primitive irreducible factor \(F\) of \(B_1\) vanishing at the solution. Its degree is at most \(D_0\) and its logarithmic coefficient norm \(O(k)\), by the Mahler factor bound of Part VIII.
+
+Let \(J=J_{D_0}\) from Theorem \ref{allcontact}. Choose fixed \(D_1\ge D_0\) so large that \(a_1=\binom{D_1+2}{2}-1>D_1(J+1/\epsilon)\). Construct \(B_2\) of degree at most \(D_1\) and order \(a_1\) at the same cell, logarithmic norm \(O(k)\). This too vanishes. Bounded-degree resultant separation (Part XXVIII) says that all primitive irreducible factors vanishing at the solution in these fixed coefficient budgets are associates of \(F\) at sufficiently high \(L/k\). Remove every power \(F^t\) from \(B_2\), leaving a nonzero integer polynomial \(B_3\) that does not vanish at the solution, of degree at most \(D_1\) and logarithmic norm \(O(k)\). Its contact order is at least \(a_1-D_1J>D_1/\epsilon\), since \(t\le D_1\) and the uniform contact bound on \(F\) is \(J\). This follows by adding orders in the formal power series domain; the bounded order prevents any issue with an identically vanishing formal restriction. Divisibility of \(B_3(m,n)\) by the corresponding power of \(h\), and the same size comparison, force its vanishing, contradiction. This proves Theorem \ref{allgcd}, with effective constants. Neither the Matveev estimate nor an effective abc or Vojta result is needed.
+
+To prove Corollary \ref{allpowers}, if a prime power \(p^e\) divides \(n+j\), then by the product equation the total \(p\)-valuation of the later block is at least \(e\). Delete a factor of maximal \(p\)-valuation from that later block. The remaining valuation sum is at most \(v_p((k-1)!)\), by the spacing of multiples of every power of \(p\) among \(k\) consecutive terms. Thus some \(m+i\) has valuation at least \(e-v_p((k-1)!)\), and
+\[
+ e\log p\le\log g_{ij}+k\log2,
+\]
+using \(v_p((k-1)!)\log p\le k\log p/(p-1)\le k\log2\). For a prime power of a later factor, reverse the argument with the earlier block, whose total valuation is smaller by at most \(v_p(4)\); the additional loss in logarithmic size is at most \(\log4\). Apply Theorem \ref{allgcd} with \(\epsilon/2\) and enlarge the threshold to absorb these \(O(k)\) losses. Every factor exceeds \(n\), so if all its prime-power factors are less than \(n^\epsilon\), its number of distinct primes exceeds \(1/\epsilon\). Taking \(\epsilon=1/(T+1)\) gives the stated bounded-prime-support obstruction.
+
+\section{Remaining limitations and verification}
+The exact constituent verifier checks the reciprocal-sum shift identities, the binomial-times-harmonic adjacent ratio, and symbolic first-order inverse-jet arithmetic underlying (7). These are not checks of all contact orders or a bounded enumeration of solutions. The written analytic argument and effective compactness procedure are not Lean-formalized. The resulting global bound on an individual common divisor is genuinely uniform for every fixed \(\epsilon\), but we have not bounded the dependence of \(C_\epsilon,K_\epsilon\) on \(\epsilon\) sharply enough to choose \(\epsilon\) of order \(1/k\). Nor does this prove that some factor must have bounded prime support. Even together with the exact simultaneous grid-quotient relations of the independently contributed Part XXIX, no contradiction to arbitrary fragmented prime supports is yet known. The case \(\log n=O(k)\) remains outside the high-height theorem. A next target is a quantitative effective contact-order and coefficient-rank estimate, plus an arithmetic argument exploiting the simultaneous restrictions on every factor, rather than inferring impossibility from fragmentation alone.
+\end{document}

@@ -1873,3 +1873,36 @@ end Erdos686
 #print axioms Erdos686.projection_tangent_nonzero_pair
 #print axioms Erdos686.diagonal_intersection_dvd
 #print axioms Erdos686.shifted_row_integral_quotient
+
+
+/-! Part XXX: elementary resonance and blow-up identities.
+The uniform analytic contact and rank arguments are written proofs. -/
+namespace Erdos686
+
+theorem transverse_quadratic_identity (v w t a b : ℤ) :
+    a*(v+t*w)+b*(v+t*w)^2-(a*v+b*v^2) =
+      t*w*(a+2*b*v)+b*t^2*w^2 := by ring
+
+theorem transverse_cubic_identity (v w t a b c : ℤ) :
+    a*(v+t*w)+b*(v+t*w)^2+c*(v+t*w)^3-
+      (a*v+b*v^2+c*v^3) =
+      t*w*(a+2*b*v+3*c*v^2)+
+        t^2*w^2*(b+3*c*v)+c*t^3*w^3 := by ring
+
+theorem near_resonance_excludes_large_ratio {C R : ℝ}
+    (hC : 99/100 ≤ C) (hC' : C ≤ 1)
+    (hR : R < 1/10 ∨ 10 < R)
+    (hκ : C=4*R ∨ C=R/4) : False := by
+  rcases hR with hR | hR <;> rcases hκ with hκ | hκ <;> linarith
+
+theorem near_resonance_excludes_equal_ratio {C : ℝ}
+    (hC : 99/100 ≤ C) (hC' : C ≤ 1)
+    (hκ : C=4 ∨ C=1/4) : False := by
+  rcases hκ with hκ | hκ <;> linarith
+
+end Erdos686
+
+#print axioms Erdos686.transverse_quadratic_identity
+#print axioms Erdos686.transverse_cubic_identity
+#print axioms Erdos686.near_resonance_excludes_large_ratio
+#print axioms Erdos686.near_resonance_excludes_equal_ratio
