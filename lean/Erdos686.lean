@@ -1310,8 +1310,8 @@ def prymSquareIntersection : List (ℕ × ℕ) :=
   (List.range 8).flatMap fun i =>
     ((List.range 4).filter fun j =>
       res5squares.contains (res5mul
-        (prymGlobalProducts[i]?).getD res5one
-        (prymLocalProducts[j]?).getD res5one)).map fun j => (i,j)
+        ((prymGlobalProducts[i]?).getD res5one)
+        ((prymLocalProducts[j]?).getD res5one))).map fun j => (i,j)
 
 theorem prym_global_local_intersection :
     prymSquareIntersection = [(0,0),(5,2)] := by decide
