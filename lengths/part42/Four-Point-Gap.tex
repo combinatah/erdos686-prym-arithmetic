@@ -1,0 +1,572 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathop{\rm dist}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Part XLII. Four-point spacing and an integer line at infinity\\
+\large The quotient four in Erd\H{o}s problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For either parity of the block length, a nonzero four-row determinant
+forces a cubic spacing inequality between the first and last of four
+putative representations. This gives an $O(\log k)$ upper bound on the
+number of representations at each even length. For even lengths a
+second argument places every sufficiently high solution on a single
+computable line in two integral coordinates. Above a threshold of
+logarithm $(1/6)k\log k+O(k)$ there are at most two possibilities.
+For $k\equiv2\bmod4$, above $(1/4)k\log k+O(k)$ on the logarithmic
+scale, two independent roundings leave at most one possibility.
+The line obstruction and finite checks exclude $k=4098$ and $4100$
+at every height. The unrestricted impossibility question remains open.
+\end{abstract}
+
+\section{The equation and the two obstructions}
+Write $F_k(n)=\prod_{i=1}^k(n+i)$. We seek to rule out integers
+\begin{equation}\label{eq}
+ F_k(m)=4F_k(n),\qquad n\ge0,\quad m\ge n+k,\quad k\ge2.
+\end{equation}
+Use doubled centres $X=2m+k+1,\ Y=2n+k+1$, the slope $r=X/Y$,
+and $\lambda=4^{1/k}$. At a fixed length, $Y$ determines at most one $X$
+by strict increase. A proof for every $k$ would disprove the
+universal representation statement by giving the missing integer four.
+
+\begin{theorem}[Four-point gap]\label{four}
+Fix $k\ge7$. If four solutions have $1024k\le Y_1<Y_2<Y_3<Y_4$,
+then
+\[
+ \boxed{\displaystyle Y_4>\frac{128\,Y_1^2Y_2}{k^{7/2}}.}
+\]
+For $k\ge1024$ the lower cutoff on $Y_1$ is automatic.
+For $7\le k<1024$ the earlier finite results in \texttt{lengths/EvenLengths.tex}
+already exclude smaller $Y$.
+\end{theorem}
+
+\begin{corollary}\label{counts}
+Let $\rho>1$ be the real root of $\rho^3=\rho+2$. For $k\ge1024$
+and $H>k^2$ the number of solutions with $Y\le H$ is at most
+\[
+ 3+\frac{1}{\log\rho}
+ \log\left(\frac{\log(8H/k^{7/4})}{\log(8k^{1/4})}\right).
+\]
+At even lengths the number at all heights is at most
+$(\log k)/\log\rho+O(1)$.
+\end{corollary}
+\begin{proof}
+As in \texttt{EvenLengths.tex}, \S3, $1<r<\lambda<1+2/k$,
+$Y>k^2$ and $0<\lambda-r<3k/(4Y^2)$. Sort the solutions and put
+$u_i=\log(8Y_i/k^{7/4})$. Theorem~\ref{four} gives
+$u_{i+3}>2u_i+u_{i+1}$. The first three terms, when present, exceed
+$\log(8k^{1/4})$. Induction gives $u_i>\rho^{i-3}\log(8k^{1/4})$.
+Use the proved Part IX cap $\log Y\le\frac12 k\log k+O(k)$
+for the last assertion.
+\end{proof}
+
+Our determinant uses the small-determinant principle of Bombieri and
+Pila, as presented by Bloom and Lichtman \cite{BL}, \S3. The issue is
+to establish nonvanishing for this particular basis uniformly in $k$.
+The second argument builds on the even-length square-root method
+in the literature on this problem \cite{Yu} and the coefficient
+estimates of Parts IX and XXXV. The exponent distinction in Yu's
+indexed statement concerns prime powers in a varying square quotient.
+The estimates used here for a fixed quotient come from the repository.
+Julsgaard's related work \cite{J}, especially \S10, treats the LCM
+collision problem. We impose no equality of LCMs and import no rank,
+LCM or finite range result from that paper.
+
+\section{A uniform expansion of the slope}
+Take $z=k^2/Y^2$, $u=k^{-2}$, $t=1-\lambda^{-2}$,
+$\ell=\lambda t/2$ and
+\[
+ \mu_j=\frac1k\sum_{i=1}^k\left(\frac{2i-k-1}{k}\right)^{2j}.
+\]
+These are midpoint averages of convex even powers on $[-1,1]$,
+so $0<\mu_j\le1/(2j+1)$ for $j\ge1$. Summation of powers gives
+\[
+ a=\mu_1=(1-u)/3,\quad \mu_2=(1-u)(3-7u)/15,\quad
+ \mu_3=(1-u)(3-18u+31u^2)/21 .
+\]
+
+\begin{lemma}\label{slope}
+For the points of Theorem~\ref{four}, $r=\lambda-\ell w(z)$,
+where $w$ is analytic for $|z|<1/2$, bounded by one on this disk
+and $w(0)=0$. Write $w=az+bz^2+cz^3+\cdots$. With $l=1-t$,
+\begin{align*}
+ b&=-ta^2/4-a^2 l+\mu_2(1+l)/2,\\
+ c&=-tab/2-t^2a^3/12-a l(b+3t a^2/4)
+     -\mu_2 l^2 a+\mu_3(1+l+l^2)/3 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Pairing opposite offsets in \eqref{eq} and taking logarithms yields
+\[
+ 2\log(\lambda/r)=\sum_{j\ge1}
+ \frac{\mu_j z^j}{j}(1-r^{-2j}).
+\]
+For $d=2\log(\lambda/r)/t$ this is the fixed-point equation
+\[
+ d=\sum_{j\ge1}\frac{\mu_j z^j}{jt}(1-l^j e^{jtd}).
+\]
+On $|d|\le1$, $|z|\le1/2$, the absolute derivative of the right
+side in $d$ is at most $\sum_{j\ge1}\mu_j 2^{-j}\le1/3$ because
+$(1-t)e^t\le1$. Its value at zero has modulus at most $1/3$ by
+$1-l^j\le jt$. Uniform iteration gives a holomorphic fixed point
+with $|d|\le2/3$. The real solution lies in this disk since
+$1<r<\lambda$ gives $0<1-r^{-2j}\le jt$.
+Thus $w=2(1-e^{-td/2})/t$ has modulus at most
+$(2/3)e^{1/9}<1$, using $t\le1/3$ for $k\ge7$.
+Comparing powers of $z$ with $r=\lambda(1-tw/2)$ gives the formulas.
+\end{proof}
+
+\section{Why the determinant is nonzero}
+The cancellation in the following identity is substantial. Direct
+substitution in Lemma~\ref{slope} gives
+\begin{align}
+42525(2b^2-ac)=(1-u)^2\big[&
+ (1-t)(12+1524u-6288u^2)\nonumber\\
+ &+t^2(-17+781u-2852u^2)\big]. \label{identity}
+\end{align}
+For $0\le u\le1/49$ and $0\le t\le1/3$ we have
+\[
+ \frac{4}{10^5}<a(2b^2-ac)
+ \le\frac{12+1524/49+781/(9\cdot49)}{3\cdot42525}.
+\]
+Indeed the bracket is at least $8-17/9$. In the same range
+$0<b<1/10$, as follows by expanding
+$b=4/45-t/60-4u/9+tu/6+16u^2/45-3tu^2/20$.
+The displayed formula for $c$ gives $|c|\le1/7$ by bounding
+the positive and negative terms separately.
+
+Let $z_i=k^2/Y_i^2$ for the four points. Put $\xi=1024^{-2}$.
+For either $f=w$ or $w^2$, the order-$j$ divided difference on
+any $j+1$ distinct nodes in $[0,\xi]$ differs from $[z^j]f$ by at most
+\begin{equation}\label{dd}
+ 2^j\big((1-2\xi)^{-j-1}-1\big).
+\end{equation}
+In fact $|[z^n]f|\le2^n$ by Cauchy's estimate. The divided difference
+of $z^{j+n}$ is the complete homogeneous polynomial of degree $n$
+in the nodes, as follows by taking the divided difference of
+$(1-sz)^{-1}$ and comparing powers of $s$. Its absolute value is at
+most $\binom{j+n}{j}\xi^n$. Summing over $n\ge1$ proves \eqref{dd}.
+
+For rows $(1,z_i,w(z_i),w(z_i)^2)$, divide the determinant by
+$\prod_{i<j}(z_j-z_i)$. Newton interpolation reduces this quotient
+to the order-two and order-three divided-difference minor of
+$w,w^2$ on the successive initial node sets. Its value at zero nodes
+by continuity is
+\[
+ \det\begin{pmatrix}b&a^2\\c&2ab\end{pmatrix}=a(2b^2-ac).
+\]
+The two row errors in each entry are below
+$e_2=24/10^6$, $e_3=62/10^6$ respectively. Since
+$|b|,a^2,|2ab|<1/8$ and $|c|\le1/7$, the change in the determinant is
+less than
+$(1/8+1/7)e_2+e_3/4+2e_2e_3<24/10^6$.
+Consequently the quotient is strictly positive and below $1/2400$.
+This estimate is independent of the mutual distances of the nodes.
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+Let $D$ have rows $(Y_i^2,X_iY_i,X_i^2,1)$, with $D$ denoting
+the determinant. Dividing row $i$ by $Y_i^2$ gives the basis
+$(1,r_i,r_i^2,z_i/k^2)$. The absolute change-of-basis determinant
+from $(1,z,w,w^2)$ is $\ell^3/k^2$. Thus $D\ne0$. When $k$ is odd,
+the first three columns are multiples of four. When $k$ is even,
+subtracting the last column from each of the other three gives
+factors $8,2,8$ respectively. In either case $|D|\ge64$.
+Since $\ell<2/k$ and $|z_i-z_j|<k^2/Y_i^2$ for $i<j$,
+\[
+ 64\le |D|<
+ \frac{8}{2400 k^5}
+ \prod_i Y_i^2\prod_{i<j}\frac{k^2}{Y_i^2}
+ =\frac{k^7 Y_4^2}{300Y_1^4Y_2^2}.
+\]
+The assertion follows from $64\cdot300>128^2$.
+\end{proof}
+
+\section{An integer line for the upper range at even length}
+Let $k=2h\ge1024$, $\nu=1$ for odd $h$ and $\nu=2$ for even $h$.
+Set $\mathcal F(T)=\prod_{i=1}^h(T^2-(2i-1)^2)$, with polynomial
+part $P(T)$ in the expansion of $\sqrt{\mathcal F(T)}\sim T^h$.
+Use the following established inputs from Part IX, equations (1)--(3)
+and the denominator calculation, with Part XXXV's outer interval
+comparison:
+\[
+ G=2^h P\in\Z[T],\qquad E(T)=P(T)-\sqrt{\mathcal F(T)}
+       =\sum_{j\ge0}a_{\nu-1+2j}T^{-\nu-2j},\qquad a_{\nu-1+2j}>0 .
+\]
+Here $T>k-1$. Define
+\[
+ C=2^h a_{\nu-1},\quad T_0=\lceil C^{1/3}\rceil,\quad
+ H(z)=\sum_{j\ge0} h_j z^j,\quad
+ h_j=\frac{a_{\nu-1+2j}}{a_{\nu-1} k^{2j}} .
+\]
+The new step is to use \emph{two} integers derived from the
+discrepancy, retaining its dependence on the slope:
+\begin{equation}\label{scaled}
+ \Delta=2G(Y)-G(X),\qquad U=Y^\nu\Delta,\qquad
+ V=XY^{\nu-1}\Delta .
+\end{equation}
+Since $\mathcal F(X)=4\mathcal F(Y)$ and $X>Y$, the positive
+decreasing tail gives $\Delta=2^h(2E(Y)-E(X))>0$.
+In particular $U,V$ are positive integers. Put
+\begin{align*}
+ B(z)&=2H(z)-r(z)^{-\nu} H(z/r(z)^2),&
+ A(z)&=r(z)B(z),& W(z)&=w(z)B(z).
+\end{align*}
+Then $U=CB(z)$, $V=CA(z)$, and $A=\lambda B-\ell W$.
+Subscripts on $A,B,W$ denote Taylor coefficients at zero.
+
+\begin{theorem}[Integer line and exclusion test]\label{line}
+For any integers $1\le q\le T_0$, $p$ with
+$|q A_1/B_1-p|\le1/T_0$, set $R=C B_0(q\lambda-p)$. Such
+integers exist and are computable from $k$. Any solution with
+$Y\ge16kT_0$ satisfies
+\[
+ \boxed{\quad |qV-pU-R|<1/16 .\quad}
+\]
+If $\dd(R,\Z)\ge1/16$ this excludes the entire range. Otherwise
+$qV-pU$ is the unique nearest integer to $R$, divisible by
+$Y^{\nu-1}\Delta$. There are at most two solutions in this range
+even when the test is inconclusive.
+\end{theorem}
+
+\begin{theorem}[One candidate above the quarter scale]\label{one}
+For $k\equiv2\bmod4$, $k\ge1024$, and $Y\ge16k\sqrt C$, there is
+at most one solution. Round $CB_0$ and $C\lambda B_0$ separately
+to the nearest integers to obtain $U,V$. For $r=V/U$ put
+\[
+ \mathcal B=\frac{k^2-1}{6}(\lambda-\lambda^{-1}).
+\]
+If the range contains a solution, its $Y$ is the nearest integer to
+$\sqrt{\mathcal B/(\lambda-r)}$ and $X=rY$. Undefined expressions,
+ties, failed integrality, range, parity, disjointness or product
+tests reject the candidate.
+\end{theorem}
+
+\subsection{Uniform coefficient and curvature estimates}
+For clarity we detail how the bounds needed for this new use of
+the Laurent coefficients follow from the earlier cut formula.
+If $I$ is the unsigned integral of $\sqrt{|\mathcal F(x)|}$ on
+$[k-3,k-1]$, the next unsigned integral is at most
+$sI$, $s=\sqrt{6/((k-3)(k-2))}<3/1000$, by the two shifts of Part
+XXXV. The shift is the same for both parities of $h$.
+For each admissible moment index $j'$ the alternating sum from
+Part IX lies between the last integral minus the next and the last
+integral. Hence, with $v=1-3/k$,
+\[
+ v^{j'}-s\le\frac{\pi a_{j'}}{2 I k^{j'}}\le1 .
+\]
+In particular $h_0=1$, $0<h_j<2$ for all $j$, and
+$0.98<h_1,h_2<1.02$ since $v^5-s>0.98$ and $(v-s)^{-1}<1.02$.
+The real-interval estimates $I\ge2^{h-2}\sqrt{(k-2)!}$ and
+$I\le 2^h\sqrt{(k-1)!}$ from Parts XXXV and IX use the same
+outer interval for both parities. They imply $C>k^3$ here and
+\[
+ \log C=\tfrac12 k\log k+O(k),\quad
+ \log(16kT_0)=\tfrac16 k\log k+O(k),\quad
+ \log(16k\sqrt C)=\tfrac14 k\log k+O(k).
+\]
+
+For $|z|\le1/4$, $|r-1|\le4/k$ by Lemma~\ref{slope} and
+$\ell<2/k$. Then $|z/r^2|<0.26$, $|r^{-\nu}|<1.01$.
+Since $|H(z)|\le 1+2|z|/(1-|z|)$, we have
+$|B|,|W|<6$ and $|A|<8$ on the disk. Write $\delta=t/2<2/k$.
+Direct expansion at zero gives
+\begin{align*}
+ B_0&=2-\lambda^{-\nu},\\
+ B_1&=(2-\lambda^{-\nu-2})h_1-\lambda^{-\nu}\nu\delta a,\\
+ B_2&=(2-\lambda^{-\nu-4})h_2
+       -\lambda^{-\nu-2}(\nu+2)\delta a h_1\\
+    &\hspace{2em}-\lambda^{-\nu}
+       \left(\nu\delta b+\nu(\nu+1)\delta^2a^2/2\right).
+\end{align*}
+Thus $1\le B_0<1.004$ and $0.97<B_1,B_2<1.04$,
+using $1-\lambda^{-j}<2j/k$ and the bounds above.
+In this range $b>0.08$ by its explicit expansion.
+Now $W_1=aB_0$ and $W_2=aB_1+bB_0$ give
+\[
+ B_1W_2-B_2W_1=a(B_1^2-B_0B_2)+bB_0B_1>0.04 .
+\]
+For $z\in[0,\xi]$, the first and second divided differences of $B,W$
+differ from their coefficients by less than $0.002$ each. Indeed the
+bound is $6\cdot4^j((1-4\xi)^{-j-1}-1)$ for $j=1,2$, as in
+\eqref{dd}. All four coefficients have absolute value below $1.1$.
+The change in the minor is at most $4(1.1)(0.002)+2(0.002)^2<0.01$.
+The three-row determinant of $(1,B,W)$ at any three distinct such
+nodes is therefore nonzero. The same holds for $(1,U,V)$ since
+$\ell C^2\ne0$.
+
+\begin{proof}[Proof of Theorem~\ref{line}]
+Dirichlet's pigeonhole argument applied to the $T_0+1$ fractional
+parts of $j A_1/B_1$ for $0\le j\le T_0$ gives $p,q$. These numbers
+can be selected by exact algebraic comparisons or continued fractions.
+Since $A_1/B_1=\lambda-\ell a B_0/B_1$ is between zero and two,
+$|p|\le3q$. At $z\le1/(256T_0^2)$ the remainders after the linear
+terms in both $A$ and $B$ are bounded by $256z^2$, by Cauchy's
+estimate on the disk of radius $1/4$. Therefore
+\[
+ |qV-pU-R|\le 2Cz/T_0+1024 T_0 C z^2
+ \le 2/256+1024/256^2<1/16 .
+\]
+The integer line is fixed by $k,p,q$. Divisibility follows from
+$qV-pU=(qX-pY)Y^{\nu-1}\Delta$. Three distinct solutions on this
+line would have vanishing determinant, contrary to the minor above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{one}]
+For $z\le1/(256C)$, the constant-term errors in both $A,B$ are
+at most $32z/(1-4z)<64z$. Thus the two rounding errors are
+below $1/4$ after multiplication by $C$. Recover $r=V/U$.
+The quadratic band of Part IV, proved in \texttt{part4/Band.tex},
+says $Y^2(\lambda-r)=\mathcal B(1+\epsilon)$,
+$|\epsilon|\le3k^2/Y^2$. Since $|\epsilon|<1/2$,
+\[
+ \left|Y-\sqrt{\mathcal B/(\lambda-r)}\right|
+ \le 2Y|\epsilon|\le6k^2/Y<1/2 .
+\]
+This leaves only the stated point to test. The result permits an
+exception above the quarter scale. It does not assume or prove the
+earlier reported exception-free cutoff.
+\end{proof}
+
+\subsection{Divisibility tests when rounding gives an integer}
+There are further restrictions on an isolated point. Suppose
+$N=qV-pU$ is the integer allowed by Theorem~\ref{line}. For odd $h$
+put $e=1+s_2((h-1)/2)$, where $s_2$ counts binary ones. Then
+\begin{equation}\label{two}
+ \begin{cases}
+ N\equiv 2^e(q-p)\pmod{2^{e+1}} & (h\text{ odd}),\\
+ 2^h\mid N & (h\text{ even}).
+ \end{cases}
+\end{equation}
+Indeed Part XXXIX proves that, for odd $h$, $G(T)/2^e$ is an
+integer polynomial taking odd values at odd arguments. For even
+$h$, $P$ is integral. Apply these facts to \eqref{scaled} using
+that $X,Y$ are odd.
+
+Moreover $N>0$. In the interval
+\[
+ 16kT_0\le Y\le16k\sqrt C
+\]
+it has the explicit factorization restriction
+\[
+ N=D_1D_2,\qquad
+ D_1=Y^{\nu-1}\Delta>\frac{\sqrt C}{32k},\qquad
+ D_2=qX-pY> 3qT_0 .
+\]
+To see this, $C>(32k)^3$ follows already from the displayed lower
+bound for $I$ (or $(k-2)!\ge2^{k-3}$ there). Also
+$\ell=\sinh((\log4)/k)>1/k$ and $aB_0/B_1>0.30$.
+Consequently for all $Y\ge16kT_0$,
+\[
+ qr-p\ge q\ell a B_0/B_1 - 1/T_0 - 3qk/(4Y^2) > q/(5k).
+\]
+This proves positivity and the bound on $D_2$. For $D_1$ use
+$U> C/2$ from $|B-B_0|<64z$, then $D_1=U/Y$.
+When $\nu=2$ this interval covers the whole upper range of the
+line test since $Y^2\le U<2C$. When $\nu=1$, Theorem~\ref{one}
+treats any higher point. Thus failure of the factorization
+condition and rejection of the single higher candidate (if needed)
+also suffice for exclusion, independently of how close $R$ is
+to an integer.
+
+\subsection{Consequence for the energy obstruction}
+For even lengths at which the upper range is excluded, write
+$L=\log(n+k)$ and $w_{ij}$ for the logarithm of the part of
+$\gcd(m+i,n+j)$ supported on primes greater than $k$.
+Along any sequence of remaining solutions with $k\to\infty$ one has
+\[
+ \frac{\sum w_{ij}^2}{L^2}
+ \ \ge\ 12\left(1+\frac{\log\log k}{2\log k}
+                         -O(1/\log k)\right).
+\]
+Indeed $Y<16kT_0$ gives $L\le (k/6)\log k+O(k)$, so the
+prime-counting argument of Part XL, \S1, applies with $c=1/6$.
+In that argument the support size is at most
+$(k^2/12)(1-\log\log k/(2\log k)+O(1/\log k))$.
+For $L\ge k\log k/48$ the mass is at least
+$(1-O(1/\log k))kL$, giving the claim by Cauchy--Schwarz.
+Below that threshold the factorial bound on the support gives at
+most $(1/96+o(1))k^2$ cells, and mass at least $(1/2-o(1))kL$
+suffices. This is a dichotomy. An energy upper bound of 12
+would leave only lengths passing the upper-range tests.
+Neither that bound nor uniform rejection by these tests is proved.
+
+\section{Two exclusions at all heights}
+\begin{theorem}[Computer-assisted]\label{examples}
+Equation \eqref{eq} has no solutions at $k=4098$ or $k=4100$.
+\end{theorem}
+The examples take one length in each even congruence class outside
+the previously \emph{reported} sweep to 4096. No result about that
+sweep is required. The two examples do not fill the intervening
+lengths of the repository's certified range.
+
+\subsection{Upper range}
+All reported comparisons use integers or exact rationals.
+To compute $C$ and $h_1$ use the coefficients $s_i$ of
+\[
+ \sqrt{\prod_{j=1}^h(1-4(2j-1)^2x)}=\sum_{i\ge0}s_i x^i .
+\]
+With $J=(h+\nu)/2$ we have $C=-2^h s_J/4^J$ and
+$h_1=s_{J+1}/(4k^2 s_J)$. Squaring determines $s_i$ successively.
+The script \texttt{verify.py} checks the division by two at each
+step and brackets $\lambda=2^{1/h}$ by dyadic rationals verified
+by powering with outward rounding. For example if $l/S$ and $u/S$
+bracket a positive intermediate power, endpoints for its square
+have numerators $\lfloor l^2/S\rfloor$ and $\lceil u^2/S\rceil$ at
+the same denominator. Newton iteration only proposes the bracket.
+
+The script takes a convergent of a lower bound for $A_1/B_1$ and
+checks the actual inequality in Theorem~\ref{line} using both
+endpoints. It encloses $R$ in $[x,y]$ and uses
+$\min(x-\lfloor x\rfloor,\lfloor x\rfloor+1-y)$ as a lower bound
+for the distance to the integers. The results are
+\[
+\begin{array}{rrrr}
+\toprule
+ k & \text{bits of }T_0&\text{bits of }q& \text{lower bound for }\dd(R,\Z)\\
+\midrule
+ 4098&8576&8575&450870/10^6\\
+ 4100&8584&8578&473260/10^6\\
+\bottomrule
+\end{array}
+\]
+Both exceed $1/16$. This settles every $Y\ge16kT_0$.
+
+\subsection{Lower range}
+Use the earlier continued-fraction inclusion of
+\texttt{EvenLengths.tex}, \S4, with the following signed refinement.
+Let $b_*= \operatorname{bitlength}(16kT_0)$, and choose a rational
+$\beta=A_*/D_*>\lambda$ with
+$\beta-\lambda<2^{-2b_*-3}$. Then
+$0<\beta-X/Y<k/Y^2$ when $Y<16kT_0$.
+Let $p/q$ now denote the last regular convergent with $q\le2Y$,
+with predecessor $u/v$ (initially $1/0$) and successor denominator
+$q'>2Y$. The code checks that the list reaches $2^{b_*+1}$.
+Put $d=pv-uq=\pm1$ and $j=pY-qX$. Then
+\[
+ -1/2<j=(p-q\beta)Y+q(\beta Y-X)<1/2+kq/Y,
+\]
+by the standard convergent bound $|p-q\beta|\le1/q'$.
+Thus $0\le j\le2k$ and
+$(X,Y)=i(p,q)+s(u,v)$ for integers $i$ and $s=dj$.
+This argument allows a common divisor of $X,Y$.
+
+If $j=0$, check $1\le i\le\lfloor\sqrt{kD_*/(q|A_*q-D_*p|)}\rfloor$.
+Otherwise $0<i+sv/q<2k/(2j-1)$. Take
+$f=\lfloor 2^{20}v/q\rfloor$ and let $h_*$ be truncation toward
+zero of $sf/2^{20}$. The error from $sv/q$ is strictly below two,
+since $|s|\le2k<2^{20}$. It suffices to test
+\[
+ -h_*-1\le i\le\lfloor 2k/(2j-1)\rfloor-h_*+2 .
+\]
+The program \texttt{screen.cpp} checks both product congruences
+modulo $1000003$ and $1000033$ by factorial and inverse-factorial
+tables with the zero crossing handled separately. Primality is
+checked by trial division and all inverses are checked.
+The signed residues are converted using $n=(Y-k-1)/2$ in the
+residue field and likewise for $m$. The outer Python script checks
+the count of boxes, filters by size, parity and disjointness, and
+compares the products exactly if necessary. The pair
+$(m,n)=(1366,1365)$ at $k=4098$ survives both modular checks as it
+must, since the two overlapping products telescope to quotient four.
+Only disjoint blocks qualify for \eqref{eq}.
+
+\[
+\begin{array}{rrrrrrr}
+\toprule
+ k& b_* &\text{rows}&\text{pairs}&\text{pass 1}&\text{pass 2}
+ &\text{admissible}\\
+\midrule
+4098&8592&4994&366280630&37187&30602&0\\
+4100&8600&5099&374142793&26676&20095&0\\
+\bottomrule
+\end{array}
+\]
+Counts include repeats. This proves Theorem~\ref{examples} with
+the upper-range calculation.
+
+\subsection{Separate check of the finite intervals}
+The second program uses the same root-bracketing routine, with
+different precision, and a different covering and rejection test.
+Use $Y<2^{8600}$ and $0<\beta-\lambda<2^{-17300}$, and take
+$q\le Y<q'$. Then $0\le j\le k$. For $j=0,1$ take
+$0\le i\le a_{\rm next}+2$ since
+$1\le Y/q<q'/q\le a_{\rm next}+1$.
+For $j\ge2$, write $T=Y/q=i+sv/q$,
+$e=q(\beta q-p)$ so that $|e|\le1$. Then
+\[
+ 1\le T<k/(j-1),\qquad Y(\beta Y-X)=T(eT+j).
+\]
+Put $S=2^{32}$, $f=\lfloor Sv/q\rfloor$, $h_*=\operatorname{trunc}(sf/S)$.
+Again $|sv/q-h_*|<2$. Check $-h_*\le i\le\lfloor k/(j-1)\rfloor+2-h_*$.
+Replace $T,e$ by $T'=i+sf/S$ and $e'=\lfloor Se\rfloor/S$.
+The error in the quadratic expression is bounded by
+\[
+ \frac{k}{S}(3k+1)+\frac{(k+1)^2}{S}<1
+\]
+because $|T-T'|\le k/S$ and $T\le k$.
+The Part IV band places the exact expression within one of
+$\mathcal B$, since $Y>k^2$ and $0<\mathcal B<k$.
+Thus $\lfloor\mathcal B\rfloor-2\le T'(e'T'+j)\le
+\lfloor\mathcal B\rfloor+3$ suffices. All signed 128-bit
+intermediates fit since $|ST'|\le(k+4)S$ in the loop, and
+$(k+4)(2k+4)S^3<2^{127}$ for these lengths.
+
+The survivors and the $j=0,1$ cases are filtered using exact
+enclosures of $\mathcal B(1-3/k^2)$ and
+$\mathcal B(1+2/k^2)+2^{-100}$, and basic domain restrictions.
+At $k=4098$ four candidates remain, each failing the centred product
+equation modulo $2^{61}-1$. At $k=4100$ none remain. This check
+does not reuse either modular table.
+
+\section{Verification and the remaining obstruction}
+Run the following commands in this directory using Python 3.9 or
+later with assertions enabled, and a C++17 compiler with
+\texttt{\_\_int128}. Compare the outputs with \texttt{checks.txt}.
+\begin{verbatim}
+c++ -std=c++17 -O3 screen.cpp -o screen
+python3 replay.py ./screen
+c++ -std=c++17 -O3 band.cpp -o band
+python3 band.py ./band
+\end{verbatim}
+The standalone \texttt{Gap.lean} was checked with Lean and mathlib
+v4.36.0, separately from the older pinned project. In a matching
+mathlib project run \texttt{lake env lean /absolute/path/to/Gap.lean}.
+The twelve dependency prints cover the coefficient identity, a
+lower bound, Newton determinant algebra, the sign and spacing
+implications, curvature arithmetic, unique rounding, line arithmetic
+and three integer enumeration lemmas. Only standard foundational
+axioms occur in those prints. This leaves the analytic estimates,
+the theorem assembly and the executable searches outside Lean.
+
+The spacing theorem concerns several solutions. A single solution
+at a given length satisfies it vacuously. To get an even-length exclusion uniform in $k$, one would need
+to rule out the near-integer event or its compatible divisors,
+and handle the remaining lower interval without a separate search
+at each length. The odd-length argument still lacks a bound for one
+isolated point.
+
+\begin{thebibliography}{9}
+\bibitem{BL} T. F. Bloom and J. D. Lichtman, \emph{The Bombieri--Pila
+determinant method}, Essential Number Theory 4 (2025), no.~2,
+\href{https://doi.org/10.2140/ent.2025.4.327}{doi:10.2140/ent.2025.4.327}, \S3.
+\bibitem{Yu} Y. Yu, \emph{Erd\H{o}s Problem 686: Fixed-Length Prime-Power
+Bounds for Square Ratios}, 2026, \href{https://aixiv.online/abs/2612.00821}
+{indexed abstract}, Zenodo 10.5281/zenodo.24733197.
+The indexed statement was checked in this pass. The proof here uses the
+repository's Laurent estimates.
+\bibitem{J} T. Julsgaard, \emph{Erd\H{o}s's least common multiple problem for
+block lengths five and six}, 2026, \href{https://aixiv.online/abs/2612.03214}
+{aiXiv:2612.03214}, \S10.
+\end{thebibliography}
+\end{document}

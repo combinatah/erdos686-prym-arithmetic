@@ -1,0 +1,26 @@
+python3 replay.py ./screen
+Coefficient, bracket and rational bound checks passed.
+k=4098  T_bits=8576  q_bits=8575  distance>= 450870/1000000  excluded
+k=4098  b=8592  rows=4994  pairs=366280630  pass1=37187  pass2=30602  products=0  overlap=True
+Both ranges excluded for k=4098
+k=4100  T_bits=8584  q_bits=8578  distance>= 473260/1000000  excluded
+k=4100  b=8600  rows=5099  pairs=374142793  pass1=26676  pass2=20095  products=0  overlap=n/a
+Both ranges excluded for k=4100
+
+python3 band.py ./band
+Independent k=4098 rows=4998 main=235015956 near=132116 extras=174974 narrow=4 full=0
+Independent k=4100 rows=5097 main=239803656 near=133569 extras=155490 narrow=0 full=0
+
+Lean and mathlib 4.36.0, Gap.lean
+'Erdos686.Gap.unimodular' depends on axioms: [propext, Quot.sound]
+'Erdos686.Gap.signed_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.grid_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.jet_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.jet_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.newton_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.nonzero_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.only_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.rounded_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Gap.divisor_line' depends on axioms: [propext, Quot.sound]

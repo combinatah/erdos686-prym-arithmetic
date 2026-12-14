@@ -369,3 +369,17 @@ The primitive Pluecker wedge \(\omega_S\wedge a(m,n)\) is divisible coordinatewi
 Consequently sufficiently heavy independent sets with uniform deletion-lattice separation would exclude solutions without separate base-locus classification. More general intersections of enlarged row spaces also give an exact finite certificate. Heavy independent sets are not guaranteed by Part XL, and neither the uniform shortest-vector bound nor the enlarged-space intersection obstruction has been proved. No constant-energy upper bound, new numerical exclusion or impossibility result is claimed.
 
 [Exact verifier](lengths/part41/verify.py) passed 36 planted-congruence lattice cases, 2,776 primitive wedge coordinate divisibilities, 132 deletions, 72 projection identities, 32 dimension budgets, and 7 capacity models in a local Python/SymPy run. The planted congruences are not solutions of the global equation; no Lean formalization is claimed.
+
+### Part XLII. Four-point spacing, a line at infinity and two all-height exclusions
+
+[The LaTeX proof](lengths/part42/Four-Point-Gap.tex) excludes ratio four at **\(k=4098\) and \(k=4100\)** for every earlier start, using an analytic upper-range test and a computer-assisted finite argument. These are two individual lengths. The previously reported intervening sweep remains unaudited here.
+
+For \(k\ge7\), four solutions at a fixed length with ordered doubled earlier centres \(1024k\le Y_1<Y_2<Y_3<Y_4\) would satisfy
+\[
+Y_4>128Y_1^2Y_2/k^{7/2}.
+\]
+A divided-difference calculation keeps the four-row determinant nonzero. Together with Part IX this gives at most \((\log k)/\log\rho+O(1)\) representations per even length, where \(\rho>1\) solves \(\rho^3=\rho+2\). A single isolated point is unaffected.
+
+For even \(k=2h\ge1024\), let \(C\) be \(2^h\) times the first positive Laurent coefficient of the Part IX error. Above \(Y\ge16k\lceil C^{1/3}\rceil\), of logarithmic size \((k/6)\log k+O(k)\), every solution maps to one computable integer line and there can be at most two. At \(k\equiv2\bmod4\), the range \(Y\ge16k\sqrt C\) has at most one explicitly recoverable candidate. The proof gives a distance-to-integers test, congruence and divisor restrictions, and a necessary normalized energy of at least \(12(1+\log\log k/(2\log k)-O(1/\log k))\) below the line-test threshold along growing lengths. Uniform exclusion of the upper range, an energy upper bound of 12, and an unrestricted impossibility theorem remain open.
+
+[Verification sources](lengths/part42/) and [local outputs](lengths/part42/checks.txt) include two different lower-range checks sharing a certified root bracket, and exact upper-range distances of at least 0.450870 and 0.473260 respectively against a required distance below 1/16. [Twelve supporting lemmas](lengths/part42/Gap.lean) passed locally with Lean and mathlib v4.36.0 using only standard foundational axioms, separately from the older project toolchain. The full analytic argument and executable certificates have not been formalized or independently refereed. The manuscript distinguishes the determinant method of Bombieri–Pila (via Bloom–Lichtman), Yu's square-quotient work, and Julsgaard's separate LCM problem from the deductions here.
