@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
 namespace Erdos686.Isolation
@@ -7,26 +8,51 @@ namespace Erdos686.Isolation
 theorem tangent (p q u v w : ℤ) :
     q^2*u-2*p*q*v+p^2*w = q*(q*u-p*v)-p*(q*v-p*w) := by ring
 
-theorem small_remainder (p q t b a g : ℤ) (h : b*q=p*t+2*a) :
-    ((b-a*g^2)*p^2-b*q^2)+2*a*q = p*((b-a*g^2)*p-t*q) := by
-  linear_combination -q*h
+theorem tangent_error (p q u v w l : ℝ) :
+    q^2*u-2*p*q*v+p^2*w =
+    q^2*(u-l^2*w)-2*p*q*(v-l*w)+(q*l-p)^2*w := by ring
 
-theorem determinant (p q b B d : ℤ) :
-    q^2*(b*B-d^2) = -B*(B*p^2-b*q^2) +
-      2*(B*p-d*q)*B*p-(B*p-d*q)^2 := by ring
+theorem disc (p q u v w : ℤ) (h : q^2*u-2*p*q*v+p^2*w=0) :
+    q^2*(v^2-u*w)=(q*v-p*w)^2 := by
+  linear_combination -w*h
 
-theorem denominator (h i j p q : ℤ) :
-    j ∣ h*j^2*p-h*i*j*q := by
-  exact ⟨h*(j*p-i*q), by ring⟩
+theorem below_vertex (a d e : ℝ) (he : -1 < e)
+    (hd : 0 < d) (ha : a = d+e) (h : a ≤ -1 ∨ 1 ≤ a) :
+    1 ≤ a := by
+  rcases h with h | h
+  · linarith
+  · exact h
 
-theorem slope (p q t a b g : ℝ) (h : b*q=p*t+2*a) :
-    q*((b-a*g^2)*p^2-b*q^2) =
-      p*t*(p^2-q^2)-a*g^2*p^2*q+2*a*(p^2-q^2) := by
-  linear_combination (p^2-q^2)*h
+theorem smaller_root (p q v w a : ℝ) (hq : 0 < q)
+    (ha : 0 < a) (h : q*v-p*w=q*a) :
+    p*w=q*(v-a) ∧ p*w<q*(v+a) := by
+  constructor
+  · linarith
+  · linarith [mul_pos hq ha]
 
+theorem quintic (p q g : ℤ) :
+    (g*p)^5-5*(g*p)^3+4*(g*p)-4*((g*q)^5-5*(g*q)^3+4*(g*q)) =
+    -g*((4*q^5-p^5)*(g^2)^2-5*(4*q^3-p^3)*g^2+4*(4*q-p)) := by ring
+
+theorem split (A B C z t : ℝ)
+    (h : A*z^2-B*z+C=0) (h' : A*t^2-B*t+C=0) :
+    (z-t)*(A*z*t-C)=0 := by
+  linear_combination t*h-z*h'
+
+theorem dirichlet_det (a b p q l : ℝ) :
+    b*p-a*q = q*(b*l-a)-b*(q*l-p) := by ring
+
+theorem small_int (m : ℤ) (h : |m| < 1) : m = 0 := by
+  have hm := abs_lt.mp h
+  omega
+
+#print axioms dirichlet_det
+#print axioms small_int
 #print axioms tangent
-#print axioms small_remainder
-#print axioms determinant
-#print axioms denominator
-#print axioms slope
+#print axioms tangent_error
+#print axioms disc
+#print axioms below_vertex
+#print axioms smaller_root
+#print axioms quintic
+#print axioms split
 end Erdos686.Isolation

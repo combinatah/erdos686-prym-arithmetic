@@ -2,127 +2,128 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{Theorem}
-\newtheorem{corollary}[theorem]{Corollary}
-\title{Part XLIV. Isolation of the square point at length five}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Part XLIV, revised. Recovering a length-five candidate from one approximation}
 \author{AI-assisted research for Elijah Jasper}
 \date{14 December 2026}
 \begin{document}
 \maketitle
-Suppose $P(x)=4P(y)$ with $P(t)=t(t^2-1)(t^2-4)$,
-$x\ge y+5$, $y\ge 10^{10^6}$ integers. Put $\lambda=4^{1/5}$,
-$x=gp,y=gq$, $g=\gcd(x,y)$ and $r=p/q$.
-The object here is a single putative solution. The other integer
-vectors below need not come from the curve.
+\noindent\textbf{Correction to commit 86869ab.}
+The earlier claim excluding every nonzero homogeneous dual point is
+withdrawn, as is the unconditional three-short-row claim based on it.
+From $w=qt$ and $|w|\le Sy^2$ one has only $|t|\le Sg^2q$.
+The old estimate on $b=(pt+2a)/q$ lost a factor $q$.
+Also $p^2g^2w(r-1/r)/y^2=pt(p^2-q^2)/q^2$, whereas the
+old expansion of $M$ required denominator $q$. The checked polynomial
+identities did not justify these estimates. The following results
+replace the affected argument and do not rely on either claim.
+
+\section{A single approximation for a specified interval}
+Let $P(z)=z^5-5z^3+4z$, $\lambda=4^{1/5}$, and suppose
+$P(x)=4P(y)$ with integers $x\ge y+5$, $y\ge10^{1\,000\,000}$.
+Write $x=gp,y=gq$, $g=\gcd(x,y)$ and $r=p/q$.
+Parts XXII and XLIII give
+\[
+ 10^{2634}g^{110}>y^{14},\qquad 0<\lambda-r<2/y^2 .
+\]
+The slope estimate uses doubled centre $2y$ in Part XLIII.
+In particular $g>y^{0.1272}$, since
+$(14-110\cdot0.1272)10^6=8000>2634$, so $q<y^{0.8728}$.
+Part XLIII's bounded exclusion covers all smaller positive centres
+in the problem's domain.
 
 \begin{theorem}
-Put $S=y^{8/100}$. The only integer vector $(u,v,w)$ satisfying
-\[
- |w|\le S y^2,\quad |u-\lambda^2w|,|v-\lambda w|\le S/y^2
-\]
-is zero.
+Fix an integer $N\ge10^{1\,000\,000}$ and put
+$Q=\lfloor N^{1.1271}\rfloor$. Choose \emph{any} integers $a,b$
+with $1\le b\le Q$ and $|b\lambda-a|\le1/Q$.
+Every solution with $N\le y\le N^{1.291}$ has $p/q=a/b$.
+There is at most one candidate pair, recovered by one quadratic
+equation over the integers.
 \end{theorem}
 \begin{proof}
-Parts XIII and XXII give $g^{11}<43818432 y^3$ and
-$10^{2634}g^{110}>y^{14}$. Thus
-$y^{0.126}<g<y^{0.273}$ and $q>y^{0.727}$.
-Writing $\delta=\lambda-r$, Part XLIII, proof of Theorem 1,
-with doubled centre $2y$, gives
+Such integers exist by placing the $Q+1$ fractional parts of
+$j\lambda$, $0\le j\le Q$, in $Q$ equal intervals.
+One can use a continued-fraction convergent with denominator at most
+$Q$ and next denominator above $Q$. This is the classical rational
+approximation setting of \cite{L}. Only the displayed inequalities
+are needed, and they can be checked by fifth powers.
+We have
 \[
- 0<\delta<2/y^2,\qquad
- |y^2\delta-(r-1/r)|<2000/y^2,\qquad y^2\delta>1/3 .
+ |bp-aq|\le q/Q+2Q/(gy)
+ < 2N^{1.1267848-1.1271}+2N^{1.1271-1.1272}<1
 \]
-Indeed the expansion first gives $\lambda-1/\lambda$ with error
-$1250/(16y^2)$, and the replacement costs at most $2\delta$.
-Here $5/4<\lambda<4/3$.
-
-The integer $q^2u-2pqv+p^2w$ has absolute value at most
-$q^2(4+1+2r)S/y^2<1$, so it vanishes. Reducing modulo $q$
-and using coprimality gives $w=qt$. Write $v=pt+a$. Then
+because $0.8728\cdot1.291=1.1267848$. Integrality forces equality
+of the slopes. Reduce the fraction and solve for $z=g^2$ using
 \[
- |a-w\delta|\le S/y^2,\quad |a|\le3S,\quad
- bq=pt+2a,\quad u=pb
+ (4q^5-p^5)z^2-5(4q^3-p^3)z+4(4q-p)=0.
 \]
-for an integer $b$, again by coprimality. If $a=0$, then
-$|w|\le3S<q$, which gives the conclusion. Otherwise put
+This follows by substitution and division by $-g$.
+Reject unless $1<p/q<\lambda$. The leading coefficient is
+positive, and the value at 1 is negative, since
 \[
- B=b-ag^2,\qquad M=Bp^2-bq^2,\qquad c=Bp-tq .
+ 4q^5-p^5 < 10\lambda^4 q^3/y^2 < 40q^3/g^2,\quad
+ 5(4q^3-p^3)>5(4-64/27)q^3,\quad 4(4q-p)<12q.
 \]
-We have $|b|\le3Sg^2$, $|B|\le6Sg^2$ and
-\begin{align*}
- M&=p^2g^2\left(\frac{w(r-1/r)}{y^2}-a\right)
-        +2a(p^2-q^2)/q,\\
- M+2aq&=pc.
-\end{align*}
-The parentheses have absolute value at most $2001S/y^2$.
-Consequently $|M|\le5000Sq$, $|c|\le6000S$.
-Reducing $M=pc-2aq$ modulo $q$ yields $q\mid Bp-c$.
-In fact $d=(Bp-c)/q$ is just $t$. Now
-\[
- q^2(bB-d^2)=-BM+2cBp-c^2.
-\]
-Hence $|bB-d^2|\le10^8 S^2g^2/q<1$, since
-$0.16+0.546-0.727=-0.021$. Thus $bB=d^2$.
-If $d=t=0$, then $w=0$ and the initial inequalities force the
-zero vector. Otherwise $B\ne0$. Write $d/B=i/j$ in lowest
-terms, $j>0$. Then $B=h j^2,d=hij,b=hi^2$ with $h$ a nonzero
-integer. It follows from $c=Bp-dq$ that $j\mid c$.
-Moreover $dc=B(pt-bq)=-2aB\ne0$. Therefore $j\le6000S$ and
-\[
- |i/j-\lambda|\le 6000S/q+2/y^2\le6001S/q .
-\]
-In particular $1<i/j<2$. The nonzero integer $i^5-4j^5$
-gives $1\le80j^5|i/j-\lambda|\le80(6000S)^5\,6001S/q<1$
-since $6(0.08)<0.727$. This proves the theorem.
+For this last sign check one may assume $q\ge2$, since no integer
+lies strictly between 1 and $\lambda$. The bound involving $g$
+is necessary for a solution. Equivalently one may reject the slope
+if the value at 1 is nonnegative. The constant term is positive,
+so only the larger root can be an integer at least 1. Require a
+perfect square, then verify the interval, disjointness and original
+equation. This gives a decision for the specified interval.
 \end{proof}
 
-\begin{corollary}
-Let $N\ge 10^{10^6}$ and $U=N^{1.035}$. Define
-$A=6250/N^2$, $D=4U^2$ and
+\section{What a nonzero dual point actually implies}
+\begin{lemma}
+Let $S=y^{0.254}$. If a nonzero integer vector $(u,v,w)$ satisfies
 \[
- \Gamma=\{(Aa,Ab,D f(\lambda)):f(z)=az^2+bz+c,\ a,b,c\in\mathbb Z\}.
+ |w|\le S y^2,\qquad |u-\lambda^2w|,|v-\lambda w|\le S/y^2,
 \]
-Take any basis $b_1,b_2,b_3$ with
-$\prod_i |b_i|_2\le 3\det\Gamma$.
-If a solution has $N\le y\le U$, then every basis row has
-length less than $1/4$. In particular Part XLIII's recovery
-criterion always applies on an interval containing a solution.
-\end{corollary}
+then, after changing its sign to make $w>0$, the integer
+$v^2-uw$ must be a positive square and
+\[
+ \frac{x}{y}=\frac{v-\sqrt{v^2-uw}}{w}.
+\]
+\end{lemma}
 \begin{proof}
-If a row has length at least $1/4$, its corresponding dual basis
-vector is nonzero of length at most 12 by cofactors. It has the form
+If $w=0$ both other integers vanish. Otherwise normalize the sign.
+Writing $\delta=\lambda-r$ gives
 \[
- ((u-\lambda^2w)/A,(v-\lambda w)/A,w/D)
+ |q^2u-2pqv+p^2w|
+ \le q^2\left((1+2r)S/y^2+\delta^2 w\right)
+ <8 S/g^2<1 .
 \]
-for integers $u,v,w$. Hence $|w|\le48U^2$ and the two errors
-are at most $75000/N^2$. Both fit the theorem since
-$75000(U/N)^2=75000N^{0.07}<N^{0.08}$. This is impossible.
-
-Otherwise each row satisfies
-$D|f(\lambda)|+A\max(|a|,|b|)<\sqrt2/4<1/2$.
-This is the rounding bound of Part XLIII on $[2N,2U]$.
-For each row, the integer $4(ax^2+bxy+cy^2)$ must be the nearest
-integer to $-4(\lambda-\lambda^{-1})f'(\lambda)$.
-A tie excludes the interval. The three coefficient rows are
-independent, hence determine $(x^2,xy,y^2)$ uniquely. Check the
-positive square roots and the original equation.
+Thus $q^2u-2pqv+p^2w=0$, whence $q\mid w$ and
+$q^2(v^2-uw)=(qv-pw)^2$. The rational number
+$e=v-rw$ is an integer and $e=w\delta+(v-\lambda w)>-1$.
+If $e=0$, the tangent equation gives $u=r^2w$, hence $q^2\mid w$.
+Part XIII gives $g^{11}<43818432 y^3$, so $q>y^{0.727}$.
+On the other hand $y^2\delta>1/3$ from Part XLIII's slope expansion
+($|y^2\delta-(\lambda-\lambda^{-1})|\le1250/(16y^2)$).
+Thus $e=0$ would force $w\le3S<q^2$. Consequently $e>0$,
+as required.
 \end{proof}
 
-The basis exists by the elementary projection argument of Part XLIII,
-the lattice duality proof, or by the usual LLL conditions
-\cite{LLL}. Indeed with Gram--Schmidt squared lengths $s_i$,
-size reduction and Lov\'asz parameter $3/4$ give
-$s_{i+1}\ge s_i/2$. Thus the three squared row lengths are at most
-$s_1,1.5s_2,2.5s_3$ respectively. For rational $N$ and algebraic
-$U$ one can also enumerate unimodular changes and test the product
-bound by exact real algebraic comparisons. This argument requires
-no complexity bound for reduction over algebraic inputs.
+For example, let $N\le y\le U=N^{1.126}$ and take the lattice
+of Part XLIII with rows $(Aa,Ab,Df(\lambda))$, where
+$f(z)=az^2+bz+c$, $A=6250/N^2$ and $D=4U^2$.
+For a basis with product of lengths at most three times the
+covolume (as in the elementary projection proof in Part XLIII),
+a row of length at least $1/4$ gives by cofactors a nonzero dual
+vector of length at most 12. Its coordinates have the form
+$((u-\lambda^2w)/A,(v-\lambda w)/A,w/D)$ with integral $u,v,w$.
+The lemma applies since $75000(U/N)^2<N^{0.254}$. A long row
+therefore gives a slope test. If all rows are shorter than $1/4$,
+the right side of Part XLIII's certificate test on $[2N,2U]$
+is less than $\sqrt2/4$ on each row, so that part's three-row
+rounding recovers at most one candidate.
 
-The result applies to each specified interval. It does not identify
-the last possible interval, so it does not prove impossibility.
-The five Lean identities check selected algebraic steps only.
+\paragraph{Remaining issue.}
+Neither test locates the last possible interval. In particular the
+first theorem gives no contradiction for a lone solution at unknown
+height. The companion Lean file checks nine algebraic steps only.
 \begin{thebibliography}{1}
-\bibitem{LLL} A. K. Lenstra, H. W. Lenstra Jr. and L. Lov\'asz,
-\emph{Factoring polynomials with rational coefficients},
-Math. Ann. 261 (1982), 515--534, \S1.
+\bibitem{L} \emph{On a theorem of Legendre in the theory of continued
+fractions}, \href{https://doi.org/10.5802/jtnb.106}{doi:10.5802/jtnb.106}.
 \end{thebibliography}
 \end{document}
