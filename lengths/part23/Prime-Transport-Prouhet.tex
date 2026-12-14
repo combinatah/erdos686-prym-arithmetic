@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Part XXIII: Prime transport and Prouhet cuts in the ratio-four matching graph}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status and scope.} This is a new uniform structural approach to variable length, not a larger integral-point search or an impossibility proof. The argument below is elementary and independent of the recently released effective $abc$ and Vojta manuscripts. It uses the classical Prouhet--Thue--Morse construction in a different way: high-order moment cancellation produces four small, nonzero integers carrying prescribed prime-power transport across the two blocks. The main theorem applies to all even lengths and a local version to both parities. No priority claim or independent refereeing is asserted.
+
+Write
+\[
+ A_i=m+i,\quad B_j=n+j,\quad
+ F_k(t)=\prod_{i=1}^k(t+i),\quad
+ d=m-n\ge k,\quad n\ge0,\quad N=n+k,
+\]
+and assume \(F_k(m)=4F_k(n)\), \(k\ge2\). Put \(\lambda=4^{1/k}\).
+Comparison of the extreme factor ratios gives
+\[
+ d\le(\lambda-1)N,\qquad m+k\le\lambda N.
+\]
+
+\section{Transport all primes, including the small ones}
+\begin{lemma}
+There exist positive integers \(t_{ij}\) such that
+\[
+ \prod_i t_{ij}=B_j,\qquad
+ \prod_j t_{ij}\mid A_i,\qquad
+ \prod_i\frac{A_i}{\prod_jt_{ij}}=4 .
+ \tag{1}
+\]
+Every \(t_{ij}\mid\gcd(A_i,B_j)\). For primes \(p>k\), the component of \(t_{ij}\) supported on these primes is exactly the rough component \(r_{ij}\) from earlier parts of the repository.
+\end{lemma}
+\begin{proof}
+For each prime \(p\), distribute the \(v_p(B_j)\) units of valuation in each column into rows with capacities \(v_p(A_i)\). A greedy distribution suffices because the sum of row capacities equals the column demand for odd \(p\), and exceeds it by two for \(p=2\). Define \(t_{ij}\) as the product of the assigned prime powers. This gives (1) and the gcd divisibility. For \(p>k\), at most one row and one column contain \(p\), so the distribution is forced. No pairwise coprimality of the \(t_{ij}\) is claimed or needed.
+\end{proof}
+In particular, for any row set \(I\) and column set \(J\),
+\[
+ T(I,J):=\prod_{i\in I,j\in J}t_{ij}
+ \mid\prod_{i\in I} A_i,\qquad
+ T(I,J)\mid\prod_{j\in J} B_j.
+ \tag{2}
+\]
+This follows by multiplying the individual row and column divisibilities in (1). The total logarithmic transport mass is exactly \(\log F_k(n)\), so unlike the rough-prime graph it loses no uncontrolled small-prime contribution.
+
+\section{High-order half-products}
+Suppose \(2^a\mid k\), \(a\ge1\). For a nonempty binary mask \(M\subseteq\{0,\ldots,a-1\}\), put \(r=|M|\) and label index \(i\) by
+\[
+ \chi_M(i)=(-1)^{\sum_{b\in M}\epsilon_b(i-1)},
+\]
+where \(\epsilon_b(v)\) is binary digit \(b\) of \(v\). Each half has \(h=k/2\) terms. Define
+\[
+ U_M(t)=\prod_{\chi_M(i)=+1}(t+i),\quad
+ V_M(t)=\prod_{\chi_M(i)=-1}(t+i),\quad
+ H_M(t)=\log(U_M(t)/V_M(t)),\qquad
+ C_M=(r-1)!\frac{k}{2^r}2^{\sum_{b\in M}b}.
+\]
+The usual Prouhet identity gives equality of the power sums of the two halves through degree \(r-1\). For the precise sign and size, partition the indices into the binary subcubes in the selected bits, with the other bits and the block number fixed. On each subcube, the signed sum of \(\log(t+i)\) is \((-1)^r\) times an iterated forward difference with steps \(2^b\), \(b\in M\). By the fundamental theorem of calculus it equals
+\[
+ -(r-1)!\int_{\prod_{b\in M}[0,2^b]}
+ \frac{\prod_{b\in M}ds_b}{(t+i_0+\sum_{b\in M}s_b)^r}.
+\]
+Summing over the \(k/2^r\) subcubes yields, for \(t\ge0\),
+\[
+ -\frac{C_M}{(t+1)^r}\le H_M(t)\le
+ -\frac{C_M}{(t+k)^r}<0,\qquad
+ 0<H_M'(t)\le\frac{r C_M}{(t+1)^{r+1}}.
+ \tag{3}
+\]
+All signs are strict where indicated; in particular \(H_M\) increases to zero. This argument uses real calculus only for the displayed elementary integral.
+
+\begin{theorem}[Uniform Walsh-cut obstruction]
+Let \(M,M'\) be masks of the same order \(r\ge1\).
+Assume either \(M=M'\), or
+\[
+ (m+k)^r<2(n+1)^r .
+ \tag{4}
+\]
+Define the four quadrant products \(T_{\sigma\tau}=
+T(\{i:\chi_M(i)=\sigma\},\{j:\chi_{M'}(j)=\tau\})\),
+with \(\sigma,\tau\in\{+1,-1\}\). Then
+\[
+ T_{\sigma\tau}\le
+ \frac{(C_M+C_{M'})N^{h}}{(n+1)^r}
+ \quad\text{for all four quadrants}. \tag{5}
+\]
+Consequently both the equal-sign and unequal-sign transport products satisfy
+\[
+ \boxed{\min(T_{++}T_{--},T_{+-}T_{-+})
+ \ge\frac{(n+1)^{k+2r}}{(C_M+C_{M'})^2N^k}.}\tag{6}
+\]
+For the same mask \(M=M'\) the unequal-sign product obeys the sharper bound
+\[
+ \boxed{T_{+-}T_{-+}\ge
+ \frac{(n+1)^{k+2r+2}}{r^2 C_M^2 d^2 N^k}.}\tag{7}
+\]
+\end{theorem}
+\begin{proof}
+Let \(W_{M,+}=U_M\), \(W_{M,-}=V_M\). Since \(U_M V_M=F_k\) and \(F_k(m)=4F_k(n)\),
+\[
+ \log\frac{W_{M,\sigma}(m)}{2W_{M',\tau}(n)}
+ =\frac{\sigma H_M(m)-\tau H_{M'}(n)}2.
+ \tag{8}
+\]
+The right side is nonzero when the signs differ by (3). When they agree and \(C_M\le C_{M'}\), the disjointness \(m+1>n+k\) and (3) give \(|H_M(m)|<|H_{M'}(n)|\). If \(C_M>C_{M'}\), their ratio is a power of two, at least two. Condition (4) then gives \(|H_M(m)|>|H_{M'}(n)|\). In particular the same-mask case needs no assumption (4). Thus all four integer differences in (8) are nonzero.
+
+Each \(T_{\sigma\tau}\) divides its two associated half-products by (2), hence divides their difference with multiplier two. Each half-product at \(m\) is at most \((m+k)^h\le2N^h\); twice each half-product at \(n\) is at most \(2N^h\). For positive \(a,b\), \(|a-b|\le\max(a,b)|\log(a/b)|\). Equations (3) and (8) prove (5). Multiplying the upper bounds on either pair of quadrants and using
+\(\prod_{\sigma,\tau}T_{\sigma\tau}=F_k(n)\ge(n+1)^k\)
+gives (6). For the same-mask equal-sign differences the stronger derivative estimate in (3) gives
+\[
+ T_{++},T_{--}\le\frac{r C_M d N^h}{(n+1)^{r+1}}.
+\]
+Use their product to prove (7).
+\end{proof}
+
+\paragraph{Interpretation.}
+For \(2^a\mid k\) take the full mask, so \(r=a\), \(C_M=(a-1)!(k/2^a)2^{a(a-1)/2}\).
+Taking logarithms of (6) or (7) gives a required transport mass crossing a specified high-order cut; it is not just the existence of one edge. If \(k\to\infty\), \(n\ge k^2\), and \(\log(n+1)/\log k\to\infty\), each same-order cut in (6) carries at least \((2r-o(r))\log(n+1)\) on both orientations. Indeed \(k\log(N/(n+1))\le1\) and \(\log(C_M+C_{M'})=O(r\log k)\). Also (4) holds for all masks for \(k\ge32,n\ge k^2\): \(\lambda<1+2/k\) by the binomial theorem and
+\[
+ (m+k)/(n+1)\le(1+2/k)(1+1/k)\le1+4/k,\quad
+ 4r/k\le4\log_2(k)/k<\log2 .
+\]
+The same-mask conclusion and (7) hold without the high-height conditions.
+
+\section{Local cube constraints for either parity}
+For any integer \(r\ge1\), select two sets of \(2^r=\ell\) indices, one in each block, each an affine cube (all subset sums of \(r\) positive steps are distinct). Suppose the products of their \(r\) steps agree, and set \(C=(r-1)!\prod_{b=1}^r h_b\). Label the vertices by the parity of the subset size and write \(U_X,V_X,U_Y,V_Y\) for the resulting half-products in the later and earlier cubes. The same finite-difference proof gives logarithms \(H_X,H_Y<0\), with \(|H_X|<|H_Y|\) because the two cubes have the same integral mass \(C\) and the blocks are disjoint. In particular
+\[
+ D_+=U_XV_Y-V_XU_Y>0,\qquad
+ D_-=V_XV_Y-U_XU_Y>0.
+\]
+For the four local quadrant products formed using (2), multiplication of row and column divisibilities gives
+\[
+ T_{++}T_{--}\mid D_+,\qquad T_{+-}T_{-+}\mid D_-.
+ \tag{9}
+\]
+This remains true for small primes that are split among several cells, since the factors use disjoint half-products in the rows and columns. The logarithms of the two product ratios have absolute values bounded by
+\[
+ \frac{r C(d+k-1)}{(n+1)^{r+1}},\qquad
+ \frac{2C}{(n+1)^r},
+\]
+respectively, using the bounds in (3) with integral mass \(C\) and the mean value theorem on \(s^{-r}\). Since each product in \(D_\pm\) is at most \(2N^\ell\) by \(\ell/2\le k/2\), (9) gives explicit upper bounds of \(2N^\ell\) times the respective logarithmic bounds. This is a local restriction at arbitrary positions, and does not require that \(k\) be even.
+
+In particular take four terms with offsets \(0,a,b,a+b\), where \(a,b>0,\ a\ne b\), in each block, starting at \(x,y\) respectively. Put
+\(U(t)=t(t+a+b), V(t)=(t+a)(t+b)\).
+Then \(U=V-ab\), and (9) gives the exact simple divisibilities
+\[
+ \begin{split}
+ T_{++}T_{--}&\mid ab(x-y)(x+y+a+b),\\
+ T_{+-}T_{-+}&\mid ab(V(x)+V(y)-ab).
+ \end{split}
+ \tag{10}
+\]
+Thus an aligned four-term cube has degree-two local products rather than the degree-four bound furnished by unstructured half-product comparison. These identities and the elementary divisor implications are supplied as Lean proof source.
+
+\section{Adversarial test: why the new inequalities alone do not prove bounded energy}
+It is important not to treat (6) as a contradiction to sparse transport. Consider abstract nonnegative weights with every row and column sum \(L>0\). Let \(k=2^a\). There exist two disjoint permutation supports such that every pair of Walsh half-sets has between \(k/8\) and \(3k/8\) matched entries on each permutation. To see this, use a uniformly random permutation. For any fixed pair of balanced subsets the intersection count has the hypergeometric law of a sample of size \(k/2\) from \(k\) items, \(k/2\) marked. The usual Hoeffding bound for sampling without replacement is at most \(2e^{-k/16}\) for deviation \(k/8\). There are fewer than \(k^2\) pairs. Apply the union bound also to the pairs with the column set cyclically shifted by one; with positive probability for sufficiently large \(k\), both the permutation and its composition with that fixed-point-free shift satisfy all the constraints. These supports are disjoint. Assign weight \(L/2\) to each of their entries. The row/column sums are \(L\), each entry is at most \(L/2\), and every quadrant has weight between \(kL/8\) and \(3kL/8\). Thus all the asymptotic Walsh-cut constraints, whose required minimum is of order \(rL\) for \(r\le\log_2 k\), hold with slack, yet
+\[
+ \sum_{ij}w_{ij}^2=k L^2/2.
+\]
+This is an abstract weighted countermodel to using these cuts and the entry cap \emph{alone} to deduce a constant-energy estimate. It is not asserted to satisfy the original prime-power congruences, diagonal bounds, or the consecutive-integer realization. In particular it does not construct a solution. A successful proof needs to combine the cut restrictions with further arithmetic constraints, not infer random matching from the existence of many cuts.
+
+\section{Literature and research boundary}
+The signed moment cancellation is classical Prouhet--Thue--Morse; see \cite{PTE} for a review. Tao's recent study \cite{Tao} uses an anti-sieve for atypical factorization patterns of short intervals, providing motivation to study prime allocation rather than search larger heights. Its density estimates are not pointwise exclusions of our two-block equation. The new transport inequalities are proved above without invoking them. The prior Yu fixed-ratio gap paper and the repository's Vinogradov--Korobov refinement still do not meet the even-length Runge upper bound.
+
+The December 12 OpenAI repository announcement includes effective $abc$, Vojta and arithmetic tensor geometry manuscripts \cite{OAI}. We inspected the source statement of Vojta Theorem A: the exceptional locus and constant may depend on all fixed geometric inputs, and the algorithm supplies no running-time bound. It cannot be assumed to provide a useful bound uniform in our growing degree \(k\). Part XXII already records the effective $abc$ route for each fixed odd length and its enormous constant. We do not invoke any of these recently posted results as independently validated in this note. Anthropic's formalization work \cite{Anthropic} motivates the separate exact certificates and Lean audit; its zeta-function research does not provide a proved bound for the matching graph. The limited current title-filtered open-math-agents search again returned PRs 285655, 178542, 272586, 269348 and 275641; no new merged unrestricted ratio-four proof was identified. Julsgaard's external length-five result is distinct from the variable-length problem.
+
+\paragraph{Next research targets.}
+(i) Exploit high-order cuts chosen adaptively from the prime transport graph rather than fixed Walsh partitions, proving nonvanishing for the resulting signed half-product differences. (ii) Combine (9)--(10) with diagonal prime-power confinement and higher local jets; seek a genuinely degree-uniform energy bound below four. (iii) Quantify the exceptional locus in a fixed universal family of translated low-degree divisors before importing any effective Vojta estimate. (iv) Keep the independent fixed-length certificate replay distinct from a proof at all lengths.
+
+The finite checks in \texttt{verify.py} test the sign and size inequalities with exact rational-product arithmetic at ordinary test points, not hypothetical solutions or a bounded exclusion range. The written integral, transport and asymptotic proofs are not fully formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{PTE} \emph{The Prouhet Tarry Escott Problem: A Review}, Mathematics 7 (2019), 227, \href{https://doi.org/10.3390/math7030227}{DOI}.
+\bibitem{Tao} T. Tao, \emph{Products of consecutive integers with unusual anatomy}, \href{https://arxiv.org/abs/2603.27990}{arXiv:2603.27990}, 30 March 2026.
+\bibitem{OAI} OpenAI, mathematics release of 12 December 2026, \href{https://github.com/openai/math/blob/main/history.md}{release history}; \emph{Vojta's conjecture and strong Bombieri--Lang}, Theorem A, \href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{manuscript and source}.
+\bibitem{Anthropic} Anthropic, \emph{Formalizing Fermat's Last Theorem}, \href{https://www.anthropic.com/research/formalizing-fermats-last-theorem}{research report}, 4 September 2026.
+\end{thebibliography}
+\end{document}

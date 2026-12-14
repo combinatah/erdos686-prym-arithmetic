@@ -1448,12 +1448,17 @@ theorem abc_radical_power_assembly {g q y c R C T : ℤ}
   have hy : 0 < y := by rw [hyq]; positivity
   have hr21 : (R*g^2)^21 < (C*q^5)^21 := by gcongr
   have hm := mul_lt_mul_of_pos_right hr21 (show 0 < g^5 by positivity)
+  have hpow : (g^2)^21*g^5 = g^47 := by rw [← pow_mul, ← pow_add]
+  have hqpow : (q^5)^21 = q^100*q^5 := by rw [← pow_mul, ← pow_add]
   have hp : R^21*g^47 < C^21*q^100*y^5 := by
-    rw [hyq]
-    convert hm using 1 <;> ring
+    rw [hyq, mul_pow]
+    calc
+      R^21*g^47 = (R*g^2)^21*g^5 := by rw [mul_pow,mul_assoc,hpow]
+      _ < (C*q^5)^21*g^5 := hm
+      _ = C^21*q^100*(g^5*q^5) := by rw [mul_pow,hqpow]; ac_rfl
   have hc20 : q^100 ≤ c^20 := by
     have ht : (q^5)^20 ≤ c^20 := by gcongr
-    convert ht using 1 <;> ring
+    simpa only [← pow_mul] using ht
   have hfinal : R^21*g^47 < R^21*(C^21*T^20*y^5) := by
     calc
       _ < C^21*q^100*y^5 := hp
@@ -1461,9 +1466,8 @@ theorem abc_radical_power_assembly {g q y c R C T : ℤ}
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hc20 (by positivity)) (by positivity)
       _ ≤ C^21*(T^20*R^21)*y^5 :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left habc (by positivity)) (by positivity)
-      _ = _ := by ring
-  by_contra! hh
-  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left hh (show 0 ≤ R^21 by positivity))) hfinal
+      _ = _ := by ac_rfl
+  exact lt_of_mul_lt_mul_left hfinal (show 0 ≤ R^21 by positivity)
 
 theorem abc_contact_height_assembly {y g K L : ℤ}
     (hy : 0 < y) (hg : 0 < g) (hK : 0 < K) (hL : 0 < L)
@@ -1473,19 +1477,80 @@ theorem abc_contact_height_assembly {y g K L : ℤ}
   have h1 : (y^14)^47 < (K*g^110)^47 := by gcongr
   have h2 : (g^47)^110 < (L*y^5)^110 := by gcongr
   have h1' : y^658 < K^47*g^5170 := by
-    convert h1 using 1 <;> ring
+    simpa only [mul_pow, ← pow_mul] using h1
   have h2' : g^5170 < L^110*y^550 := by
-    convert h2 using 1 <;> ring
+    simpa only [mul_pow, ← pow_mul] using h2
   have h3 : y^658 < (K^47*L^110)*y^550 := by
     calc
       _ < K^47*g^5170 := h1'
       _ < K^47*(L^110*y^550) := mul_lt_mul_of_pos_left h2' (by positivity)
-      _ = _ := by ring
-  by_contra! hh
-  have hm := mul_le_mul_of_nonneg_right hh (show 0 ≤ y^550 by positivity)
+      _ = _ := by ac_rfl
   have hprod : y^108*y^550=y^658 := by rw [← pow_add]
-  rw [hprod] at hm
-  exact (not_lt_of_ge hm) h3
+  rw [← hprod] at h3
+  exact lt_of_mul_lt_mul_right h3 (show 0 ≤ y^550 by positivity)
+
+/-! Part XXIII: exact divisor constituents of prime transport cuts.
+The real finite-difference inequalities and combinatorial existence of
+the complete transport matrix are external written proofs. -/
+
+theorem transport_half_difference {a b t : ℤ} (ha : t ∣ a) (hb : t ∣ b) :
+    t ∣ a-2*b := by
+  obtain ⟨u,hu⟩ := ha
+  obtain ⟨v,hv⟩ := hb
+  refine ⟨u-2*v,?_⟩
+  rw [hu,hv]
+  ring
+
+theorem transport_same_cut {a b c d r s : ℤ}
+    (ha : r ∣ a) (hc : r ∣ c) (hb : s ∣ b) (hd : s ∣ d) :
+    r*s ∣ a*d-b*c := by
+  obtain ⟨a',ha'⟩ := ha
+  obtain ⟨b',hb'⟩ := hb
+  obtain ⟨c',hc'⟩ := hc
+  obtain ⟨d',hd'⟩ := hd
+  refine ⟨a'*d'-b'*c',?_⟩
+  rw [ha',hb',hc',hd']
+  ring
+
+theorem transport_opposite_cut {a b c d r s : ℤ}
+    (ha : r ∣ a) (hd : r ∣ d) (hb : s ∣ b) (hc : s ∣ c) :
+    r*s ∣ b*d-a*c := by
+  obtain ⟨a',ha'⟩ := ha
+  obtain ⟨b',hb'⟩ := hb
+  obtain ⟨c',hc'⟩ := hc
+  obtain ⟨d',hd'⟩ := hd
+  refine ⟨b'*d'-a'*c',?_⟩
+  rw [ha',hb',hc',hd']
+  ring
+
+def cubeU (x a b : ℤ) : ℤ := x*(x+a+b)
+def cubeV (x a b : ℤ) : ℤ := (x+a)*(x+b)
+
+theorem cube_four_same_identity (x y a b : ℤ) :
+    cubeU x a b*cubeV y a b-cubeV x a b*cubeU y a b =
+      a*b*(x-y)*(x+y+a+b) := by
+  unfold cubeU cubeV
+  ring
+
+theorem cube_four_opposite_identity (x y a b : ℤ) :
+    cubeV x a b*cubeV y a b-cubeU x a b*cubeU y a b =
+      a*b*(cubeV x a b+cubeV y a b-a*b) := by
+  unfold cubeU cubeV
+  ring
+
+theorem cube_four_same_dvd {x y a b r s : ℤ}
+    (h1 : r ∣ cubeU x a b) (h2 : r ∣ cubeU y a b)
+    (h3 : s ∣ cubeV x a b) (h4 : s ∣ cubeV y a b) :
+    r*s ∣ a*b*(x-y)*(x+y+a+b) := by
+  rw [← cube_four_same_identity]
+  exact transport_same_cut h1 h2 h3 h4
+
+theorem cube_four_opposite_dvd {x y a b r s : ℤ}
+    (h1 : r ∣ cubeU x a b) (h2 : r ∣ cubeV y a b)
+    (h3 : s ∣ cubeV x a b) (h4 : s ∣ cubeU y a b) :
+    r*s ∣ a*b*(cubeV x a b+cubeV y a b-a*b) := by
+  rw [← cube_four_opposite_identity]
+  exact transport_opposite_cut h1 h2 h3 h4
 
 end Erdos686
 
@@ -1573,3 +1638,11 @@ end Erdos686
 
 #print axioms Erdos686.abc_radical_power_assembly
 #print axioms Erdos686.abc_contact_height_assembly
+
+#print axioms Erdos686.transport_half_difference
+#print axioms Erdos686.transport_same_cut
+#print axioms Erdos686.transport_opposite_cut
+#print axioms Erdos686.cube_four_same_identity
+#print axioms Erdos686.cube_four_opposite_identity
+#print axioms Erdos686.cube_four_same_dvd
+#print axioms Erdos686.cube_four_opposite_dvd

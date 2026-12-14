@@ -6,6 +6,7 @@ on:
       - 'ratio4/cusp-pencils/verify.py'
       - 'lengths/part20/verify.py'
       - 'lengths/part21/verify.py'
+      - 'lengths/part23/verify.py'
       - 'ratio4/prym-rank/verify.py'
       - 'ratio4/prym-descent/verify.py'
       - 'ratio4/prym-descent/verify_exact.py'
@@ -18,6 +19,7 @@ on:
       - 'ratio4/cusp-pencils/verify.py'
       - 'lengths/part20/verify.py'
       - 'lengths/part21/verify.py'
+      - 'lengths/part23/verify.py'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
 permissions:
@@ -42,6 +44,7 @@ jobs:
           python3 ratio4/cusp-pencils/verify.py
           python3 lengths/part20/verify.py
           python3 lengths/part21/verify.py
+          python3 lengths/part23/verify.py
       - name: Install elan
         shell: bash
         run: |
