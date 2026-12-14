@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Part XV: Integer denominator clearing for local contact certificates}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} An elementary replacement for the valuation-based transport in Parts X--XI, motivated by formalization. No additional integral solutions are excluded. The exact coefficient vectors and order-69 jets are stored in \texttt{lengths/part11/contact69-certificates.json} and \texttt{lean/Contact69Data.lean}. The independent integer-elimination reconstruction found rank 69 in each 69-by-70 contact matrix and verified the primitive nullspace vector, the implicit jet identities, coefficient caps and rational separation inequalities. The saved-vector Python checker uses only integer arithmetic and is run in CI.
+
+Let \(A\ne0\) and \(F(u,v)=Au+c_2u^2+c_3u^3+c_4u^4+c_5u^5-4P(v)\), where \(P(t)=t^5-5t^3+4t\). Put
+\[
+ S(U,V)=U+\sum_{j=2}^5c_jA^{j-2}U^j
+              -16V+20A^4V^3-4A^8V^5.
+\]
+Thus \(F(AU,A^2V)=A^2S(U,V)\).
+Suppose the polynomial jet \(W(V)\in V\mathbb Z[V]\) and the integer polynomial \(B\) satisfy
+\[
+ S(W(V),V)\equiv0\bmod V^a,\qquad
+ B(AW(V),A^2V)\equiv0\bmod V^a.
+\]
+
+\begin{theorem}
+For every integer solution \(F(u,v)=0\) and every positive common divisor \(g\mid u,v\),
+\[
+ g^a\mid A^{2a}B(u,v).
+\]
+\end{theorem}
+\begin{proof}
+Set \(h=\gcd(g,A^2)\), \(r=g/h\), \(C=A^2/h\), \(X=Au/h\), \(Y=v/h\). These are integers and \(r\mid X,Y\), with \(\gcd(C,r)=1\). Choose \(s\) such that \(Cs\equiv1\bmod r^a\). Put \(U=sX\), \(V=sY\). Homogenize \(S\) to degree five, writing
+\[
+ H(C,X,Y)=C^5 S(X/C,Y/C)
+\]
+as an integral polynomial. Then
+\[
+ h^5 H(C,X,Y)=H(A^2,Au,v)=A^8F(u,v)=0.
+\]
+Since \(h\ne0\), \(H(C,X,Y)=0\). By congruence,
+\[
+ C^5 S(U,V)=H(C,CU,CV)\equiv0\bmod r^a.
+\]
+Cancel \(C^5\) by its modular inverse to obtain \(S(U,V)\equiv0\bmod r^a\). Also \(r\mid U,V,W(V)\). The difference of \(S(U,V)\) and \(S(W(V),V)\) factors as
+\[
+ (U-W(V))(1+rD)
+\]
+for an integer \(D\), because the coefficient of \(U\) is one and the remaining \(U\)-terms have degree at least two. The factor \(1+rD\) is invertible modulo \(r^a\). Thus \(U\equiv W(V)\bmod r^a\), so the second contact identity implies \(r^a\mid B(AU,A^2V)\).
+
+Since \(AX=Cu\) and \(A^2Y=Cv\), the same modular inverse proves \(AU\equiv u\), \(A^2V\equiv v\bmod r^a\). It follows that \(r^a\mid B(u,v)\). Finally \(g=hr\) and \(h\mid A^2\), proving the assertion.
+\end{proof}
+
+This proof handles the small primes uniformly without a prime-valuation lemma. For the two center-column degree-fifteen vectors, \(a=69\) and \(A=24,-6\), respectively. Reflection gives the other two positions. The generic list-polynomial evaluation and truncation soundness lemmas in \texttt{lean/Erdos686.lean} passed the kernel audit in Actions run 49185523352. In \texttt{lean/Contact69.lean} the four large finite coefficient identities are checked with \texttt{native\_decide}; this introduces the explicitly audited \texttt{Lean.ofReduceBool} trusted-native-evaluator dependency. The transport theorem is intended to be kernel checked independently of those finite computations. The first concrete build found two proof-script errors in the symbolic denominator argument; repairs and the actual four cell instantiations were submitted. Consult the recorded Actions results before asserting build acceptance.
+
+\paragraph{Remaining boundary.} The lower bound in Part XI requires, in addition to the contact divisibilities, an archimedean nonvanishing and absolute-value estimate on the actual auxiliary polynomials at every solution. The saved certificate checker verifies the necessary finite rational separation and coefficient-height inequalities; it does not formalize the analytic implication. The new lower-bound assembly lemma explicitly assumes the four upper estimates. No complete kernel-verified central lower bound or impossibility theorem is asserted in this note.
+\end{document}
