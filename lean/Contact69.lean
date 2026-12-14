@@ -121,14 +121,14 @@ theorem homogeneous_congr (A c2 c3 c4 c5 C : ℤ) {M x X v V : ℤ}
     homogeneousEq A c2 c3 c4 c5 C x v ≡
       homogeneousEq A c2 c3 c4 c5 C X V [ZMOD M] := by
   unfold homogeneousEq
-  simpa only [mul_assoc,mul_left_comm,mul_comm] using (((((hx.mul_left (C^4)).add
+  convert (((((hx.mul_left (C^4)).add
     ((hx.pow 2).mul_left (c2*C^3))).add
     ((hx.pow 3).mul_left (c3*A*C^2))).add
     ((hx.pow 4).mul_left (c4*A^2*C))).add
     ((hx.pow 5).mul_left (c5*A^3))).sub
     ((((hv.mul_left (16*C^4))).sub
       ((hv.pow 3).mul_left (20*A^4*C^2))).add
-      ((hv.pow 5).mul_left (4*A^8)))
+      ((hv.pow 5).mul_left (4*A^8))) using 1 <;> ring
 
 theorem mod_one_of_bezout {M C s t : ℤ} (h : s*C+t*M=1) :
     C*s ≡ 1 [ZMOD M] := by
@@ -152,7 +152,9 @@ theorem full_contact_denominator_clear (a : ℕ) (A c2 c3 c4 c5 : ℤ)
   let C : ℤ := (A^2)/h
   let r : ℤ := g/h
   have hposN : 0 < Int.gcd (A^2) g := Int.gcd_pos_of_ne_zero_right _ hg.ne'
-  have hpos : 0 < h := by exact_mod_cast hposN
+  have hpos : 0 < h := by
+    dsimp [h]
+    exact_mod_cast hposN
   have hne : h ≠ 0 := ne_of_gt hpos
   have hhA : h ∣ A^2 := Int.gcd_dvd_left
   have hhg : h ∣ g := Int.gcd_dvd_right
@@ -266,6 +268,88 @@ theorem contact69_scaled2 (r x v : ℤ) (hx : r ∣ x) (hv : r ∣ v)
   checked_scaled_contact 69 (-6) scaledLeft2 scaledRight2 jet2 contactRows2
     (by exact ⟨jet2.tail, rfl⟩) contact69_eq2 contact69_b2 hx hv h
 
+
+/-- The two shifted block polynomials occurring in the center column. -/
+theorem original_eq1_shift (u v : ℤ) :
+    originalEq 24 50 35 10 1 u v = centeredFive (u+2)-4*centeredFive v := by
+  unfold originalEq centeredFive
+  ring
+
+theorem original_eq2_shift (u v : ℤ) :
+    originalEq (-6) (-5) 5 5 1 u v = centeredFive (u+1)-4*centeredFive v := by
+  unfold originalEq centeredFive
+  ring
+
+theorem centeredFive_odd (x : ℤ) : centeredFive (-x) = -centeredFive x := by
+  unfold centeredFive
+  ring
+
+theorem contact69_full1 {g u v : ℤ} (hg : 0 < g)
+    (hu : g ∣ u) (hv : g ∣ v)
+    (he : centeredFive (u+2)=4*centeredFive v) :
+    g^69 ∣ 24^138*biEval contactRows1 u v := by
+  apply full_contact_denominator_clear 69 24 50 35 10 1 contactRows1
+  · intro r x w hx hw hroot
+    have hl : leftCoeffs 24 50 35 10 1 = scaledLeft1 := by decide
+    have hr : rightCoeffs 24 = scaledRight1 := by decide
+    rw [hl,hr] at hroot
+    exact contact69_scaled1 r x w hx hw hroot
+  · exact hg
+  · decide
+  · exact hu
+  · exact hv
+  · rw [original_eq1_shift,he,sub_self]
+
+theorem contact69_full2 {g u v : ℤ} (hg : 0 < g)
+    (hu : g ∣ u) (hv : g ∣ v)
+    (he : centeredFive (u+1)=4*centeredFive v) :
+    g^69 ∣ (-6)^138*biEval contactRows2 u v := by
+  apply full_contact_denominator_clear 69 (-6) (-5) 5 5 1 contactRows2
+  · intro r x w hx hw hroot
+    have hl : leftCoeffs (-6) (-5) 5 5 1 = scaledLeft2 := by decide
+    have hr : rightCoeffs (-6) = scaledRight2 := by decide
+    rw [hl,hr] at hroot
+    exact contact69_scaled2 r x w hx hw hroot
+  · exact hg
+  · decide
+  · exact hu
+  · exact hv
+  · rw [original_eq2_shift,he,sub_self]
+
+/-- Actual divisibility at each of the four noncentral positions in
+the center column, for every positive common divisor including 2 and 3. -/
+theorem ratio_four_contact13 {m n g : ℤ} (h : RatioFour 5 m n)
+    (hg : 0 < g) (hu : g ∣ m+1) (hv : g ∣ n+3) :
+    g^69 ∣ 24^138*biEval contactRows1 (m+1) (n+3) := by
+  apply contact69_full1 hg hu hv
+  have hm : m+1+2=m+3 := by ring
+  rw [hm]
+  exact ratio_four_centered h
+
+theorem ratio_four_contact23 {m n g : ℤ} (h : RatioFour 5 m n)
+    (hg : 0 < g) (hu : g ∣ m+2) (hv : g ∣ n+3) :
+    g^69 ∣ (-6)^138*biEval contactRows2 (m+2) (n+3) := by
+  apply contact69_full2 hg hu hv
+  have hm : m+2+1=m+3 := by ring
+  rw [hm]
+  exact ratio_four_centered h
+
+theorem ratio_four_contact53 {m n g : ℤ} (h : RatioFour 5 m n)
+    (hg : 0 < g) (hu : g ∣ m+5) (hv : g ∣ n+3) :
+    g^69 ∣ 24^138*biEval contactRows1 (-(m+5)) (-(n+3)) := by
+  apply contact69_full1 hg (dvd_neg.mpr hu) (dvd_neg.mpr hv)
+  have he : -(m+5)+2=-(m+3) := by ring
+  rw [he,centeredFive_odd,centeredFive_odd,ratio_four_centered h]
+  ring
+
+theorem ratio_four_contact43 {m n g : ℤ} (h : RatioFour 5 m n)
+    (hg : 0 < g) (hu : g ∣ m+4) (hv : g ∣ n+3) :
+    g^69 ∣ (-6)^138*biEval contactRows2 (-(m+4)) (-(n+3)) := by
+  apply contact69_full2 hg (dvd_neg.mpr hu) (dvd_neg.mpr hv)
+  have he : -(m+4)+1=-(m+3) := by ring
+  rw [he,centeredFive_odd,centeredFive_odd,ratio_four_centered h]
+  ring
+
 end Erdos686
 
 #print axioms Erdos686.checked_scaled_contact
@@ -276,3 +360,10 @@ end Erdos686
 #print axioms Erdos686.contact69_b2
 #print axioms Erdos686.contact69_scaled1
 #print axioms Erdos686.contact69_scaled2
+
+#print axioms Erdos686.contact69_full1
+#print axioms Erdos686.contact69_full2
+#print axioms Erdos686.ratio_four_contact13
+#print axioms Erdos686.ratio_four_contact23
+#print axioms Erdos686.ratio_four_contact43
+#print axioms Erdos686.ratio_four_contact53
