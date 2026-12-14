@@ -1,6 +1,6 @@
 name = "erdos686"
 version = "0.1.0"
-defaultTargets = ["Erdos686"]
+defaultTargets = ["Erdos686", "Contact69"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,9 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "Erdos686"
+
+[[lean_lib]]
+name = "Contact69Data"
+
+[[lean_lib]]
+name = "Contact69"

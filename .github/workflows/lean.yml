@@ -37,7 +37,8 @@ jobs:
           set -euo pipefail
           lake build
           lake env lean Erdos686.lean 2>&1 | tee axioms.log
-          if grep -q 'sorryAx' axioms.log; then
+          lake env lean Contact69.lean 2>&1 | tee contact-axioms.log
+          if grep -q 'sorryAx' axioms.log contact-axioms.log; then
             echo 'Unproved proof dependency detected'
             exit 1
           fi
@@ -49,3 +50,4 @@ jobs:
           path: |
             lean/lake-manifest.json
             lean/axioms.log
+            lean/contact-axioms.log
