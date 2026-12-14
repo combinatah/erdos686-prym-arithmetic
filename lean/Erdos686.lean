@@ -1435,6 +1435,58 @@ theorem cofactor_quadratic_constants :
     (85:ℤ) % 8 = 5 ∧ (85:ℤ)%3=1 ∧
     (12:ℤ)%5=2 ∧ (-12:ℤ)%5=3 ∧ 255< (256:ℤ) := by decide
 
+
+/-! Part XXII: abstract integer assembly of the effective abc reduction.
+The contact and radical bounds are explicit hypotheses, not imported axioms. -/
+theorem abc_radical_power_assembly {g q y c R C T : ℤ}
+    (hg : 0 < g) (hq : 0 < q) (hR : 0 < R)
+    (hC : 0 < C) (hT : 0 < T)
+    (hyq : y = g*q) (hc : q^5 ≤ c)
+    (hr : R*g^2 < C*q^5)
+    (habc : c^20 ≤ T^20*R^21) :
+    g^47 < C^21*T^20*y^5 := by
+  have hy : 0 < y := by rw [hyq]; positivity
+  have hr21 : (R*g^2)^21 < (C*q^5)^21 := by gcongr
+  have hm := mul_lt_mul_of_pos_right hr21 (show 0 < g^5 by positivity)
+  have hp : R^21*g^47 < C^21*q^100*y^5 := by
+    rw [hyq]
+    convert hm using 1 <;> ring
+  have hc20 : q^100 ≤ c^20 := by
+    have ht : (q^5)^20 ≤ c^20 := by gcongr
+    convert ht using 1 <;> ring
+  have hfinal : R^21*g^47 < R^21*(C^21*T^20*y^5) := by
+    calc
+      _ < C^21*q^100*y^5 := hp
+      _ ≤ C^21*c^20*y^5 :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hc20 (by positivity)) (by positivity)
+      _ ≤ C^21*(T^20*R^21)*y^5 :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left habc (by positivity)) (by positivity)
+      _ = _ := by ring
+  by_contra! hh
+  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left hh (show 0 ≤ R^21 by positivity))) hfinal
+
+theorem abc_contact_height_assembly {y g K L : ℤ}
+    (hy : 0 < y) (hg : 0 < g) (hK : 0 < K) (hL : 0 < L)
+    (hcontact : y^14 < K*g^110)
+    (hupper : g^47 < L*y^5) :
+    y^108 < K^47*L^110 := by
+  have h1 : (y^14)^47 < (K*g^110)^47 := by gcongr
+  have h2 : (g^47)^110 < (L*y^5)^110 := by gcongr
+  have h1' : y^658 < K^47*g^5170 := by
+    convert h1 using 1 <;> ring
+  have h2' : g^5170 < L^110*y^550 := by
+    convert h2 using 1 <;> ring
+  have h3 : y^658 < (K^47*L^110)*y^550 := by
+    calc
+      _ < K^47*g^5170 := h1'
+      _ < K^47*(L^110*y^550) := mul_lt_mul_of_pos_left h2' (by positivity)
+      _ = _ := by ring
+  by_contra! hh
+  have hm := mul_le_mul_of_nonneg_right hh (show 0 ≤ y^550 by positivity)
+  have hprod : y^108*y^550=y^658 := by rw [← pow_add]
+  rw [hprod] at hm
+  exact (not_lt_of_ge hm) h3
+
 end Erdos686
 
 #print axioms Erdos686.diagonal_congruence
@@ -1518,3 +1570,6 @@ end Erdos686
 #print axioms Erdos686.center_cofactor_not_seventeen
 #print axioms Erdos686.cofactor_mixed_determinant
 #print axioms Erdos686.cofactor_quadratic_constants
+
+#print axioms Erdos686.abc_radical_power_assembly
+#print axioms Erdos686.abc_contact_height_assembly
