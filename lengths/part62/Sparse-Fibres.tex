@@ -873,10 +873,15 @@ When the integer is nonzero its modulus is at most
 $(a+b)k\le 4k(n+k)/G$. Its zero set meets the grid in at
 most two positions by the line bound. Outside the rows and
 columns meeting that line, every term therefore has each
-prime power bounded as claimed. Indeed for a prime power
-$p^e>4k$ the matching position shares a power of size at
-least $p^e/(4k)$ by the excess argument, and for $p>k$ the
-whole power is shared.
+prime power bounded as claimed. Indeed, suppose $p^e>4k$
+divides a term, and put $h=\lfloor\log_p k\rfloor$.
+If $e\le2h+v_p(4)$, a term on the opposite side is divisible
+by $p^h$ simply because $p^h\le k$. The shared power is then
+at least $p^h\ge p^e/(4k)$. Otherwise the excess argument of
+Lemma~\ref{transport} gives positive excess on the opposite
+side and a shared power at least $p^{e-h-v_p(4)}\ge p^e/(4k)$.
+For $p>k$ the whole power is shared. These bounds, and the
+trivial case $p^e\le4k$, give the assertion.
 
 If a term is a prime power, choose its matching position in place
 of the maximum. There $a,b\le12k$, giving the two stated
