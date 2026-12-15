@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Optimal degree for full-grid saturation and additional even-length exclusions}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We extend the Part LXIV computational exclusion through even length 16404, conditional only on its existing written analytic estimates and the Part IX Runge cutoff, not on conjectures. The new arithmetic replays were executed locally. We also sharpen the degree threshold in Scaled-Jet-Saturation.tex. No unrestricted impossibility or literature priority is claimed.
+
+\section{Optimal degree of full-grid saturation}
+Use zero-based indices, \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(B=F/k!\), \(M=\operatorname{lcm}(1,\ldots,k)\), \(w=B(Y)/M\), and the enlarged filtered ring \(\mathcal A'\) of the preceding note. Let \(P=(m,n)\) be a hypothetical positive integral representation. Set \(L=a+t\), with \(a\ge0,t\ge1\). Use the scaled branches and the selected cells \(S\) as in that note. Write \(w_0=w(P)\) and let \(q_z\) denote the assigned prime products, with \(R_S=\prod_{z\in S}q_z\).
+\begin{theorem}
+The exact enlarged jet lattice and its cyclic cokernel of order \(R_S^t\) already hold at degree \(D=(L+1)k-2\), rather than \((L+2)k-2\). The unscaled denominator comparison with multiplier \(M^L\) still holds. If \(S\) is the entire grid, this degree threshold is optimal even over \(\mathbb Q\): below it the post-contact jet map on the vanishing space cannot have full rank.
+\end{theorem}
+\begin{proof}
+Prescribe arbitrary integral jet data satisfying the congruences of Scaled-Jet-Saturation.tex, taking the first \(a\) jets zero on \(S\) and all \(L\) jets zero outside \(S\). The unimodular rectangular interpolation of that note gives an integral combination \(H\) of the basis \(\binom{-X}{r}\binom{-Y}{s}w^v\), \(0\le r,s<k,0\le v<L\). Its degree is at most \(D\).
+We claim \(c=H(P)/w_0^L\in\mathbb Z\). For any prime with \(v_p(w_0)>0\), the point lies on its assigned scaled local branch. The prescribed congruence at its cell (or zero data if not selected) ensures that the truncated expansion evaluates to zero modulo \(p^{L v_p(w_0)}\). The integral tail has the same divisibility. For any prime with \(v_p(w_0)\le0\), the assertion follows term by term, since both binomial values at \(P\) are integers and \(v<L\). Hence \(c\) is integral at every prime and is rational, so is an integer. Now \(H-cw^L\) vanishes at \(P\) and has exactly the specified jets. Its degree is at most \(D\) because \(Lk\le D\). Multiplication by \(M^L\) puts it in the unscaled ring. The reverse containment and cokernel computation are as in the previous note.
+
+For the optimality assertion, over \(\mathbb Q\) reduce modulo the ideal \((F(X)-4F(Y),F(Y)^L)\). Monic division first in \(X\), then in \(Y\), never increases total degree and gives a unique remainder of \(X\)-degree \(<k\), \(Y\)-degree \(<Lk\). Its monomial basis and the rectangular binomial basis are related by triangular transformations respecting total degree. The quotient identifies with all length-\(L\) jets at the grid by the unimodular interpolation. The top-degree rectangular basis element \(\binom{-X}{k-1}\binom{-Y}{k-1}w^{L-1}\) has degree exactly \(D\), and its jets through order \(a-1\) vanish at every cell since \(L-1\ge a\). Thus its post-contact jet data belong to the target rational space but cannot be represented at degree below \(D\). Requiring vanishing at \(P\) cannot enlarge the image.
+\end{proof}
+In particular complete saturation on the full grid cannot be realized below the forcing degree \(ak\). This is a degree barrier, not a coefficient-height estimate for partial supports. The correction coefficient \(c\) is point-dependent and may be large. This theorem does not rule out partial-support methods, metric comparisons, or a different choice of jets.
+
+\section{New finite exclusions}
+In Part LXIV notation, the new verified even lengths are \(16386,16388,\ldots,16404\), for all nonnegative earlier starts and disjoint blocks. Lower windows use the two-term expansion and the residue modulo eight; upper windows use the quadratic phase inequality. The even Runge cutoff from Part IX gives the terminal exponent. See Part LXIV, Quadratic-Recovery.tex, equations (low), (high), and (B).
+\[
+\begin{array}{r|r|r|r|r}
+k&\text{lower rows}&\text{upper start exponent}&\text{upper end exponent}&\text{upper rows}\\\hline
+16386&3&76&139282&14\\
+16388&3&76&69657&13\\
+16390&3&76&139316&14\\
+16392&3&76&69674&13\\
+16394&3&76&139350&14\\
+16396&3&76&69691&13\\
+16398&3&76&139384&14\\
+16400&3&76&69708&13\\
+16402&3&76&139418&14\\
+16404&3&76&69725&13
+\end{array}
+\]
+Every lower chain ends at \(2^{77}\), so overlaps the upper chain starting at \(2^{76}\). Each initial lower endpoint is \(\lfloor 2k/(\lambda_+-1)\rfloor\), with \(\lambda_+>4^{1/k}\) certified by directed powering. The 30 lower and 135 upper rows passed exact rational/integer replays. The upper proposer was adapted to GMP's C++ interface; a separate Python integer-only checker verified its output. The lower proposer and fraction checker were adapted from Part LXIV. The next length 16406 was generated and its lower rows verified, but the upper replay was interrupted; it is not included. The earlier analytic proofs have not been kernel-verified or independently re-established in full here.
+
+\paragraph{Literature comparison (December 15, 2026).}
+We searched the Erd\H{o}s Problems statement and discussion, the AI contributions wiki, aiXiv's problem index, isitsolved.com, and public search results for the particular lengths and jet-Smith terminology. Yi Yu's preprints aiXiv:2612.00821 and 2612.02121 concern square quotients and fixed-length prime-power restrictions; 2612.01971 claims a superpolynomial gap at fixed ratios, but is AI-reviewed and not peer-reviewed. The public discussion attributes the length-three exclusion to earlier work using Bennett's estimates and discusses finiteness through Beukers--Shorey--Tijdeman and Rakaczki. Those results do not themselves establish the new interval checks. The December 11 OpenAI arithmetic tensor geometry preprint develops different general comparison theorems; we do not invoke those theorems. Classical Hermite interpolation and Smith normal form are not novel. We located no independently published identical optimal-degree statement for this scaled ratio-four grid or complete all-height exclusion for these particular lengths. That negative search result does not establish priority: indexing, unpublished work and access to full texts are incomplete. The new degree result is an elementary refinement of our own existing construction; the finite extension is computational rather than a new analytic method.
+\end{document}
