@@ -1,0 +1,31 @@
+Part LX. Scope of checks
+
+Python 3.9.6 with the standard library
+$ python3 lengths/part60/check.py
+Formal branches through order 12: 85
+Even Laurent coefficient checks: 50
+Divisor assignments and reductions: 49152
+Exterior power gap identities: 1086
+Independent rational column systems: 600
+Overlap and disjoint positive controls: 2
+Constituent checks passed
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+$ lean lengths/part60/PowerGaps.lean
+The run used LEAN_PATH pointing at the built packages of the above mathlib environment.
+This standalone file was not tested with the repository's older Lean project.
+'Erdos686.PowerGaps.pack' depends on axioms: [propext]
+'Erdos686.PowerGaps.stabilized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.PowerGaps.layer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.PowerGaps.power_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.PowerGaps.weight_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.PowerGaps.weight_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.PowerGaps.weight_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.PowerGaps.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.PowerGaps.final_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.PowerGaps.common_base' depends on axioms: [propext]
+
+The manuscript is a proof draft. The main theorems are not formalized.
+The finite tests check constituents only. No length or height cutoff
+is inferred from the sample sizes.
