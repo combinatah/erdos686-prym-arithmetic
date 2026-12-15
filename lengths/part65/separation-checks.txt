@@ -1,0 +1,40 @@
+Part LXV. Exact quadratic separation, 14 December 2026
+
+From lengths/part65 run
+    bash run-separation.sh
+    lean Separation.lean
+
+The script needs Python 3, C++17 and GMP. Set GMP_LIB to the static
+library path if needed. It builds the two programs and regenerates and
+checks the witness stream in a pipe. Both programs include the indicated
+source from ../part64 and can use its fallback LP64 header.
+
+Local run
+    Apple clang, C++17, -O3 -ffp-contract=off -Wall -Wextra
+    static GMP from the Lean distribution, Python 3.9.6
+    Lean 4.36.0 with the locally built mathlib 4.36.0
+
+I ran four disjoint arithmetic progressions in the generator with
+first = 5,7,9,11 and step = 8, merged the outputs in increasing order,
+and ran one independent replay requiring every odd k from 5 to 16383.
+The generator and the independent checker exited zero. The script
+wrapper was also tested on a reduced first eight lengths. The full
+merged generator stream contained 537102767 bytes. The hash below
+covers every byte of the witness and OK lines, including newlines.
+A different proposal implementation may find different valid witnesses.
+
+Rows 8190 max shifts 5 6 witness SHA256 236b01294971124e2e4e7522e2690526e0d29d7b244cb0781a01561cfb0e9603
+Verified 8190 bases, first 5 step 2
+Replay controls: one valid basis accepted and 10 altered streams rejected
+
+The two reported shifts are the generator's maximum excess bit
+counts relative to s and -2s, respectively. The independent checker
+uses 12 in both comparisons. It recomputes the bracket, verifies
+independence modulo two, and bounds the Horner residual exactly.
+The all-height conclusion also uses Part LXIV for Y <= 2^65536.
+The mathematical proof is not fully formalized. TeX source structure
+was checked, without compilation.
+
+'Erdos686.Separation.eval_column' depends on axioms: [propext]
+'Erdos686.Separation.zero_from_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Separation.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
