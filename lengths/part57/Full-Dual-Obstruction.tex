@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\title{Part LVII: Full dual quartic rank bounds and the nonlinear obstruction}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} We bound the span of all integer witnesses to a necessary dual condition for failure of the quartic certificate. On thin windows in the Runge regime this gives five independent quartic relations and classifies all their common curve components. We do not prove uniform certificate existence or full impossibility.
+
+\section{The dual body}
+Use Parts XLII and LIV: $k\ge1024$, integers $U\ge N\ge k^2$, $M=N/k$, $\lambda=4^{1/k}$, $X=2m+k+1$, $Y=2n+k+1$, and the positive branch of $F_k(m)=4F_k(n)$, with $F_k(n)=\prod_{i=1}^k(n+i)$. Set $z=k^2/Y^2$ and $s(z)=k(X/Y-1)$. The analytic branch has $|s|\le4$ on $|z|<1/2$. Index the eight monomials by $J=\{(j,i):j=1,2,\ 0\le i\le2j\}$, and put $b_{ji}=k^{2j-i}$. Write $B_a$ for the coefficient vector of the linear functional
+\[
+ B_a(c)=\sum_{ji}c_{ji}b_{ji}[z^{j-a}]s^i,
+\]
+with negative coefficient indices zero. The polynomial $Q_c=\sum c_{ji}(X-Y)^iY^{2j-i}$ restricts to $\sum_{a\le2}B_a(c)(Y/k)^{2a}$.
+Let $\mathcal A=\{2,1,-1,-2,-3,-4,-5,-6\}$, $W_a=(U/k)^{2a}$ for $a>0$, $W_a=M^{2a}$ otherwise, and
+\[
+ T=2^{10}(2/M^2)^7/(1-2/M^2).
+\]
+The direct test is $\operatorname{dist}(B_0(c),\Z)>E(c)$ for some $c\in\Z^8$, where
+$E(c)=\sum_{\mathcal A}W_a|B_a(c)|+T\sum b_{ji}|c_{ji}|$.
+Consider the closed zonotope
+\[
+ \mathcal Z=B_0+\left\{\sum_{\mathcal A} t_aW_aB_a+
+ \sum_{ji}t_{ji}Tb_{ji}e_{ji}: |t_a|,|t_{ji}|\le2048\right\},
+ \qquad \mathcal T=\mathcal Z\cap\Z^8.
+\]
+Here $e_{ji}$ are coordinate vectors. The body is deliberately dilated; nonemptiness need not imply failure of the direct test.
+
+\begin{lemma}
+Failure of every direct test implies $\mathcal T\ne\varnothing$. Every genuine solution in the window has its integer monomial vector $\Phi=((X-Y)^iY^{2j-i})_{ji}$ in $\mathcal T$.
+\end{lemma}
+\begin{proof}
+Define the injective map $L(c)=((W_aB_a(c))_a,(Tb_{ji}c_{ji})_{ji})$. Its image of $\Z^8$ is a lattice $\Gamma$ of rank eight in its Euclidean span. There is $\xi$ with $\langle\xi,L(c)\rangle=B_0(c)$. Failure gives $\operatorname{dist}(\langle\xi,g\rangle,\Z)\le4\|g\|_2$ for $g\in\Gamma$.
+A rank-$r$ lattice has a basis whose product of lengths is at most $(2/\sqrt3)^{r(r-1)/2}$ times its covolume. To prove this, project off a shortest primitive vector, induct, and lift with parallel component at most half the shortest length. Minimality gives projected length at least $\sqrt3/2$ times that length, so each lift costs at most $2/\sqrt3$. For $r=8$ the factor is $(4/3)^{14}<64$. The dual basis vectors therefore have $\|g_i^*\|\le64/\|g_i\|$. Rounding the pairings gives $\eta=\xi-\sum m_i g_i^*$ with $\|\eta\|\le8\cdot4\cdot64=2048$. The integer functional $B_0(c)-\langle\eta,L(c)\rangle$ belongs to the displayed body.
+For a true monomial vector, substitute the branch series: weighted terms have multipliers at most one, and Cauchy's estimate bounds the coefficientwise tail by $Tb_{ji}$. Thus it belongs even with dilation one.
+\end{proof}
+
+\section{Full witness minors}
+\begin{theorem}
+For augmented witnesses $(p,1)$, $p\in\mathcal T$, every order-five minor is at most $2^{170}k^{13}(U/N)^6$ in absolute value, and every order-six minor is at most $2^{200}k^{13}(U/N)^6M^{-6}$. In particular the augmented span has rank at most five for $N\ge k^{14}$ and $U\le N^{3/2}$, or $N\ge k^{10}$ and $U\le N^{4/3}$.
+\end{theorem}
+\begin{proof}
+Divide each coordinate by $b_{ji}$, leaving the last coordinate unchanged. The augmented rows are combinations of 17 directions: eight weighted coefficient rows, the constant row with last coordinate one, and eight coordinate directions. Direction entries are at most $2^{16}$, since $|[z^h]s^i|\le4^i2^h$ and $h\le8$. Extracting a factor 2048 from each coefficient bound leaves weights $W_2,W_1,1,M^{-2},\ldots,M^{-12}$ and eight copies of $T\le M^{-12}$.
+Cauchy--Binet bounds an order-$h$ minor by $\binom{17}{h}(h!)^2 2048^h2^{16h}$ times the product of the $h$ largest weights. For $h=5,6$ the weight products are respectively $(U/N)^6$ and $(U/N)^6M^{-6}$. Restoring coordinate scales costs at most $\prod b_{ji}=k^{13}$. The constants follow using $\binom{17}{5}<2^{13}$, $5!<2^7$, $\binom{17}{6}<2^{14}$, and $6!<2^{10}$.
+For the two rank assertions the integral order-six minors have bounds $2^{200}k^{19}/N^3\le2^{200}k^{-23}<1$ and $2^{200}k^{19}/N^4\le2^{200}k^{-21}<1$, respectively.
+\end{proof}
+
+\section{Leading columns}
+Set $B=(k^2-1)/6$ and $a(t)=B(t^{-1}-t)$. The expansion of the slope in $Y^{-2}$ begins
+$r=\lambda+a(\lambda)Y^{-2}+b(\lambda)Y^{-4}+\cdots$, where
+\[
+ b(t)=a(t)^2/(2t)-2Ba(t)t^{-2}+(S_2/4)(t^{-3}-t),
+ \qquad S_2=k^{-1}\sum_{i=1}^k(2i-k-1)^4 .
+\]
+This follows by comparing two coefficients in
+$\log(r/\lambda)=BY^{-2}(r^{-2}-1)+(S_2/4)Y^{-4}(r^{-4}-1)+\cdots$.
+In particular $|a(\lambda)|\le k$ and $|b(\lambda)|\ll k^4$.
+
+\begin{lemma}
+For a four-dimensional rational space of triples $(P_4,P_2,d)$, with polynomial degrees at most four and two and $d\in\Q$, containing no nonzero constant triple $(0,0,d)$, the rows $(P_4,P_2+aP_4')$ have rank two over $\Q(t)$.
+\end{lemma}
+\begin{proof}
+If all $P_4=0$, the space has dimension at most three. Otherwise rank one would give a common $J(t)\in\Q(t)$ with $P_2=JP_4-aP_4'$, and projection to $P_4$ would be injective. If $J$ grows at infinity, tends to zero, or is zero, no $P_4$ of degree above two is possible, by leading terms. If $J$ tends to a nonzero constant $j_0$, a higher degree $h$ requires $j_0+Bh=0$, allowing at most one of degrees three and four. Dimension four then requires that all polynomials of degree at most two occur. Taking $P_4=1$ forces $J$ to be constant, but $P_4=t$ gives the nonpolynomial term $-B/t$. This is impossible.
+\end{proof}
+
+\section{A rank-four bound within the Runge regime}
+\begin{theorem}
+There is an effective absolute $C_*>0$ such that
+\[
+ \ln N>C_*(\ln(2k))^3,\qquad
+ \ln(U/N)\le\ln N/[C_*(\ln(2k))^2]
+\]
+imply that the augmented span of $\mathcal T$ has rank at most four.
+\end{theorem}
+\begin{proof}
+Five independent witnesses give four independent integral annihilating relations $(c,d)$ with coefficient maximum at most $A=2^{170}k^{13}(U/N)^6$: choose pivot columns and use signed replacement minors and the pivot determinant in the nonpivot column. No nonzero constant relation is possible.
+Associate $P_{2j}(t)=\sum_i c_{ji}(t-1)^i$ to each relation. The first three coefficients are
+\[
+ B_2=k^4P_4(\lambda),\quad B_1=k^2(P_2+aP_4')(\lambda),
+ \quad B_0=(aP_2'+bP_4'+a^2P_4''/2)(\lambda).
+\]
+At any of the five witnesses take a representation in the body and put $W=t_2U^4,w=t_1U^2$. The relations give
+\[
+ P_4(\lambda)W+(P_2+aP_4')(\lambda)w=-d-B_0(c)-\epsilon_c,
+\]
+where $|\epsilon_c|\le2048A\sum b_{ji}(\sum_{l=1}^6 2^{10+l}M^{-2l}+T)\le2^{30}Ak^6/N^2$. Thus the right sides are $O(Ak^4)$.
+By the leading-column lemma two rows have determinant $\Delta(t)\ne0$; $6t\Delta(t)$ is an integral polynomial of degree at most nine and coefficient maximum $O(k^2A^2)$. Since $\lambda$ has degree $k/\gcd(k,2)>9$, its value is nonzero. Part VII, equation (3), gives the effective fixed-degree bound $-\ln|\Delta(\lambda)|\ll\ln(2k)\ln(2kA)$. Cramer's rule bounds both $W,w$, and the body formula bounds the witness height $H=\max(1,\|p\|_\infty)$, giving
+$\ln(2kH)\ll\ln(2k)\ln(2kA)$.
+On the other hand, put $w_0=p_{10}$, $v_0=p_{11}+p_{10}$. Their quadratic coefficients imply $|v_0-\lambda w_0-a(\lambda)|\le2^{32}k^6/N^2$. Multiplication by $6\lambda$ gives the value of the nonzero integer polynomial $(k^2-1-6w_0)t^2+6v_0t-(k^2-1)$. Its degree is two and coefficient maximum $O(k^2H)$. Applying the same separation bound yields $\ln N\ll\ln(2k)\ln(2kH)$. Hence five independent witnesses imply
+\[
+ \ln N\ll(\ln(2k))^2\bigl(\ln(2^{171}k^{14})+6\ln(U/N)\bigr).
+\]
+All constants are effective because the degrees are fixed. A sufficiently large $C_*$ in the hypotheses contradicts this.
+\end{proof}
+
+\section{The surviving nonlinear components}
+\begin{theorem}
+Under the preceding thin-window hypotheses, if the body is not empty, all genuine solutions satisfy at least five independent even polynomial equations of total degree at most four. Every common absolutely irreducible curve component is a line through the origin. A list of at most eight positive integer pairs covers the possible solutions, by bounded-degree algebraic recovery and a monotone product test on the common rational lines.
+\end{theorem}
+\begin{proof}
+The augmented annihilator has dimension at least five. The corresponding polynomial space is contained in
+$V=\langle1,X^2,XY,Y^2,X^4,X^3Y,X^2Y^2,XY^3,Y^4\rangle$.
+For a common irreducible factor of degree at least three, its multiples of degree at most four have dimension at most three. For a quadratic factor not associated to its reflection under simultaneous sign change, the product with its reflection has degree four, allowing dimension at most one. For a quadratic associated to its reflection, it is even, so all quotients must be even of degree at most two, allowing dimension four. An affine line not through the origin has a distinct reflected line, whose product is an even quadratic, with the same dimension bound. These contradict the five independent equations. Thus only homogeneous lines are possible.
+
+Let $D$ be the common gcd of degree $g\le4$, necessarily homogeneous. On its at most $g$ rational slope lines $X=tY$, $t>1$, the quotient of centered products is strictly decreasing in $Y>k-1$, by pairing offsets $h,-h$ and using
+\[
+ (t^2Y^2-h^2)/(Y^2-h^2)=t^2+(t^2-1)h^2/(Y^2-h^2).
+\]
+Each line gives at most one actual pair, found by exact binary search. After dividing by $D$, the residual polynomials have gcd one. Unless one is constant, choose two rational linear combinations with gcd one (avoid the finitely many divisibility hyperplanes for factors of the first polynomial). Their degree is at most $4-g$. Bezout gives at most $(4-g)^2$ distinct isolated complex affine zeros. Their simultaneous sign symmetry means at most $\lfloor(4-g)^2/2\rfloor$ positive pairs. Resultants and integer root recovery operate in bounded degree. The combined bound is $g+\lfloor(4-g)^2/2\rfloor\le8$.
+\end{proof}
+The count does not improve the strongest previous archimedean count; the new point is algebraic classification of the nonlinear components, without the high-order Taylor determinant.
+
+\section{Exact construction of the span}
+The 16 generators of the zonotope include eight nonzero coordinate directions, so it has full dimension. For each seven independent generators use maximal minors to find a normal $\nu$. The two inequalities
+$|\langle\nu,p-B_0\rangle|\le\sum_\ell|\langle\nu,g_\ell\rangle|$
+describe all facets: a facet normal is perpendicular to a seven-dimensional span of generators. Thus this fixed finite family characterizes the body.
+All generator entries are rational Laurent polynomials in $\lambda$ with powers in $[-16,4]$, by the slope coefficient recursion of Part LV. Normals use seven factors and dot products eight, so multiplying by $\lambda^{128}$ gives degree at most 160. This is below the degree of $\lambda$. The coefficient bit sizes are $O(\log U)$. Integer witnesses satisfy $|p_{ji}|\le2^{34}U^4$ by the coefficient bounds. Use exact polynomial zero tests and the field norm to bound nonzero evaluations on this box away from zero. As in Part LV, approximate each affine evaluation to error at most $\delta/4$ for the sign gap $\delta$, and replace $f\ge0$ by $\widehat f\ge-\delta/2$. This includes equality correctly.
+Fixed-dimensional integer programming (Lenstra) finds a witness or proves emptiness. Repeat with a requirement that the next augmented row lie outside the already found rational span, by testing $\ell(p,1)\ge1$ or $\ell(p,1)\le-1$ for integral normals. At most nine iterations are needed. This is a theoretical polynomial bit complexity in $k,\log U$ using norm separation, or in $\log U$ using the fixed-degree bound of Part VII. No solver benchmark is claimed.
+
+\section*{Remaining obstruction}
+The thin-window bound holds at Runge-scale heights for sufficiently large $k$. Every common nonradial curve is excluded. But an isolated monomial point can still be a genuine solution, and a singleton dual body satisfies every rank bound. Neither the uniform existence of a direct certificate nor full impossibility has been proved. No new individual length has been excluded, and no Lean verification of these analytic deductions is claimed.
+\begin{thebibliography}{9}
+\bibitem{prior} Project, Parts VII, XLII, LIV, LV and LVI.
+\bibitem{mat} E. M. Matveev, Izv. Math. 64 (2000), 1217--1269, \url{https://doi.org/10.1070/IM2000v064n06ABEH000314}.
+\bibitem{lenstra} H. W. Lenstra Jr., Math. Oper. Res. 8 (1983), 538--548, \url{https://doi.org/10.1287/moor.8.4.538}.
+\end{thebibliography}
+\end{document}
