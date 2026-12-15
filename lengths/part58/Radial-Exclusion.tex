@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\title{Part LVIII: Eliminating radial components of the dual obstruction\\
+\large A quadratic affine line and an isolated-point discriminant}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen Part LVII in its thin-window regime: the rational
+affine hull of the quadratic projections of all full quartic
+witnesses does not contain the origin and has dimension at most
+one. Consequently the common zero set of the resulting quadratic
+relations has no curve component at all, even over the complex
+numbers, and contains at most two positive candidate pairs.
+For a nontrivial projected line we give an exact integer quadratic
+test and a uniform bound on its discriminant. Large common centre
+gcd forces the line to be tangent at any genuine solution.
+These arguments apply to all $k\ge5$ under effective height and
+width hypotheses. They do not exclude every isolated candidate
+or prove the uniform ratio-four impossibility.
+\end{abstract}
+
+\section{Setup and a sharper quadratic tube}
+We seek to exclude $F_k(m)=4F_k(n)$, where
+$F_k(n)=\prod_{i=1}^k(n+i)$, $n\ge0$, $m\ge n+k$, $k\ge2$.
+Put $X=2m+k+1$, $Y=2n+k+1$, $\lambda=4^{1/k}$ and
+\[
+ C=\frac{k^2-1}{6}(\lambda-\lambda^{-1}).
+\]
+The quotient of paired centred factors gives
+$1<X/Y<\lambda\le1+2/k$ and $Y>k^2$ for any genuine solution.
+We retain the quartic zonotope $\mathcal Z$ of Part LVII,
+including its dilation by 2048 and its eight-coordinate integer
+witness set $\mathcal T=\mathcal Z\cap\Z^8$.
+Nonemptiness is only a necessary condition for failure of every
+direct certificate, not an equivalent condition.
+
+For the present argument it is legitimate to extend the definition
+to $k\ge5$ and $N\le U$, $N\ge k^2$, $M=N/k\ge1024$.
+Indeed put $t=1-\lambda^{-2}<1/2$, $\ell=\lambda t/2<2/k$,
+$z=k^2/Y^2$, and
+\[
+ \mu_j=k^{-1}\sum_{i=1}^k((2i-k-1)/k)^{2j}.
+\]
+The slope equation of Part XLII takes the fixed-point form
+\[
+ d=\sum_{j\ge1}\frac{\mu_j z^j}{jt}
+       \bigl(1-(1-t)^j e^{jtd}\bigr).
+\]
+On $|z|\le1/2$, $|d|\le1$, its derivative in $d$ is bounded
+by $\sum_{j\ge1}\mu_j2^{-j}\le1/3$, using
+$(1-t)e^t\le1$ and $\mu_j\le1/(2j+1)$.
+Its value at zero has the same bound. Thus the analytic fixed
+point has $|d|\le2/3$, and $r(z)=\lambda-\ell w(z)$ with
+$w=2(1-e^{-td/2})/t$ satisfies $|w|<1$, since
+$(2/3)e^{1/6}<1$. The positive real slope agrees with this branch:
+the paired-factor log equation and $1<r<\lambda$ give
+$0\le d\le1/3$ on this real disk. In particular
+$|r-\lambda|\le2/k$, $|r|<2$ and $|k(r-1)|\le4$.
+The integer-body transference proof of Part LVII and its Taylor
+tail containment use just these estimates; its separate higher
+degree list theorem is not needed here.
+
+For $p\in\mathcal T$, use the quadratic coordinates
+\[
+ (w,v,u)=(p_{10},p_{10}+p_{11},p_{10}+2p_{11}+p_{12}).
+\]
+A true monomial vector projects to $(Y^2,XY,X^2)$.
+Let $\mathcal P$ denote the set of projected integer witnesses and
+set
+\[
+ W=2^{12}U^2,\qquad \varepsilon=2^{20}k^3/N^2.
+\]
+Every projected witness satisfies
+\begin{equation}\label{tube}
+ |w|\le W,\qquad |v-\lambda w+C|\le\varepsilon,\qquad
+ |u-\lambda^2w+2\lambda C|\le\varepsilon .
+\end{equation}
+To see this, the leading quadratic weights in the zonotope give
+$t_1U^2(1,\lambda,\lambda^2)$, $|t_1|\le2048$.
+The constant Taylor term in these coordinates is
+$(0,-C,-2\lambda C)$, by the first slope coefficient.
+For $i=1,2$, the analytic estimate
+$|r^i-\lambda^i|\le8/k$ gives
+$|[z^{1+l}]r^i|\le(8/k)2^{1+l}$.
+Since the monomial is $k^2z^{-1}r^i$, the six negative rows
+contribute at most $2^{16}k/(M^2-2)\le2^{17}k/M^2$.
+The weighted remainder parameter is
+$T=2^{17}M^{-14}/(1-2/M^2)\le2^{18}M^{-14}$.
+After the coordinate change and subtraction of the $w$ error,
+its contribution is at most $2^{15}k^2 T<k/M^2$ for
+$M\ge1024$, since $k\le M$. This proves the error bound.
+Also $|w|\le2048U^2+2048k^2T\le W$.
+We use $k/3<C<k$, following from
+$2\log4/k\le\lambda-\lambda^{-1}<4/k$.
+
+\section{Affine rank and exclusion of the origin}
+Write $L_k=\ln(2k)$. We use Part VII's effective
+fixed-degree separation consequence of Matveev's theorem:
+for $k\ge5$, every nonzero integer polynomial $G$ of degree at
+most two and coefficient maximum $H_G\ge1$ satisfies
+\begin{equation}\label{mat}
+ -\ln |G(\lambda)|\ll L_k\ln(2H_G)
+\end{equation}
+with an effective absolute constant. The value is nonzero because
+$\lambda$ has degree $k/\gcd(k,2)>2$ by Eisenstein.
+All implied constants below are absolute and effective.
+For any witness \eqref{tube}, the second coordinate error gives
+\[
+ 6\lambda(v-\lambda w+C)=
+ (k^2-1-6w)\lambda^2+6v\lambda-(k^2-1).
+\]
+The constant coefficient is nonzero. Its coefficient maximum
+is $O(k^2(1+|w|))$ when $\varepsilon\le1$.
+Thus \eqref{mat} implies
+\begin{equation}\label{height}
+ \ln N\ll L_k\ln(2k(1+|w|)).
+\end{equation}
+
+\begin{lemma}[Small minors]
+Suppose $M\ge1024$ and $\varepsilon<1/4$.
+Every order-three minor of augmented projected witnesses
+$(w,v,u,1)$ has magnitude at most
+\[
+ A_0=2^{42}k^4(U/N)^2.
+\]
+If their rational span has dimension at least three, then
+\[
+ \ln N\ll L_k^2(\ln(2k)+\ln(U/N)).
+\]
+\end{lemma}
+\begin{proof}
+Write each augmented row as $w l+c+e$, with
+$l=(1,\lambda,\lambda^2,0)$,
+$c=(0,-C,-2\lambda C,1)$,
+$e=(0,e_v,e_u,0)$, $|e_v|,|e_u|\le\varepsilon$.
+In the order-three determinant expansion repeated $l$ or $c$
+rows vanish; all three error rows also give zero.
+One error contributes at most $576 k W\varepsilon$ in total
+(using $3!$ times the product of the row entry bounds);
+two errors contribute at most
+$72W\varepsilon^2+72k\varepsilon^2$.
+Thus the bound is at most $2^{10}kW\varepsilon=A_0$.
+Three independent rows yield a nonzero integer normal
+$(a,b,c_1,d)$ from signed maximal minors, with coefficient
+maximum at most $A_0$. The first three coefficients are not
+all zero since the last coordinate of each witness is one.
+Substitute \eqref{tube} into the relation, obtaining
+\[
+ |w(a+b\lambda+c_1\lambda^2)|
+ \le C(|b|+2\lambda|c_1|)+|d|
+            +\varepsilon(|b|+|c_1|)
+ \ll k A_0 .
+\]
+By \eqref{mat}, $\ln(2k(1+|w|))\ll L_k\ln(2kA_0)$.
+Combining with \eqref{height} proves the claim.
+\end{proof}
+
+\begin{lemma}[No two radial witnesses]\label{radial}
+Under the same tube assumptions, two distinct projected witnesses
+on one rational line through the origin would imply
+\[
+ \ln N\ll L_k(\ln(2k)+\ln(U/N)).
+\]
+This conclusion does not assume a rank bound.
+\end{lemma}
+\begin{proof}
+Write the witnesses as $h_1D,h_2D$, where
+$D=(D_w,D_v,D_u)\in\Z^3$ is primitive and
+$h_1,h_2\in\Z$ are distinct. Such integer parameters exist
+by Bezout's identity for the coordinates of $D$.
+Subtracting \eqref{tube} and dividing by $|h_1-h_2|\ge1$ gives
+\[
+ |D_v-\lambda D_w|,\ |D_u-\lambda^2 D_w|\le2\varepsilon.
+\]
+If $D_w=0$, the other two integer coordinates are zero,
+since $2\varepsilon<1$, a contradiction.
+For either witness
+$|h_i(D_v-\lambda D_w)+C|\le\varepsilon$.
+Hence $|h_i|\ge (C-\varepsilon)/(2\varepsilon)>C/(4\varepsilon)$.
+As $|h_iD_w|\le W$, it follows that
+\[
+ |D_w|\le4W\varepsilon/C,\qquad
+ \|D\|_\infty\ll W\varepsilon/k\ll k^2(U/N)^2.
+\]
+The nonzero linear polynomial $D_v-tD_w$ has value at
+$\lambda$ of absolute size at most $2\varepsilon$.
+Equation \eqref{mat} now yields the assertion.
+\end{proof}
+
+\begin{theorem}[No radial components]\label{main}
+There exists an effective absolute $K>0$ such that, for every
+$k\ge5$ and every integer window satisfying
+\begin{equation}\label{thin}
+ \ln N>K L_k^3,\qquad
+ 0\le\ln(U/N)\le\frac{\ln N}{K L_k^2},
+\end{equation}
+either $\mathcal T$ is empty, or the affine hull of
+$\mathcal P$ over $\Q$ is a point or a line not containing
+the origin. In particular all quadratic relations of the
+projected witness space cut out a zero-dimensional common
+zero set in the original $(X,Y)$ plane, even over
+$\mathbb C$. There are at most two positive candidate pairs.
+\end{theorem}
+\begin{proof}
+Choose $K$ large enough to ensure $M\ge1024$ and
+$\varepsilon<1/4$. The small-minor lemma shows that the
+augmented projected rank is at most two. If the affine hull
+is a point, that point cannot be zero by \eqref{tube} since
+$C>\varepsilon$. If it is a line containing zero, it has
+two distinct integer witnesses on a rational radial line,
+contradicting Lemma~\ref{radial} and \eqref{thin}.
+Consequently the affine hull avoids zero.
+
+Use the rank-one quadratic cone $wu=v^2$. A complex affine
+line entirely in this cone must contain zero. For a proof,
+take a nonzero point $(w,v,u)$ and a nonzero direction $D$.
+The cone condition at all parameters gives
+$wu=v^2$, $D_wD_u=D_v^2$ and
+$wD_u+uD_w-2vD_v=0$. If $w\ne0$, put $r=v/w$:
+the last two equalities give
+$(D_v-rD_w)^2=0$ and $D_u=r^2D_w$, so $D$ is
+proportional to the point. If $w=0$, then $v=0,u\ne0$;
+the polar relation implies $D_w=0$, hence $D_v=0$,
+and the same conclusion follows.
+A rational affine line avoiding zero also avoids zero after
+extension to $\mathbb C$, by linear equation consistency.
+Its intersection with the cone therefore has at most two
+complex points. A singleton affine hull has at most one.
+Every nonzero cone point lifts to at most two points $(X,Y)$
+under $(X,Y)\mapsto(Y^2,XY,X^2)$, and has at most one lift
+with both coordinates positive real. Zero is not in the
+affine hull. This proves the assertion, including the absence
+of any complex curve component.
+\end{proof}
+The theorem excludes the radial component left in Part LVII,
+not just radial genuine solutions. Its quadratic relations
+alone suffice. It holds on every dyadic window $N\le U\le2N$
+above a possibly enlarged effective threshold in \eqref{thin}.
+It does not claim all-window emptiness of the witness body.
+
+\section{The isolated-point discriminant}
+Suppose the affine hull in Theorem~\ref{main} is a line.
+Choose one integer witness $P=(w,v,u)$ and its primitive
+integer direction $D=(d_w,d_v,d_u)$ from the difference of
+two witnesses. The integer points on the line are exactly
+$P+jD$ for $j\in\Z$, again by Bezout's identity.
+Define
+\[
+ A=d_wd_u-d_v^2,\quad B=w d_u+u d_w-2v d_v,\quad
+ J=wu-v^2.
+\]
+The cone test is the single nonidentically zero polynomial
+\[
+ Aj^2+Bj+J=0.
+\]
+If $A=0$, solve the remaining linear equation (a nonzero
+constant excludes the line). If $A\ne0$, the discriminant
+must be a nonnegative integer square, and the signed
+numerators $-B\pm\sqrt{\Delta}$ must be divisible by $2A$.
+Then check positive square coordinates, the middle product,
+parity, disjointness, and the original products.
+This algorithm has no search over the points of the line.
+The singleton case simply tests its three coordinates.
+
+\begin{theorem}[Small discriminant and a tangency obstruction]
+After enlarging the absolute constant in \eqref{thin},
+the discriminant $\Delta=B^2-4AJ$ of any such projected line
+satisfies
+\[
+ |\Delta|\le 2^{92} k^6(U/N)^4.
+\]
+If a genuine solution has $g=\gcd(X,Y)$ and
+\[
+                 g^2>2^{46} k^3(U/N)^2,
+\]
+then $\Delta=0$. The line must be tangent to the cone at
+that solution; in particular there is at most one cone
+intersection in this case.
+\end{theorem}
+\begin{proof}
+Set $R=W\varepsilon=2^{32}k^3(U/N)^2$.
+The direction satisfies
+\[
+ |d_v-\lambda d_w|,\ |d_u-\lambda^2 d_w|\le2\varepsilon,
+ \qquad |d_w|\le2W .
+\]
+As before $d_w\ne0$. In fact $|d_w|>R$ under \eqref{thin}:
+otherwise the nonzero linear polynomial $d_v-td_w$
+would have height $O(1+R)$ and absolute value at $\lambda$
+at most $2\varepsilon$. Equation \eqref{mat} would imply
+$\ln N\ll L_k(\ln(2k)+\ln(U/N))$, contradicting the hypotheses.
+
+Let $n=P\times D=(n_w,n_v,n_u)$ and
+$Q(t)=n_w+n_vt+n_ut^2$. This normal is nonzero, because
+the affine line avoids zero.
+Write $l=(1,\lambda,\lambda^2)$,
+$c=(0,-C,-2\lambda C)$, $P=w l+c+e$,
+$D=d_w l+f$, where
+$\|e\|_\infty\le\varepsilon$, $\|f\|_\infty\le2\varepsilon$.
+Expansion of the cross product with
+$\|a\times b\|_\infty\le2\|a\|_\infty\|b\|_\infty$
+gives
+\[
+ \|n\|_\infty\le64(k|d_w|+R)\le128k|d_w|.
+\]
+The relation $n\cdot D=0$ gives
+$|Q(\lambda)|\le4\varepsilon\|n\|_\infty/|d_w|
+ \le512 k\varepsilon$.
+The relation $n\cdot P=0$ gives
+$C|Q'(\lambda)|\le W|Q(\lambda)|+2\varepsilon\|n\|_\infty$.
+Since $C>k/3$ and $|d_w|\le2W$, we get
+$|Q'(\lambda)|\le3072 R$.
+
+Direct expansion shows
+\[
+ \Delta=n_v^2-4n_wn_u
+       =Q'(\lambda)^2-4n_uQ(\lambda).
+\]
+Thus $|\Delta|\le(3072R)^2+
+4\cdot128k\cdot2W\cdot512k\varepsilon
+<2^{25}R^2$, using $R\ge k^2$.
+In particular it is below $2^{92}k^6(U/N)^4$.
+If the line contains a genuine monomial point
+$P_*=(Y^2,XY,X^2)$, its cross product with $D$ is still
+$n$ since $P_*-P$ is parallel to $D$. All entries of
+$P_*$ are divisible by $g^2$, so $g^4\mid\Delta$.
+The displayed gcd hypothesis therefore forces $\Delta=0$.
+A nonzero cone polynomial with a root and zero discriminant
+must have degree two: if $A=0$, zero discriminant gives
+$B=0$, leaving a nonzero constant with no root.
+Its double root is precisely the tangent intersection.
+\end{proof}
+
+There is a further necessary spacing condition in the tangent case.
+At a true point $P_*$ the polar equation becomes
+\[
+ d_u-2r d_v+r^2 d_w=0,\qquad r=X/Y=p/q,\quad(p,q)=1 .
+\]
+Reducing the integral version modulo $q$ and $p$ shows
+$q\mid d_w$ and $p\mid d_u$.
+Write $d_w=q a,d_u=p b$. Then
+$2d_v=p a+q b$. The integer $h=q b-p a$ is nonzero:
+if it vanished, $D$ would be parallel to $P_*$ and the
+line would contain zero.
+It follows that
+\[
+ 1\le |h|=2|d_v-r d_w|
+ \le4\varepsilon+2|\lambda-r||d_w|.
+\]
+The slope equation gives $|\lambda-r|\le k/Y^2$ for
+$Y\ge2k$ by Part XLIII (or directly the paired-factor log
+sum). Enlarge $K$ so $\varepsilon<1/8$; then
+$|d_w|\ge Y^2/(4k)$.
+Thus tangent witnesses have centre-square coordinate spacing
+of order at least $Y^2/k$, not merely the lower bound from
+Matveev. These restrictions still permit a single tangent
+intersection.
+
+\section{Scope of the result}
+The origin exclusion is uniform in $k\ge5$ in the stated
+thin regime, and needs no full quartic rank theorem.
+All high windows can be subdivided into such windows.
+It improves the radial-component classification and gives
+an exact isolated-point test in degree two.
+For all $k\ge2$ no solution lies below $Y>k^2$.
+At $k=2$ the centred equation factors as
+$(2Y-X)(2Y+X)=3$; $X>Y\ge3$ makes the positive integer
+second factor larger than three.
+At $k=4$ it factors as
+\[
+ (2(Y^2-5)-(X^2-5))(2(Y^2-5)+(X^2-5))=48.
+\]
+Here $Y\ge5$, $X\ge Y+8$, so the second positive
+integer factor exceeds 48, impossible.
+These small cases are already covered by earlier work.
+No new individual length exclusion follows from these arguments.
+In particular the height regime below \eqref{thin}, and the
+isolated-point case even above it, have not been eliminated.
+No assertion of uniform certificate existence across all heights
+or all lengths is made. The proof uses the published Matveev
+input through Part VII; it has not been independently refereed
+or Lean-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{prior} Project, Parts VII, XLII, XLIII, LIV, LVII.
+\bibitem{mat} E. M. Matveev, \emph{An explicit lower bound for a
+homogeneous rational linear form in logarithms of algebraic
+numbers. II}, Izv. Math. 64 (2000), 1217--1269,
+\url{https://doi.org/10.1070/IM2000v064n06ABEH000314}.
+\end{thebibliography}
+\end{document}
