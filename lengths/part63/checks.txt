@@ -31,3 +31,20 @@ This standalone file was not tested with the repository's older Lean project.
 The constituent checks do not verify the analytic estimates or the global proof.
 They do not test for solutions to quotient four. The numerical thresholds in the
 asymptotic statements are not evaluated.
+
+Addendum: inexact ratios, fixed finite lists of primes
+$ python3 lengths/part63/local_checks.py
+k  t  e  grid_primes  CRT_bits  centre_bits
+3 2 2 18 413 7428
+4 2 2 32 804 11252
+5 2 1 50 701 9802
+6 1 1 36 484 6771
+7 1 1 49 685 9579
+8 1 1 64 938 13120
+9 1 1 81 1230 17216
+All constructed ratios strictly below 4, with error < Y^(-7/4).
+
+Here grid_primes counts assigned primes beyond 2, 3, 5 and 7.
+The code checks the strict real upper error bound and the local conditions
+at these primes. It does not test the growing prime cutoffs in the theorem.
+Each pair is deliberately inexact.
