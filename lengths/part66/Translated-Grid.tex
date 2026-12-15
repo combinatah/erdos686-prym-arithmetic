@@ -1,0 +1,830 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\title{Part LXVI. Distribution of the common prime powers\\
+\large Translates of a single candidate in Erd\H{o}s problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For products of two disjoint length-\(k\) blocks with quotient four,
+the matching prime powers, weighted by their logarithms, are
+asymptotically uniformly distributed over the grid of pairs of
+positions. We prove a mean-square bound for all rectangular
+partitions with a minimum width, including simultaneous splitting by
+residue classes. We also obtain uniform cancellation against additive
+characters after subtracting the uniform grid. The estimates extend to gcds of products formed from any two
+fixed independent integral linear forms in the starts.
+The argument uses a
+single hypothetical solution and has no sparsity hypothesis.
+The key is to force one polynomial to vanish at many nearby
+integer translates, and to charge pairs of such zeros to
+resultants of translated polynomials. This is a research draft.
+The estimates do not exclude an equidistributed solution.
+\end{abstract}
+
+\section{Notation and conclusions}
+Assume throughout that
+\begin{equation}\label{eq}
+ k\ge 2,\quad n\ge0,\quad m\ge n+k,\quad m,n,k\in\Z,\qquad
+ F_k(m)=4F_k(n),\quad F_k(x)=\prod_{i=1}^k(x+i).
+\end{equation}
+Put \(P=(m,n)\), \(\lambda=4^{1/k}\), \(K=\log(2k)\),
+\(L=\log(n+k)\), and
+\[
+ W=\min(k^2,L/K),\qquad M_k=\operatorname{lcm}(1,\ldots,k).
+\]
+All logarithms are natural. On \(\mathcal G=\{1,\ldots,k\}^2\)
+put
+\[
+ g_{ij}=\gcd(m+i,n+j),\quad
+ b_{ij}=\frac{g_{ij}}{\gcd(g_{ij},M_k)},\qquad
+ \mu_{ij}=\frac{\log b_{ij}}{kL},\qquad u_{ij}=k^{-2}.
+\]
+For a set \(B\) of grid cells use \(\mu(B)=\sum_B\mu_{ij}\),
+\(u(B)=|B|/k^2\). The labels \(b_{ij}\) are the ones in
+Part LXII \cite{old}. They retain high powers of small primes.
+In particular a prime larger than \(k\) occurs with its full
+exponent at exactly one cell if it occurs at all.
+
+\begin{theorem}[Mean-square distribution]\label{box}
+Partition each coordinate interval into arbitrary consecutive
+integer intervals of lengths at least \(g\), \(1\le g\le k\).
+Inside each resulting rectangle, one may further partition by
+\(i\bmod q_1\) and \(j\bmod q_2\), for fixed positive integers
+\(q_1,q_2\) common to the rectangles. Omit empty sets and let
+\(\mathcal B\) be this partition. Put \(q=\max(q_1,q_2)\) and
+\[
+                       x=\frac{k^2 q^2}{g^2 W}.
+\]
+There are absolute constants \(C,c>0\) such that if \(x\le c\),
+then
+\begin{equation}\label{bound}
+    \sum_{B\in\mathcal B}\frac{(\mu(B)-u(B))^2}{u(B)}
+                          \le C x^{1/5}.
+\end{equation}
+The constant is independent of the partition and the solution.
+In particular the sum of absolute discrepancies is \(O(x^{1/10})\).
+\end{theorem}
+
+\begin{theorem}[All real frequencies]\label{fourier}
+For \(e(t)=\exp(2\pi\mathrm i t)\) one has
+\begin{equation}\label{freq}
+ \sup_{\alpha,\beta\in\mathbb R}
+ \left|\sum_{\mathcal G}(\mu_{ij}-u_{ij})\,e(\alpha i+\beta j)\right|
+                             \ll W^{-1/10}.
+\end{equation}
+\end{theorem}
+
+The quantitative statements use no lower bound on the height
+beyond their indicated hypotheses. For the limiting assertions
+we use the earlier result that \(L/K\to\infty\) as \(k\to\infty\)
+through representations, recalled below.
+Thus \eqref{bound} applies with a vanishing right side to
+any fixed positive-width fractions of the grid, or to the
+whole grid split modulo \(q=o(\sqrt W)\). At \(L\asymp kK\)
+we can take arbitrary interval partitions with minimum length
+\(g\) satisfying \(g/\sqrt k\to\infty\) and no residue splitting.
+This controls a mean square over all pieces. It does not assert
+a small relative error in each shrinking piece.
+
+\section{Clipping primes and heights}
+The extreme factor ratios give
+\begin{equation}\label{slope}
+  (\lambda-1)(n+1)\le m-n\le(\lambda-1)(n+k).
+\end{equation}
+In particular \(n+k\gg k^2\) by disjointness. For large \(k\),
+\(m/n=\lambda+O(1/n)\), \(n\asymp m\asymp\exp L\), and
+\(m-n\asymp n/k\). For the assertion \(L/K\to\infty\) one
+may use the project separating-primes theorem \cite[Theorem 1]{sep},
+based on \cite[Proposition 1.12(i)]{MRTST}. Indeed
+\eqref{slope} implies \(n\ge k^2/3\) eventually.
+A prime in \((2k,3k]\) cannot divide just one block. That theorem
+therefore gives \(m>\exp((\log k)^{3/2-\eta})\) for each fixed
+\(0<\eta<1/2\) and all sufficiently large \(k\). This use of
+external prime distribution is only for the limiting interpretation.
+
+\begin{lemma}\label{mass}
+The \(b_{ij}\) are pairwise coprime and
+\[
+              1-O(K/L)\le\mu(\mathcal G)\le1 .
+\]
+For any \(I,J\subseteq\{1,\ldots,k\}\),
+\begin{equation}\label{gcd}
+ 0\le\log\gcd\left(\prod_{i\in I}(m+i),\prod_{j\in J}(n+j)\right)
+               -kL\mu(I\times J)\ll kK .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At \(p\) set \(h=\lfloor\log k/\log p\rfloor\).
+The contribution of levels \(p^a\le k\) to either product
+valuation differs from \(\sum_{a=1}^h\lfloor k/p^a\rfloor\)
+by an integer between zero and \(h\). All higher levels
+on a side occur in one term if present. Denote the two
+excess valuations by \(e_m,e_n\). Then
+\(\abs{e_m-e_n}\le h+v_p(4)\) and \(\min(e_m,e_n)\)
+is exactly the valuation of the product of all labels,
+at just one cell if positive. The logarithmic loss relative
+to \(F_k(n)\) is at most
+\[
+             \log(k!)+2\log M_k+\log4=O(kK).
+\]
+Also \(kL-O(k)\le\log F_k(n)\le kL\).
+For subproducts the product of the selected labels divides
+their gcd. At a prime the contributions above \(h\) on the
+two selected sides have minimum equal to the selected
+label exponent. The remaining contribution to the gcd
+is at most the sum of the two low-level contributions.
+Their logarithms sum to at most \(2\log(k!)+2\log M_k\).
+\end{proof}
+
+\section{How many translated zeros are possible?}
+For an integer polynomial \(H\) put \(h(H)=\log(2+\norm H)\)
+with the coefficient sum norm. For a finite set \(T\) write
+\(T-T=\{a-b:a,b\in T\}\).
+
+\begin{lemma}[Translated zeros]\label{zeros}
+Let \(k\) be sufficiently large. Let \(H\) be a nonzero
+integer polynomial of degree at most \(d\), \(d\ge1\), and put
+\(A=h(H)+dK\). Suppose
+\[
+       T\subseteq [0,k/16]^2\cap\Z^2,\qquad
+                     H(P+t)=0\quad(t\in T).
+\]
+Then
+\begin{equation}\label{pairs}
+ |T|\ll \frac d k+\frac{k A}{L}
+                     +\sqrt{\frac{|T-T|\,d A}{L}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may suppose \(T\ne\varnothing\).
+Factor \(H\) over \(\Q\) and use its distinct nonconstant
+primitive irreducible factors \(F\), with degrees \(f\). Then
+\begin{equation}\label{factors}
+                    \sum_F f\le d,\qquad
+                    \sum_F h(F)\ll h(H)+d .
+\end{equation}
+Indeed Mahler measure is multiplicative, at least one for
+nonzero integer polynomials, and at most the coefficient sum.
+The univariate bound by \(2^{\deg}\) times Mahler measure,
+applied in each variable, gives
+\(\norm F\le 2^{2f}\mathcal M(F)\). For instance one may
+first bound each coefficient polynomial in the second variable
+by integrating the univariate coefficient estimate in the first,
+and then sum the binomial factors.
+
+Assign each \(t\in T\) to one \(F\) vanishing at \(P+t\).
+For an ordered pair \(t,t'\) write \(a=t'-t\) and
+\(H_a(X,Y)=H(X+a_1,Y+a_2)\). Call the pair exceptional if
+the factor assigned to \(t\) divides \(H_a\).
+We first bound those pairs for fixed \(t\).
+Every exceptional \(t'\) gives a factor \(F(X-a_1,Y-a_2)\)
+of \(H\) vanishing at \(P+t'\).
+
+We need a height estimate for factors \(G\) of degree \(b<k/2\)
+vanishing at a point \(P+t'\).
+\begin{equation}\label{norm}
+                          L\ll k(h(G)+bK).
+\end{equation}
+Write \(Q(Z)=G_b(Z,1)\) for the top homogeneous layer.
+It is nonzero at \(\lambda\) because the degree of
+\(\lambda\) over \(\Q\) is \(k/\gcd(2,k)\). Indeed Eisenstein gives
+this degree for \(2^{1/(k/\gcd(2,k))}\), and the reduced
+exponent has coprime numerator and denominator.
+Since each conjugate has modulus \(\lambda\) and
+\(\lambda^b\le4\), the nonzero integer norm yields
+\(\abs{Q(\lambda)}\ge(4\norm G)^{-k}\).
+Dividing \(G(P+t')=0\) by \((n+t'_2)^b\) and using
+\eqref{slope} gives
+\(\abs{Q(\lambda)}\le \exp(h(G)+O(b+K)-L)\).
+This proves \eqref{norm}.
+
+If the translates of \(F\) in question are distinct up to
+scalars, those of degree at least \(k/2\) number at most
+\(2d/k\). By \eqref{norm} and \eqref{factors} all smaller
+ones together number \(O(kA/L)\). If two translates coincide,
+then \(F\) is invariant under a nonzero integer translation
+\(v\) with \(\|v\|_\infty\le k/16\). Their top homogeneous
+parts fix the scalar. In coordinates with first axis along
+\(v\), periodicity forces a polynomial in just the other
+coordinate. Irreducibility and the existence of a rational
+zero then force \(F\) to be a line.
+Every such parallel primitive line through any \(P+t'\)
+has \(h(G)\ge L-O(K)\). To see this take the primitive
+direction \((a,b)\) of the translation. Its intercept has
+absolute value
+\[
+          |b(m+t'_1)-a(n+t'_2)|.
+\]
+For \(a=b\), primitivity gives \(|b|=1\) and the bound follows
+from \(m-n\asymp n/k\). For \(a\ne b\) write the expression as
+the modulus of \((b-a)n+b(m-n)+b t'_1-a t'_2\).
+By \eqref{slope}, \(|b(m-n)|\le n/4\) eventually, and
+the last two terms cost \(O(k^2)\).
+When \(L\) exceeds a sufficiently large multiple of \(K\)
+this proves the claimed lower bound. For smaller \(L\)
+the lower bound \(L-O(K)\) is automatic. In either case
+\(h(G)+K\gg L\). By \eqref{factors} there are \(O(A/L)\)
+such lines, each meeting at most \(O(k)\) of the translates.
+This again costs \(O(kA/L)\). Thus the number of exceptional
+ordered pairs is \(O(|T|(d/k+kA/L))\).
+
+For nonexceptional pairs fix \(a\) and \(F\). The polynomials
+\(F,H_a\) are coprime. Their resultant eliminating \(X\) is
+a nonzero integer polynomial of logarithmic coefficient norm
+\[
+ \ll d\,h(F)+f\big(h(H)+dK\big).
+\]
+To see this use coefficient sum row norms of the Sylvester matrix.
+In the determinant expansion the sum over permutations is
+bounded by the sum over all choices of a column per row.
+There are at most \(d\) rows of \(F\) and \(f\) of \(H_a\),
+and \(\norm{H_a}\le\norm H(1+k)^d\).
+If both polynomials are independent of \(X\) there are
+no common points and we omit this pair of polynomials.
+
+For each second coordinate \(y=n+t_2\), the multiplicity
+of \(y\) in the resultant is at least the number of distinct
+first coordinates at their common zeros under consideration.
+Indeed at least one specialization is not the zero polynomial,
+by coprimality. The Vandermonde columns at these distinct first
+coordinates are independent null vectors for the specialized
+Sylvester matrix, in the convention of shifted coefficient rows.
+The number of first coordinates is bounded by the matrix size.
+A constant invertible column change exhibits that many columns
+divisible by \(Y-y\). This also treats the case in which one
+of the two \(X\)-degrees is zero.
+Factoring out all these integer roots and using the integer
+leading coefficient, or just using Mahler measure, charges
+\(\log n\asymp L\) per point. The shift \(a\) determines \(t'\)
+from \(t\). Summing over \(F\) by \eqref{factors} gives
+\(O(dA/L)\) nonexceptional pairs for each \(a\).
+Thus
+\[
+   |T|^2\ll |T|(d/k+kA/L)+|T-T|\,dA/L ,
+\]
+which proves \eqref{pairs}.
+\end{proof}
+
+\section{Interpolation at a translated grid}
+We build on the weighted interpolation of Part LXII \cite{old}.
+The following formulation keeps track of the integer rounding
+in the multiplicity conditions. It uses no bound on the number
+of occupied cells.
+
+\begin{lemma}\label{interp}
+Let \(0<\delta\le1/100\), \(M=\lceil1/\delta\rceil\),
+\(M\le k\). Suppose \(T\subseteq[0,k/16]^2\cap\Z^2\)
+is nonempty. At integer points \(Q\in[-k,k]^2\) prescribe
+nonnegative integer orders \(a_Q\) such that
+\begin{equation}\label{cost}
+             \sum_Q a_Q(a_Q+1)\le (1+20\delta)M^2 k^2 .
+\end{equation}
+If for every \(t\in T\)
+\begin{equation}\label{gain}
+              \sum_{i,j} a_{(-i,-j)+t}\mu_{ij}
+                             >(1+30\delta) M ,
+\end{equation}
+then, for \(L/K\ge C_0\delta^{-2}\) and large \(k\),
+\begin{equation}\label{Tbound}
+   |T|\ll \delta^{-1}+\frac{k^2 K}{\delta^2 L}
+          +\sqrt{\frac{|T-T|\,k^2 K}{\delta^3 L}}.
+\end{equation}
+Here \(C_0\) is an absolute constant.
+\end{lemma}
+\begin{proof}
+Take \(d=\lceil(1+16\delta)Mk\rceil\). Some nonzero
+\(H\in\Z[X,Y]\) of degree at most \(d\) vanishes to the
+required orders with \(h(H)\ll dK/\delta\).
+Indeed impose the vanishing of the translated Taylor coefficients
+of total degrees below each prescribed order. Their number
+\(r\) is at most \((1+20\delta)M^2k^2/2\) whereas
+\(N=\binom{d+2}{2}\) gives \(N-r\gg\delta N\).
+Matrix entries have modulus at most \((2k)^d\).
+An integral coefficient box \([0,B]^N\) has at most
+\((3NB(2k)^d)^r\) images. For
+\(B=\lceil\exp(C_1dK/\delta)\rceil\) and sufficiently large
+absolute \(C_1\), two vectors have the same image. Subtract.
+
+At \(P+t\), integer Taylor expansion around \((-i,-j)+t\)
+gives divisibility by \(b_{ij}^{a_{(-i,-j)+t}}\). The labels
+are pairwise coprime. By \eqref{gain}, if the value is nonzero,
+\[
+ (1+30\delta)MkL<\log|H(P+t)|\le dL+O(dK/\delta).
+\]
+This is impossible by the choice of \(C_0\), since
+\(d\le(1+17\delta)Mk\).
+Apply Lemma~\ref{zeros} to the resulting zeros, with
+\(A\ll dK/\delta\) and \(d\ll k/\delta\).
+\end{proof}
+
+\section{Distribution on partitions}
+\begin{proof}[Proof of Theorem~\ref{box}]
+Set \(\delta=C_2 x^{1/5}\) for a sufficiently large absolute
+\(C_2\), taking \(c\) small enough that \(\delta\le1/100\).
+Since \(x\ge q^2/g^2\) and \(x\ge K/L\), we have
+\(M=\lceil1/\delta\rceil\le k\), \(q/g\le\delta\) and
+\(L/K\ge C_0\delta^{-2}\) in this range after adjusting constants.
+Take the shifts
+\[
+ T=\{(a q_1,b q_2): a,b\in\Z_{\ge0},\quad
+                       a q_1,b q_2\le\delta g\}.
+\]
+Then \(|T-T|\le4|T|\) and \(|T|\ge \delta^2 g^2/q^2\).
+For each piece \(B\),
+\[
+             \left|\bigcup_{t\in T}(-B+t)\right|
+                   \le (1+2\delta)^2|B|.
+\]
+Indeed in each direction the number of positions is at
+least \(\lfloor g/q_i\rfloor\ge g/(2q_i)\) and it increases
+by at most \(\delta g/q_i\).
+
+Write \(w_B=\mu(B)/u(B)\), \(E=\sum_B u(B) w_B^2>0\).
+Give every point of the enlarged piece order
+\(\lceil M w_B/\sqrt E\rceil\), using the maximum in case
+of ties or overlaps, and zero elsewhere. Since
+\(\sum_B u(B) w_B\le\sqrt E\), the left side of \eqref{cost}
+is at most
+\[
+       (1+2\delta)^2 k^2(M^2+3M+2)
+             \le (1+20\delta)M^2k^2 .
+\]
+For every \(t\in T\), the left side of \eqref{gain} is at least
+\(M\sqrt E\). If \(\sqrt E>1+30\delta\), Lemma~\ref{interp}
+and the difference-set bound give
+\[
+ \delta^2g^2/q^2\le |T|\ll
+          \delta^{-1}+k^2K/(\delta^3 L)
+          \ll k^2/(\delta^3 W).
+\]
+This contradicts \(\delta^5=C_2^5 x\) for large enough \(C_2\).
+Thus \(E\le (1+30\delta)^2\).
+The left side of \eqref{bound} equals
+\(E-2\mu(\mathcal G)+1\), so Lemma~\ref{mass} finishes the
+estimate. Apply Cauchy--Schwarz with \(\sum u(B)=1\)
+for the absolute discrepancies.
+\end{proof}
+
+\begin{corollary}[Occupied residue pairs]\label{occupied}
+Split the two full intervals by residues modulo the same \(q\).
+If \(q=o(\sqrt W)\), all but \(O(q^2(q^2/W)^{1/5})\)
+of the \(q^2\) pairs have a cell with \(b_{ij}>1\).
+If \(q=o(W^{1/12})\), then uniformly every such pair has
+at least \((1-o(1))k/q^2\) cells with \(b_{ij}>1\).
+The same second conclusion holds with the count of cells
+replaced by the number of distinct primes in the labels there.
+\end{corollary}
+\begin{proof}
+Every piece has \(u(B)=(1+O(q/k))/q^2\).
+A missing pair costs \(u(B)\) in \eqref{bound}.
+For the second assertion the relative discrepancy for one
+piece is \(O(q(q^2/W)^{1/10})=o(1)\).
+Each cell contributes at most \(1/k\) to \(\mu\) since
+\(b_{ij}\le n+k\), and different cells have coprime labels.
+\end{proof}
+
+\section{Arbitrary frequencies}
+\begin{proof}[Proof of Theorem~\ref{fourier}]
+Take \(\delta=C_3 W^{-1/5}\) with \(C_3\) sufficiently large.
+We may suppose \(\delta\le1/100\), since the left side is
+bounded by two. The conditions on \(M,L\) in
+Lemma~\ref{interp} then hold. Write
+\(\chi(a,b)=e(\alpha a+\beta b)\) and
+\(\Delta=\sum_{\mathcal G}(\mu-u)\chi\).
+Partition the unit circle into six equal arcs. Among
+\(t\in[0,\delta k]^2\cap\Z^2\), let \(T\) be a largest class
+according to the arc containing \(\chi(t)\), and fix \(t_0\in T\).
+Then \(|T|\gg\delta^2 k^2,\ |T-T|\ll |T|\), and
+\(\operatorname{Re}(\chi(t)\overline{\chi(t_0)})\ge1/2\)
+for all \(t\in T\).
+
+Choose a unit complex number \(\zeta\) so that
+\(\zeta\overline{\chi(t_0)}\Delta=|\Delta|\).
+Let \(a_0=\sqrt\delta\) and give each point \(-z\),
+\(z\in[1-\lfloor\delta k\rfloor,k]^2\cap\Z^2\), order
+\[
+ \left\lceil M\left(1+a_0\operatorname{Re}
+ \left(\zeta\left(\chi(z)-\frac1{k^2}\sum_{\mathcal G}\chi\right)\right)
+                         \right)\right\rceil
+\]
+and use zero elsewhere. On the original grid the perturbation
+has mean zero and modulus at most \(2a_0\).
+Its squared mean contribution is at most \(4\delta\).
+The added strip contains at most \(3\delta k^2\) positions,
+each with unrounded normalized order at most \(1.2\).
+Thus the cost divided by \(M^2 k^2\) is bounded by
+\[
+  1+4\delta+3\delta+2\delta^2+
+               3\delta(1.2+\delta)(1.2+2\delta)
+                    \le 1+20\delta .
+\]
+For each \(t\in T\), the translated uniform character mean
+differs from the original mean by at most \(4\delta\), by
+the symmetric difference of the two squares. Hence by
+Lemma~\ref{mass} the left side of \eqref{gain} divided by \(M\)
+is at least
+\[
+     1-O(K/L)+a_0\left(\frac{|\Delta|}{2}
+                                      -4\delta-O(K/L)\right).
+\]
+If \(|\Delta|>100\sqrt\delta\) this exceeds \(1+30\delta\)
+for large \(C_3\). As in the partition proof, this forces
+\(\delta^2 k^2\ll k^2/(\delta^3 W)\), impossible.
+This proves \eqref{freq}.
+\end{proof}
+
+\section{A formula for gcds of subproducts, including outside the blocks}
+\begin{theorem}\label{outside}
+Fix an integer \(B\ge1\). For consecutive integer intervals
+\(I,J\subseteq[-Bk,Bk]\), the following holds uniformly
+as \(k\to\infty\) through \eqref{eq}. Write
+\(I_0=I\cap[1,k]\) and \(J_0=J\cap[1,k]\).
+\begin{equation}\label{formula}
+ \frac{1}{kL}\log\gcd\left(\prod_{i\in I}(m+i),\prod_{j\in J}(n+j)\right)
+ =\frac{|I_0|\,|J_0|}{k^2}+O_B(W^{-1/10}).
+\end{equation}
+An empty product is one. For large \(k\) all factors here
+are positive by \eqref{slope}.
+\end{theorem}
+
+\begin{proof}
+On \(\mathcal D=[-Bk,Bk]^2\cap\Z^2\) use labels
+\(\widetilde b_{ij}=g_{ij}/\gcd(g_{ij},M_{2Bk+1})\) and
+\(\nu_{ij}=\log\widetilde b_{ij}/(kL)\).
+They are pairwise coprime by the same prime-level argument.
+The subproduct gcd differs in logarithm from \(kL\nu(I\times J)\)
+by \(O_B(kK)\), using the two low-level counts on the longer
+intervals in the proof of Lemma~\ref{mass}. In particular
+\[
+               1-O_B(K/L)\le\nu(\mathcal G)\le1.
+\]
+Lemma~\ref{interp} applies with sums over \(\mathcal D\),
+orders supported on \([-(B+1)k,(B+1)k]^2\cap\Z^2\) and
+\(\nu\) in place of \(\mu\). The entries are now bounded by
+\(((B+2)k)^d\), which changes only constants.
+No product equality is needed outside the original blocks.
+
+Partition \(\mathcal D\) by cutting both coordinate intervals at
+the boundaries of \([1,k]\) and at the endpoints separating \(I,J\)
+from their complements in the respective coordinates. This
+gives \(O(1)\) disjoint rectangles \(A\). For each put
+\(r_A=|A|/k^2\) and \(t_A=\mathbf 1_{A\subseteq\mathcal G}\).
+Set
+\[
+  \delta=C_B W^{-1/5},\quad
+  E_\delta=\sum_A\frac{\nu(A)^2}{r_A+\delta}.
+\]
+We can suppose \(\delta\) sufficiently small in terms of \(B\),
+since otherwise the claim follows from the product sizes.
+Take an integer \(b\) depending only on \(B\), sufficiently large,
+and \(T=[0,\delta k/b]^2\cap\Z^2\). Then the enlargement
+\(-A+T\) has size at most \(k^2(r_A+\delta)\). This holds
+also for pieces only one unit wide.
+To record the rounding constants for this larger square, take
+\(M=\lceil c_B/\delta\rceil\) with \(c_B\) large depending on
+\(B\). The same interpolation proof works with this \(M\),
+with \(B\)-dependent constants in \eqref{Tbound}. In fact its
+only size uses were \(1/\delta\le M\ll_B 1/\delta\) and
+\(\log(2M)\ll_B K\).
+
+At each enlarged rectangle impose order
+\[
+ \left\lceil\frac{M\nu(A)}{(r_A+\delta)\sqrt{E_\delta}}\right\rceil
+\]
+using the maximum on overlaps. The quadratic part before rounding
+costs at most \(M^2 k^2\). By Cauchy--Schwarz the remaining cost
+is at most
+\[
+ k^2\left(3M\sqrt{\sum_A(r_A+\delta)}
+                         +2\sum_A(r_A+\delta)\right),
+\]
+so \eqref{cost} holds. At every shift the weighted sum of orders
+is at least \(M\sqrt{E_\delta}\). As in Theorem~\ref{box},
+\(\sqrt{E_\delta}>1+30\delta\) would imply
+\(\delta^5\ll_B 1/W\), a contradiction to the choice of
+\(C_B\). Therefore
+\[
+ \sum_A\frac{(\nu(A)-(r_A+\delta)t_A)^2}{r_A+\delta}
+       = E_\delta-2\nu(\mathcal G)+\sum_A(r_A+\delta)t_A
+       \ll_B \delta .
+\]
+Cauchy--Schwarz and the bounded number of pieces show that
+\(\sum_A\abs{\nu(A)-r_A t_A}\ll_B\sqrt\delta\).
+Sum over \(I\times J\) and restore the low levels.
+\end{proof}
+
+For example the gcd of any consecutive half of the later
+block with any consecutive half of the earlier block, taking
+products and rounding lengths down, has logarithm
+\((1/4+o(1))kL\). If at least one interval lies entirely
+outside its original block, the gcd has logarithm \(o(kL)\).
+In particular, uniformly for \(|a|,|b|\le Bk\),
+\[
+ \frac{\log\gcd(F_k(m+a),F_k(n+b))}{kL}
+ = (1-|a|/k)_+(1-|b|/k)_+ + O_B(W^{-1/10}),
+\]
+using Theorem~\ref{outside} with \(B+1\) in place of \(B\).
+Here \(x_+=\max(x,0)\).
+
+\section{Gcds for two linear forms and a restriction on the gap}
+
+The same argument detects which intersections of two families
+of lines have integer coordinates in the original grid. We give
+the details because a determinant larger than one creates
+additional rational intersections.
+
+\begin{theorem}[Two linear forms]\label{forms}
+Fix a nonsingular integer matrix \(U\) of size two and \(B\ge1\).
+Write \((A,C)^{\mathsf T}=U(m,n)^{\mathsf T}\).
+For intervals of integers \(I,J\subseteq[-Bk,Bk]\) put
+\[
+  r_*=\frac{|I|\,|J|}{k^2},\qquad \rho=\frac{1}{k^2}\#\{z\in\mathcal G:Uz\in I\times J\},
+       \qquad \epsilon=W^{-1/5}.
+\]
+Here vectors are columns. Then uniformly in the intervals,
+\begin{equation}\label{lineform}
+ \frac{1}{kL}
+ \log\gcd\left(\prod_{r\in I}|A+r|,\prod_{s\in J}|C+s|\right)
+     =\rho+O_{U,B}\left(\sqrt{r_*\epsilon}+\epsilon\right).
+\end{equation}
+For fixed \(U,B\) the factors are nonzero for large \(k\)
+by \eqref{slope}. One may also restrict either interval to a
+residue class modulo a fixed positive integer, using that
+restriction in the count and allowing the constants to depend
+on the moduli.
+\end{theorem}
+
+\begin{proof}
+Let \(D=|\det U|\) and \(V=DU^{-1}\), an integer matrix.
+Choose an integer \(R\) depending only on \(U,B\), so large
+that the square \(\mathcal D=[-Rk,Rk]^2\cap\Z^2\) contains
+\(D\mathcal G\) and \(V([-Bk,Bk]^2\cap\Z^2)\), and \(R>B\).
+Put \(M_*=M_{2Rk+1}\), \(\gamma(g)=g/\gcd(g,M_*)\), and
+\[
+    \nu_{uv}=\frac{\log\gamma(\gcd(Dm+u,Dn+v))}{kL}
+                        \qquad ((u,v)\in\mathcal D).
+\]
+These labels before taking logarithms are pairwise coprime.
+For \(z=(u,v)^{\mathsf T}=V(r,s)^{\mathsf T}\) we have
+\[
+ \gcd(A+r,C+s)\mid \gcd(Dm+u,Dn+v)\mid D\gcd(A+r,C+s).
+\]
+The same divisibilities hold with the two gcds replaced by their
+images under \(\gamma\), by comparing valuations. In multiplying
+over the pairs the excess divides \(D\), since the middle
+clipped labels are pairwise coprime. The small-level counts in
+Lemma~\ref{mass} apply to these two families, including any
+selected subsets. Thus the left side of \eqref{lineform}
+is \(\nu(V(I\times J))+O_{U,B}(K/L)\).
+In the same way application to the scaled original grid gives
+\[
+               \nu(D\mathcal G)=1+O_{U,B}(K/L),
+\]
+since multiplying both entries of each original pair by \(D\)
+increases the product of their clipped labels by a divisor of
+\(D\), and the original full gcd is \(F_k(n)\).
+
+Partition \(\mathcal D\) into a bounded number of pieces \(S\)
+using the following data.
+\begin{itemize}
+\item the residues of both coordinates modulo \(D\), or modulo
+\(D\) times a common multiple of the requested moduli,
+\item membership in the half-planes defining \([D,Dk]^2\)
+and the conditions \(Uz\in D(I\times J)\), with the interval
+tests made before any residue restrictions.
+\end{itemize}
+These data determine membership in both \(D\mathcal G\)
+and \(V(I\times J)\). Take \(\delta=C_{U,B}\epsilon\)
+small as in Theorem~\ref{outside}. Take the shifts \(t\)
+in a square \([0,\delta k/b]^2\) of integers, with each
+coordinate divisible by the common multiple just used for
+the requested moduli, or by one without those restrictions.
+Here \(b\) is a large constant. The set \(T\) of shifts has
+\(|T|\gg_{U,B}\delta^2 k^2\) and \(|T-T|\le4|T|\).
+For every piece
+\[
+             |-S+DT|\le |S|+\delta k^2.
+\]
+Indeed all shifts preserve the residue class. New positions
+must lie within \(O_{U,B}(\delta k/b)\) of a reflected boundary line.
+The number of lattice points in these strips in the enlarged
+square is \(O_{U,B}(\delta k^2/b+k)\), by counting along
+a coordinate with nonzero coefficient in each line. Choose
+\(b\) large and use \(\delta k\to\infty\).
+
+Repeat the proof of Theorem~\ref{outside}, with these pieces
+and \(r_S=|S|/k^2,\ t_S=\mathbf 1_{S\subseteq D\mathcal G}\).
+Use the enlarged sets \(-S+DT\) for interpolation, evaluating
+the resulting polynomial at \(D(P+t)\). The Taylor differences
+are now \(Dm+u,Dn+v\). For the translated-zero estimate use
+\(H(DX,DY)\), which adds at most \(d\log D\) to the height.
+This gives
+\[
+  \sum_S\frac{(\nu(S)-(r_S+\delta)t_S)^2}{r_S+\delta}
+                            \ll_{U,B}\delta .
+\]
+The pieces in \(V(I\times J)\) have \(\sum r_S=|I||J|/k^2\)
+by injectivity, while their sum of \(r_S t_S\) equals \(\rho\).
+Cauchy--Schwarz on these pieces gives \eqref{lineform}.
+\end{proof}
+
+\begin{corollary}[Short intervals about the gap]\label{gap}
+Let \(d_0=m-n,\ s_0=m+n+k+1\) and \(0\le h\le k-1\).
+Write \(\epsilon=W^{-1/5}\). For either \(Z=d_0\) or \(Z=s_0\), put
+\[
+       Q_t(Z)=\frac{Z+t}{\gcd(Z+t,F_k(n))}\quad (|t|\le h).
+\]
+With \(\ell=2h+1\) we have uniformly
+\begin{equation}\label{residual}
+ \frac1{kL}\sum_{|t|\le h}\log Q_t(Z)
+     = \frac{h(h+1)}{k^2}
+       + O\left(\sqrt{\epsilon\,\ell/k}+\epsilon\right).
+\end{equation}
+In particular along any sequence of representations such that
+\(kW^{-1/5}=o(h)\) and \(h=o(k)\), for every fixed \(\eta>0\)
+all but \(o(h)\) integers \(|t|\le h\) satisfy simultaneously
+\[
+      Q_t(d_0),\ Q_t(s_0) \le (n+k)^\eta .
+\]
+The same holds if \(F_k(n)\) is replaced by \(F_k(m)\).
+\end{corollary}
+\begin{proof}
+For the difference take the two forms \(m-n,n\), the first
+interval \([-h,h]\) and the second \([1,k]\).
+For the sum take \(m+n,n\) and translate the first interval
+by \(k+1\). The core count is
+\(\sum_{t=-h}^h(k-|t|)=\ell k-h(h+1)\) in either case.
+The logarithm of each \(Z+t\) equals \(L+O(K)\).
+Replacing the gcd of the products by the product of the
+individual gcds with \(F_k(n)\) changes its logarithm by
+\(O(kK)\). Indeed at a prime \(p\) only the term of maximum
+valuation need be kept for a lower bound on the aggregate
+gcd valuation. The sum of valuations of all other terms is
+at most \(v_p((\ell-1)!)\), by counting multiples at each
+level, which proves the error bound. Now \eqref{lineform}
+gives \eqref{residual}. Divide by \(\ell/k\) and use
+nonnegativity for the exceptional count. Finally \(F_k(m)\)
+is four times \(F_k(n)\), so the log of each residual changes
+by at most \(\log 4\).
+\end{proof}
+
+As an example with determinant two, take \(2h\le k-1\).
+Apply Theorem~\ref{forms} to \(m-n,m+n\) with the two
+intervals centered as in Corollary~\ref{gap}. It gives
+\[
+ \frac1{kL}\log\gcd\left(\prod_{|t|\le h}(d_0+t),
+                          \prod_{|s|\le h}(s_0+s)\right)
+ =\frac{\ell^2}{2k^2}+
+     O\left(\frac{\ell}{k}\sqrt\epsilon+\epsilon\right).
+\]
+Indeed \(2i=k+1+s+t,\ 2j=k+1+s-t\) give indices in the
+grid exactly for the required parity of \(s+t\). The count
+is \((\ell^2\pm1)/2\). In particular for
+\(kW^{-1/10}=o(h)\), the main term is asymptotic to the
+normalized logarithm. These restrictions leave open very
+short intervals, and the exceptional count in the corollary
+does not exclude any specified noncentral shift.
+
+\section{Why the distribution bounds do not settle the equation}
+For completeness, the following arrays separate the estimates
+just proved from the required control of individual cells.
+No arithmetic realization of the arrays is claimed.
+
+\begin{theorem}\label{model}
+Take \(k\) through sufficiently large powers of two and
+use the numerical scale \(L=kK/4\). There are nonnegative
+arrays \(p_{ij}\) on \(\mathcal G\) with the following properties.
+\begin{enumerate}
+\item Each row and column sum equals \((1-2K/L)/k\).
+Every straight line in the grid has sum at most this.
+\item The analogues of \eqref{bound} and \eqref{freq} hold
+simultaneously with \(p\) in place of \(\mu\). The rectangle
+mass estimate of \eqref{formula} holds with zero mass outside
+\(\mathcal G\). Even the mass of \(\{z\in\mathcal G:Uz\in
+I\times J\}\) satisfies the right side of \eqref{lineform}.
+\item Only \((1/16+o(1))k^2\) entries are nonzero,
+and \(k^2\sum_{i,j}p_{ij}^2=16+o(1)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Partition the residues modulo \(k\) into the pairs
+\(\{2u,2u+1\}\) for \(0\le u<k/2\). Choose a random
+\(D\subseteq\Z/k\Z\) by retaining each pair independently
+with probability \(1/16\). There is a realization for which every arithmetic progression
+\(A\) modulo \(k\) of length \(h\le k\) without repetitions has
+\[
+       \left||A\cap D|-h/16\right|\le C\sqrt{h\log k}.
+\]
+Indeed for independent Bernoulli variables, the moment generating
+function of each centered variable at \(t\) is at most
+\(\exp(t^2/8)\) because the second derivative of its log is
+a Bernoulli variance at most \(1/4\). In a progression of size \(h\) the coefficients of the
+independent variables lie in \([0,2]\) with sum \(h\), so
+their sum of squares is at most \(2h\). Exponential Markov
+and optimization give a two-sided tail at most
+\(2\exp(-u^2/h)\) at deviation \(u\). There are at most \(k^3\)
+choices, so the required estimate holds with probability tending to
+one. The same argument for coefficients of modulus at most two,
+separately on the real and imaginary parts, gives simultaneously
+\[
+     \max_{0\le b<k}
+     \left|\sum_{z\bmod k}(\mathbf 1_D(z)-1/16)e(bz/k)\right|
+                 \ll\sqrt{k\log k}.
+\]
+In particular \(|D|=k/16+O(\sqrt{k\log k})\). Set
+\[
+              p_{ij}=\frac{1-2K/L}{k|D|}
+                         \mathbf 1_D(j-34i\bmod k).
+\]
+The slope \(34\) keeps any line parallel to the pattern
+short enough, while giving the required residue counts.
+The rows have \(|D|\) nonzero entries. The columns have
+the same count because multiplication by \(34\) modulo \(k\)
+covers each even residue twice, and \(D\) contains equally
+many even and odd residues. On a diagonal \(j=i+c\) or
+\(j=-i+c\), the index \(j-34i\) runs without repetition
+because the steps are \(-33,-35\), both odd.
+
+To check all remaining lines it suffices to treat lines
+containing at least two grid points. Write \((a,b)\) for
+their primitive direction, \(H=\max(|a|,|b|)\ge2\).
+If \(H\ge17\), there are at most \(1+k/17<|D|\)
+points on the line for large \(k\). For \(2\le H\le16\),
+the index \(j-34i\) moves by \(b-34a\ne0\), of modulus
+at most \(560\). Its progression can be split into at
+most \(561\) pieces without repetitions, since the period
+is at least \(k/560\). The count of occupied cells is
+therefore at most
+\((1+k/2)/16+O(\sqrt{k\log k})<|D|\).
+Counting the \(k|D|\) nonzero entries proves part 3.
+
+For each row and each column-coordinate progression in
+Theorem~\ref{box}, the count estimate applies with
+\(h\ge\lfloor g/q\rfloor\gg\sqrt k\), since \(W=k/4\)
+and \(x\le c\). Each piece therefore has relative error
+\(O(k^{-1/4}\sqrt{\log k})\) from uniform. The sum of
+squares in \eqref{bound} is \(O(k^{-1/2}\log k)\),
+which is \(O(x^{1/5})\) since \(x\ge 4/k\).
+In the set \(\{z\in\mathcal G:Uz\in I\times J\}\) each
+row section is empty or a single arithmetic progression,
+since the two inequalities cut out an interval and the
+two congruences cut out a residue class if compatible.
+Writing \(h_i\) for its length, the absolute discrepancy
+in mass is
+\[
+ \ll \rho\sqrt{K/k}+\frac{\sqrt K}{k^2}\sum_i\sqrt{h_i}
+ \ll \sqrt{\rho K/k}.
+\]
+Here \(\sum h_i=\rho k^2\). Since \(\rho\le r_*\)
+by injectivity, this suffices for \eqref{lineform}
+and in particular for \eqref{formula}.
+
+At integer multiples of \(1/k\) in both coordinates, sum
+first over \(j\) using \(z=j-34i\). The normalized Fourier
+discrepancy is \(O(\sqrt{(\log k)/k})\) by the displayed
+Fourier bound, including the total-mass error at frequency
+zero. For arbitrary real frequencies expand \(e(\alpha i)\)
+on \(1\le i\le k\) in the discrete characters, and similarly
+for \(j\). Each expansion has coefficient sum in absolute
+value \(O(\log(2k))\), since the coefficient at \(a/k\)
+has modulus at most
+\(\min(1,(2k\|\alpha-a/k\|_{\mathbb R/\Z})^{-1})\)
+by the geometric sum. Thus the real-frequency discrepancy
+is \(O(k^{-1/2}K^{5/2})\), proving \eqref{freq}.
+\end{proof}
+
+One can view the numerical model as weights \(w_{ij}=kL p_{ij}\).
+Then \(\sum w_{ij}^2/L^2=16+o(1)\).
+The corresponding numerical energy is larger than the target
+eight in the \(4\mid k\) range of Part XL \cite{energy}.
+Thus an argument relying only on the stated distribution and
+line-sum bounds cannot close that case. The actual divisibility
+conditions and the exact product equation are additional
+arithmetic information.
+
+\begin{thebibliography}{9}
+\bibitem{old} Project, Part LXII,
+\texttt{lengths/part62/Sparse-Fibres.tex}.
+\bibitem{sep} Project, Part LXIV, \emph{A common set of separating
+primes}, \texttt{lengths/part64/Separating-Primes.tex}.
+\bibitem{MRTST} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao and
+J. Ter\"av\"ainen, \emph{Singmaster's conjecture in the interior
+of Pascal's triangle}, Quart. J. Math. 73 (2022), 1137--1177,
+\href{https://arxiv.org/abs/2106.03335}{arXiv:2106.03335}.
+\bibitem{energy} Project, Part XL,
+\texttt{lengths/part40/Supercritical-Energy.tex}.
+\end{thebibliography}
+\end{document}
