@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\title{Part LXIII, addendum. Inexact ratios passing\\
+simultaneous tests at many primes}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Let $F(x)=\prod_{i=1}^k(x+i)$, $\lambda=4^{1/k}$,
+$X=2m+k+1$ and $Y=2n+k+1$. Put $R=F(m)/F(n)$.
+For a rational number, $v_p$ denotes the numerator valuation
+minus the denominator valuation, with $v_p(0)=+\infty$.
+Imposing $v_p(R-4)\ge a$ is stronger than merely imposing
+$F(m)\equiv4F(n)\pmod{p^a}$ when $p\mid F(n)$.
+The following shows a limitation of a combination of such tests,
+real approximation with an exponent loss, and restrictions on the
+number of prime factors. Every example misses the exact equation.
+
+\begin{theorem}
+Fix arbitrary integers $k\ge3$, $t,e\ge1$, and a real
+$0<\epsilon<1$. For arbitrarily large integers $n$ there is
+an integer $m\ge n+k$ satisfying all of the following.
+\begin{enumerate}
+\item $Y^{-2+\epsilon/64}<4-R<Y^{-2+\epsilon}$ and
+\[
+             \frac{m+k}{n+k}<\lambda<\frac{m+1}{n+1}.
+\]
+\item For every prime power $p^a\le\epsilon(\log Y)/1024$ one has
+$v_p(R-4)\ge a$.
+\item At every position $(i,j)$, $1\le i,j\le k$, one can
+assign $t$ primes $p>Y^{\epsilon/(128etk^2)}$, distinct over
+all assignments, with
+\[
+       v_p(m+i)=v_p(n+j)=e,\qquad v_p(R-4)\ge e.
+\]
+Thus each individual term has at least $kt$ distinct prime
+divisors, and all $k^2$ positions carry matched prime powers.
+\item Put $d=k/\gcd(k,2)$. There is no nonzero
+$P\in\Z[M,N]$ with $P(m,n)=0$, $\deg P<d$ and
+$\log(2+\|P\|_1)\le (\log Y)/(2d)$, where $\|\cdot\|_1$
+is the sum of the absolute coefficients.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The real number $\lambda$ is irrational of degree $d$.
+For even $k$ it is $2^{1/d}$ and for odd $k$ it is the square
+of $2^{1/k}$, which generates the same field since $k$ is odd.
+Eisenstein's criterion gives the degrees. Let $b/q$ run through
+its reduced continued fraction convergents, so
+$|\lambda-b/q|<q^{-2}$ and $q\to\infty$.
+All asymptotics in this proof allow dependence on $k,t,e,\epsilon$.
+
+\paragraph{The residue classes.}
+Set $W=\epsilon(\log q)/512$. For each prime $p\le W$ let
+$f=\lfloor\log_p W\rfloor$, $h=\lfloor\log_p k\rfloor$
+and $a=f+h$. Prescribe
+\[
+ n\equiv-1+p^a,\qquad m\equiv-1+4p^a
+                       \pmod{p^{a+f}}.
+\]
+Then $(m+1)/(n+1)$ is $4$ modulo $p^f$ in the valuation
+sense. Every other ratio $(m+i)/(n+i)$ is a unit congruent
+to one modulo $p^f$, since $v_p(i-1)\le h<a$. This proves
+the desired valuation through level $f$.
+
+Write $s=tk^2$ and $U=q^{\epsilon/(64es)}$.
+Choose $s$ different primes between $U$ and $U^2$, possible
+by successive applications of Bertrand's postulate for fixed $s$.
+For large $q$ these exceed both $W$ and $k$.
+Assign $t$ of them to each cell, without repetitions.
+With $D_i=\prod_{1\le h\le k,\,h\ne i}(h-i)$, for a prime
+assigned to $(i,j)$ prescribe
+\[
+ n\equiv-j+p^e,\qquad m\equiv-i+p^e w\pmod{p^{2e}},
+ \qquad w\equiv4D_j/D_i\pmod{p^e}.
+\]
+Here $w$ is a unit. Dividing both products by $p^e$ gives units
+congruent to $D_j$ for $F(n)/p^e$ and $wD_i$ for $F(m)/p^e$.
+This proves the valuation and matching assertions at these primes.
+
+Combine the classes by the Chinese remainder theorem and call the
+modulus $M$. For large $q$,
+\begin{equation}\label{mod}
+             q^{\epsilon/32}\le M\le q^{\epsilon/8}.
+\end{equation}
+Indeed the assigned primes contribute between
+$(\epsilon/32)\log q$ and $(\epsilon/16)\log q$ to $\log M$.
+The other contribution is $2\psi(W)+\psi(k)$ with
+$\psi(x)=\sum_{p^r\le x}\log p$, $r\ge1$.
+Here $\psi(x)\le4x$ for $x\ge1$ by summing
+$\psi(2n)-\psi(n)\le\log\binom{2n}n\le2n\log2$ over
+dyadic scales up to the next power of two. This proves \eqref{mod}.
+
+\paragraph{The real approximation.}
+Take representatives $0\le m_0,n_0<M$ and put
+$X_0=2m_0+k+1$, $Y_0=2n_0+k+1$.
+Let $w$ now denote the nearest integer to
+$(bY_0-qX_0)/(2M)$, minus six. Choose integers $u,v$ such that
+\[
+           qu-bv=w,\qquad q\le v<2q .
+\]
+This is possible since $b,q$ are coprime. Put $m=m_0+Mu$ and
+$n=n_0+Mv$. We have
+\[
+   2Mq\le Y\le 5Mq,\qquad
+   -13M\le qX-bY\le-11M.
+\]
+Thus $6M\le q(\lambda Y-X)\le18M$. In particular
+$X/Y\to\lambda>1$, so the positive blocks are disjoint for
+large $q$. Also $X-\lambda Y\to0$, implying the two strict
+extreme inequalities by comparing the offsets $\pm(k-1)$.
+Since $Y\le q^2$ eventually, the bounds on the prime sizes
+and the prescribed levels in the theorem follow.
+
+Pairing opposite offsets gives $R=(X/Y)^k+O_k(Y^{-2})$.
+Since $\lambda-X/Y\asymp M^2/Y^2$ and $M\to\infty$, the mean
+value theorem gives $4-R\asymp_k M^2/Y^2$ with positive sign.
+From \eqref{mod} and $q\le Y\le q^2$ we have
+$Y^{\epsilon/32}\le M^2\le Y^{\epsilon/4}$.
+Absorbing the fixed constants establishes the two strict bounds.
+
+\paragraph{Small equations.}
+Suppose a polynomial from assertion 4 existed, of degree $r<d$.
+Put $A=\|P\|_1$ and write $G(Z)=P_r(Z,1)$ for the top form.
+The number $G(\lambda)$ is a nonzero algebraic integer and each
+of its other conjugate values is $O_k(A)$. Its norm yields
+$|G(\lambda)|\gg_k A^{-(d-1)}$.
+But $m/n=\lambda+O_k(1/Y)$ and $P(m,n)=0$ give
+$|G(\lambda)|\ll_k A/Y$. This implies $Y\ll_k A^d\le Y^{1/2}$,
+impossible for large $Y$.
+\end{proof}
+
+\paragraph{Scope.}
+The construction works at arbitrarily large lengths by choosing
+the length first. The necessary heights are not bounded by a
+Runge window. The examples need not have identical prime support
+beyond the prescribed primes. They miss the correct second-order
+term of the exact real branch. In particular this result says
+nothing against a method exploiting the full equality, a sharp
+second-order approximation, or the full set of prime divisors.
+
+The companion \texttt{local\_checks.py} uses a fixed list of
+small primes and separate assigned primes. Its seven finite
+controls check the congruences on the reduced quotient, the
+strict extreme inequalities and the real error upper bound
+$Y^{-7/4}$ by integer arithmetic. The growing cutoffs and the
+height exclusion in assertion 4 are proved above only.
+\end{document}
