@@ -1,0 +1,31 @@
+Part LXII checks
+
+Python 3.9.6, standard library, assertions enabled
+$ python3 lengths/part62/check.py
+Exact local and global rank bounds: 90
+Smooth and singular gcd models: 404
+Integral-ratio transport grids: 3993
+Exponential interpolation operator blocks: 4355
+Coefficient box budgets: 10000
+All constituent checks passed
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+$ lean lengths/part62/SparseFibres.lean
+The run used LEAN_PATH pointing at the built packages of the above mathlib environment.
+This standalone file was not tested with the repository's older Lean project.
+'Erdos686.SparseFibres.common_excess' depends on axioms: [propext, Quot.sound]
+'Erdos686.SparseFibres.row_loss' depends on axioms: [propext, Quot.sound]
+'Erdos686.SparseFibres.pivot' depends on axioms: [propext, Quot.sound]
+'Erdos686.SparseFibres.degree_drop' depends on axioms: [propext, Quot.sound]
+'Erdos686.SparseFibres.lower_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.SparseFibres.exhaust' depends on axioms: [propext, Quot.sound]
+'Erdos686.SparseFibres.multiple_roots' depends on axioms: [propext, Quot.sound]
+'Erdos686.SparseFibres.adjacent_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.SparseFibres.scale_step' depends on axioms: [propext, Quot.sound]
+'Erdos686.SparseFibres.power_of_two_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.SparseFibres.box_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The checks cover constituent identities only. None decides the original
+equation or supplies numerical thresholds for the asymptotic estimates.
+The manuscript is a proof draft and the main theorems are not formalized.
