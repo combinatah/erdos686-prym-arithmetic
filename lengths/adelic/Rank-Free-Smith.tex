@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Rank-free post-contact divisibility and a saturated short-lattice barrier}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+This is a refinement of Post-Contact-Smith.tex. It neither excludes a new block length nor proves the uniform impossibility theorem. No literature priority or application of a general arithmetic tensor comparison theorem is claimed.
+
+\section{Rank-free comparison}
+Let \(A\in\mathbb Z^{d\times v}\) be the post-contact jet matrix, with consecutive blocks \(A_z\) of \(t_z\ge1\) columns. For each cell \(z\), let \(q_z\) be its assigned prime-power product, with different cells having coprime products. For each \(p\mid q_z\), write \(b=v_p(q_z)>0\). The local parameter \(w\in\mathbb Z_p\) satisfies \(v_p(w)=b\) and
+\[
+ A_z(1,w,\ldots,w^{t_z-1})^T\equiv0\pmod{p^{bt_z}}.
+\]
+This is exactly the consequence of forced vanishing and integral local expansions in the previous note.
+
+Write \(r=\operatorname{rank} A\), \(u=v-r\), and let \(s\) be the largest nonzero Smith factor of the full matrix \(A\) (put \(s=1\) if \(r=0\)). Choose a basis of the saturated integral row lattice \(\mathbb Z^v\cap\operatorname{row}_{\mathbb Q}(A)\), and let \(C\in\mathbb Z^{r\times v}\) be its row matrix. It has Smith factors all one. Put \(h_z\) equal to the number of initial zero columns of \(C_z\) (equal to \(t_z\) when the whole block vanishes); if \(h_z<t_z\), let \(g_z\) be the positive gcd of entries of its first nonzero column. When \(h_z=t_z\) put \(g_z=1\). The \(h_z,g_z\) are independent of the basis. In particular \(\sum h_z\le u\).
+
+\begin{theorem}
+Under the indicated congruences,
+\[
+ \boxed{\prod_z\left(\frac{q_z}{\gcd(q_z,g_z)}\right)^{t_z-h_z}\mid s.}
+\]
+More precisely, for an assigned prime with \(c=v_p(g_z)<b\) and \(h_z<t_z\),
+\[
+ v_p(s)\ge b(t_z-h_z)-c.
+\]
+\end{theorem}
+\begin{proof}
+Use a Smith decomposition \(UAV=D\); one valid choice of \(C\) is the first \(r\) rows of \(V^{-1}\), with \(UA=D_{[:,1:r]}C\). Zero columns of \(C\) and \(A\) coincide. For a prime assigned to block \(z\), divide out the \(h_z\) initial powers of \(w\) from the relation. It follows that
+\[
+ D_{[:,1:r]}\sum_{\ell=h_z}^{t_z-1}w^{\ell-h_z}C_{z,\ell}
+ \equiv0\pmod {p^{b(t_z-h_z)}}.
+\]
+If \(c<b\), one coordinate of the first nonzero column has valuation \(c\), and all terms of higher order have valuation at least \(b\). The indicated coordinate of the sum thus has exact valuation \(c\). Its diagonal Smith factor has valuation at least \(b(t_z-h_z)-c\), and the largest factor is divisible by it. If \(c\ge b\), the displayed global divisor requires no contribution at this prime. Otherwise \(b(t_z-h_z)-c\ge (b-c)(t_z-h_z)\). Multiply over the pairwise disjoint assigned prime sets. The bound on \(\sum h_z\) follows because each zero column gives a distinct standard basis vector in the kernel.
+\end{proof}
+For example, the single block \((q^2,0)\) with order two has rank one rather than two. The old complete-block selection lost the entire block; the new theorem recovers \(q^2\) exactly.
+
+\section{Height and distribution consequences}
+Return to the positive ratio-four starts and notation of Post-Contact-Smith.tex: \(N=n+k-1\), \(M=\operatorname{lcm}(1,\ldots,k)\), \(R=\prod q_z\ge (N/k)^k/M\), and \(q_z\le N\). Take uniform order \(t\) and set \(H_0=\sum h_z\), \(G=\prod_z g_z^{t-h_z}\). Then
+\[
+ \boxed{N^{kt-H_0}\le (k^kM)^t\, s G.}
+\]
+Indeed \(R^t\le sG\prod_z q_z^{h_z}\le sG N^{H_0}\). The loss is measured by zero leading jets, not the number of dependent columns, and is at most \(u\) rather than \(tu\). If the leading columns are nonzero and primitive, then \(R^t\mid s\) without any rank assumption.
+
+A weighted refinement avoids the worst-case estimate \(q_z\le N\). Put \(L=\log N\), and let \(d_{ij}=\gcd(m+i,n+j)\) with zero-based indices. Extend \(h_z\) by zero to unselected grid cells (all occupied cells must be selected). Define
+\[
+ E=\sum_{i,j}(\log d_{ij}/L-1/k)^2.
+\]
+Since \(q_{ij}\le d_{ij}\), Cauchy--Schwarz and \(h_z^2\le th_z\) give
+\[
+ \sum_z h_z\log q_z\le L(H_0/k+\sqrt{tH_0 E}).
+\]
+Consequently
+\[
+ \log(sG)\ge t\log R-L(H_0/k+\sqrt{tH_0E}).
+\]
+In particular, using the earlier project's Part XLVII variance theorem (not independently verified here), \(E=o(1)\) when \(L/k^2\to\infty\). If \(H_0\le(1-\delta)tk^2\) for some fixed \(\delta>0\), then
+\[
+ \log(sG)\ge(\delta-o(1))tkL
+\]
+in this regime. This substantially relaxes the rank requirement in the earlier Smith test. It supplies no uniform upper bound on \(sG\) or guarantee of short-section vanishing.
+
+\section{Computing the correction independently}
+The integer \(g\) for a nonzero column of \(C\) is the gcd of all maximal minors of \(C\) that contain that column. Indeed the columns of \(C\) generate \(\mathbb Z^r\), so their \((r-1)\)-fold wedges generate its \((r-1)\)-st exterior power; wedging with the given column gives exactly the ideal generated by its coordinates. For \(r=1\), use the zeroth exterior power. Equivalently one can compute \(g\) from \(A\): divide the gcd of its nonzero rank minors containing that column by its rank determinantal divisor. To see this, factor \(A=BC\) with \(B\in\mathbb Z^{d\times r}\) full column rank; every rank minor is the product of the corresponding minors of \(B,C\), and the gcd of the maximal minors of \(C\) is one.
+
+\section{A barrier to uniform largest-factor bounds}
+Let \(s_0\ge1,t\ge1\), let \(p_1,\ldots,p_{s_0}\) be distinct primes, and put \(v=s_0t\). Form a square block diagonal matrix \(A\) with blocks \(p_z I_t\) having \(-1\) immediately above the diagonal. Augment it by one column \(e\), which has a 1 in the last row of every block and zero elsewhere. Let \(W\) be the row lattice of \([A\mid e]\) in \(\mathbb Z^{v+1}\). Then:
+\begin{itemize}
+\item \(W\) is saturated of codimension one. Over a prime not among the \(p_z\) the matrix \(A\) is invertible. At \(p_z\), precisely that block loses one row rank and the extra column restores it. Thus the augmented matrix has full row rank modulo every prime.
+\item The rows have coefficients bounded by \(\max p_z\). Projection onto the first \(v\) coordinates is surjective on the ambient lattice.
+\item Each block has Smith type \((1,\ldots,1,p_z^t)\), by its determinant and the unit minor of size \(t-1\). Since the primes are distinct, the largest Smith factor of \(A\) is \(\prod p_z^t\).
+\item At \(w=p_z\), the block times \((1,w,\ldots,w^{t-1})^T\) is zero except for the last entry \(p_z^t\). Thus all the local jet congruences of the rank-free theorem hold exactly.
+\end{itemize}
+Taking \(s_0=k^2\) and the first \(s_0\) primes gives generators of logarithmic height \(O(\log k)\) (by the standard prime-counting estimate), but \(\log s\ge t k^2\log 2\), and in fact \(\log s\gg tk^2\log k\). Hence the desired \(O(tk\log k)\) bound cannot follow from saturation, small generators, a surjective ambient projection, full jet rank, and the local congruences alone. This is an abstract lattice model, not a ratio-four point and not the complete space of short sections of the actual curve. It does not disprove a bound using the special interpolation geometry or multiplication structure of that space.
+
+\paragraph{Verification and scope.}
+The companion Python replay (SymPy 1.14.0) was executed locally: 700 rank-free matrix cases, including 542 rank-deficient cases and 319 with zero leading jets; 680 sharper local valuation tests within these cases; and 36 independent saturated-lattice countermodels. There are 736 independent matrix cases. Lean and Lake were not available locally. The full formal verification is outstanding. The main open task is an upper bound using the special arithmetic and geometry of the short-section space, not just abstract lattice properties.
+\end{document}
