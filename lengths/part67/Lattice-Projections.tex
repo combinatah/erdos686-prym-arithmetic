@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Part LXVII, addendum. Arbitrary residue selections\\
+\large Varying sublattices up to the logarithmic height divided by \(\log(2k)\)}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For \(L=\log(n+k)\) and \(K=\log(2k)\), the grid
+of common prime weights is asymptotically uniform in total
+variation after projection modulo any sublattice of index
+\(O(L/K)\) as \(L/K\to\infty\). Both the sublattice and the selection of its cosets
+may depend on the hypothetical solution. This excludes even
+the changing-slope example of the main note. We use translated
+zeros for concentration on small sets and the scaled resultant
+for the remaining mass. This does not eliminate all high points.
+\end{abstract}
+
+\section{Statement}
+Let
+\[
+ k\ge2,\quad m,n,k\in\Z,\quad n\ge0,\quad m\ge n+k,\qquad
+ F_k(m)=4F_k(n),\qquad F_k(X)=\prod_{i=1}^k(X+i).
+\]
+Use natural logarithms, \(P=(m,n)\), \(K=\log(2k)\),
+\(L=\log(n+k)\). Fix \(C>0\) and take \(k\to\infty\) with
+\[
+                     H=L/K\to\infty .
+\]
+This growth condition follows for hypothetical representations
+from Part LXIV \cite{sep}, as recalled in \cite{prev}.
+The proof in terms of \(H\) can also be read independently
+under the stated growth condition.
+Use the notation of the main note \cite{lines}. In particular
+\(G=\{(-i,-j):1\le i,j\le k\}\), \(M_k=\operatorname{lcm}(1,\ldots,k)\),
+\(g_{ij}=\gcd(m+i,n+j)\), and
+\[
+   b_{ij}=g_{ij}/\gcd(g_{ij},M_k),\qquad
+   \mu_{(-i,-j)}=\log b_{ij}/(kL),\qquad u_{(-i,-j)}=1/k^2 .
+\]
+Extend by zero. The labels are pairwise coprime and
+\(1-O(K/L)\le\mu(G)\le1\).
+
+\begin{theorem}\label{tv}
+Uniformly over all sublattices \(\Lambda\subseteq\Z^2\)
+of index at most \(CH\),
+\begin{equation}\label{conclusion}
+ \sum_{\ell\in\Z^2/\Lambda} |\mu(\ell)-u(\ell)|=o_C(1).
+\end{equation}
+The conclusion is unchanged if, separately on each coset, one
+restricts both measures to an arbitrary intersection of a fixed bounded number of half-planes,
+with the error allowed to depend on this bound.
+The same is true after replacing the labels by the parts of the
+gcds supported on primes \(>Bk\) for fixed \(B\ge1\).
+\end{theorem}
+
+\begin{corollary}\label{slope}
+When \(L\ge c k K\) for fixed \(c>0\), for any integer \(a\) and any \(D\subseteq\Z/k\Z\), both
+allowed to depend on the solution,
+\[
+   \frac1{kL}\sum_{\substack{1\le i,j\le k\\
+                     j-ai\bmod k\in D}}\log b_{ij}
+                        =\frac{|D|}{k}+o_c(1)
+\]
+uniformly. More generally, without that extra height condition,
+if \(q_1q_2\le CH\), the pairs of residues
+\(i\bmod q_1,j\bmod q_2\) obey \eqref{conclusion} with
+their actual uniform-grid masses, including when
+\(q_1,q_2\asymp\sqrt H\).
+\end{corollary}
+\begin{proof}
+Take the kernel of \((i,j)\mapsto j-ai\bmod k\), of index
+\(k\). Each fibre in the grid has exactly \(k\) positions.
+Reflection only changes the signs of the required residues.
+For the second assertion take \(q_1\Z\times q_2\Z\).
+\end{proof}
+
+\section{The range of the proof}
+We prove the theorem directly when \(H=o(k^2)\).
+If \(H\gg k^2\) the earlier full-grid estimate
+\cite[Theorem 1]{var} gives
+\[
+             \sum_{i,j}(\log g_{ij}/L-1/k)^2=o(1)
+\]
+since \(L/k^2\to\infty\), with the logarithm base immaterial.
+By Cauchy--Schwarz the uncut weights \(\log g_{ij}/(kL)\)
+then differ from \(u\) in total absolute mass by \(o(1)\).
+Cutting them to \(\mu\) costs \(o(1)\) as their total mass
+and \(\mu(G)\) both tend to one. This suffices for any
+partition and any restrictions inside its pieces.
+These ranges suffice by passage to subsequences. Along a
+counterexample sequence \(H/k^2\) has a subsequence tending
+to zero or one bounded below by a positive constant.
+
+\section{Lattice averages}
+Use \(0<\eta<1/100\) fixed and
+\[
+ T_r=\Lambda\cap[-rk,rk]^2,\quad T=T_\eta,\quad N=|T|.
+\]
+Then \(N\gg_{\eta,C} k^2/H\), since one coset contains at least
+\((\lfloor\eta k\rfloor+1)^2/(CH)\) of the integer points of
+\([0,\eta k]^2\), which can be differenced from one of them.
+For any fixed \(0<r\le s\) one has
+\[
+                  |T_s|\ll(1+s/r)^2 |T_r|.
+\]
+Cover the larger square by squares of side at most \(rk\),
+and in each nonempty square subtract a lattice point in it.
+In particular \(|T-T|\ll N\).
+
+Write \(W\) for the probability on \(T\) proportional to
+\((1-\|t\|_\infty/(\eta k))_+\). The sum before normalization is
+at least \(|T_{\eta/2}|/2\gg N\). Thus for absolute constants
+\(C_0,C_1\)
+\begin{equation}\label{shift}
+ \max W_t\le C_0/N,\qquad
+ \sum_t|W_{t-a}-W_t|\le C_1\nu/\eta
+               \qquad (a\in T_\nu,\ 0<\nu<\eta).
+\end{equation}
+The second bound follows from the Lipschitz constant before
+normalization and the size of \(T_{2\eta}\).
+Put \(\omega=\mu*W\). The shifts preserve cosets. There
+is no a priori \(O(k^{-2})\) bound on individual values of
+\(\omega\), so we first control the large values.
+
+\begin{lemma}\label{small}
+For any subset \(E\) of the support of \(\omega\),
+\[
+                \omega(E)\ll_{C,\eta} \sqrt{|E|}/k .
+\]
+\end{lemma}
+\begin{proof}
+Assume \(q=|E|\ge1\). There is a nonzero integer polynomial
+\(Q\) vanishing on \(E\) with \(d=\lceil2\sqrt q\rceil\)
+an upper bound on its degree and
+\(h(Q)=\log(2+\|Q\|_1)\ll d K\).
+Indeed \(q\ll k^2\), the coefficient dimension is at least
+\(2q\), the entries in the ordinary monomial basis are at
+most \((2k)^d\), and the integer-box argument of
+\cite{prev}
+applies. Explicitly, with \(M=\binom{d+2}2\), a box of side
+\(B=\lceil\exp(C_2 dK)\rceil\) has at most
+\((3MB(2k)^d)^q\) images, fewer than \((B+1)^M\)
+for large absolute \(C_2\).
+
+For \(t\in T\) with \(Q(P+t)\ne0\), the labels at
+\(z\in G\) with \(z+t\in E\) divide this value. Thus
+\(kL\,\mu(E-t)\le d L+O(dK)\).
+For the remaining shifts let \(T'\) be the set where
+\(Q(P+t)=0\). By the translated-zero lemma of \cite{prev},
+\[
+  |T'|\ll d/k+kdK/L+\sqrt{|T'-T'|\,d^2K/L}
+                \ll d(1/k+k/H+\sqrt{N/H}) .
+\]
+To use that lemma, translate the shifts by
+\((\lfloor\eta k\rfloor,\lfloor\eta k\rfloor)\)
+and the polynomial oppositely. This increases its height
+by \(O(dK)\) and puts the shifts in \([0,k/16]^2\).
+Since \(\mu(G)\le1\), the contribution of these zeros to
+\(\omega(E)\) is at most \(C_0|T'|/N\ll_{C,\eta} d/k\)
+since \(NH\gg_{C,\eta} k^2\).
+\end{proof}
+
+\section{A bound for the truncated second moment}
+For fixed \(D\ge1\) put
+\[
+                  \rho_z=\min(\omega_z,D/k^2).
+\]
+Lemma~\ref{small} gives
+\begin{equation}\label{tail}
+             \|\omega-\rho\|_1\ll_{C,\eta} D^{-1/2},
+\end{equation}
+by taking \(E=\{z:\omega_z>D/k^2\}\), of size at most \(k^2/D\).
+
+\begin{lemma}\label{bound}
+For fixed \(C,\eta,D\), uniformly over the indicated lattices,
+\(k\|\rho\|_2\le1+o(1)\).
+\end{lemma}
+\begin{proof}
+Suppose to the contrary that \(A=k\|\rho\|_2\ge1+\tau\)
+on a sequence for some \(\tau>0\). Fix \(0<\nu<\eta\),
+put \(S=T_\nu\) and let \(p_S\) be uniform on \(S\).
+Write \(\sigma=\rho*p_S\), \(B=k\|\sigma\|_2\).
+By \eqref{shift} and the fact that truncation is 1-Lipschitz,
+\[
+  \|\sigma-\rho\|_1\le C_1\nu/\eta,\qquad
+  0\le A^2-B^2\le 2D C_1\nu/\eta .
+\]
+The second estimate uses \(\max(\|\sigma\|_\infty,\|\rho\|_\infty)
+\le D/k^2\). We use the interpolation lemma of \cite{lines}
+on \(\sigma\), with small fixed \(\xi>0\).
+Take \(\nu,\xi\) sufficiently small to have \(B-\xi\ge1+\tau/2\).
+It supplies a primitive irreducible \(F\) of degree \(f=O(k)\)
+and scaled height
+\[
+ h_k(F)=\log(\|F(kX,kY)\|_1/k^f)=O(f),\qquad
+         k\sum_z\sigma_z m_z(F)\ge f(B-\xi),
+\]
+where \(m_z(F)\) denotes multiplicity. Put \(n_t=m_{P+t}(F)\)
+for \(t\in\Z^2\).
+
+Since \(\sigma\le\mu*W*p_S\) pointwise, the divided derivative
+argument of \cite{lines} gives
+\[
+        B-\xi\le 1+O(K/L)+\frac{k}{f}\sum_t(W*p_S)_t n_t .
+\]
+Indeed at each \(P+t\) use a nonzero Taylor coefficient of order
+\(n_t\). Its logarithmic size is at most \(fL+O(fK)\).
+At \(z+t\) it vanishes to order at least \(m_{z+t}(F)-n_t\),
+so \(kL(\sum_z\mu_zm_{z+t}(F)-n_t)\) is a lower bound.
+By \eqref{shift}, \(\max(W*p_S)\le C_0/N\), so
+\begin{equation}\label{many}
+   \sum_{t\in T_{2\eta}} n_t\ge \tau N f/(3 C_0 k).
+\end{equation}
+As in the main note \(f\to\infty\). In bounded degree the
+scaled height gives only finitely many integral leading forms.
+Their absolute values at \((4^{1/k},1)\) are bounded below
+by a positive constant times \(k^{-f}\). The zero at some \(P+t\)
+would give an upper bound \(O(k/n)\), impossible since \(H\to\infty\).
+
+We also need
+\begin{equation}\label{degree}
+                         H/(kf)=o(1).
+\end{equation}
+If \(f\ge k/2\), this follows from \(H=o(k^2)\).
+Otherwise, put \(Q(Z)=F^{[f]}(Z,1)\), using the top form.
+Its coefficient norm is \(\exp(O(f))\) by the scaled height.
+At \(\lambda=4^{1/k}\) it is nonzero since
+\([\Q(\lambda):\Q]=k/\gcd(k,2)\), by Eisenstein as in
+\cite{prev}. The nonzero integral norm gives
+\(|Q(\lambda)|\ge\exp(-O(kf))\), as all conjugates of
+\(\lambda\) have modulus \(\lambda\). On the other hand,
+divide \(F(P+t)=0\) by \((n+t_2)^f\) with \(t\) from \eqref{many}.
+The lower layers contribute at most \(\exp(O(f)) k/n\)
+by the definition of \(h_k\). The leading evaluation differs
+from \(Q(\lambda)\) by at most the same bound since
+\((m+t_1)/(n+t_2)=\lambda+O(k/n)\).
+Thus \(L\ll k f+K\), proving \eqref{degree}.
+
+We give details of the pair estimate here, since the high
+points no longer lie on one straight line. Use \(U=T_{4\eta}\)
+and \(J=T_{3\eta}\). Distinct translates of \(F\) are
+coprime over \(\Q\), as a repeated translate would imply
+invariance in a nonzero direction. An invariant irreducible
+with a rational point is a line, whereas \(f>1\) and
+\eqref{many} gives a rational point. The scaled resultant
+lemma of \cite{lines} at the high points, with
+\(\gamma=1/2\), gives
+\begin{align*}
+ \gamma H\sum_{t\in U}n_t(n_t-1)&\le (1+o(1)) f^2,\\
+ \gamma H\sum_{\substack{t\in U\\ t+v\in U}} n_t n_{t+v}
+      &\le (1+o(1)) f^2\qquad(0\ne v\in U-U).
+\end{align*}
+For the first bound pair \(F\) with a first derivative nonzero
+on the leading form. For the second use \(F\) and
+\(F((X,Y)+v)\), of scaled height \(O(f)\) since
+\(\|v\|_\infty\le8\eta k\). The logarithm of the second
+coordinate at the high points exceeds \(\gamma H\log k\).
+Summing these estimates and using \(|U-U|\ll N\) gives
+\begin{equation}\label{linear}
+       \left(\sum_U n_t\right)^2
+          \le \sum_U n_t + O(N f^2/H),
+          \qquad \sum_U n_t\ll 1+f\sqrt{N/H}.
+\end{equation}
+
+For \(a,b\in S\), let \(E=\supp\rho\).
+Apply the same scaled resultant inequality to the two
+translates, now counting simultaneously the points in \(E\)
+and those in \(P+J\). We obtain
+\begin{align*}
+ &\sum_{z\in E}m_{z+a}(F)m_{z+b}(F)
+   +\gamma H\sum_{\ell\in J} n_{\ell+a} n_{\ell+b}\\
+ &\qquad\le (1+o(1))f^2+
+        \mathbf 1_{a=b}O\left(kf+H(1+f\sqrt{N/H})\right).
+\end{align*}
+On the diagonal use the chosen derivative of the translate.
+The correction for \(E\) is \(O(kf)\) by restriction to
+vertical lines. For \(J+a\subseteq U\) use \eqref{linear}.
+The \(o(1)\) here is uniform over the shifts because their
+size is \(O(k)\) and the coefficient bound is uniform.
+
+Average independently over \(a,b\in S\), writing \(M_z\)
+for the mean of \(m_{z+a}(F)\) and \(N_\ell\) for the mean of
+\(n_{\ell+a}\). Since \(|S|\gg_{\nu,\eta} N\),
+\(N\gg_{C,\eta} k^2/H\), the diagonal error after averaging
+and dividing by \(f^2\) is
+\[
+ \ll_{C,\eta,\nu}\frac{k}{Nf}+\frac{H}{Nf^2}+
+                    \frac{\sqrt{H/N}}{f}
+ \ll_{C,\eta,\nu}\frac H{kf}+\left(\frac H{kf}\right)^2=o(1)
+\]
+by \eqref{degree}. Thus
+\begin{equation}\label{energy}
+     \sum_{z\in E} M_z^2+\gamma H\sum_{\ell\in J}N_\ell^2
+                                   \le (1+o(1)) f^2 .
+\end{equation}
+For every \(a\in S\) we have \(J+a\supseteq T_{2\eta}\).
+By \eqref{many}, \(\sum_{\ell\in J}N_\ell\ge\tau Nf/(3C_0 k)\).
+Take absolute \(C_3\) and positive \(c_\eta\) depending on
+\(C,\eta\) so that \(|J|\le C_3N\) and \(NH\ge c_\eta k^2\).
+Cauchy--Schwarz now gives
+\[
+     \gamma H\sum_{\ell\in J}N_\ell^2\ge\beta f^2,
+  \qquad \beta=\min\left(\tfrac12,
+        \frac{\gamma\tau^2 c_\eta}{9 C_0^2 C_3}\right)>0 .
+\]
+In particular \(\beta\) is independent of \(\nu,\xi\).
+On the other hand, the exact identity
+\(\sum_z\sigma_z m_z(F)=\sum_z\rho_z M_z\)
+and \eqref{energy} imply
+\[
+                    B-\xi\le A\sqrt{1-\beta+o(1)} .
+\]
+Choosing \(\nu,\xi\) at the outset so that also
+\(A-B+\xi<\beta/4\) gives the contradiction.
+\end{proof}
+
+\section{Recovering variation}
+\begin{proof}[Proof of Theorem~\ref{tv}]
+Take an axis-parallel square \(Q\) containing \(G+T\)
+and \(G\) with \(|Q|\le (1+O(\eta))k^2\).
+By \eqref{tail}, Lemma~\ref{bound}, and \(\mu(G)=1-o(1)\),
+\[
+ k^2\sum_{z\in Q}(\rho_z-k^{-2})^2
+ =k^2\|\rho\|_2^2-2\sum_z\rho_z+|Q|/k^2
+ \le O(\eta)+O_{C,\eta}(D^{-1/2})+o_{C,\eta,D}(1).
+\]
+Use Cauchy--Schwarz, and then \eqref{tail}, to get
+\[
+            \limsup_{k\to\infty}\|\omega-u\|_1\ll\sqrt\eta
+\]
+by letting \(D\to\infty\) for fixed \(\eta\). Each coset
+has the same \(\omega\) and \(\mu\) mass, so this proves
+\eqref{conclusion} on sending \(\eta\downarrow0\).
+
+For the half-plane version consider points that change membership
+in their coset's prescribed region when a shift from \(T\) is
+applied. Their \(\mu\) mass is at most the \(\omega\) mass of
+their enlargement by \(T\), since every shifted copy lands there.
+
+As \(N\to\infty\), there are nonzero shifts. If \(T\) spans the plane, choose \(a,b\in T\) maximizing
+\(|\det(a,b)|\). Every \(t\in T\) has coefficients of modulus
+at most one in this basis, by Cramer's rule. In rank one take
+one longest vector instead. For each boundary with equation
+\(\psi(z)=w\), where \(\psi\) is linear, choose \(v\) among
+these at most two vectors maximizing \(|\psi(v)|\).
+If this maximum is zero that boundary cannot be crossed.
+Otherwise \(\max_T|\psi(t)|\le2|\psi(v)|\). Every point of the
+enlargement due to this boundary satisfies
+\(|\psi(z)-w|\le4|\psi(v)|\). On any coset of \(\Z v\) in
+\(Q\) this counts at most nine points per boundary.
+That coset belongs to a single coset of \(\Lambda\), so has
+only the prescribed bounded number of boundaries. For each of
+the at most two choices of \(v\), the number of cosets of
+\(\Z v\) meeting \(Q\) is \(O(k\|v\|_\infty)=O(\eta k^2)\)
+by counting positions with predecessor outside \(Q\).
+Hence the enlarged set in \(Q\) has \(O(\eta k^2)\) points,
+and the sum of discrepancies costs at most
+\(2\|\omega-u\|_1+O(\eta)\).
+Finally deletion of primes up to \(Bk\) costs \(o(1)\) in total
+as in \cite{lines}.
+\end{proof}
+
+\section{Consequence and limitation}
+The changing-slope array in \cite{lines} places all its mass
+on \(j-a_ki\bmod k\in D_k\), with \(a_k=\sqrt k+2\) for
+the chosen powers of four, and \(|D_k|/k\to1/16\).
+Corollary~\ref{slope} excludes this array as well as every
+choice of slope with that concentration. Under \(L\ge c k K\), for any fixed
+\(\epsilon>0\) it likewise excludes covering the entire rough
+support with at most \((1-\epsilon)k\) such residues.
+In the range \(H=O(k)\) this does not test individual cells as cosets,
+since the lattice \(k\Z^2\) has index \(k^2\).
+
+In the range \(H=O(k)\) these tests alone still permit sparse numerical arrays.
+Independently retain each grid cell with probability \(1/16\)
+and give it mass \(16/k^2\) when retained, zero otherwise.
+With probability tending to one, the whole family of
+restricted-coset tests in Theorem~\ref{tv} has error
+\(O_C(\sqrt{K/k})\) for a fixed bound on the number of cuts, whereas \(k^2\sum p_z^2=16+o(1)\)
+for the resulting masses \(p_z\). To verify this, the number of
+lattices of index at most \(Ck\) is polynomial in \(k\).
+The generators may be chosen
+as \((r,b),(0,d)\) with \(rd\le Ck,\ 0\le b<d\).
+There are polynomially many individual cosets and intersections
+with a bounded number of half-planes on the grid. Indeed,
+as a normal direction rotates the ordering of the grid points
+can change only at a tie between two of them, giving a polynomial
+number of orderings, each allowing at most \(k^2+1\) cuts.
+Ties can be kept as blocks. The exponential Markov bound of
+\cite{prev}, with a union bound, gives
+\[
+  \left|\sum_{z\in E}(p_z-k^{-2})\right|
+                   \ll_C \sqrt{|E|K}/k^2
+\]
+simultaneously for every such intersection. For a fixed
+lattice sum this over at most \(Ck\) disjoint intersections
+and apply Cauchy--Schwarz. Taking the whole grid gives the
+energy claim by counting retained cells. This last example
+addresses the distribution tests only. It makes no claim to
+meet the full arithmetic or exact line constraints.
+
+\begin{thebibliography}{9}
+\bibitem{prev} Project, Part LXVI, \emph{Distribution of the
+common prime powers}, \texttt{lengths/part66/Translated-Grid.tex}.
+\bibitem{lines} Project, Part LXVII, \emph{Distribution on
+individual parallel lines}, \texttt{lengths/part67/Parallel-Lines.tex}.
+\bibitem{sep} Project, Part LXIV, \emph{A common set of separating
+primes}, \texttt{lengths/part64/Separating-Primes.tex}.
+\bibitem{var} Project, Part XLVII, \emph{Removing a logarithm from
+the gcd variance bound},
+\texttt{lengths/part47/Newton-Moments.tex}.
+\end{thebibliography}
+\end{document}
