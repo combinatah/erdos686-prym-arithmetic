@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\lb}{\log_2}
+\title{Part LXVIII, addendum. Interpolation from the omitted cells\\
+\large Higher order contact with a uniform bound on the number of equations}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The short-list argument of Part LI required a support of size
+at most \(k^2/3\). We obtain a list for any support omitting
+at least \(Ck^2/\log k\) cells for a sufficiently large absolute
+constant \(C\). For \(h\) omitted cells in this range the list
+has length \(O(k^3/(h\log k))\). We use Taylor data on the
+complement, which leaves at most \(2k^2\) linear equations
+regardless of the order of contact. For a refined support which
+includes selected small primes we also give a height-dependent
+version. The list is per support and may contain an integer point.
+This does not give uniform impossibility.
+\end{abstract}
+
+\section{Statement for the original support}
+Use \(F_k(X)=\prod_{i=1}^k(X+i)\). A representation means
+\[
+ P=(m,n)\in\Z^2,\quad m\ge n+k,\quad n\ge0,\quad
+ F_k(m)=4F_k(n).
+\]
+Use the projective curve \(C\) and grid \(Q_{ij}=(-i,-j)\)
+of Part LXVIII \cite{main}. Write \(S\) for an arbitrary
+prescribed grid subset and \(h=k^2-|S|\). For a representation,
+let \(S_{>k}\) be the set of cells where a prime above \(k\)
+divides both \(m+i\) and \(n+j\).
+
+\begin{theorem}\label{original}
+There is an absolute constant \(C_*>0\) such that for all
+sufficiently large \(k\) and each \(S\) with
+\(h\ge C_* k^2/\lb k\), one can construct from \(k,S\)
+a nonzero polynomial in \(\Q[T]\) of degree
+\[
+                       O\left(\frac{k^3}{h\lb k}\right)
+\]
+whose roots contain every \(n\) in a representation with
+\(S_{>k}=S\). In particular for any fixed \(\epsilon>0\),
+the degree is \(O_\epsilon(k/\lb k)\) for
+\(|S|\le(1-\epsilon)k^2\), at either parity and every height.
+\end{theorem}
+
+The construction can use finite enumeration. We make no
+polynomial time assertion. The key issue is obtaining an
+estimate uniform in the contact order \(a\).
+
+\section{An invertible matrix on the entire grid}
+Let \(a\ge2\) be an integer. Set \(x=-X,\ y=-Y\) and
+\[
+  G(y)=\binom{y-1}k,\qquad G(x)=4G(y)\quad\text{on }C,\qquad
+  M=\operatorname{lcm}(1,\ldots,k).
+\]
+Use the rectangular collection of \(ak^2\) polynomials
+\begin{equation}\label{rectangle}
+     \binom{x-1}i\binom{y-1}j G(y)^v,
+       \quad 0\le i,j<k,\quad 0\le v<a.
+\end{equation}
+The degree of a coordinate is \(i+j+vk\). This is a shifted
+version of the basis of Part LXVIII. Below degree \(ak\),
+the coordinates up to any degree \(t\) form a basis of
+\(H^0(C,\cO_C(t))\), by reduction in \(x\) and triangularity
+in \(y\). At each grid cell, \(z=G(y)\) is a local parameter
+over \(\Q\).
+
+\begin{lemma}\label{inverse}
+Taking coefficients of \(z^s\), \(0\le s<a\), at all grid
+points gives an invertible square matrix \(D_a\) on
+\eqref{rectangle}. Both \(M^{a-1}D_a\) and \(M^{a-1}D_a^{-1}\)
+are integral with entries bounded by \(2^{O(ak)}\), with an
+absolute implied constant.
+\end{lemma}
+\begin{proof}
+First take \(v=0\) and call the matrix of coefficients of
+order \(s\) at the grid \(E_s\). At a cell \(x=r,\ y=t\)
+write \(z=Mw,\ x=r+M U,\ y=t+M V\). The two equations become
+\[
+  U\prod_{\ell\ne r}\left(1+\frac{M U}{r-\ell}\right)
+           =4(-1)^{k-r}k\binom{k-1}{r-1}w,\qquad
+  V\prod_{\ell\ne t}\left(1+\frac{M V}{t-\ell}\right)
+           =(-1)^{k-t}k\binom{k-1}{t-1}w,
+\]
+where \(1\le\ell\le k\). They have unique solutions in
+\(w\Z[[w]]\) by recursion. Each coefficient of order
+\(s\ge1\) is bounded by \(2^{O(ks)}\). Indeed in the recursion
+for \(U\), the linear term costs \(2^{O(k)}\) and the
+coefficient of \(U^j\) for \(j\ge2\) costs at most
+\((kM)^{j-1}\), with \(\lb M=O(k)\). An iterated term of
+order \(s\) corresponds to a rooted ordered tree with \(s\)
+leaves and internal arities \(j\ge2\). The sum of \(j-1\)
+over internal vertices is \(s-1\), so there are at most
+\(2s-1\) vertices and \(2^{O(s)}\) possible trees by encoding
+the traversal with opening and closing parentheses. The same
+argument works for \(V\).
+
+For \(1\le u\le k\) the polynomial
+\[
+ \binom{M U}u=\frac{M}{u}U\prod_{\ell=1}^{u-1}
+                          \left(\frac{M}{\ell}U-1\right)
+\]
+is integral in \(U\), and the coefficient of \(U^j\) for
+\(j\ge1\) is bounded by \(2^k M^j\).
+Binomial addition now gives integral \(M^s E_s\) with entries
+\(2^{O(k(s+1))}\) in absolute value. In composing the power
+series only powers through \(s\) matter, and the number of
+ordered compositions of \(s\) costs at most \(2^{O(s)}\).
+
+The matrix \(E_0\) is the tensor square of the lower triangular
+Pascal matrix with entries \(\binom{r-1}i\). Its inverse has
+the same entries with alternating signs, hence is integral
+of size \(2^{O(k)}\). In layer order, \(D_a\) has block
+\(E_{s-v}\) for \(s\ge v\) and zero otherwise. The inverse
+has the same pattern with blocks \(L_0=E_0^{-1}\) and
+\[
+          L_s=-E_0^{-1}\sum_{i=1}^s E_i L_{s-i}.
+\]
+Therefore \(M^s L_s\) is integral. Expanding over ordered
+compositions of \(s\), every product costs \(2^{O(k(s+1))}\)
+including the factors of \(k^2\) in matrix multiplication.
+This proves both assertions.
+\end{proof}
+
+\section{The residual dimension}
+Assume
+\begin{equation}\label{slack}
+             ah\ge 4k^2/3,\qquad d=\lfloor(a-1/4)k\rfloor,
+             \qquad j_0=d-\lfloor k/40\rfloor .
+\end{equation}
+Write \(V_t=H^0(C,\cO_C(t)(-a\sum_{Q\in S}Q))\), and let
+\(\Lambda_t\) be its lattice in the coordinates \eqref{rectangle}.
+For a positive integer \(T\) let \(W\) be the span of the vectors
+of \(\Lambda_{j_0}\) of maximum norm at most \(2^T\).
+
+\begin{lemma}\label{codim}
+For \(T\ge C_1 ak\) with a sufficiently large absolute \(C_1\),
+\[
+            u=\operatorname{codim}_{V_{j_0}} W
+                       \ll \frac{a k^3}{T}.
+\]
+If \(u\le k/200\) and \(k\) is sufficiently large, the scheme
+\(B\) of common zeros after removing the prescribed contacts
+has length \(b\le u\), misses infinity, and
+\[
+       W\cdot H^0(\mathbb P^2,\cO(d-j_0))
+             =H^0\left(C,\cI_B\cO_C(d)
+                           \left(-a\sum_{Q\in S}Q\right)\right).
+\]
+The product space admits integral spanning vectors of at most
+\(T+O(k+\lb a)\) bits in the shifted basis.
+\end{lemma}
+\begin{proof}
+Keep only the \(ah\) columns of \(M^{a-1}D_a^{-1}\)
+corresponding to Taylor data at omitted cells. Call this
+rectangular matrix \(J\). Its columns give independent vectors
+vanishing to the required order on \(S\). The submatrix \(A\)
+of rows of degree above \(j_0\) has at most \(2k^2\) rows,
+since only the two largest values of \(v\) can contribute.
+Over \(\Q\), \(J\) identifies \(\ker A\) with \(V_{j_0}\).
+
+Use independent rows of \(A\) and the box of integer vectors
+with coordinates from zero to \(2^{\lfloor T/2\rfloor}\).
+Differences in the same fibre map under \(J\) to vectors of
+norm at most \(2^T\) by Lemma~\ref{inverse}, increasing \(C_1\)
+to absorb \(\lb(ak^2)\). If the row rank is \(\rho\),
+there are at most \(2^{\rho(\lfloor T/2\rfloor+O(ak))}\)
+images. A fibre has size at most
+\((1+2^{\lfloor T/2\rfloor})^{\dim W}\) by projection on
+independent coordinates and injectivity of \(J\).
+Comparing with the full box gives \(uT\ll \rho ak\ll ak^3\).
+
+For \(t\ge j_0-2\) the degree slack for the vanishing theorem
+on the integral plane curve \cite{vanish} is
+\[
+ kt-(k^2-3k+a|S|)\ge ah-(51/40)k^2\ge k^2/20.
+\]
+The proof of the growth lemma of Part LXVIII therefore applies
+with this prescribed divisor, including its singular-point
+argument and the degree bound at infinity.
+For the coefficient assertion multiply by
+\(\binom{x-1}r\binom{y-1}s\), \(r+s\le d-j_0\).
+Leave \(G(y)^v\) outside the multiplication. In each variable
+the ordinary Newton products have indices below \(2k\) and
+integral coefficients \(2^{O(k)}\). If an index \(e\ge k\)
+occurs, use
+\[
+       \binom{x-1}e=4G(y)\frac{\binom{x-1-k}{e-k}}{\binom ek}
+\]
+and the corresponding \(y\) formula without the factor four.
+Shift back by binomial addition. The two denominators divide
+\(\operatorname{lcm}(1,\ldots,2k)^2\) in product. Total
+degree never increases, so the resulting layer index is below
+\(a\). Summing over the input coordinates proves the bound.
+\end{proof}
+
+\section{Application at all heights}
+Let \(H=\lb((n+k)/k)\). From Part LI \cite{list}, the product
+\(R\) of all prime powers above \(k\) in \(F_k(n)\) satisfies
+\[
+ \lb R\ge kH-O(kH/\lb k),\qquad H\ge\lb k-O(1),\qquad
+ |S_{>k}|\lb k\le k(H+\lb k).
+\]
+Each such prime power occurs in a unique matched pair.
+For any \(G_0\in\Lambda_t\) with \(S_{>k}\subset S\) we have
+\(R^a\mid G_0(P)\). Indeed at each such prime \(p\) the series
+of Lemma~\ref{inverse} converge at
+\(w=\binom{-n-1}k/M\in p\Z_p\) and give the actual coordinates
+since the local equations have unique solutions in \(p\Z_p\).
+The first \(a\) coefficients vanish and \(v_p(w)=v_p(R)\).
+For a coefficient bound \(2^T\) the archimedean estimate is
+\begin{equation}\label{arch}
+            |G_0(P)|\le 2^{T+tH+O(ak)}\qquad(t\le d).
+\end{equation}
+This follows from \(m+k\le2(n+k)\), \(k^\ell/\ell!\le e^k\)
+and the at most \(ak^2\) coordinates.
+
+\begin{proof}[Proof of Theorem~\ref{original}]
+For \(|S|\le k^2/3\) use Part LI directly. Otherwise
+\(H\ge k\lb k/4\) for large \(k\) when \(S_{>k}=S\).
+Choose
+\[
+        a=\left\lceil\frac{4k^2}{3h}\right\rceil,
+        \qquad T=\left\lfloor\frac{k^2\lfloor\lb k\rfloor}{64}
+                   \right\rfloor .
+\]
+By choosing \(C_*\) sufficiently large, \(a/\lb k\) is as
+small as required for large \(k\). Thus
+\[
+ a\lb R - dH-O(ak)
+     \ge kH/4-O(akH/\lb k)-O(ak)\ge kH/8>T.
+\]
+All sections generating \(W\) vanish at \(P\).
+Lemma~\ref{codim} gives \(u\ll ak/\lb k\le k/200\)
+after enlarging \(C_*\), and \(P\in B\).
+Take the characteristic polynomial of multiplication by
+\(Y\) on the finite rational coordinate algebra of \(B\),
+using the constant one for the empty scheme. The algebra
+is computable by imposing the common section equations on
+the affine curve and removing the prescribed divisor locally.
+Equivalently one can first discard all grid points by
+inverting \(G(y)\), since no representation is on the grid.
+This gives a polynomial of degree at most \(b\) containing
+all the required roots. Since \(a\ll k^2/h\), the result follows.
+\end{proof}
+
+\section{Counting the small primes once}
+For a representation set
+\[
+ N_0=\binom{n+k}k,\qquad e_p=v_p(N_0),\qquad
+ c_p=v_p(M),\qquad R_*=\frac{N_0}{\gcd(N_0,M)}.
+\]
+Whenever \(e_p>c_p\), there is a unique term in each block
+divisible by \(p^{e_p}\). To see existence, subtract the
+valuation of \(k!\) from that of each block. At each power
+of \(p\) the difference of counts of multiples is zero or
+one. Thus the difference of valuations is bounded by the
+maximum valuation in the block. These differences are \(e_p\)
+and \(e_p+v_p(4)\), respectively. For uniqueness use
+\(p^{e_p}>k\).
+Let \(S_*\) consist of the corresponding pairs of positions,
+so \(S_{>k}\subseteq S_*\) and at most \(\pi(k)\) extra cells
+are used.
+
+\begin{lemma}\label{allprimes}
+If \(S_*\subseteq S\), then every \(G_0\in\Lambda_t\) satisfies
+\[
+          R_*^a\mid G_0(P),\qquad \lb R_*\ge kH-O(k).
+\]
+\end{lemma}
+\begin{proof}
+For \(e_p>c_p\), take \(x=-m,\ y=-n\) and the matched cell
+\((r,t')\). The quantities \((x-r)/M,(y-t')/M\) and
+\(w=G(y)/M=(-1)^k N_0/M\) belong to \(p\Z_p\).
+The two equations in Lemma~\ref{inverse} have integral
+coefficients and linear coefficient one on the left.
+Their solutions in \(p\Z_p\) are unique, since subtracting
+two evaluations factors as the difference times a unit.
+Hence the integral series in \(w\) give the actual coordinates
+also for small \(p\). The order of contact gives divisibility
+by \(p^{a(e_p-c_p)}\). Multiply over primes and use
+\(\binom{n+k}k=\prod_{i=1}^k(1+n/i)\ge ((n+k)/k)^k\)
+and \(\lb M=O(k)\).
+\end{proof}
+
+\begin{theorem}\label{higher}
+There are absolute constants \(C_2,C_3\) such that the
+following holds at all sufficiently large \(k\). Given \(S\)
+with \(h\ge1\) omitted cells, put \(a=\lceil4k^2/(3h)\rceil\).
+For an integer \(H_0\ge C_2 ak\), a polynomial depending
+only on \(k,S,H_0\) of degree at most
+\[
+                         C_3 a k^2/H_0
+\]
+contains as roots all \(n\) from representations with
+\(H\ge H_0\) and \(S_*\subseteq S\).
+In particular, if \(h_*=k^2-|S_*|\) is positive then
+\[
+                           h_* H\ll k^4 .
+\]
+\end{theorem}
+\begin{proof}
+Take \(T=\lfloor k H_0/16\rfloor\). Equations \eqref{arch}
+and Lemma~\ref{allprimes} force vanishing at \(P\), since
+\[
+          a\lb R_*-dH-O(ak)\ge kH/4-O(ak)>T.
+\]
+Now \(u\ll ak^2/H_0\le k/200\) for a suitable \(C_2\).
+Apply Lemma~\ref{codim} and use the same characteristic
+polynomial construction. For the last claim take \(S=S_*\).
+If \(\lfloor H\rfloor<C_2 ak\) the result follows immediately.
+Otherwise apply the theorem with \(H_0=\lfloor H\rfloor\).
+The polynomial must have degree at least one. Hence
+\(H\ll ak^2\ll k^4/h_*\).
+\end{proof}
+
+More generally the same proof works if \(S\) misses some
+of the assigned primes, provided the logarithm of their
+combined contribution to \(R_*\) is at most \(kH/(16a)\).
+In this case use just the factors assigned to \(S\).
+The loss in the last display is at most \(kH/16\).
+For example, at a fixed height lower bound as above,
+an empty residual scheme then forces a positive amount
+of mass on the omitted cells.
+
+\section{Scope and related work}
+Theorem~\ref{higher} gives a list tied to the refined positions.
+The large-height bound on the number of omitted cells has
+the same scale as the variance bound in Part XLVII
+\cite{moments} for cells with small gcd. The list and
+the reduction to at most \(2k^2\) equations are the aims
+here. The proof uses the growth argument of Part LXVIII,
+the short-list construction of Part LI and the grid
+parametrizations underlying the project. No priority claim
+is made. When \(h=0\), uniform order \(a\) on the full grid
+already forces every vector of degree below \(ak\) to be zero
+by Lemma~\ref{inverse}. When the residual scheme is a singleton,
+the metric obstruction in Part LXVIII is still present.
+Neither conclusion rules out a representation.
+
+\begin{thebibliography}{9}
+\bibitem{main} Project, Part LXVIII, \emph{The last minimum and
+the common zero scheme}, \texttt{Last-Minimum.tex}.
+\bibitem{list} Project, Part LI, \emph{Double contact and a short
+list from the occupied grid}, \texttt{lengths/part51/Residual.tex}.
+\bibitem{moments} Project, Part XLVII, \emph{Removing a logarithm
+from the gcd variance bound}, \texttt{lengths/part47/Newton-Moments.tex}.
+\bibitem{vanish} Stacks Project, Lemma 53.22.1,
+\url{https://stacks.math.columbia.edu/tag/0E3A}.
+\end{thebibliography}
+\end{document}
