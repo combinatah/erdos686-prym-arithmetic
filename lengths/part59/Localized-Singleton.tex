@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\title{Part LIX: Uniform localized singleton witnesses}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent Scope: for every length $k\ge2$ and every height $N\ge k^2$, a localized quadratic body on a window of relative width at most $2^{-32}k^{-3}$ contains at most one integer witness, which is exactly on the quadratic cone. Three rational distance tests either exclude the window or recover that witness. No high-height threshold, Matveev estimate, Subspace theorem or effective Roth input is needed. The possible remaining square-scale witness has not been excluded uniformly.
+
+\section{Uniform slope and derivative estimates}
+Use $F_k(n)=\prod_{i=1}^k(n+i)$ and the target $F_k(m)=4F_k(n)$, $n\ge0$, $m\ge n+k$. Put $X=2m+k+1$, $Y=2n+k+1$, $\lambda=4^{1/k}$ and $G_k(T)=\prod_{i=1}^k(T+2i-k-1)$. Pairing opposite offsets gives $1<X/Y<\lambda\le1+2/k$ and hence $Y>k^2$. For any real $Y\ge k^2$ define the unique real slope $1<r<\lambda$ by $G_k(rY)=4G_k(Y)$, using strict monotonicity and the endpoint signs.
+
+Write $z=k^2/Y^2$, $t=1-\lambda^{-2}$, $\ell=(\lambda-\lambda^{-1})/2$ and
+$\mu_j=k^{-1}\sum_i((2i-k-1)/k)^{2j}$. The midpoint convexity bound gives $\mu_j\le1/(2j+1)$ and $\mu_1=(1-k^{-2})/3\ge1/4$. The slope equation is
+\[
+ 2\log(\lambda/r)=\sum_{j\ge1}\frac{\mu_jz^j}{j}(1-r^{-2j}).
+\]
+As in Part XLII, $d=2\log(\lambda/r)/t$ solves
+\[
+ d=\sum_{j\ge1}\frac{\mu_jz^j}{jt}(1-(1-t)^j e^{jtd}).
+\]
+On $|z|\le1/2$, $|d|\le1$ the right side has derivative in $d$ of modulus at most $1/3$, using $(1-t)e^t\le1$, and value at zero of modulus at most $1/3$. Thus uniform iteration gives an analytic fixed point of modulus at most $2/3$, with $d(0)=0$. The real slope agrees with this solution since its log equation gives $0\le d\le\sum\mu_jz^j\le1/3$. Now $r=\lambda-\ell b(z)$ with $b=2(1-e^{-td/2})/t$, so $|b|\le(2/3)e^{1/4}<1$ as $t\le3/4$, and $b(0)=0$. Since $\ell<2/k$, Schwarz's lemma gives
+\begin{equation}\label{offset}
+ k/(32Y^2)\le\lambda-r\le4k/Y^2 .
+\end{equation}
+For the lower bound, $r-1\ge1/(2k)$ follows from $\lambda\ge1+\log(4)/k$ and the upper correction $4/k^3$ for $k\ge3$, and directly from $\lambda=2$ for $k=2$. Therefore $1-r^{-2}\ge1/(4k)$ and the first term of the log equation bounds $\log(\lambda/r)$ below by $z/(32k)$. Use $\lambda-r\ge r\log(\lambda/r)$.
+
+For $w=Y^2\ge k^4$ and $i=1,2$ put $f_i(w)=wr(k^2/w)^i$. On the analytic disk $|r^i-\lambda^i|\le12/k$, since $\lambda\le2$ and $|r-\lambda|\le2/k$. Cauchy's bound gives $|[z^j]r^i|\le12\cdot2^j/k$ for $j\ge1$. Write $f_i(w)=\lambda^i w+c_i+e_i(w)$, with the constant correction $c_i$. Termwise differentiation of the convergent tail, with $x=2k^2/w\le1/2$, gives
+\begin{equation}\label{derivative}
+ |e_i'(w)|\le(12/k)\sum_{j\ge2}(j-1)x^j
+ \le192 k^3/w^2 .
+\end{equation}
+
+\section{Uniform localized singleton theorem}
+Fix integers $U>N\ge k^2$, $\eta=U/N-1\le2^{-32}k^{-3}$. Put $T=U^2-N^2$, $E=192k^3T/N^4$, $L=(1,\lambda,\lambda^2)$ and
+$P_0=(N^2,N^2r_0,N^2r_0^2)$ with $r_0=r(k^2/N^2)$.
+By \eqref{derivative}, all real branch monomial points in the window belong to the body with center $P_0$ and generators of widths $T,E,E$ along $L$ and the last two coordinate axes. Enlarge this to
+\[
+ \mathcal B=P_0+\{sL+(0,e_1,e_2): |s|\le128T,\ |e_i|\le128E\}.
+\]
+\begin{theorem}
+$\mathcal B\cap\Z^3$ has at most one point. Every integer witness $(w,v,u)$ is positive and satisfies $wu=v^2$ exactly.
+\end{theorem}
+\begin{proof}
+Set $S=128T\le2^9\eta N^2$, $J=128E\le2^{17}\eta k^3/N^2$, using $T\le3\eta N^2$, and $C_0=N^2(\lambda-r_0)\in[k/32,4k]$ by \eqref{offset}. Each point of the body has $N^2/2\le w\le2N^2$, positive $v,u$, and $|N^2r_0+s\lambda|\le3N^2$ by the smallness of $\eta$.
+
+The cone polynomial $\mathcal Q(w,v,u)=wu-v^2$ takes the value $sN^2(\lambda-r_0)^2$ at $P_0+sL$. Adding the last two coordinate errors changes it by at most $9N^2J$, since $J<N^2$. Consequently
+\[
+ |\mathcal Q(P)|\le2^{13}\eta k^2+9\cdot2^{17}\eta k^3
+ <2^{21}\eta k^3<1.
+\]
+For an integer witness the cone polynomial is integral, hence zero.
+
+Suppose there are two integer witnesses $P,P'$ with slopes $r=v/w$, $r'=v'/w'$. Since $r=\lambda+(-C_0+e_1)/w$ and likewise for $r'$, we obtain
+\[
+ |r-r'|\le4C_0(2S)/N^4+4J/N^2<2^{18}\eta k/N^2
+\]
+using $N^2\ge k^4$. The mixed polar form $wu'+w'u-2vv'=ww'(r-r')^2$ is a nonnegative integer below $2^{38}\eta^2 k^2<1$. Thus the slopes agree. Since $J<C_0/2$, $|\lambda-r|\ge k/(128N^2)$. Subtract the two equations for the common slope to get $|w-w'|\le256JN^2/k\le2^{25}\eta k^2<1$. Hence the two witnesses coincide.
+\end{proof}
+Unlike the at-infinity body of Part LVIII, this body is localized at an actual real branch point. It cannot have a multiple-witness affine line or a non-cone integer point at any length or absolute height satisfying the stated width condition.
+
+\section{Three rational certificate tests}
+\begin{theorem}
+The preceding window admits a deterministic exact decision procedure, polynomial in $k,\log U$: three quadratic coefficient vectors suffice to give a direct exclusion certificate or recover the unique possible integer cone witness. Exact square and product tests then decide the window.
+\end{theorem}
+\begin{proof}
+Choose rational $\widehat P_0$ with first coordinate $N^2$ and other errors at most $E/4$, and $\widehat L=(1,a,b)$ with other errors at most $E/(4T)$. Dyadic lower brackets of denominator $D\ge16N^2/E$ for $\lambda,r_0$, computed by exact bisection of the monotone equations on $[1,2]$, and their squares suffice. All bit lengths are polynomial in $\log U,\log k$, since $T\ge1$, and each product test uses $k$ factors. The rational body with center $\widehat P_0$ and widths $T,2E,2E$ along $\widehat L$ and the last two axes contains all actual branch points. Its dilation by 16 is contained in $\mathcal B$, since its leading displacement is at most $16T$ and the other errors relative to the exact center and direction are at most $32E+E/4+16T(E/(4T))<128E$.
+
+For $c\in\Z^3$ define $L_c=(T(c_0+ac_1+bc_2),2Ec_1,2Ec_2)$. The strict rational distance test
+\[
+ \operatorname{dist}(c\cdot\widehat P_0,\Z)>\|L_c\|_1
+\]
+excludes the entire interval by integrality of any actual monomial vector. Apply LLL with parameter $3/4$ to the rank-three lattice of the $L_c$, after clearing denominators. Let its basis be $g_i=L_{c_i}$. Its product of lengths is less than twice the covolume: the squared Gram--Schmidt lengths satisfy $s_{i+1}^2\ge s_i^2/2$, and size reduction bounds $\|g_2\|^2\le(3/2)s_2^2$, $\|g_3\|^2\le(5/2)s_3^2$. The dual basis thus has $\|g_i^*\|\le2/\|g_i\|$ by cofactors.
+
+Test the three $c_i$. If none passes, round $c_i\cdot\widehat P_0$ to a nearest integer $d_i$. The $c_i$ are a unimodular basis, so $c_i\cdot P=d_i$ defines an integer point $P$. The error functional on the lattice is represented by
+\[
+ \xi=\sum_{i=1}^3(c_i\cdot\widehat P_0-d_i)g_i^*,
+ \qquad \|\xi\|\le6\sqrt3<16.
+\]
+Hence $P$ belongs to the dilated rational body and therefore to $\mathcal B$. Every actual monomial point must coincide with it by the singleton theorem. The argument allows either choice at ties. Test $w=Y^2$, $u=X^2$ for positive integer square roots, $v=XY$, the original parity, disjointness and window conditions, and $G_k(X)=4G_k(Y)$. These exact operations complete the decision. For a singleton-height window $U=N$, binary search for the only possible integer $X$ instead.
+\end{proof}
+
+The integer cone point has the unique form $(h q^2,h pq,h p^2)$ with positive integers $h,p,q$ and $(p,q)=1$: write $v/w=p/q$, then integrality of $u=v^2/w$ implies $q^2\mid w$. The point has a positive integer lift precisely when $h$ is a square. This is an isolated-point filter, not a uniform proof that square-scale witnesses fail the product equation.
+
+\section{Coverage and limitations}
+Cover a finite range $k^2\le Y\le H$ with successive windows ending at $\min(H,\lfloor N(1+2^{-32}k^{-3})\rfloor)$ and starting the next at $U+1$. The number is $O(2^{32}k^3(1+\log H))$: up to $2^{32}k^3$ use singleton-height tests, and thereafter the starting heights increase by at least the indicated multiplicative factor. The previous even-length Runge cap has $\log H=O(k\log k)$; hence this supplies a separate polynomial-in-$k$ algorithm for each even length. The constants are not practical for an exhaustive sweep. The theorem does not assert a finite cap at odd lengths; previous fixed-length height inputs can be used separately.
+
+The new certificate is localized and quadratic, not Part LIV's original quartic test at infinity. It does not imply that every original direct quartic test has a witness. A true solution would be an integer point of the new body, so singleton uniqueness alone does not prove impossibility. The final square-scale witness has not been universally rejected, and no finite list of lengths covers all $k$. No all-length impossibility, new individual length exclusion or Lean verification is claimed.
+
+\section*{Verification}
+The accompanying Python prototype uses exact rational LLL, dyadic root brackets and integer products. A completed local run found 32 direct-certificate windows and rejected 228 singleton-height tests at the selected finite inputs; 16 planted rank-one rational-center controls successfully exercised the fallback (not solutions of the ratio-four equation). These tests are not a contiguous search or formal verification. This proof uses the analytic slope method of Part XLII and standard LLL, not the earlier effective transcendence inputs.
+
+\begin{thebibliography}{9}
+\bibitem{prior} Project, Parts XLII, LIV, LVII, LVIII.
+\bibitem{lll} A. K. Lenstra, H. W. Lenstra Jr. and L. Lov\'asz, Factoring polynomials with rational coefficients, Math. Ann. 261 (1982), 515--534, \url{https://doi.org/10.1007/BF01457454}.
+\bibitem{problem} Erd\H{o}s Problems, \#686, \url{https://www.erdosproblems.com/686}.
+\end{thebibliography}
+\end{document}
