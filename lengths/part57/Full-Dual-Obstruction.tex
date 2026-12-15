@@ -102,7 +102,7 @@ All constants are effective because the degrees are fixed. A sufficiently large 
 
 \section{The surviving nonlinear components}
 \begin{theorem}
-Under the preceding thin-window hypotheses, if the body is not empty, all genuine solutions satisfy at least five independent even polynomial equations of total degree at most four. Every common absolutely irreducible curve component is a line through the origin. A list of at most eight positive integer pairs covers the possible solutions, by bounded-degree algebraic recovery and a monotone product test on the common rational lines.
+Under the preceding thin-window hypotheses, if the body is not empty, all genuine solutions satisfy at least five independent even polynomial equations of total degree at most four. Every common absolutely irreducible curve component is a line through the origin. A list of at most four positive integer pairs covers the possible solutions, by bounded-degree algebraic recovery and a monotone product test on the common rational lines. If a common line is present, at most two pairs are needed.
 \end{theorem}
 \begin{proof}
 The augmented annihilator has dimension at least five. The corresponding polynomial space is contained in
@@ -113,9 +113,16 @@ Let $D$ be the common gcd of degree $g\le4$, necessarily homogeneous. On its at 
 \[
  (t^2Y^2-h^2)/(Y^2-h^2)=t^2+(t^2-1)h^2/(Y^2-h^2).
 \]
-Each line gives at most one actual pair, found by exact binary search. After dividing by $D$, the residual polynomials have gcd one. Unless one is constant, choose two rational linear combinations with gcd one (avoid the finitely many divisibility hyperplanes for factors of the first polynomial). Their degree is at most $4-g$. Bezout gives at most $(4-g)^2$ distinct isolated complex affine zeros. Their simultaneous sign symmetry means at most $\lfloor(4-g)^2/2\rfloor$ positive pairs. Resultants and integer root recovery operate in bounded degree. The combined bound is $g+\lfloor(4-g)^2/2\rfloor\le8$.
+Each line gives at most one actual pair, found by exact binary search. After dividing by $D$, the residual polynomials have gcd one. Unless one is constant, choose two rational linear combinations with gcd one (avoid the finitely many divisibility hyperplanes for factors of the first polynomial). Their degree is at most $4-g$. Bezout gives at most $(4-g)^2$ distinct isolated complex affine zeros. Their simultaneous sign symmetry means at most $\lfloor(4-g)^2/2\rfloor$ positive pairs. Resultants and integer root recovery operate in bounded degree. The combined bound at this stage is $g+\lfloor(4-g)^2/2\rfloor\le8$. It can be sharpened as follows.
+
+Consider the three ordinary quadratic coordinates $(u,v,w)=(Y^2,XY,X^2)$ on the cone $uw=v^2$, with $u>0$. A positive point has slope $v/u$. Three distinct collinear cone points must have the same slope: on the line through two points of distinct slopes $r_1,r_2$, the cone equation at the affine parameter $t$ is
+$t(1-t)u_1u_2(r_1-r_2)^2$, vanishing only at its two endpoints.
+Given five distinct positive points with no slope occurring more than three times, fix one target. Pair the other four so that neither pair consists of two points of the target's slope; this is possible since at most two others have that slope. Neither pair's line contains the target. For each pair choose an affine-linear form in $(u,v,w)$ vanishing on it but not on the target. Their product vanishes at all four other points but not the target. Every polynomial of degree at most two in $(u,v,w)$ restricts to an element of $V$, since $uw=v^2$. Repeating for each target shows that the five augmented evaluation vectors are independent.
+If no common line is present, at most two positive common zeros can have a given slope: three distinct positive values of $Y$ make every relation, of degree at most two in $Y^2$ on that line, vanish identically. Thus five positive common zeros would contradict the rank-four annihilator. There are at most four.
+If a common line has positive slope, take three distinct positive real points on it. Two distinct positive common zeros off that line would again give five independent evaluation vectors, a contradiction. Hence there is at most one positive pair off it, and at most one actual solution on it by monotonicity. A common divisor of degree two or higher is itself impossible with five independent even multiples: at degree two the even quotient has dimension four, and at higher degree the total quotient space has dimension at most three. Thus there cannot be two common lines. If the common line has no positive points, the no-positive-line argument still bounds the positive list by four.
+
 \end{proof}
-The count does not improve the strongest previous archimedean count; the new point is algebraic classification of the nonlinear components, without the high-order Taylor determinant.
+The count is not stronger than all previous archimedean bounds; the new point is algebraic classification of the nonlinear components and bounded recovery independent of the high-order Taylor determinant.
 
 \section{Exact construction of the span}
 The 16 generators of the zonotope include eight nonzero coordinate directions, so it has full dimension. For each seven independent generators use maximal minors to find a normal $\nu$. The two inequalities
