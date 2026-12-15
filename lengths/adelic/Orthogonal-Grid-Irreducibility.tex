@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Orthogonal-grid rigidity and absolute irreducibility at every prime above the block length}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that \(F_k(X)-cF_k(Y)\), where \(F_k(T)=T(T+1)\cdots(T+k-1)\), is absolutely irreducible in characteristic \(p>k\) for every nonzero scalar \(c\) with \(c^2\ne1\). The proof uses the incidence operator of a hypothetical proper component, discrete Gram orthogonality, and the complementary residue flag when the ordinary Gram pairing degenerates. In particular the ratio-four curve is absolutely irreducible at every prime \(p>k\) for \(k\ge4\). This yields prime-to-\(k!\) primitive jet projection and exact residual-point Smith spectra at degrees below \(ak\) for a broad family of partial supports. The short-coefficient and isolated-point exclusion problems remain open. We also give a separate exact replay at even length 16408.
+\end{abstract}
+
+\section{The incidence operator}
+Write \(F(T)=F_k(T)\). Work over an algebraically closed field of characteristic zero or characteristic \(p>k\); in the latter case regard the root grid \(I=\{0,-1,\ldots,-(k-1)\}\) as a subset of \(\mathbb F_p\). Let \(c\ne0\).
+Suppose \(F(X)-cF(Y)\) is reducible. Its top form \(X^k-cY^k\) is squarefree, and a smallest irreducible factor \(H\) has total degree \(1\le r\le k/2\). Every factor has \(X\)-degree and \(Y\)-degree equal to its total degree: sum the degrees in each variable and use the corresponding total-degree upper bounds. Thus \(H\) can be made monic in \(X\), has constant nonzero leading \(Y\) coefficient, and its top form is
+\[
+ H_r(X,Y)=\prod_{\nu=1}^r(X-\lambda_\nu Y),\qquad \lambda_\nu^k=c.
+\]
+The slopes are nonzero and distinct. At every \(y\in I\), the specialization \(H(X,y)\) is a monic divisor of \(F(X)\) with \(r\) distinct roots in \(I\); the analogous statement holds in each column. Define \(T\) on functions on \(I\) by
+\[
+ (Tf)(y)=\sum_{\substack{x\in I\\H(x,y)=0}}f(x).
+\]
+Its transpose \(T^*\) is adjoint for the bilinear pairing \(\langle f,g\rangle_I=\sum_{x\in I}f(x)g(x)\). For \(0\le j\le k-1\) let \(V_j\) be the subspace of functions represented by polynomials of degree at most \(j\); the representative is unique. Set \(s_j=\sum_\nu\lambda_\nu^j\) also for negative \(j\). The coefficients of \(X^{r-i}\) in \(H\) have \(Y\)-degree at most \(i\); Newton's identities show that the trace of the \(j\)-th power of the roots of \(H(X,Y)\) is a polynomial of degree at most \(j\), with top coefficient \(s_j\). The top-coefficient assertion follows by taking highest homogeneous terms in the same identities. With \(X,Y\) interchanged the slopes are \(\lambda_\nu^{-1}\). Consequently \(T,T^*\) preserve every \(V_j\) and act on \(V_j/V_{j-1}\) by \(s_j,s_{-j}\), respectively, where \(V_{-1}=0\).
+
+\section{The two orthogonality arguments}
+\begin{lemma}[Ordinary Gram flag]
+On the consecutive grid the monic Gram polynomial of degree \(0\le j<k\) has squared norm
+\[
+ h_j=\frac{(j!)^4}{(2j)!}\binom{k+j}{2j+1}.
+\]
+In characteristic \(p>k+r\), these polynomials and their nonzero norms reduce modulo \(p\) for \(0\le j\le r\).
+\end{lemma}
+\begin{proof}
+Use the translated/reflected grid \(0,\ldots,k-1\), which preserves the norms of monic polynomials. Put
+\[
+ f_j(x)=\prod_{i=0}^{j-1}(x-i)(x-k-i),\qquad
+ P_j(x)=\frac{j!}{(2j)!}\Delta^j f_j(x).
+\]
+The leading coefficient of the last difference is \((2j)!/j!\). The zeros of \(f_j\) at the two boundary sets give, by expanding the differences,
+\[
+ \sum_{x=0}^{k-1}g(x)\Delta^j f_j(x)
+ =(-1)^j\sum_{x=j}^{k-1} f_j(x)\nabla^j g(x).
+\]
+This is zero for \(\deg g<j\). Since \(P_j\) is monic its norm equals its pairing with \(x^j\). Use \(\nabla^j x^j=j!\) and
+\[
+ (-1)^j f_j(x)=(j!)^2\binom{x}{j}\binom{k+j-1-x}{j}.
+\]
+The binomial convolution over \(j\le x\le k-1\) is \(\binom{k+j}{2j+1}\), by choosing the middle element of a subset of size \(2j+1\) from \(0,\ldots,k+j-1\). This proves the formula. If \(p>k+r\) all factorials in the formula through \(j=r\) are units.
+\end{proof}
+If \(V_0,\ldots,V_r\) are nondegenerate for the pairing, then \(T\) and \(T^*\) preserve each orthogonal one-dimensional difference \(V_j\cap V_{j-1}^\perp\), by adjointness and flag preservation. On that line their eigenvalues are \(s_j,s_{-j}\). Nondegeneracy gives \(s_j=s_{-j}\) for \(1\le j\le r\). By Newton's identities (the integers \(1,\ldots,r\) are units), the two multisets of slopes and inverse slopes coincide. Hence \(c=c^{-1}\). This proves the required contradiction for \(c^2\ne1\) in characteristic \(p>k+r\).
+
+The same argument in characteristic zero applies to \emph{any} monic polynomial with distinct real roots, not just a consecutive grid: the real Gram form on the polynomial flags is positive definite, hence its complex bilinear extension is nondegenerate.
+
+\begin{lemma}[Complementary flag]
+In characteristic \(p>k\), set \(h=p-k\). If \(1\le h\le r\le k/2\), then
+\[
+ c s_j=s_{j+1-h}\qquad(h\le j\le k-1).
+\]
+\end{lemma}
+\begin{proof}
+Let \(J=\mathbb F_p\setminus I\) and \(Q(T)=\prod_{x\in J}(T-x)\). For \(j\le k-1\) and \(\deg g\le h-1\), the degree of \(fg\), \(f\in V_j\), is at most \(p-2\). Its sum over the full field is zero (also for the constant term). Thus \(\langle f,g\rangle_I=-\sum_{x\in J} f(x)g(x)\). Evaluation of \(V_{h-1}\) on \(J\) is surjective by ordinary interpolation. It follows that \(U_j=V_j\cap V_{h-1}^\perp\) is precisely the space of degree-at-most-\(j\) polynomials divisible by \(Q\). Both operators preserve it, since both preserve the degree flag and are adjoints.
+For \(h\le j\le k-1\), put \(\ell=p-1-j\); then \(h\le\ell\le k-1\). The monic polynomials \(u_j=Q(T)T^{j-h}\) and \(u_\ell\) have product monic of degree \(p-1\), vanishing on \(J\). Therefore \(\langle u_j,u_\ell\rangle_I=-1\). Pairing either with a lower-degree element of the corresponding \(U\) flag gives zero by the full-field sum formula. Now \(Tu_j-s_j u_j\in U_{j-1}\) and \(T^*u_\ell-s_{-\ell}u_\ell\in U_{\ell-1}\), so adjointness gives \(s_j=s_{-\ell}=s_{j+1-p}\). Finally \(\lambda_\nu^k=c\) gives \(s_{j+1-p}=c^{-1}s_{j+1-h}\).
+\end{proof}
+
+\begin{theorem}[Uniform absolute irreducibility]
+For every prime \(p>k\ge2\) and every \(c\in\overline{\mathbb F}_p^*\) with \(c^2\ne1\), \(F(X)-cF(Y)\) is absolutely irreducible. In characteristic zero the same conclusion holds for a monic polynomial with distinct real roots and a nonzero complex multiplier \(c\) with \(c^2\ne1\).
+\end{theorem}
+\begin{proof}
+The ordinary Gram argument proves the characteristic-zero assertion and the finite characteristic case \(p>k+r\). Otherwise \(h=p-k\le r\). Since \(h+r-1\le2r-1\le k-1\), the complementary-flag lemma gives
+\[
+ \sum_{\nu=1}^r (c\lambda_\nu^{h-1}-1)\lambda_\nu^i=0
+ \quad(1\le i\le r).
+\]
+The Vandermonde matrix on the distinct nonzero slopes is invertible, so each slope is a root of \(cT^{h-1}-1\). This polynomial is nonzero (also when \(h=1\), since \(c\ne1\)) and has degree less than \(r\). Contradiction.
+\end{proof}
+\begin{corollary}
+For \(k\ge4\), the ratio-four curve is geometrically integral modulo every prime \(p>k\). In particular there is no monic proper factor in \(X\) modulo any \(p^b\) for such primes.
+\end{corollary}
+\begin{proof}
+The theorem applies unless \(p=5,k=4\), since \(p>k\) and \(4^2-1=15\). In the remaining case translate the one omitted root to zero: \(F(T)=T^{p-1}-1\) in the translated variable. The projective equation is \(X^{p-1}-4Y^{p-1}+3Z^{p-1}=0\). All three partial derivatives cannot vanish at a projective point, so the curve is smooth and hence geometrically integral by Bezout. A monic proper factor modulo \(p^b\) would reduce to a proper factor modulo \(p\).
+\end{proof}
+This is a statement of geometric integrality, not of smooth reduction at every prime above \(k\). The exclusion of \(c^2=1\) is essential in general.
+
+\section{Degree-sensitive projection and residual spectra}
+We give a field-level proof of the needed duality to make the implication independent of the integral residue calculation in Partial-Grid-Integral-Duality.tex.
+Let \(K=\mathbb Q\) or \(\mathbb F_p\), \(p>k\), with \(k\ge4\), and write
+\[
+ {\cal B}=K[X,Y]/(F(X)-4F(Y),F(Y)^L),\quad D_*=(L+1)k-2.
+\]
+It has monomial normal form \(X^iY^j\), \(0\le i<k,\ 0\le j<Lk\), by monic division, respecting total degree. Since the grid roots are distinct and smooth, the local parameter \(u=Y+j\) at the cell \((-i,-j)\) identifies the quotient with the direct product of the \(k^2\) rings \(K[u]/(u^L)\). One can see this by successively splitting the simple roots of the monic \(X\) polynomial over each truncated \(Y\) ring. Let \(\psi\) extract the coefficient of \(X^{k-1}Y^{Lk-1}\). The pairing \(\psi(fg)\) is nondegenerate: take the lexicographically largest nonzero monomial \(X^iY^j\) of \(f\) with \(X\) first, and multiply by \(X^{k-1-i}Y^{Lk-1-j}\). No other monomial can contribute to the top coefficient, since \(X\)-degrees remain below \(k\), and reduction in \(Y\) leaves \(X\)-degree unchanged. Thus the product ring blocks are orthogonal and nondegenerate individually. By degree and complementary monomial counts, the orthogonal complement of \({\cal B}_{\le d}\) is \({\cal B}_{\le e}\), \(e=D_*-d-1\).
+
+Let \(S\) be a selected subset of cells and \(O\) its complement. The annihilator of the image of the degree-\(d\) projection to all \(L\) jets on \(S\) is identified with the kernel of the degree-\(e\) projection onto \(O\). If
+\[
+ L|O|>ke,\qquad\text{equivalently}\qquad
+ kd>k(k-3)+L|S|,
+ \tag{1}
+\]
+that kernel is zero: a nonzero section represented by a polynomial of degree at most \(e\) cannot vanish to order \(L\) at all the omitted smooth cells, by Bezout and geometric integrality. The case \(e<0\) is immediate.
+It follows that the degree-\(d\) projection is surjective over \(\mathbb Q\) and modulo \emph{every} prime \(p>k\). Using the scaled binomial coefficient lattice from Scaled-Jet-Saturation.tex, its integer matrix reduces to this field-level map (all factorial denominators and the scale \(M=\operatorname{lcm}(1,\ldots,k)\) are units for \(p>k\); the local parameter change is invertible). Hence its finite cokernel is supported only on primes at most \(k\).
+
+\begin{theorem}[Exact rough-prime saturation below \(ak\)]
+Assume a hypothetical integral positive ratio-four point \(P=(m,n)\) with \(m\ge n+k\). Let \(L=a+t\), \(a\ge2,t\ge1\), and assume (1) at some degree \(d\). Consider the full degree-\((d+1)\) lattice of scaled-binomial sections vanishing at \(P\) and to order \(a\) at every cell of \(S\). For \(p>k\), its post-contact jet image (orders \(a,\ldots,a+t-1\)) has full rank, and all its local Smith factors are one except possibly the largest. The latter is \(p^{t v_p(n+j)}\) if \(P\) reduces to a selected cell \((-i,-j)\), and one otherwise. Globally its largest Smith factor has rough part
+\[
+ \boxed{\quad
+ (\sigma_{\mathrm{res}})_{>k}
+ =\left(\prod_{(i,j)\in S}\gcd(m+i,n+j)_{>k}\right)^t .
+ \quad}
+\]
+Here an integer's subscript \(>k\) denotes its part supported on primes larger than \(k\).
+\end{theorem}
+\begin{proof}
+At \(p>k\) the degree-\(d\) full jet map is surjective over \(\mathbb Z_p\) by its full rank modulo \(p\). For each selected cell and \(0\le h<t\), choose a preimage of the jet \(u^{a+h}\) supported in that block, all other prescribed jets zero. Multiply by a linear factor vanishing at \(P\): if \(P\) reduces to the target cell, use \(Y-n=u-(n+j)\); otherwise use one of \(X-m,Y-n\) with unit constant at the target cell. The products retain all contacts and have degree at most \(d+1\). Thus the image is the direct sum of the full truncated rings \(\mathbb Z_p[u]/(u^t)\), except for a matched target where it contains the ideal \((u-(n+j))\). Conversely at a matched target, every section vanishing at \(P\) and with the prescribed contact has local expansion \(u^a f(u)\), \(f\in\mathbb Z_p[[u]]\), with \(f(n+j)=0\) by Hensel uniqueness and \(n+j\ne0\). Therefore \(f\) is divisible by \(u-(n+j)\); the image is exactly the stated ideal. The quotient at that block is cyclic, of order \(p^{t v_p(n+j)}\), by evaluation at \(u=n+j\). The scaled-binomial local parameter differs from \(u\) by a unit series, so removing the contact and changing coordinates preserves the invariant factors. Integral kernels commute with completion. At \(p>k\) there is at most one matched cell and the two factor valuations coincide by the ratio-four equation. Multiply the local exponents over primes.
+\end{proof}
+For example, taking \(d=ak-2\), condition (1) becomes
+\[
+ (a+t)|S|<(a-1)k^2+k.
+\]
+Then the exact rough-prime spectrum holds already at degree \(ak-1\). More generally choose \(d+1\le ak-\eta k\) for fixed \(\eta>0\), and if at least a fixed fraction \(\delta>0\) of the cells are omitted, take \(a\) sufficiently large in terms of \(\delta,t,\eta\) so that (1) holds. This reaches the degree regime of the previous archimedean forcing arguments, with a linear degree margin if desired. This is a theorem about the full residual vanishing lattice, not about the rational span of its short generators. No bound on small-prime exponents or coefficient heights of the lifts is obtained. The unresolved short-section problem is essential; this does not imply uniform impossibility.
+
+\section{Checks, prior work, and separate finite replay}
+The written proof is supported by a standard-library exact factor-enumeration script. At the split fiber \(Y=0\), a monic factor must choose a subset of the simple roots. Formal lifting through \(Y^k\) determines every possible factor of degree at most \(k/2\): the coefficient of \(X^{r-i}\) must have \(Y\)-degree at most \(i\), as must the corresponding coefficients of the complement. If these tests hold the product agrees with the original polynomial modulo \(Y^{k+1}\) and has degree at most \(k\), so the factorization is exact. The executed script checked 1187 factorizations, including 1070 nonexceptional multipliers, 117 exceptional multiplier controls (83 reducible cases), 230 ratio-four cases with \(k\ge4\), 324 exact Gram norms, 652 ordinary and 108 complementary trace identities. The ratio-four count includes 191 additional cases with \(4\le k\le12,\ k<p<100\). A separate script checked 120 paired projection/injection tests in the forcing degree range (60 with an extra degree margin) and 120 omitted-point extra-value tests, including primes immediately above the block length. These computations are supporting checks, not substitutes for the general proof.
+
+The classical characteristic-zero classification for consecutive products is Beukers--Shorey--Tijdeman, Theorem 2.1, \emph{Number Theory in Progress} (1999), pp. 11--26, DOI \href{https://doi.org/10.1515/9783110285581.11}{10.1515/9783110285581.11}. Its statement was checked directly on printed page 15. It already proves the characteristic-zero ratio-four case. The Gram polynomials and finite-difference Rodrigues formula are classical (see NIST DLMF, \href{https://dlmf.nist.gov/18.2}{Section 18.2}, and Beals--Wong, \emph{Special Functions}, chapter 5, 2012). Complete-intersection evaluation duality is also established machinery; see Lopez--Soprunov--Villarreal, \emph{The dual of an evaluation code}, arXiv:2012.10016, and the related 2026 paper \emph{Duals of multiplicity codes}, DOI 10.1007/s10623-026-01812-2. Searches of the literature on consecutive-root and separated-variable polynomials in positive characteristic did not locate the identical all-\(p>k\) statement or the complementary-residue trace proof. This is preliminary evidence of a specialized contribution, not a publication-priority claim. No general arithmetic tensor comparison theorem is invoked. The new proof has not been independently refereed or Lean-kernel checked; no Lean compiler was available.
+
+Separately, using the established written Part LXIV phase inequalities and Part IX Runge cutoff, the existing exact replay was extended one length:
+\begin{verbatim}
+LOWER CHECK 16408 388389505 77 3
+UPPER CHECK 16408 76 69742 13
+\end{verbatim}
+The lower and upper chains overlap and cover through the cutoff. Thus the contiguous even-length range extends through 16408, subject to those prior analytic proofs. They were not re-established here. The finite extension is independent of the new irreducibility theorem. Uniform ratio-four impossibility remains open.
+\end{document}
