@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\dist}{dist}
+\title{Effective exceptional-window bounds for the ratio-four problem\\Part LVI}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent Status: theoretical proof draft importing the effective Subspace and Roth theorems in the December 2026 machine-checked statements \cite{review,subspace,roth}. Their proofs are not independently replayed here. Neither the unrestricted impossibility theorem nor existence of a direct certificate in every admissible window is asserted.
+
+\section{An effective direct-certificate tail}
+Put $F_k(t)=\prod_{i=1}^k(t+i)$, $X=2m+k+1$, $Y=2n+k+1$,
+$\lambda=4^{1/k}$, $B=(k^2-1)/6$ and $C=B(\lambda-\lambda^{-1})$.
+Use the direct quartic inequality $\dist(B_0(c),\mathbb Z)>E(c)$ of Parts LIV--LV, with their notation for $E$, including the full Taylor tail.
+\begin{theorem}
+For $k\ge1024$, $N\ge k^2$, $N\le U\le N^{3/2}$, a direct quartic certificate exists whenever
+\[
+ \ln N>k^7\,2^{(128k)^{104}}.
+\]
+This assertion holds for either parity, independently of the existence of any integer solution of the product equation.
+\end{theorem}
+\begin{proof}
+For an integer quadratic $P(T)=aT^2+bT+c$, set $h=\max(|a|,|b|)$ and embed $Y^2P(X/Y)$ in the quartic family. Its coefficients satisfy
+\[
+ B_2=0,\quad B_1=k^2P(\lambda),\quad B_0=-CP'(\lambda).
+\]
+As in Part LV, with $M=N/k$, the Taylor coefficient bound $|B_{-l}|\le10kh\,2^{l+1}$ follows from $|r(z)-\lambda|\le2/k$ on $|z|<1/2$. The weighted coefficient norm is at most $k^2|P(\lambda)|+12kh$. Thus, writing $T_M=2^{10}(2/M^2)^7/(1-2/M^2)$,
+\[
+ E\le U^2|P(\lambda)|+\frac{40kh}{M^2-2}
+       +T_M(k^2|P(\lambda)|+12kh)
+ \le 2U^2|P(\lambda)|+\frac{50k^3h}{N^2}.
+\]
+Here $M\ge1024$. Consequently failure of every direct certificate implies the reverse weak inequality for $\dist(CP'(\lambda),\mathbb Z)$ for every integer quadratic.
+
+Apply the Part XLIII transference argument to
+\[
+ \Gamma=\{(Aa,Ab,DP(\lambda)):a,b,c\in\mathbb Z\},
+ \qquad A=50k^3/N^2,\ D=2U^2,
+\]
+and $\xi=(2\lambda C/A,C/A,0)$. For every $b_0\in\Gamma$,
+$\dist(\langle b_0,\xi\rangle,\mathbb Z)\le\sqrt2\|b_0\|$.
+A three-dimensional lattice admits a basis $b_i$ with
+$\prod_i\|b_i\|\le2\det\Gamma$: take a shortest primitive vector, project onto its perpendicular, and lift a reduced basis, with each lift increasing its length by at most $2/\sqrt3$. The dual basis has $\|b_i^*\|\le2/\|b_i\|$. Rounding the three pairings of $\xi$ gives distance at most $6\sqrt2<10$ to the dual lattice. Its coordinates therefore give integers $u,v,w$ such that
+\begin{equation}\label{tube}
+ |w|\le20U^2,\qquad
+ |u-\lambda^2w+2\lambda C|,\ |v-\lambda w+C|
+ \le500k^3/N^2.
+\end{equation}
+Let $H=\max(|u|,|v|,|w|,1)$ and $x=(u,v,w,1)$. Then $H\le100N^3$. At $x$, the product of the absolute values of the four independent forms
+\[
+ U_1-\lambda^2W+2\lambda CT,\quad V_1-\lambda W+CT,
+ \quad T,\quad W
+\]
+divided by $H^4$, is at most
+$250000k^6N^{-4}H^{-3}\le10^9k^6H^{-13/3}$.
+For $H\ge(10^9k^6)^{12}$ this is at most $H^{-17/4}$.
+
+We use the Galois field $K=\mathbb Q(2^{1/k},\zeta_k)$, of degree $d\le k^2$. Take a list of $R\le2k+2$ forms comprising the two displayed nonrational forms with each conjugate $\mu$ of $\lambda$ substituted for $\lambda$ (and $C_\mu=B(\mu-\mu^{-1})$), and $T,W$. At each infinite place, choose the conjugate corresponding to $\sigma^{-1}(\lambda)$ for its representative embedding $\sigma$. This step is essential: the required estimate holds at \emph{every} infinite place, not merely the distinguished real embedding. Each frame has determinant of absolute value one. All coefficients have archimedean absolute value at most $2k^2$; multiplication by $24$ makes them algebraic integers. Hence the maximum normalized coefficient height $h_L$ of the forms, with a coordinate $1$ adjoined, is at most $\ln(48k^2)$. The vector $x$ is primitive integral, so $h(x)=\ln H$. Taking place multiplicities into account yields the normalized product bound $\exp(-(4+1/4)d h(x))$.
+
+For completeness, $\ln|\operatorname{disc}K|\le k^4\ln(4k^4)$: there is a primitive integral generator $2^{1/k}+j\zeta_k$ for some integer $0\le j\le d(d-1)/2$ since each pair of distinct embeddings excludes at most one $j$. Its conjugate differences have absolute value at most $4k^4$, and the field discriminant divides the polynomial discriminant.
+
+The effective Subspace theorem \cite{subspace}, with dimension $r=4$, parameter $n=3$, and no selected finite places, gives a nonzero $a\in K^4$ with $a\cdot x=0$ and
+\[
+ h(a)\le4^4(4+1)^2(1+h_L)<20000\ln k
+\]
+provided
+\[
+ h(x)>S(4,R,d,3)(1+h_L+\ln|\operatorname{disc}K|),
+\]
+where the theorem's threshold is
+\[
+ S(r,R,d,n)=2^{(16(r+R+1))^{3r+70}(d+1)^7(n+1)^6
+ (\lfloor\log_2((d+1)(n+1))\rfloor+1)^7}.
+\]
+The exponent here is bounded above by $(128k)^{104}$: use $16(4+R+1)\le48k$, $d+1\le2k^2$ and the last logarithmic factor before raising to the seventh power at most $4k$.
+Also $1+h_L+\ln|\operatorname{disc}K|\le k^6$.
+Thus the theorem applies if $\ln H>J_k=k^6\,2^{(128k)^{104}}$.
+
+To descend the resulting relation without multiplying its height by the field degree, span all conjugates of $a$ in $K^4$. This is a Galois-invariant subspace of $x^\perp$, of dimension $1\le r_0\le3$. Choose $r_0$ independent conjugate rows. Their maximal minors form a nonzero Pluecker tuple $\Delta$, whose projective ratios are rational by invariance of the row space. Determinant expansion at each infinite place, and the ultrametric inequality at finite places, give
+\[
+ h(\Delta)\le r_0h(a)+\ln(r_0!).
+\]
+Row reduction with a nonzero pivot minor gives a rational basis with entries equal to signed ratios of minors, by Cramer's rule. Each row has projective height at most $h(\Delta)$. Clearing denominators and making a row primitive gives an integer relation
+\[
+ a_1u+a_2v+a_3w+a_4=0,\qquad
+ A_*=\max_i|a_i|\le6k^{60000}.
+\]
+In particular at least one of the first three coefficients is nonzero.
+
+The polynomial $G(t)=a_1t^2+a_2t+a_3$ does not vanish at $\lambda$, whose degree is $k/\gcd(k,2)>2$ by Eisenstein (for odd $k$, $2^{1/k}=\lambda^{(k+1)/2}/2$). Its nonzero integer norm and the bound $7A_*$ on all conjugate absolute values give
+$|G(\lambda)|\ge(7A_*)^{-(k-1)}$.
+Substituting \eqref{tube} in the relation yields
+$|wG(\lambda)|\le10k^2A_*$, and then
+\[
+ H\le100k^4 A_*(7A_*)^{k-1}.
+\]
+This implies $\ln H<10^5k\ln k<J_k$, contradicting the assumption required to obtain the relation. Therefore every tube witness has $\ln H\le J_k$.
+
+Finally the second inequality in \eqref{tube} gives
+\[
+ 6\lambda(v-\lambda w+C)
+ =G_2(\lambda),\qquad
+ G_2(t)=(k^2-1-6w)t^2+6vt-(k^2-1).
+\]
+The constant coefficient is nonzero; by the same degree argument $G_2(\lambda)\ne0$. Its conjugates have absolute value at most $50k^2 H$. The norm and tube bounds imply
+\[
+ (50k^2H)^{-(k-1)}\le |G_2(\lambda)|
+ \le6000k^3/N^2,
+\]
+so $2\ln N\le\ln(6000k^3)+(k-1)\ln(50k^2H)$.
+Using $\ln H\le J_k$ gives $\ln N\le kJ_k$. This proves the contrapositive.
+\end{proof}
+
+\section{A lower bound for rational relations in exceptional windows}
+\begin{corollary}
+For any tube witness \eqref{tube} and any nonzero integer relation $a\cdot x=0$ of coefficient maximum $A_*$, one has
+\[
+ \ln N\ll(\ln(2k))^2\ln(2A_*),
+\]
+with an effective absolute implied constant, using Part VII's fixed-degree Matveev separation.
+\end{corollary}
+Indeed applying that separation to $G$ in the preceding proof gives
+$-\ln|G(\lambda)|\ll\ln(2k)\ln(2A_*)$. The tube then yields
+$\ln H\ll\ln(2k)\ln(2A_*)$. Applying it again to $G_2$ proves the claim.
+Thus at $\ln N\asymp k\ln k$ the maximum coefficient of every rational relation is at least $\exp(c k/\ln k)$ for some effective $c>0$, whereas the descended Subspace relation has polynomial coefficient height. A proof that forces such a polynomial-height relation already in this lower-height range would be valuable. Neither the new effective threshold nor the affine system in Part LV presently forces this.
+
+\section{A smaller effective height cap for odd lengths}
+\begin{theorem}
+For odd $k\ge3$, every positive disjoint ratio-four solution has
+\[
+ \ln Y<2^{A_k+4},\qquad
+ A_k=2^{64}k^6(\lfloor\log_2(k^2)\rfloor+2)^5.
+\]
+\end{theorem}
+\begin{proof}
+Put $x=X/2$, $y=Y/2$ and $x/y=p/q$ in lowest terms.
+Part XLV's general odd-length height estimate (Habegger's theorem, applied after factoring out the simple root at zero of the centered polynomial) gives for $L=\log_2 y$
+\[
+ |\log_2 q-(1-1/k)L|\le23k\sqrt{L\log_2(2k)}.
+\]
+For $y\ge2k^2$, its slope estimate also gives
+$0<\lambda-p/q\le8k^5/y^2$.
+If $L\ge2116k^4\log_2(2k)$, the height estimate implies
+\[
+ y^{1-3/(2k)}\le q\le y^{1-1/(2k)}.
+\]
+In particular $q\ge\sqrt y$. Since
+$(1-1/(2k))(2+1/k)=2-1/(2k^2)$ and
+$y^{1/(2k^2)}>8k^5$, we have
+$|\lambda-p/q|<q^{-2-1/k}$.
+
+The effective Roth theorem \cite{roth}, for an irreducible integral polynomial of degree $e$ and coefficient absolute sum $s$, states that
+\[
+ \ln q\ge(1+\ln s)\,2^{2^{64}(n+1)^6
+ (\lfloor\log_2(e(n+1))\rfloor+2)^5}
+ \ \Longrightarrow\
+ |\alpha-p/q|>q^{-2-1/(n+1)}.
+\]
+Apply it to $t^k-4$ (irreducible for odd $k$), $n=k-1$, $s=5$. We get
+$\ln q<(1+\ln5)2^{A_k}$, hence
+$\ln y<2^{A_k+3}$. This bound also dominates the discarded small-$L$ range. Since $Y=2y$, the result follows.
+\end{proof}
+This is much smaller than the effective abc cap of Part XLV, but remains much too large for a practical search. No previously unresolved individual length is excluded by this result alone.
+
+\section{Termination of the exceptional-window construction}
+Start at $N_0=k^2$ and set $U_j=\lfloor N_j^{4/3}\rfloor$ and $N_{j+1}=U_j+1$. Then $\ln N_j\ge(4/3)^j\ln(k^2)$.
+Since $(4/3)^3>2$, at most
+\[
+ 3((128k)^{104}+7\lceil\log_2 k\rceil+1)
+\]
+windows need to be tested to find \emph{all} failures of the direct quartic family for a fixed $k\ge1024$. Each test is an exact finite decision by Part LV. Its earlier $O(\log k\log\log k)$ bound on the number of failures thus becomes a constructible all-height list of exceptional windows. In each failure use the Part LIV bounded list of at most five pairs. Hence all genuine solutions for either parity occur in a constructible list of $O(\log k\log\log k)$ pairs, even before final product comparisons. This list may be empty.
+
+If only genuine odd-length solutions are sought, the smaller Roth cap permits stopping after $3(A_k+4)$ windows. Using the norm-based implementation of Part LV and Part LIV's polynomial-bit candidate recovery, the theoretical bit complexity for fixed odd $k\ge1024$ is $2^{O(A_k)}=2^{O(k^6(\log k)^5)}$: the number of windows is $O(A_k)$ and their logarithmic endpoint sizes are $2^{O(A_k)}$. For smaller odd $k$, the explicit cap instead permits a terminating finite brute-force test. These algorithms have not been run at the stated caps. For even lengths the previous Runge cap is far superior for locating genuine solutions, but does not itself imply direct certificate existence.
+
+\section*{Remaining obstruction}
+The tail theorem establishes direct certificate existence for an explicit high-height regime, not every window. Its threshold is much higher than the useful even-length Runge range. The lower-height exception list is effective and finite for each length but its emptiness has not been established uniformly. In particular, termination separately for each $k$ does not prove impossibility for unbounded $k$. No new full impossibility proof, new individual exclusion, practical complete run, or Lean formalization of these deductions is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{review} A. Sutherland, independent verification report, project 11, December 2026, \url{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/}.
+\bibitem{subspace} Alpoge--Anonymous--Claude, effective Subspace theorem, machine-checked statement, \url{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/EffectiveSubspace.lean}.
+\bibitem{roth} Alpoge--Anonymous--Claude, effective Roth theorem, machine-checked statement, \url{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/EffectiveRoth.lean}.
+\bibitem{prior} Parts VII, XLIII, XLV, LIV, LV of this repository.
+\end{thebibliography}
+\end{document}
