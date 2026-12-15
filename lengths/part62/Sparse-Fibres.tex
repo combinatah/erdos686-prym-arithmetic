@@ -1,0 +1,919 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\ord}{ord}
+\title{Part LXII. A single representation forces restrictions\\
+on the prime factors in its two blocks}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose that the ratio of products of two disjoint blocks of
+$k$ consecutive positive integers is four. For sufficiently large
+$k$, at most one of the $2k$ terms can be a prime power, and
+only $O_\epsilon(k^\epsilon)$ can have at most two distinct prime
+divisors. If $\log(n+k)\ge c k\log k$ for fixed $c>0$, all but
+$O_c(\sqrt k\,(\log k)^\kappa)$ terms must have
+$\gg_c\sqrt k$ distinct prime factors. For each fixed $t\ge1$,
+outside $O(t^4)$ possible lengths in $[T,T^2]$ for sufficiently
+large $T$, fewer than $100t$ of the $2k$ terms have at most
+$t$ distinct prime factors. The exceptional lengths are covered
+by an algebraic approximation condition independent
+of the starts. Even there, if $100t$ such terms occur, all the
+associated rows and columns split completely on one absolutely
+irreducible plane curve of degree $s\le30t$ through the solution.
+At each grid point on the curve the fraction of logarithmic height
+carried by its gcd is within $1/(100s)$ of its multiplicity
+divided by $s$. The proofs use only a single representation.
+We also extend the project energy estimate into its missing
+low-height range. The argument leaves open the case
+where all terms have many prime factors. This is a proof draft.
+\end{abstract}
+
+\section{Statements}
+Let $k\ge2$ and $m,n$ be integers with $n\ge0$, $m\ge n+k$ and
+\begin{equation}\label{eq}
+ \prod_{i=1}^k (m+i)=4\prod_{j=1}^k(n+j).
+\end{equation}
+Write $L=\log(n+k)$, $K=\log(2k)$, $P=(m,n)$, and
+\[
+ g_{ij}=\gcd(m+i,n+j),\qquad \lambda_k=4^{1/k}.
+\]
+Write $\omega(a)$ for the number of distinct prime divisors
+of a positive integer. A row $i$ is called sparse at level $t$
+when $\omega(m+i)\le t$, and a column $j$ is sparse when
+$\omega(n+j)\le t$. In particular we count primes of all sizes.
+Let $N_t$ be the total number of sparse rows and columns.
+For a polynomial $F$ write $\|F\|_1$ for the sum of absolute
+coefficient values and $h(F)=\log(2+\|F\|_1)$.
+
+\begin{theorem}\label{fibres}
+There is an absolute $C$ such that, for $t\ge1$ integral, if
+\[
+ L\ge C t^5 K,\qquad N_t\ge100t,
+\]
+then there is an absolutely irreducible primitive
+$F\in\Z[X,Y]$ with
+\[
+ F(P)=0,\qquad 2\le s=\deg F\le30t,\qquad h(F)\le C_0 tK
+\]
+for an absolute constant $C_0$. With $r_{ij}=\mult_{(-i,-j)}F$
+(zero off the curve), one has
+\begin{equation}\label{balance}
+ \left|\frac{\log g_{ij}}L-\frac{r_{ij}}s\right|
+       \le\frac{1}{100s}
+ \quad (1\le i,j\le k).
+\end{equation}
+If $L\ge C t^7 K$ the right side in \eqref{balance}
+may be replaced by $1/(100s^2)$.
+Off the curve one has the stronger $\log g_{ij}\le C_1 tK$.
+The restrictions on a sparse row and on a sparse column are respectively
+\begin{align}
+ F(-i,Y)&=c_i\prod_{j=1}^k(Y+j)^{r_{ij}},
+      &\sum_j r_{ij}&=s,\label{row}\\
+ F(X,-j)&=d_j\prod_{i=1}^k(X+i)^{r_{ij}},
+      &\sum_i r_{ij}&=s,\label{column}
+\end{align}
+with nonzero constants. Each such line contains at most $t$
+distinct positions on $F$. In particular every sparse term then
+has at least two distinct prime divisors.
+\end{theorem}
+
+\begin{theorem}\label{few}
+There are absolute constants $C_2,C_3$ such that if $T$
+is sufficiently large and $1\le t\le\log T$, the number
+of integers $k\in[T,T^2]$ admitting \emph{any} representation
+with $L\ge C_2 t^5\log(2k)$ and $N_t\ge100t$ is at most
+$C_3 t^4$. More generally the same bound on the number of
+lengths holds if $N_t\ge100t$ is replaced by the existence
+of any nonconstant integer polynomial $F$ of degree $\le30t$
+and $h(F)\le C_0 tK$ with $F(P)=0$.
+\end{theorem}
+
+\begin{corollary}\label{all}
+For every fixed $0<\eta<1/10$ and all sufficiently large $T$,
+the length bound in Theorem~\ref{few} holds without the condition
+on $L$ for $1\le t\le(\log T)^{1/10-\eta}$.
+In particular for each fixed $t$, only $O_t(1+\log\log(3X))$ lengths
+$k\le X$ can admit a representation with $N_t\ge100t$.
+\end{corollary}
+\begin{proof}
+The reciprocal-prime argument in Part LX \cite{LX}, using
+\cite[Proposition 1.12(i)]{MRTST}, gives
+$L\ge \tfrac12(\log k)^{3/2-\epsilon}$ at every sufficiently
+large length for each fixed $0<\epsilon<1/2$.
+For this exponent use the cited proposition with parameter
+$\epsilon/2$ instead of $1/12$.
+More explicitly, if the bound fails, $d=m-n$ satisfies
+$m,n\asymp kd$ by the extreme ratios. Deleting a factor
+of maximum valuation for each prime $\le k$ and matching
+the primes $>k$ to $d+u$, $|u|<k$, gives
+\[
+ (m+1)^k\le(k-1)!(m+k)^{\pi(k)}
+    (2d)^{2k}\exp(O(k))/(2k-1)!.
+\]
+Here the rough part of the product of the $2k-1$ shifts is
+bounded using divisibility by $(2k-1)!$, whose part at primes
+$>k$ has logarithm $O(k)$. Thus
+$\log d\ge 2\log k-O(1+L/\log k)$.
+For fixed integers $a,b$ not both zero,
+$|am+bn|\gg_{a,b} d$ eventually and
+$|am+bn|\le\exp((\log(2k))^{3/2-\epsilon/2})$.
+On the primes in $(2k,3k]$ the reciprocal-prime estimate and
+integration by parts now give equidistribution of
+$(\{m/p\},\{n/p\})$ by Weyl's criterion.
+The rectangle $(3/4,1)\times(0,1/4)$ supplies a prime dividing
+the later block only. This proves the lower bound.
+Take $\epsilon<5\eta$ and cover the lengths up to $X$ above a fixed threshold
+by the intervals $[T_i,T_i^2]$ with $T_{i+1}=T_i^2$.
+Their number is $O(1+\log\log(3X))$.
+\end{proof}
+
+
+\section{Transport including small prime powers}
+Let $M=\operatorname{lcm}(1,\ldots,k)$ and put
+\[
+ b_{ij}=g_{ij}/\gcd(g_{ij},M).
+\]
+These integers are pairwise coprime. For each prime $p$ set
+$h_p=\lfloor\log_p k\rfloor$. A power above $p^{h_p}$
+occurs in at most one factor on either side, hence in at most
+one position. The following bound keeps the count of prime
+divisors of the individual term in the error.
+
+\begin{lemma}\label{transport}
+For any row term $u=m+i$,
+\[
+ \log u-(2\log k)\omega(u)-\log4
+ \le\sum_j\log b_{ij}\le\log u.
+\]
+The same bounds hold for any column term and the sum over
+its column. The number of nonunit labels in a line is at most
+the number of distinct prime divisors of the corresponding term.
+\end{lemma}
+\begin{proof}
+For each $p$, the contribution from powers through $p^{h_p}$
+to the two product valuations differs by at most $h_p$, by
+counting multiples at each level. The valuations from higher
+powers are each concentrated on at most one term. The two
+excess valuations differ by at most $h_p+v_p(4)$ by \eqref{eq}.
+If $v_p(u)>h_p$, the common excess in the row or column is
+therefore at least $v_p(u)-2h_p-v_p(4)$. The inequality remains
+valid if $v_p(u)\le h_p$. The label product divides $u$.
+Sum after multiplying by $\log p$ for $p\mid u$ and use
+pairwise coprimality.
+\end{proof}
+
+\section{A curve through one large point}
+Suppose $100t$ lines are sparse. Select exactly $100t$ of them.
+Collect the positions with $b_{ij}>1$ on these lines into
+a set $S$. There are at most $100t^2$ positions. Each is counted
+at most twice, so Lemma~\ref{transport} gives
+\begin{equation}\label{mass}
+ \sum_{(i,j)\in S}\log b_{ij}\ge 50t(L-O(tK))\ge 45tL.
+\end{equation}
+Here and below the constant in $L\ge C t^5K$ can be enlarged.
+We use $n+i\asymp n+k$ and $m+i\asymp n+k$, from the extreme
+ratios and the height condition.
+
+Take $d=30t$. Some nonzero $A\in\Z[X,Y]$ of total degree
+$\le d$ vanishes at $(-i,-j)$ on $S$ and satisfies
+$h(A)\ll tK$. Indeed the integral evaluation matrix has at most
+$100t^2$ rows, $\binom{d+2}2>450t^2$ columns, and entries
+of size $\le k^d$. Pigeonholing the images of vectors in
+$[0,H]^{\binom{d+2}2}$ with $H=\lceil (2k)^{3d}\rceil$
+gives the assertion. The product of the selected labels divides
+$A(P)$, which has modulus at most $\exp(dL+O(tK))$.
+By \eqref{mass} we have $A(P)=0$. Take a primitive rationally
+irreducible factor $F$ through $P$. Then $h(F)\le C_0tK$.
+Here one can use the two-variable factor bound
+$\|F\|_1\le2^{2d}\|A\|_1$ from the iterated univariate
+Mahler measure inequality as in Part VIII \cite{VIII}.
+
+We use the following elementary resultant observation repeatedly.
+If two coprime integral polynomials of total degrees $a,b$ and
+logarithmic heights $H_1,H_2$ vanish at the same integral point
+whose second coordinate has absolute value $Z$, then
+\begin{equation}\label{res}
+ \log(2+Z)\ll bH_1+aH_2+(a+b)\log(2+a+b).
+\end{equation}
+The resultant eliminating the first variable is nonzero by
+Gauss's lemma. Its coefficient sum is at most
+$(a+b)!\exp(bH_1+aH_2)$ by the Sylvester determinant, and
+the root bound applies. If both polynomials involve only the
+second variable they cannot share a root.
+This also proves uniqueness up to sign of the primitive
+irreducible factor through $P$ within the degree and height
+budgets above. A nonzero partial derivative of $F$ cannot
+vanish at $P$ by \eqref{res}. Thus $P$ is smooth, which implies
+absolute irreducibility since the conjugate geometric components
+of a rationally irreducible curve would all contain a rational point
+on any one of them.
+
+For $F(-i,-j)\ne0$ we have $g_{ij}\mid F(-i,-j)$ and hence
+$\log g_{ij}\le C_1 t K$. Consequently every sparse line,
+including any not selected, must meet the curve on the grid
+by Lemma~\ref{transport}. A line through $P$ contains at most
+two grid positions. Indeed a vertical or horizontal line through
+$P$ contains none. Otherwise three positions on it give a
+primitive positive rational slope $(m+i)/(n+j)=a/b$ with
+$b\le(k-1)/2$, by the second-coordinate span of the three
+points. The ratio is greater than one by disjointness and
+\[
+ \frac{m+i}{n+j}\le\lambda_k+O(k/n)
+ =1+\frac{\log4+o(1)}k < 1+\frac2k ,
+\]
+contradicting $a/b\ge1+1/b$. This proves $s\ge2$.
+
+\section{An elementary height estimate at each grid point}
+We give both directions of a height comparison on the auxiliary
+curve, with degree dependence. This step is independent of
+the block equation.
+
+\begin{lemma}\label{height}
+Let $F$ be as above of degree $s\ge2$ with $F(P)=0$.
+Set $H=h(F)+sK$, and suppose $m+i,n+j\asymp\exp L$
+with fixed comparison constants throughout the grid.
+For any integer $B\ge s$ with $L\ge C_4 B^2 H$, at every
+grid point of positive multiplicity $r$ one has
+\[
+ \left|\log g_{ij}-\frac rs L\right|
+       \le \frac{4s}B L + O(BH/s).
+\]
+Here $C_4$ is a sufficiently large absolute constant for the
+fixed comparison constants.
+\end{lemma}
+
+\begin{proof}
+Shift the cell to the origin, using coordinates
+$x=X+i,\ y=Y+j+c(X+i)$. Choose $c\in\{1,\dots,2s+1\}$
+so the degree $s$ and degree $r$ homogeneous parts of the
+translated equation before shearing are nonzero at $(1,-c)$.
+There are at most $s+r$ exclusions. Denote the new equation
+by $f(x,y)$. It has height $O(H)$, has constant nonzero
+leading coefficient in $x$ of degree $s$, and has a nonzero
+coefficient of $x^r$ in its lowest layer. At the transformed
+point $(x_0,y_0)$ the gcd is unchanged and
+$\log x_0,\log y_0=L+O(\log(2s))$.
+Work with the space
+\[
+ V_d=\langle x^i y^j:i<s,\ i+j\le d\rangle_\Q,\qquad
+ n_d=\dim V_d=s(d+1)-s(s-1)/2\quad(d\ge s).
+\]
+No nonzero member is divisible by $f$.
+
+We will use integral nonzero $Q\in V_d$ for $d\le4B$ satisfying
+homogeneous rational linear conditions of rank $q$ with
+$n_d-q\gg s^2$, whose matrices after clearing denominators have
+entries of logarithm $O(BH)$. Then one can achieve
+\begin{equation}\label{cost}
+ h(Q)\ll B^2 H/s .
+\end{equation}
+In fact keep independent rows, and compare the integral box of
+side $R$ with at most $(1+2n_d R\exp(O(BH)))^q$ images.
+One can take $\log R\ll(1+q/(n_d-q))BH$ as $n_d=O(sB)$.
+By \eqref{res} each such $Q$ is nonzero at $(x_0,y_0)$, since
+a common point would give $L\ll B^2H$, contrary to the chosen
+constant. This is where the large height relative to the degree
+of the auxiliary curve enters.
+
+
+\paragraph{Upper bound on the gcd.}
+Take $d=\lceil rB/s\rceil+2s$ and impose
+$Q\in(f)+(x,y)^B$ over $\Q$. Its cost in linear conditions is
+at most $rB$, since modulo $(x,y)^B$ one reduces $x^r$ using
+$f$ and retains only monomials of $x$-degree below $r$.
+For an explicit triangular reduction, give $x,y$ weights $1,2$.
+The pivot $x^r$ has strictly smaller weight than every other
+monomial of $f$. A substitution increases weight by at least
+one, so before truncation each path has at most $2B$ steps.
+Thus a common multiplier equal to the $2B$th power of the pivot
+coefficient suffices. The cleared entries have logarithm $O(BH)$
+by the coefficient sum bound at each step. This also gives the
+cleared membership identity over $\Z$ by recording the subtractions.
+We have $n_d-rB\gg s^2$, so take $Q$ as in \eqref{cost}.
+Then $g_{ij}^B$ divides the nonzero value of $Q$ at $(x_0,y_0)$
+times that multiplier. Consequently
+\[
+ B\log g_{ij}\le dL+O(B^2H/s).
+\]
+
+\paragraph{Lower bound on the gcd.}
+Take $d=\lceil(s-r)B/s\rceil+2s$. For $1\le u\le B$ impose
+that the remainder of $x^u Q$ on division by $f$ in $x$
+be divisible by $y^u$. The remainders have total degree
+at most $d+u$, since the leading coefficient in $x$ is constant
+and the total degree of $f$ equals its $x$-degree.
+Every reduction decreases $x$-degree, so the $5B$th power of
+the leading coefficient clears all divisions and the logarithm
+of the resulting matrix entries is $O(BH)$.
+
+We show that the combined rank is at most
+\begin{equation}\label{rank}
+ (s-r)B+r(r-1).
+\end{equation}
+Make $f$ monic in $x$. Over $\Q[[y]]$ it factors into monic
+polynomials $f_1 f_2$ of degrees $r,s-r$ with
+$f_1(x,0)=x^r$, $f_2(0,0)\ne0$, by coprime Hensel lifting
+from $y=0$. One can equivalently perform the lift successively
+modulo $y^a$ through $a=B$. The total order of $f_1$ at
+$(0,0)$ is $r$ since $f_2$ is a unit there. Thus its coefficient
+of $x^i$ is divisible by $y^{r-i}$ for $i<r$.
+In the free rank $r$ module $\Q[[y]][x]/(f_1)$ this implies
+\[
+ y^{r-1}x^u\in y^u\bigl(\Q[[y]][x]/(f_1)\bigr)
+       \qquad (u\ge0).
+\]
+Indeed reduction of $x^u$ preserves total order at least $u$
+and leaves $x$-degree at most $r-1$.
+It follows that it suffices to annihilate $Q$ modulo
+$(f_1,y^{r-1})$ and $(f_2,y^B)$. These conditions cost at most
+$r(r-1)$ and $(s-r)B$ scalar equations respectively. The two
+factors are comaximal over $\Q[[y]]$, by their unit resultant,
+so together the sufficient conditions give the required remainder
+divisibilities. This proves \eqref{rank}. The height estimate
+uses only the original remainder matrix, never the lifted factors.
+
+Since $n_d-((s-r)B+r(r-1))\gg s^2$, choose $Q$ by
+\eqref{cost}. Write $Q_0=Q$, and let $Q_u$ be the remainder
+above divided by $y^u$, so $\deg Q_u\le d$.
+At $(x_0,y_0)$ their values equal $(x_0/y_0)^u Q(x_0,y_0)$.
+In particular the endpoint values after common clearing are
+nonzero integers in ratio $(x_0/y_0)^B$. The larger absolute
+value is at least $(\max(x_0,y_0)/g_{ij})^B$.
+The cleared polynomials have logarithmic heights $O(B^2H/s)$
+by the same reduction bounds. Thus
+\[
+ B(L-\log g_{ij})\le dL+O(B^2H/s).
+\]
+The two bounds on $d$ prove the result.
+\end{proof}
+
+\begin{lemma}\label{joint}
+Let $\mathcal S$ be any set of grid points on $F$ with total
+multiplicity $R\le s$. Under the hypotheses of Lemma~\ref{height}
+and with $B\ge s^2$,
+\[
+ \sum_{(i,j)\in\mathcal S}\log b_{ij}
+ \le \left(\frac{R}{s}+\frac{4s}B\right)L+O(BH/s).
+\]
+\end{lemma}
+\begin{proof}
+Use the upper-bound construction simultaneously with
+$d=\lceil RB/s\rceil+2s$. Use one fixed integral shear making
+the $x$-degree $s$ for the space $V_d$. At each grid point use
+the local coordinates in the proof above to express its vanishing
+conditions. Changing coordinates costs $O(BH)$ in the logarithmic
+entry bounds, by the binomial theorem. There are at most $RB$
+conditions in total, and the rank slack is still $\gg s^2$.
+The product of at most $s$ local clearing factors costs
+$O(sBH)=O(B^2H/s)$ in logarithm. Multiplying the nonzero
+integer value by that product gives divisibility by
+$\prod_{(i,j)\in\mathcal S} b_{ij}^B$ since the labels are pairwise
+coprime. The result follows.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{fibres}]
+Use $B=\lceil C_5s^2\rceil$ with $C_5$ sufficiently large.
+Both errors combined in Lemma~\ref{height} and likewise in
+Lemma~\ref{joint} are at most $L/(100s)$ on increasing $C$,
+since $H\ll tK$ and $s\le30t$. Off the curve the elementary
+bound already gives \eqref{balance}. For the stronger estimate
+under the additional hypothesis take $B=\lceil C_5s^3\rceil$.
+These choices are made separately.
+
+For a sparse row let $\mathcal S$ consist of the cells in
+the row on $F$ with $b_{ij}>1$. Its total multiplicity is at
+most $s$ by restriction to the line, as $F$ is irreducible of
+degree at least two. All nonunit labels off the curve in this
+row together cost $O(t^2K)$ in logarithm. Thus
+\[
+ L-O(t^2K)\le\sum_{\mathcal S}\log b_{ij}
+       \le(R/s+1/(100s))L .
+\]
+This forces $R=s$. The univariate restriction must therefore
+have exactly those roots, with their listed multiplicities, and
+degree $s$. There are at most $t$ roots by Lemma~\ref{transport}.
+The column proof is identical. A single root would have
+multiplicity $s$ on $F$ itself, impossible because the translated
+equation would be homogeneous and thus split over $\mathbb C$.
+\end{proof}
+
+\section{Counting lengths that admit a small equation}
+A common equation through the large point need not have
+coefficients given by polynomials in $k$. To count the possible
+lengths we use a separate integer polynomial on the exponential
+graph and real interpolation by repeated Rolle arguments.
+We include the details to keep all constants independent of $t$.
+
+\begin{lemma}\label{rolle}
+Let $T$ be sufficiently large, $1\le D\le T^{1/4}$,
+$N=(D+1)^2$, $c=\log4$, and let
+$Q(v,Z)\in\Z[v,Z]$ be nonzero of degree at most $D$ in each
+variable. On any $N$ distinct reciprocal integers $v_i=1/k_i$
+with $T\le k_i\le T^2$,
+\[
+ \max_i |Q(v_i,e^{cv_i})|\ge T^{-C_6 N}
+\]
+for an absolute $C_6$.
+\end{lemma}
+\begin{proof}
+Write $f(v)=\sum_{b=0}^D P_b(v)e^{bcv}$, and let $J$ be its
+ordinary polynomial interpolant of degree $<N$ at the $v_i$.
+If the maximum in question is $\Delta$, then
+$\|J\|_1\le N\Delta(2T^4)^{N-1}$ by Lagrange interpolation,
+since the nodes have distances $\ge T^{-4}$.
+
+Choose $b$ with $P_b\ne0$ and put $r=\deg P_b$. For
+$\partial=d/dv$ use the operator
+\[
+ \mathcal D=(\partial-bc)^r
+       \prod_{\substack{0\le a\le D\\a\ne b}}
+                  (\partial-ac)^{D+1}.
+\]
+Its order is at most $N-1$. Each factor reduces the number
+of distinct real zeros by at most one on the node interval,
+by applying Rolle's theorem after multiplying by a positive
+exponential. Hence $\mathcal D(f-J)$ is zero somewhere there.
+But $\mathcal D f$ is
+\[
+ e^{bcv}\,r!\,[v^r]P_b
+       \prod_{a\ne b}((b-a)c)^{D+1},
+\]
+of absolute value at least one as $c>1$ and the leading
+coefficient is integral. Meanwhile on $[0,1]$ we have
+$|\mathcal D J|\le(N+2D)^N\|J\|_1$ by the coefficient norm.
+This proves the bound, also covering the case of an identically
+zero intermediate function.
+\end{proof}
+
+
+\begin{lemma}\label{approx}
+Fix $B\ge2$ integral. Write $D=10000 B^2$ and assume
+$D\le T^{1/4}$ with $T$ sufficiently large. There are at most
+$(D+1)^2-1$ integers $k\in[T,T^2]$ at which some complex
+algebraic number $\alpha$ satisfies
+\begin{equation}\label{smallroot}
+ |\alpha-4^{1/k}|\le T^{-C_7 B^4},\qquad
+ \deg\alpha\le B,\qquad M(\alpha)\le T^B .
+\end{equation}
+Here $M(\alpha)$ is the Mahler measure of the primitive minimal
+polynomial and $C_7$ is an absolute constant.
+\end{lemma}
+\begin{proof}
+Construct one polynomial $Q(v,Z)$ for the whole interval.
+Set $h=1000B^2$, $N=(D+1)^2$, $J_0=20BD$, $c=\log4$.
+For each integral coefficient vector in $[0,T^h]^N$ take
+the polynomial $Q_0$ of bidegree at most $(D,D)$ and form
+$Q_0(v,e^{cv})$. The real Taylor coefficients at zero have
+modulus at most $T^{h+D+1}$ by the bound on $|v|=1$, since
+$N\le T$ and $4^D\le T^D$. Partition each of the first
+$J_0$ coefficient ranges into intervals of length $T^{-12BD}$.
+There are at most
+\[
+ T^{(h+D+3+12BD)20BD}<T^{hN}
+\]
+boxes, fewer than the number of vectors.
+Subtracting two from the same box gives a nonzero integral
+$Q$ of the same degree bounds and coefficient maximum $\le T^h$.
+For $0\le v\le1/T$, summing the first $J_0$ terms and bounding
+the tail geometrically gives
+\begin{equation}\label{upperQ}
+ |Q(v,e^{cv})|\le 2T^{-12BD}+4T^{h+D+1-J_0}\le T^{-10BD}.
+\end{equation}
+
+Let $\alpha$ satisfy \eqref{smallroot} and $v=1/k$. On $|Z|\le3$
+the $Z$ derivative of $Q$ at this $v$ is bounded by
+$T^{h+D+2}$. Consequently $|Q(v,\alpha)|<T^{-9BD}$
+for $C_7$ large enough. This value must vanish.
+In fact otherwise take the resultant of the primitive minimal
+polynomial of $\alpha$ with $k^D Q(1/k,Z)$. It is a nonzero
+integer. By the product formula for this resultant and the
+coefficient sum bound, writing $b=\deg\alpha$, we get
+\[
+ 1\le k^{Db}|Q(1/k,\alpha)|
+        (N T^h)^{b-1} M(\alpha)^D .
+\]
+The leading coefficient of the minimal polynomial to the
+degree of the other polynomial is included in the Mahler
+factor here. It follows that $|Q(v,\alpha)|\ge T^{-6BD}$
+since $k\le T^2$, $h\le D$ and $b\le B$, a contradiction.
+If $Q(1/k,Z)$ is identically zero the vanishing is automatic.
+
+We have thus improved \eqref{upperQ} at every such length to
+\[
+ |Q(v,e^{cv})|\le T^{h+D+2-C_7B^4}< T^{-C_6 N}
+\]
+by taking $C_7$ sufficiently large. Lemma~\ref{rolle} precludes
+$N$ distinct lengths. The polynomial is chosen before any
+of the possible $\alpha$ are specified.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{few}]
+Take $B=\lceil C_8 t\rceil$ with $C_8$ a sufficiently large
+absolute constant. Since $t\le\log T$ the size condition on
+$D=10000 B^2$ holds for large $T$.
+Suppose $F(P)=0$, $1\le s=\deg F\le30t$ and $h(F)\le C_0tK$.
+Let $G(Z)=F_s(Z,1)$ for the top homogeneous part.
+Then $G$ is a nonzero integer polynomial of degree $\le B$
+with $\|G\|_1\le T^B$. From the extreme product ratios
+$|m/n-\lambda_k|\ll k/n$. Dividing $F(P)$ by $n^s$
+and using the derivative bound on $[1,3]$ gives
+\[
+ |G(\lambda_k)|\le\exp(-L+O(tK))\le e^{-L/2}.
+\]
+A constant $G$ is impossible. Otherwise its integer leading
+coefficient has modulus at least one, so some root $\alpha$
+is within $\exp(-L/(2B))$ of $\lambda_k$.
+The primitive minimal polynomial of $\alpha$ divides $G$,
+hence $M(\alpha)\le M(G)\le\|G\|_1$ by multiplicativity
+and Jensen's formula. Increasing $C_2$ in the threshold
+$L\ge C_2 t^5 K$ gives \eqref{smallroot}.
+Lemma~\ref{approx} bounds the number of possible lengths
+by $O(t^4)$. Theorem~\ref{fibres} now proves the assertion
+for sparse factors. This proof uses no second representation,
+including at a different length.
+\end{proof}
+
+
+\section{Consequences for terms with one or two prime divisors}
+First there is an absolute bound requiring no exceptional-curve
+analysis. It also gives a direct restriction on very large
+prime powers in arbitrary terms.
+
+\begin{theorem}\label{prime}
+At every sufficiently large length, any representation satisfies
+$N_1\le1$. In addition there are at most two positions with
+\[
+                 g_{ij}>20\sqrt{k(n+k)}.
+\]
+There are at most two distinct primes having a power
+$>80k\sqrt{k(n+k)}$ dividing a block term.
+Outside $O(1)$ possible lengths in $[T,T^2]$ for large $T$,
+one has $N_1=0$ and at most one such position and one such prime.
+Consequently at most $O(1+\log\log(3X))$ lengths up to $X$
+can admit a representation containing even one prime-power term.
+\end{theorem}
+\begin{proof}
+The ratios $w_{ij}=(m+i)/(n+j)$ obey
+$|w_{ij}-\lambda_k|\le 6k/(n+k)$ for large $k$ by the
+extreme ratios and the lower height input.
+In the displayed large-gcd range the reduced denominator is at most
+$\sqrt{(n+k)/k}/20$. Two unequal reduced ratios would differ by at
+least $400k/(n+k)$, an impossibility. Thus all these positions
+lie on one line through $P$ in the negative grid coordinates,
+which contains at most two positions by the argument above.
+
+Suppose a term $u$ has $v_p(u)=e$ and $p^e>80k\sqrt{k(n+k)}$.
+In the notation of Lemma~\ref{transport}, the matching excess
+on the other side is positive and occurs in one term. Its
+valuation differs from $e$ by at most $h_p+v_p(4)$.
+Thus a power at least $p^e/(4k)$ divides the gcd at the matching
+position. Two distinct such primes cannot be assigned to one
+position since their two matched powers would have product exceeding
+$n+k$. This proves the count of primes.
+
+In particular a prime-power term is assigned to one such position
+because $n$ exceeds every fixed power of $k$ eventually.
+The two terms at the same position cannot both be prime powers,
+since they would then be powers of the same prime and their ratio
+lies strictly between one and two. Suppose two distinct positions
+arise from prime-power terms. Write their common reduced ratio
+as $a/b$. They differ by an integer multiple of $(a,b)$, up to
+sign, so $a,b\le k-1$. As $1<a/b<1+2/k$, we have $a=b+1$,
+$b>k/2$. Two prime-power terms on the later side would both have
+the prime dividing $a$ as base. Two on the earlier side would
+both have the prime dividing $b$ as base. Neither can occur since
+distinct powers of the same prime have ratio at least two whereas
+all terms of either block are within a factor of two.
+Hence one must be on each side and $a,b$ are both prime powers.
+
+Since $b>k/2$, the two gcds must differ by exactly one.
+They are themselves large prime powers, one of base two and
+the other of odd prime base, because the corresponding terms
+are prime powers and $a,b$ are consecutive. Both exponents
+exceed two for sufficiently large $k$ since the bases are
+$\le k$ and the gcds exceed every fixed power of $k$.
+This is impossible. Indeed if $q$ is odd and $f>1$ is odd,
+$q^f\pm1$ has a nontrivial odd factor by dividing by $q\pm1$.
+For even $f$, $q^f+1\equiv2\bmod 8$ and in
+$q^f-1=(q^{f/2}-1)(q^{f/2}+1)$ both factors could be powers
+of two only if they are two and four. This proves $N_1\le1$.
+
+Two large-gcd positions would give a rational number $a/b$
+with numerator and denominator $\le k$ within $6k/(n+k)$
+of $\lambda_k$. Even one prime-power term gives such a rational
+approximation with numerator and denominator $\le 12k$,
+since the shared power is at least $u/(4k)$ and both terms
+are comparable. Apply Lemma~\ref{approx} with fixed $B=3$
+and the lower height input. This proves the assertions outside
+$O(1)$ lengths.
+\end{proof}
+
+\begin{theorem}\label{two}
+For every $\epsilon>0$, uniformly over all representations
+as $k$ tends to infinity,
+\[
+ N_2\ll_\epsilon k^\epsilon,\qquad
+ N_t\ll_{t,\epsilon} k^{1/3+\epsilon}\quad (t\ge3
+             \text{ fixed}).
+\]
+\end{theorem}
+\begin{proof}
+We can assume $N_t\ge100t$. Apply Theorem~\ref{fibres},
+permitted for fixed $t$ by the height lower bound.
+For $s\ge3$ the integral-point estimate of Pila \cite{Pila}
+bounds the grid points on $F$ by $O_{s,\epsilon}(k^{1/s+\epsilon})$.
+Each grid point serves at most two lines. For $t=2$ and $s\ge3$,
+a sparse line must contain a singular point, as its at most two
+positions on $F$ have total curve multiplicity $s\ge3$.
+There are at most $s(s-1)$ singular points by B\'ezout with a
+nonzero derivative. This gives $N_2=O(1)$ in this case.
+
+It remains to handle $s=2$. Write
+\[
+ F(X,Y)=aX^2+bXY+cY^2+dX+eY+f.
+\]
+All coefficients are $\le k^{O_t(1)}$ in modulus.
+First suppose $b^2-4ac\ne0$. The number of integer grid points
+is $O_{t,\epsilon}(k^\epsilon)$. Here is a proof. If $a=0$
+and $c\ne0$ exchange variables. If $a=c=0$ the equation becomes
+$(bX+e)(bY+d)=de-bf\ne0$, and the divisor bound suffices.
+Otherwise take $a\ne0$ and complete squares to obtain
+\[
+ (2aX+bY+d)^2=D Y^2+E Y+J,\quad
+ D=b^2-4ac,\quad E=2bd-4ae,\quad J=d^2-4af .
+\]
+Thus
+\[
+ (2DY+E)^2-D\bigl(2(2aX+bY+d)\bigr)^2=E^2-4DJ\ne0.
+\]
+Zero on the right would factor the conic over $\mathbb C$.
+This injects the points into solutions of $u^2-Dv^2=N\ne0$
+with $|u|,|v|,|D|,|N|\le k^{O_t(1)}$. For square $D$ use
+the divisor bound. Otherwise $u+v\sqrt D$ generates an integral
+ideal of norm $|N|$ in the quadratic field. There are at most
+$\tau(|N|)$ choices by prime ideal factorization. Generators of
+each ideal differ by units, with only $O_t(\log k)$ possible
+in this box. In an imaginary quadratic field there are at most
+six units. In a real quadratic field the two absolute values
+of each generator lie between $k^{-O_t(1)}$ and $k^{O_t(1)}$
+by the nonzero norm, and a real quadratic unit of modulus greater
+than one has modulus at least $(1+\sqrt5)/2$ by its trace and
+norm. The divisor bound, with its exponent adjusted to $t$,
+proves the assertion.
+
+Finally let $b^2=4ac$. The leading form is a nonzero rational
+multiple of $(vX-uY)^2$, where $u,v$ are coprime integers
+of magnitude $\le k^{O_t(1)}$. We have $uv\ne0$ for large
+$k$, since $F(P)=0$ would otherwise compare a nonzero quadratic
+term of size $\gg n^2$ to terms of size $k^{O_t(1)}n$.
+Choose $v>0$. The leading form evaluated at $P$ gives
+$|m/n-u/v|\le k^{O_t(1)}/\sqrt n$. In particular
+$1<u/v<1+2/k$ and $u>v>k/2$.
+For every sparse row the sum of its two integral roots is the
+value of the affine trace function in $X$ with slope
+$-b/c=2v/u$. Subtracting two such traces shows their row
+indices differ by a multiple of $u/\gcd(2,u)>k/4$.
+Thus there are at most four sparse rows. Applying the reciprocal
+slope $-b/a=2u/v$ in the column argument gives the same bound.
+This uses complete splitting on sparse lines, which is stronger
+than a count of the grid points of a parabola.
+\end{proof}
+
+
+\section{Many distinct primes in almost every term}
+The threshold for controlling the \emph{number} of sparse terms
+can be lowered from $t^5K$ to $t^2K$. Complete splitting is
+needed here only at degree two.
+
+\begin{theorem}\label{growing}
+There exist absolute constants $C_9,\kappa>0$ such that, for
+all sufficiently large $k$, every integer $1\le t\le k$ with
+$L\ge C_9 t^2K$ satisfies
+\[
+                N_t\ll(t+k^{1/3})K^\kappa .
+\]
+For example, at $L\ge c k\log k$ with fixed $c>0$, all but
+$O_c(\sqrt k\, K^\kappa)$ of the $2k$ terms have
+$\gg_c\sqrt k$ distinct prime factors.
+\end{theorem}
+\begin{proof}
+If $N_t<100t$ we are done. Inspecting the construction through
+\eqref{res}, we need only $L\ge C_9t^2K$ to obtain a unique
+absolutely irreducible curve through $P$ of degree $2\le s\le30t$
+and height $\le C_0tK$ within those bounds. Indeed the log
+resultant bound there is $O(t^2K)$, and the label mass off
+the curve on a sparse line is $O(t^2K)$. Thus, by taking $C_9$
+large enough, every sparse line has at least $0.9L$ in logarithmic
+label mass on the curve. For $s=2$ we can apply the joint
+bound of Lemma~\ref{joint} with sufficiently large constant
+$B$, since $H\ll tK$. This forces complete fibres as before.
+The conic argument of Theorem~\ref{two} gives $O(k^{1/3})$
+sparse lines with an absolute constant. To ensure uniformity in
+$t$ in the nonsingular-leading-form case, if there are more
+than four grid points on the conic, any five determine its
+equation up to scalar by B\'ezout. Minors of the five evaluation
+rows give the primitive coefficients bounded by $5! k^{10}$.
+Otherwise there are at most eight sparse lines. In the
+parabolic case the leading-slope argument applies directly
+since $L\ge C_9t^2K$ dominates any fixed multiple of $C_0tK$
+needed there. For $3\le s\le5$ use Pila's bound
+$O_s(k^{1/s}K^{2s+3})$.
+
+For $s\ge6$ there are fewer than $6s$ sparse lines carrying
+fewer than $s/100$ nonunit labels on $F$. Otherwise select $6s$
+such lines and collect those positions. There are fewer than
+$0.06s^2$ conditions, of total log mass at least $2.7sL$
+after allowing for double counts. A nonzero integral polynomial
+of degree $\le s-1$ and height $O(sK)$ vanishing at these
+positions exists by the same box argument as before, with
+$\binom{s+1}2$ unknowns. The label product forces it to vanish
+at $P$, impossible by \eqref{res} and irreducibility of $F$.
+
+By the rational-point bound \cite[Theorem 1]{BCN}, the number of
+grid points on $F$ is $O(s^2 k^{2/s}K^{\kappa_0})$ with absolute
+constants. Each contributes to at most two lines. Therefore
+\[
+ N_t\ll s+s k^{2/s}K^{\kappa_0}.
+\]
+For $s\ge K$ use $k^{2/s}\le e^2$, while for $6\le s<K$
+use $s k^{2/s}\le K k^{1/3}$. This proves the result after
+enlarging $\kappa$. For the example take
+$t=\lfloor c'\sqrt k\rfloor$ with $c'>0$ sufficiently small
+in terms of $c$.
+\end{proof}
+
+The argument above counts original terms using $\omega$.
+A related estimate counts the positions needed to transport
+their prime powers. We record it since it covers the low-height
+range omitted in Part VIII.
+\begin{theorem}\label{energy}
+Put $D=\min(\lfloor k/3\rfloor,
+\lfloor \sqrt{L/(200K)}\rfloor)$.
+For all sufficiently large $k$ and every representation, 
+\[
+ \sum_{i,j}(\log b_{ij})^2\ll
+ \bigl(1+k/D+K^{\kappa_0}\bigr)L^2.
+\]
+The same upper bound holds with the labels restricted to primes
+above $k$. In particular the number of cells containing a matched
+prime above $k$ is $\gg k(\log k)^{1/4-\epsilon}$ for
+each fixed $0<\epsilon<1/4$. At $L\ge c k\log k$ the
+bound $\gg_c k^{3/2}$ of Part VIII is recovered.
+\end{theorem}
+\begin{proof}
+The lower height input ensures $D$ tends to infinity.
+Write $z_{ij}=(\log b_{ij})/L$. The interpolation and common
+component argument of \cite{VIII} applies to these labels.
+It only uses pairwise coprimality, divisibility by both block
+terms, $0\le z_{ij}\le1$ and $\sum z_{ij}\le k$.
+We recall the details relevant to the height issue.
+At any degree $20\le d\le D$, if a set of cells with
+$z_{ij}\ge20/d$ has squared mass at least four, accumulate
+a subset of squared mass between four and five.
+Ambient orders $a_{ij}=\lfloor dz_{ij}/3\rfloor$ there have
+\[
+ \sum a_{ij}z_{ij}\ge13d/12,\qquad
+ \sum\binom{a_{ij}+1}{2}\le23d^2/72.
+\]
+Indeed the sum of selected $z_{ij}$ is at most $d/4$.
+The Part VIII box argument gives a nonzero integral polynomial
+of degree $\le d$ and log coefficient sum $\le4dK$ meeting
+the orders. The divisibility by $\prod b_{ij}^{a_{ij}}$
+forces its value to be zero at $P$.
+In degree $\le D$ at most one primitive irreducible equation
+of log coefficient sum $\le10DK$ through $P$ is possible, up
+to sign, since $L\ge200D^2K$. This is the explicit
+Sylvester estimate in Part VIII. If present write it as $F$
+of degree $s$. It is absolutely irreducible by the same
+partial derivative test as above. Applying the interpolation
+with $d=D$ off $F$ and stripping powers of $F$ preserves
+the orders and leaves log coefficient sum $\le10DK$ by the
+factor bound. Hence the squared mass off $F$ is at most
+$4+20k/D$. If there is no $F$ this treats all cells.
+
+For $L\ge K^{11}$ the Part VIII estimate, including its
+Matveev argument for this single $F$, gives $s>\log k$.
+Interpolation with $d=s-1$ on $F$ controls squared mass
+above the cutoff $20/(s-1)$ by four, since the new polynomial
+has too small a degree to contain $F$. The other entries on $F$
+contribute $O(K^{\kappa_0})$ by \cite[Theorem 1]{BCN}.
+
+For $L<K^{11}$ we have $s\le D\le K^5$.
+There are at most two grid positions for a line through $P$.
+For $s=2$ use Pila's estimate $O(k^{1/2}K^7)$, and for
+$s\ge3$ use $O(s^2 k^{2/3}K^{\kappa_0})$ by \cite{BCN}.
+Either bound is $o(k/D)$ and each position contributes at
+most one. This supplies the missing height range.
+
+The labels supported on primes above $k$ retain logarithmic
+mass $(1-o(1))kL$, since deleting a maximal term for each
+$p\le k$ bounds the loss by $\pi(k)L+\log((k-1)!)$.
+Apply Cauchy--Schwarz and the height bound in
+Corollary~\ref{all} to finish.
+\end{proof}
+
+
+\section{What a prime-power exception would cost}
+A very large individual gcd forces a restriction on \emph{all}
+terms except those on at most two positions. The following
+form also treats a large prime power that is only part of a term.
+
+\begin{corollary}\label{smooth}
+Suppose $k$ is sufficiently large and let $G=\max g_{ij}$.
+Apart from at most two terms of each block, every prime power
+dividing a term is bounded by
+\[
+                 16k^2(n+k)/G .
+\]
+If a term is itself a prime power, then, apart from those at
+most four terms, every prime divisor is $\le 24k^2$ and every
+prime power divisor is $\le96k^3$. In particular each remaining
+term $u$ then satisfies
+$\omega(u)\ge\log u/\log(96k^3)$.
+For any fixed $B>0$, at most $O_B(1+\log\log(3X))$ lengths
+up to $X$ admit a representation with $G\ge(n+k)/k^B$.
+\end{corollary}
+\begin{proof}
+Choose a position $(i,j)$ attaining $G$ and write
+$(m+i,n+j)=G(a,b)$ with $a,b$ coprime.
+Every $g_{uv}$ divides the integer
+\[
+             b(u-i)-a(v-j).
+\]
+When the integer is nonzero its modulus is at most
+$(a+b)k\le 4k(n+k)/G$. Its zero set meets the grid in at
+most two positions by the line bound. Outside the rows and
+columns meeting that line, every term therefore has each
+prime power bounded as claimed. Indeed for a prime power
+$p^e>4k$ the matching position shares a power of size at
+least $p^e/(4k)$ by the excess argument, and for $p>k$ the
+whole power is shared.
+
+If a term is a prime power, choose its matching position in place
+of the maximum. There $a,b\le12k$, giving the two stated
+bounds directly. Finally, when $G\ge(n+k)/k^B$, the reduced
+ratio at its position has numerator and denominator at most
+$2k^B$. Lemma~\ref{approx} on $[T,T^2]$ with an integer
+parameter $>2B+2$ and the lower height input give $O_B(1)$
+lengths per interval. Cover by successive squaring.
+\end{proof}
+
+\section{Scope and checks}
+The argument starts with one point $P$. Its main limitation is
+the absence of an upper bound forcing sufficiently many terms
+with few prime divisors. For instance the large-height lower
+bound of order $\sqrt k$ in Theorem~\ref{growing} is compatible
+with the elementary upper bound of order $k$ from the product
+of the smallest distinct primes at $L\asymp k\log k$.
+Even eliminating every prime-power term would leave the case
+in which every term has at least two distinct prime factors.
+The bound on possible lengths does not assert that any
+exceptional length supports a representation.
+
+The file \texttt{SparseFibres.lean} verifies selected arithmetic
+lemmas on valuation losses, degree and rank budgets, multiplicities,
+adjacent scales and coefficient boxes. The standard-library
+script \texttt{check.py} checks exact ranks on small polynomial
+systems, smooth and singular parameterized curves, integer
+quotient grids, the exponential differential operators and
+coefficient budgets. The grids with other integer ratios test
+the valuation identities with their actual quotients.
+See \texttt{checks.txt} for versions and output.
+The geometric, analytic and main arithmetic theorems have
+not been formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{MRTST} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao
+and J. Ter\"av\"ainen, \emph{Singmaster's conjecture in the interior
+of Pascal's triangle}, Quart. J. Math. 73 (2022), 1137--1177,
+\href{https://arxiv.org/abs/2106.03335}{arXiv:2106.03335},
+Proposition 1.12(i).
+\bibitem{Pila} J. Pila, \emph{Density of integer points on plane
+algebraic curves}, Int. Math. Res. Notices 1996 (1996), 903--912,
+\href{https://people.maths.ox.ac.uk/pila/alcurves.pdf}{author PDF},
+Theorem.
+\bibitem{BCN} G. Binyamini, R. Cluckers and D. Novikov,
+\emph{Bounds for rational points on algebraic curves, optimal
+in the degree, and dimension growth}, Int. Math. Res. Notices
+2024 (2024), 9256--9265,
+\href{https://arxiv.org/abs/2302.04209}{arXiv:2302.04209},
+Theorem 1.
+\bibitem{VIII} Project, \emph{A common auxiliary component and
+a square-root energy bound}, Part VIII,
+\texttt{lengths/part8/Common-Component-Energy.tex}.
+\bibitem{LX} Project, \emph{A density-one exclusion for ratio four
+and separation at proportional block lengths}, Part LX,
+\texttt{lengths/part60/Power-Gaps.tex}.
+\end{thebibliography}
+\end{document}
