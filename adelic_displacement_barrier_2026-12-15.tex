@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Displacement Smith factors, tangent-depth refinement, and a local saturation barrier}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\noindent Research note for Erd\H{o}s problem 686, multiplier four. All results below are elementary; no new length exclusion, Lean verification, or application of the general tensor comparison theorem is claimed. The tangent congruence is recalled rather than asserted to be novel.
+Put \(F(t)=\prod_{r=0}^{k-1}(t+r)\), \(k\ge2\), \(d=m-n\ge k\), and \(c_i=F'(-i)=(-1)^ii!(k-1-i)!\).
+\begin{proposition}
+The \(k\times k\) matrix \(M_{ij}=d+i-j\) has Smith form \(\operatorname{diag}(1,1,0,\ldots,0)\).
+\end{proposition}
+\begin{proof}
+Its rank is at most two by the additive separation of the entries. Its minor in consecutive rows and columns is one; thus rank is two and both nonzero Smith factors are one.
+\end{proof}
+In particular the matrix local loss in the introduction of OpenAI's December 14 preprint \emph{Simultaneous adelic comparison and arithmetic tensor geometry} vanishes for this matrix at every prime and every scale. This is a statement about this particular two-leg tensor, not about the applicability of the general theory.
+\begin{proposition}
+Suppose \(F(m)=4F(n)\). For every \(p>k\) dividing \(F(n)\), let \(i,j\) be its unique matching indices, and let \(a=v_p(n+j)=v_p(m+i)>0\). Set \(t=v_p(c_i-4c_j)\), with \(v_p(0)=+\infty\), and \(b=v_p(d+i-j)\). Then
+\[
+b\ge a+\min(a,t),\qquad b=a+t\quad\text{if }t<a.
+\]
+\end{proposition}
+\begin{proof}
+Taylor expansion gives \(p^{2a}\mid c_i(m+i)-4c_j(n+j)\). Rewrite this as \(c_i(d+i-j)+(c_i-4c_j)(n+j)\). Since \(c_i\) is a \(p\)-adic unit, the claimed inequalities and equality follow by the ultrametric inequality, with equality when the second summand has valuation strictly below \(2a\).
+\end{proof}
+Writing \(H=\sum_{p>k} a\log p\) (over matched primes) and \(W=\sum_{p>k}\min(a,t)\log p\), the weighted prime powers assigned to each displacement divide that displacement. Hence
+\[
+H+W\le \sum_{\delta=-(k-1)}^{k-1}\log (d+\delta)_{>k},
+\]
+where \(u_{>k}\) is the part of a positive integer supported on primes exceeding \(k\). In particular exact tangent pairs \(c_i=4c_j\) contribute twice. This does not give a uniform positive lower bound for \(W/H\).
+\begin{proposition}[Local saturation of displacement capacity]
+Fix \(k\ge2\). There exists a finite set \(S=S(k)\) of primes and an unbounded arithmetic progression of integers \(d\ge k\) with the following property. For each such \(d\) and each integer \(B\ge1\), there exist arbitrarily large positive integers \(n\), with \(m=n+d\), such that every prime \(p\notin S\) dividing some \(d+\delta\), \(|\delta|<k\), occurs in both blocks to the exact exponent \(v_p(d+\delta)\) and \(F(m)\equiv4F(n)\pmod{p^B}\). Moreover the logarithm of the product of all such matched prime powers is
+\[
+(2k-1)\log d+O_k(1).
+\]
+\end{proposition}
+\begin{proof}
+For every \(\delta\) choose a pair \(i-j=\delta\) with \(c_i-4c_j\ne0\). Such a pair exists because reflection \((i,j)\mapsto(k-1-j,k-1-i)\) preserves \(\delta\) and inverts \(c_i/c_j\). Let \(S\) contain all primes at most \(2k\) and the prime factors of the finitely many chosen nonzero derivative differences. For \(p\in S\), set \(e_p=1+\max_{|\delta|<k}v_p(k+\delta)\) and \(L=\prod_{p\in S}p^{e_p}\). Take \(d=k+uL\), \(u\ge1\). All \(S\)-valuations of the displacements are then fixed.
+
+A prime \(p\notin S\) dividing a displacement divides a unique one, since the interval has width \(2k-2<p\). Set \(a=v_p(d+\delta)\), choose the specified pair \(i,j\), and put \(G(t)=F(t+d)-4F(t)\). We have \(v_p(G(-j))=a\) because \(d-j=-i+(d+\delta)\) and all other factors are units. Also \(G'(-j)\equiv c_i-4c_j\not\equiv0\pmod p\). Hensel's lemma gives a root \(z\in\mathbb Z_p\) congruent to \(-j\) modulo \(p\). Taylor expansion at \(-j\) shows \(v_p(z+j)=a\); the equation \(F(z+d)=4F(z)\) and uniqueness of the corresponding root modulo \(p\) give \(v_p(z+d+i)=a\).
+Choose \(n\equiv z\pmod{p^{\max(B,a+1)}}\) for each of these finitely many primes. The Chinese remainder theorem gives arbitrarily large positive choices of \(n\). The valuations and congruences are preserved. Finally the product of the matched prime powers is precisely the part outside \(S\) of \(\prod_{|\delta|<k}(d+\delta)\), whose \(S\)-part is constant along the progression. Taking logarithms proves the estimate.
+\end{proof}
+The last proposition does not assert the existence of integer ratio-four solutions: it does not impose the real size constraint
+\[
+\frac d{4^{1/k}-1}-(k-1)\le n\le \frac d{4^{1/k}-1}.
+\]
+That constraint follows immediately by bounding the individual factors \(1+d/(n+i)\). Thus local displacement capacity can be saturated even to arbitrary finite congruence depth, but no conclusion follows about whether the simultaneous residue classes intersect this short real interval. A successful adelic construction must couple these constraints rather than infer a smaller capacity from the rank-two displacement matrix alone.
+\end{document}
