@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[T1]{fontenc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Part LXIV. Quadratic recovery and explicit exclusions\\
+\large The quotient four in Erd\H{o}s problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For disjoint positive blocks the quotient four is excluded at every
+even length through $16384$, at every power of two through $2^{20}$,
+and at length three, without a height restriction. At odd lengths
+$5\le k\le16383$ the calculation excludes doubled earlier centres
+through $2^{65536}$. We also give a uniform three-candidate theorem
+on $[N,N^3/k^{7/2}]$ using a rank-three lattice. This theorem still
+allows an isolated solution. No unrestricted exclusion is claimed.
+\end{abstract}
+
+\section{Results and conventions}
+Put $F_k(n)=\prod_{i=1}^k(n+i)$. Our equation is
+\begin{equation}\label{eq}
+ F_k(m)=4F_k(n),\qquad n,m,k\in\Z,\quad n\ge0,\quad
+ m\ge n+k,\quad k\ge2 .
+\end{equation}
+Write $X=2m+k+1$, $Y=2n+k+1$, $\lambda=4^{1/k}$.
+Thus $Y$ is the sum of the two endpoints of the earlier block.
+The convention includes adjacent disjoint blocks.
+
+\begin{theorem}[Computer-assisted exclusion]\label{finite}
+There are no solutions of \eqref{eq} in any of the following ranges.
+\begin{enumerate}
+\item $2\le k\le16384$ even, or $k=2^j$ with $15\le j\le20$, at any height.
+\item $k=3$ at any height.
+\item $5\le k\le16383$ odd, with $Y\le2^{65536}$.
+\end{enumerate}
+\end{theorem}
+The first and third statements use the exact interval checks below.
+The second has a separate elementary proof in \cite{cubic}.
+The uniform odd-length range does not replace stronger individual
+results. For example at $k=5$ the ordinary earlier centre $Y/2$
+is below $2^{6138}$ by Julsgaard's external height bound
+\cite[Proposition 7.5, Table 6]{Julsgaard}, so the interval
+checks here also cover every height there given that bound.
+Part XLV of this project treats a larger finite range at $k=7$.
+The even-length height estimate is the one in \cite{IX}.
+The new lower-range test retains one more term of the expansion
+than the broad upper-range test of \cite{XLIII}, and keeps the
+cancellation in its coefficient.
+
+\begin{theorem}[Uniform candidate list]\label{list}
+For integers $k\ge1024$, $k^2\le N\le U\le N^3/k^{7/2}$,
+a deterministic algorithm taking polynomial time in $\log N$
+produces at most three integer pairs containing every solution
+$(X,Y)$ of \eqref{eq} with $N\le Y\le U$.
+This complexity is for constructing the list, before testing the
+original products. It applies to both parities.
+\end{theorem}
+For even $k\ge1024$, applying this to consecutive intervals takes
+at most $\log_3 k+O(1)$ intervals at all heights.
+The construction in \cite{LIV} gives five pairs on intervals
+$[N,N^{3/2}]$ for $k\ge4096$. The present right endpoint exceeds
+$N^{3/2}$ when $N>k^{7/3}$. One can use either list at the lower end.
+The computational proof of Theorem~\ref{finite} is independent of
+the algorithm in Theorem~\ref{list}.
+
+\section{A uniform expansion with a remainder}
+Put $G(T)=\prod_{i=1}^k(T-(2i-k-1))$. Then $G(X)=4G(Y)$.
+For $k\ge5$, pairing opposite offsets gives
+$1<r=X/Y<\lambda<1+5/(3k)$, since each noncentral
+pair contributes more than $r^2$ and $(1+5/(3k))^k$ increases
+from $(4/3)^5>4$ for $k\ge5$. Therefore
+\begin{equation}\label{start}
+ Y>2k/(\lambda-1)>6k^2/5 .
+\end{equation}
+Define
+\[
+ B_2=\frac{k^2-1}{3},\quad
+ B_4=\frac{(k^2-1)(3k^2-7)}{15},\quad
+ \ell=\frac{\lambda-\lambda^{-1}}2,\quad
+ C=B_2\ell,\quad
+ D=\frac{B_4}{4}(\lambda-\lambda^{-3})
+       -\frac{C^2}{2\lambda}-\frac{B_2 C}{\lambda^2}.
+\]
+\begin{lemma}\label{tail}
+For any solution with $k\ge5$, write $w=Y^2$ and $\delta=\lambda-r$.
+Then $0<C\le k/2$, $|D|\le 3k^3/10$, $0<\delta\le k/w$, and
+\begin{equation}\label{err}
+ |w\delta-C-D/w|\le k^5/w^2,\qquad
+ |w\delta^2-C^2/w|\le k^4/w^2 .
+\end{equation}
+For $k\ge1024$ we also have $k^3/10\le D\le k^3/5$.
+\end{lemma}
+\begin{proof}
+We detail the slope expansion of \cite{XLII} to control the constants
+down to $k=5$. Set $z=k^2/w$, $l=\lambda^{-2}$, $t=1-l$ and
+\[
+ \mu_j=\frac1k\sum_{i=1}^k((2i-k-1)/k)^{2j}
+       \le\frac1{2j+1}.
+\]
+The inequality follows by midpoint convexity on $[-1,1]$.
+The first two moments are $B_2/k^2,B_4/k^4$.
+Writing $d=2\log(\lambda/r)/t$, the logarithm of the paired product gives
+\[
+ d=\sum_{j\ge1}\frac{\mu_j z^j}{jt}
+          (1-l^j e^{jtd}),\qquad
+ r=\lambda-\ell f(z),\qquad f(z)=2(1-e^{-td/2})/t .
+\]
+For $|z|\le1/2$ the right side has modulus at most $1/3$ at $d=0$
+and derivative of modulus at most $1/3$ on $|d|\le1$, using
+$1-l^j\le jt$ and $le^t\le1$. Iteration gives an analytic fixed point
+with $|d|\le2/3$. The actual $d$ lies in the disk since
+$1-r^{-2j}\le1-l^j\le jt$. Thus $|f|\le(2/3)e^{1/3}<1$.
+Writing subscripts for Taylor coefficients, we get
+\begin{align*}
+ d_1&=\mu_1,& d_2&=\mu_2(1+l)/2-l\mu_1^2,\\
+ d_3&=\mu_3(1+l+l^2)/3-\mu_2 l^2\mu_1
+               -\mu_1 l(d_2+t\mu_1^2/2),\\
+ f_1&=\mu_1,& f_2&=d_2-t\mu_1^2/4,\\
+ f_3&=d_3-t\mu_1 d_2/2+t^2\mu_1^3/24 .
+\end{align*}
+In particular $0\le d_2\le1/5$ by $\mu_2\ge\mu_1^2$.
+The positive and negative terms separately give
+$|d_3|\le\max(1/7,2/15+1/54)$.
+Thus $|f_2|\le1/5$ and $|f_3|<19/100$.
+Here $C=\ell k^2 f_1$ and $D=\ell k^4 f_2$ by substitution.
+The inequality $k\ell<3/2$ follows from
+$\log4<1.4$ and $\sinh u\le u/(1-u^2/6)$ for $0\le u\le0.28$,
+by the power series.
+Since $z\le1/36$, Cauchy's estimate $|f_j|\le2^j$ bounds the
+tail from order three by
+\[
+ \ell z^3\left(\frac{19}{100}+\frac{16z}{1-2z}\right)
+ < \frac{k^5}{w^3}.
+\]
+This gives the first inequality in \eqref{err} and
+$0<\delta\le k/w$. For the second multiply
+$|w\delta-C|\le (3/10+1/36)k^3/w$ by $\delta+C/w$.
+Finally with $u=k^{-2}$,
+\[
+ f_2=4/45-t/60-4u/9+tu/6+16u^2/45-3tu^2/20.
+\]
+For $k\ge1024$, $0<t<3/k$ gives $0.08<f_2<0.1$ and
+$1.38<\log4<k\ell<1.5$. This proves the last assertion.
+\end{proof}
+
+\section{Two exclusion tests}
+For a lower interval $[N,U]$ use integers $a,b,c$ and write
+\[
+ P(T)=a(T-1)^2+b(T-1)+c,\quad Q=Y^2P(X/Y),\quad
+ J=P'(\lambda),\quad R=aC^2-DJ .
+\]
+When $k$ is odd, $X,Y$ are even and $Q\equiv0\bmod4$.
+When $k$ is even impose $2\mid a$ and $4\mid b$.
+Then $X,Y$ are odd and $Q\equiv c\bmod8$.
+Denote the modulus and residue by $(M,\gamma)$ in either case.
+Lemma~\ref{tail} gives the key estimate
+\begin{equation}\label{est}
+ \left|Q+CJ-Y^2P(\lambda)-R/Y^2\right|
+ \le \frac{k^4(|a|+k|J|)}{Y^4}.
+\end{equation}
+It follows by expanding the quadratic at $\lambda$.
+Since $Q\in\gamma+M\Z$, the following strict inequality excludes the interval.
+\begin{equation}\label{low}
+ \dist(CJ+\gamma,M\Z)>
+ U^2|P(\lambda)|+\frac{|R|}{N^2}+
+ \frac{k^4(|a|+k|J|)}{N^4}.
+\end{equation}
+
+For upper intervals use the ordinary basis $P(T)=aT^2+bT+c$ with
+arbitrary integer coefficients, and $H=\max(|a|,|b|)$.
+Now $|J|\le5H$, $Q\in\Z$ and $|R|\le2k^3H$.
+By \eqref{start}, \eqref{est} holds in this basis too and gives
+the sufficient test
+\begin{equation}\label{high}
+ \dist(CJ,\Z)>U^2|P(\lambda)|+50k^3H/N^2 .
+\end{equation}
+Indeed the omitted terms are bounded using $Y\ge N$ and $Y\ge k^2$.
+
+\section{The even cutoff and the small lengths}
+For $k=2h$, put $\nu=1$ for odd $h$ and $\nu=2$ for even $h$.
+We use the explicit Runge estimate \cite[Theorem 2]{IX}
+\begin{equation}\label{height}
+ Y^\nu < 2^{k+1} k^{\nu-1}\sqrt{(k-1)!}.
+\end{equation}
+For clarity, let $A$ be the polynomial part at infinity of
+$\sqrt{G(T)}\sim T^h$. The positive-tail lemma in \cite[Theorem 1]{IX}
+gives $E=A-\sqrt G>0$ strictly decreasing for $T>k-1$ and
+$E(Y)<2^h\sqrt{(k-1)!}k^{\nu-1}/Y^\nu$ for $Y\ge2k$.
+The proof there pairs the roots into consecutive slits and compares
+the alternating moments outward using
+$|G(v+2)/G(v)|=(v+k+1)/(k-1-v)$ on the positive half of the cuts.
+By the binomial expansion $2^h A\in\Z[T]$. Thus
+$2^h(2A(Y)-A(X))=2^h(2E(Y)-E(X))$ is a positive integer,
+which gives \eqref{height}. In particular $Y<2^B$ whenever
+\begin{equation}\label{B}
+ \nu B\ge k+1+(k/2+\nu-1)b_k,\qquad b_k=\lceil\log_2 k\rceil .
+\end{equation}
+
+At $k=2$, $(2Y-X)(2Y+X)=3$ is impossible since $Y\ge3$.
+At $k=4$, $G(T)=(T^2-5)^2-16$. Taking $A_0=X^2-5$ and
+$B_0=Y^2-5$ gives $(2B_0-A_0)(2B_0+A_0)=48$.
+The second factor exceeds $48$ since $X\ge13$ and $Y\ge5$.
+Length three is proved separately in \cite{cubic}.
+
+\section{Exact computation for Theorem~\ref{finite}}
+The four programs are in the same directory as this note.
+Run \texttt{bash run.sh} with Python 3.9 or later, a 64-bit LP64
+C++17 compiler and GMP. The generators propose and check rows.
+Separate replay programs verify the emitted roots, rows and endpoints.
+Only the replay inequalities are needed for the proof.
+They use no floating-point operations. The two upper programs share GMP.
+No independence from arithmetic-library or hardware faults is claimed.
+
+\paragraph{Lower witnesses.}
+For each $k$, \texttt{lower.py} emits $L$ and a sequence of records
+$(U,a,b,c)$. Put $S=2^{448}$. The program \texttt{replay\_lower.py}
+checks $(L-1)/S<\lambda<(L+1)/S$ by directed binary powering.
+In detail, rounding each product upward on the lower input gives an
+upper bound below $4$, and rounding downward on the upper input gives
+a lower bound above $4$. All factors are positive. The first left
+endpoint is $\lfloor2kS/(L+1-S)\rfloor$, valid by \eqref{start}.
+Each successive left endpoint is the last right endpoint.
+The final right endpoint must reach at least $2^{3b_k+32}$.
+
+To verify \eqref{low}, the replay evaluates all expressions as exact
+fractions at $L/S$. With $e_0=(1+|a|+|b|+|c|)/S$ it allows
+$2e_0$ error in $P$ and $J$, $4k^2e_0$ in $CJ$ and $50k^4e_0$
+in $R$. Indeed on $[1,2]$ the functions $C,D$ and their first
+derivatives have absolute values at most $k^2,10k^4$ respectively,
+by differentiating their defining formulas. Also $|J|,|P''|\le2Se_0$,
+so the product rule proves the error allowances.
+Distance to a fixed set is $1$-Lipschitz. The replay subtracts
+the error on the left and adds each error on the right.
+
+\paragraph{Upper witnesses.}
+The program \texttt{upper.cpp} sends a root record, a sequence of rows
+$(i,j,a,b,c)$, and a final count to \texttt{replay\_upper.cpp}.
+A row covers $[2^i,2^j]$. Its coefficients are signed hexadecimal
+integers. For the common root the replay checks $|L-2^n\lambda|<2$
+by directed powering. For each row put $r_0=3j+56$, $W=2^{r_0}$,
+$x=\lfloor L/2^{n-r_0}\rfloor$ and $v=\lfloor W^2/x\rfloor$.
+It checks $n\ge r_0+1$ and $1<x/W<2$ (the upper bound follows
+from the bit length of $L$). Thus $|x-W\lambda|<2$,
+$|v-W/\lambda|<3$, and
+\[
+ V=|ax^2+bxW+cW^2|+10HW\ \ge W^2|P(\lambda)|.
+\]
+Writing $K_0=k^2-1$, the identity
+\[
+ CJ=K_0\big(2P(\lambda)-2(a+c)-b(\lambda+\lambda^{-1})\big)/6
+\]
+shows that the following integer comparison implies \eqref{high}.
+\begin{align*}
+ W\,\dist\big(K_0(2(a+c)W+b(x+v)),6W\Z\big)
+ &>(6\cdot2^{2j}+2K_0)V+5K_0 H W\\
+ &\quad+300k^3 H\,2^{2(r_0-i)} .
+\end{align*}
+The replay checks strict increase, matched endpoints, initial
+$i\le3b_k+32$ and final exponent satisfying \eqref{B} for even $k$,
+or at least $65536$ for odd $k$. It rejects missing and excess records.
+
+\paragraph{Coverage.}
+The report joins the length sets, checks the lower and upper endpoints
+and compares the two lower summaries. The counts below refer to
+intervals, not individual values of $Y$.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Lengths}&\# k&\text{Lower}&\text{Upper}\\\midrule
+6,8,\ldots,16384 &8190&24723&99508\\
+5,7,\ldots,16383 &8190&24725&106470\\
+2^{15},\ldots,2^{20}\text{ (powers of two)}&6&18&101\\\bottomrule
+\end{array}
+\]
+At $k=2^{20}$ the top exponent is $5767179$ and the count is
+three lower and twenty upper rows. All intervals use closed endpoints.
+Together with \eqref{start}, \eqref{height} and the three small
+lengths this proves Theorem~\ref{finite}.
+
+\section{One quadratic equation on a long interval}
+We now prove Theorem~\ref{list}. Use the shifted basis and
+$(M,\gamma)$ of \eqref{low}. Consider the rank-three lattice given by
+the allowed triples $(a,b,c)$ under the linear map
+\[
+ \frac1M\left(U^2P(\lambda),\quad\frac{101R}{100N^2},
+                      \quad\frac{4k^4a}{N^4}\right).
+\]
+Its covolume is at most
+\[
+ \frac{1}{64}\frac{101}{100}\frac{4k^4DU^2}{N^6}
+ \le\frac{4.04}{320}=0.012625.
+\]
+Indeed the index of the allowed triples is $8$ for even $k$ and
+$1$ for odd $k$, giving index divided by $M^3$ equal to $1/64$
+in both cases. The determinant follows in order $a,b,c$, since the
+coefficient of $b$ in $R$ is $-D$. We used $U^2 k^7\le N^6$.
+
+The norm of this vector in $\ell^1$ bounds $|Q+CJ|/M$ at every
+solution in the interval. In fact $D\ge k^3/10$ yields
+\[
+ k|J|\le 10|R|/k^2+(5/2)|a|,\qquad
+ \frac{10k^2}{N^2}\le\frac1{100}.
+\]
+Apply these to \eqref{est}. The $\ell^1$ ball of radius $0.44$ has
+volume $4(0.44)^3/3>8(0.012625)$. It contains a nonzero lattice vector
+by Minkowski's theorem. Equivalently the half-sized ball has volume
+larger than a fundamental cell, so two of its points agree modulo
+the lattice, and their difference works.
+
+We explain the bit complexity to avoid an exact comparison of
+high-degree algebraic numbers. A vector of norm at most $0.44$
+has $|a|,|b|,|c|\le N^{20}$. Indeed the third coordinate gives
+$|a|\le N^4$, the second gives $|R|\le4N^2$, and then
+$|J|\le (|a|k^2/4+4N^2)10/k^3$. Recover $b$ from $J$
+and $c$ from $P(\lambda)$. Approximate the nine map entries to
+absolute error $N^{-100}$ and ask for a nonzero allowed triple
+in the box with approximated norm at most $0.45$.
+This is a fixed-dimensional rational integer programming problem
+\cite{Lenstra}, with eight sign inequalities for the norm and a
+union of six choices to enforce nonzero. Use the integral basis
+$(2,4,1)$ on the diagonal for even $k$. The rounding error in the
+norm is at most $9N^{-80}$, so the problem is feasible and any answer
+has true norm below $0.46$. Feasibility gives a witness by binary
+search in each bounded coordinate. All approximations here and below
+take polynomial time in $\log N$. For example evaluate
+$\log4=4\sum_{j\ge0}3^{-2j-1}/(2j+1)$ and then
+$\lambda=\exp((\log4)/k)$ by rational truncations at $O(\log N)$
+terms with geometric tail bounds. The quantities multiplying the
+errors are bounded by fixed powers of $N$.
+
+Now approximate $-CJ$ to within $M/100$ and take the nearest
+$d_0\in\gamma+M\Z$, breaking ties arbitrarily.
+At every solution $Q$ is within $0.47M$ of that approximation.
+Consequently \emph{every} solution in the interval obeys
+\begin{equation}\label{one}
+ Y^2P(X/Y)=d_0.
+\end{equation}
+If the direct distance test fails, \eqref{one} still holds.
+No division by the value of $P$ at $\lambda$ was needed.
+
+\section{Recovering at most three pairs}
+Put $K=N/k\ge k$ and $A=\max(1,|a|,|b|,|c|,|d_0|)$.
+By \eqref{one} each solution gives a zero at $z=k^2/Y^2$ of
+\[
+ T(z)=\frac{P(\lambda)-(d_0/k^2)z-\ell J f(z)+a\ell^2 f(z)^2}{A}.
+\]
+In the ordered family $1,z,f,f^2$ write the coefficients as $v_i$.
+Their maximum absolute value $V_0$ satisfies
+\begin{equation}\label{coeff}
+ 1/(10k^2)\le V_0\le10.
+\end{equation}
+Indeed $\ell>1/k$ bounds $|a|/A$ and $|d_0|/A$ by $k^2 V_0$,
+then $|b|/A\le(k+2k^2)V_0$ and $|c|/A\le(1+k+3k^2)V_0$.
+At least one integer coefficient has absolute value $A$.
+The upper bound follows directly from the formulas.
+
+\begin{lemma}\label{minor}
+For four distinct real nodes in $[0,1024^{-2}]$, the matrix of
+successive Newton divided differences of $1,z,f,f^2$ on initial
+segments of these nodes has determinant larger than $10^{-5}$.
+Every entry has absolute value at most $9$.
+\end{lemma}
+\begin{proof}
+We recall the minor from \cite{XLII}. With $u=k^{-2}$,
+$\mu_3=(1-u)(3-18u+31u^2)/21$. Substitution of the first three
+coefficients in Lemma~\ref{tail} gives
+\begin{align*}
+ 42525(2f_2^2-f_1 f_3)=(1-u)^2\big[&
+ (1-t)(12+1524u-6288u^2)\\
+ &+t^2(-17+781u-2852u^2)\big].
+\end{align*}
+As $0<t<3/k$ and $k\ge1024$, the determinant at zero nodes is
+$f_1(2f_2^2-f_1 f_3)>8\cdot10^{-5}$.
+The first two columns leave just the minor of orders two and
+three on $f,f^2$. For either function the order-$j$ divided
+difference differs from its coefficient at zero by at most
+\[
+ 2^j\big((1-2/1024^2)^{-j-1}-1\big).
+\]
+Indeed Cauchy's bound for coefficient $j+i$ is $2^{j+i}$ and the
+divided difference of $z^{j+i}$ has $\binom{j+i}{j}$ monomials
+of degree $i$ in the nodes, by applying divided differences to
+$(1-sz)^{-1}$ and comparing powers of $s$.
+For orders two and three the errors are less than
+$24\cdot10^{-6}$ and $62\cdot10^{-6}$ respectively.
+As $|f_2|,f_1^2,|2f_1f_2|<1/8$ and $|f_3|<0.19$,
+expanding the two-by-two determinant bounds its change by
+$3\cdot10^{-5}$. The same estimates through order three bound
+all entries by $9$.
+\end{proof}
+
+Compute a rational polynomial $p$ of degree at most $20$ by
+approximating the Taylor coefficients of $T$ through degree $20$
+within $K^{-45}$ each. The fixed-point equation computes these
+successively, since its right hand side is divisible by $z$.
+Each required moment is a rational function of $k$ by the elementary
+power sum formulas at fixed order. All divisions, including those
+by $t$, cost at most a fixed polynomial factor in precision since
+$t^{-1}=O(k)$. For $0\le z\le K^{-2}$, Cauchy's bound gives
+\[
+ |p(z)-T(z)|\le 21K^{-45}
+       +40(2K^{-2})^{21}/(1-2K^{-2})<K^{-38}/2 .
+\]
+Retain all integers $Y\in[N,U]$ satisfying
+$|p(k^2/Y^2)|\le K^{-38}$. Distinct nodes from such integers
+are at least $k^2/U^3\ge K^{-9}$ apart by the mean value theorem
+and $U\le K^3/\sqrt{k}$. At four such nodes the values of $T$
+would be bounded by $2K^{-38}$ in absolute value. The recursive
+formula for divided differences therefore bounds the first four
+successive differences, starting at order zero, by $16K^{-11}$.
+By Lemma~\ref{minor} and cofactors, the inverse matrix has maximum
+absolute row sum at most $4\cdot6\cdot9^3\cdot10^5<2\cdot10^9$.
+It follows that $V_0\le32\cdot10^9 K^{-11}<1/(10k^2)$,
+contrary to \eqref{coeff}.
+
+For enumeration clear $Y^{40}$ in the two rational inequalities.
+There are now two polynomial sign tests of degree at most $40$.
+Bisect the integer interval, using Sturm counts of distinct roots
+on each closed real subinterval and evaluating endpoints directly.
+Subintervals with no relevant roots have constant signs and can
+be decided at once. Identically zero polynomials may be omitted.
+At most a constant number of subintervals per level contain roots,
+and the degree is fixed, giving bit complexity polynomial in $\log N$.
+For each retained $Y$, round an approximation of $\lambda Y$
+accurate within $1/8$ to the nearest integer. Lemma~\ref{tail}
+gives $|X-\lambda Y|\le k/Y<1/4$ at a solution.
+This proves Theorem~\ref{list}.
+
+Finally start at $N=k^2$ and update to
+$N'=\lfloor N^3/k^{7/2}\rfloor+1$, using the integer square root
+of $\lfloor N^6/k^7\rfloor$ to evaluate the floor.
+Then $N'/k^{7/4}>(N/k^{7/4})^3$ and the initial quotient is
+$k^{1/4}$. For even $k$, \eqref{B} proves the stated interval count.
+The proof leaves two obstacles. The list can be nonempty, and
+\eqref{height} applies only at even lengths. No assertion about
+the absence of isolated solutions in the remaining ranges follows.
+
+\begin{thebibliography}{9}
+\bibitem{IX} This project, Part IX, \emph{Positive Runge tails
+and second-order diagonal congruences}, Theorems 1 and 2.
+\bibitem{XLII} This project, Part XLII, \emph{Four-point spacing
+and an integer line at infinity}, analytic branch and determinant.
+\bibitem{XLIII} This project, Part XLIII, quadratic separation test.
+\bibitem{LIV} This project, Part LIV, quartic windows and candidate lists.
+\bibitem{cubic} This project, Part LXIV supplement,
+\emph{A unit calculation at length three}, \texttt{Cubic-Units.tex}.
+\bibitem{Julsgaard} T. Julsgaard, \emph{Erd\H{o}s's least common
+multiple problem for block lengths five and six}, preprint,
+\href{https://aixiv.online/pdf/2612.03214}{aiXiv:2612.03214}.
+\bibitem{Lenstra} H. W. Lenstra, Jr., \emph{Integer programming with
+a fixed number of variables}, Math. Oper. Res. 8 (1983), 538--548.
+\href{https://doi.org/10.1287/moor.8.4.538}{doi:10.1287/moor.8.4.538}.
+\end{thebibliography}
+\end{document}
