@@ -1,0 +1,1265 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pa}{\operatorname{poly}(A)}
+\newcommand{\hgt}{\operatorname{ht}}
+\DeclareMathOperator{\trdeg}{trdeg}
+\title{Part LX. A density-one exclusion for ratio four\\and separation at proportional block lengths}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The number of lengths in $[T,2T)$ admitting disjoint positive
+blocks with product ratio four is $O(T/\log\log T)$, with
+no height cutoff. For even lengths this bound also holds
+when we count all representations with multiplicity.
+The multiplicity bound holds for both parities together when
+$\log\log Y\le(\log T)^{2-\eta}$ for fixed $\eta>0$.
+For all sufficiently large $k$, two distinct ratio-four representations
+of length $k$, ordered by their doubled earlier centres $Y<V$, satisfy
+$\log V>(\log k)^\delta\log Y$ for some absolute $\delta>0$.
+The same separation holds for lengths $ak,bk$ with
+$a,b\le(\log k)^\delta$ coprime. We obtain $O(\log k)$ representations
+at either parity, $O(\log k/\log\log k)$ at even lengths and
+$O_\varepsilon(\log\log k)$ at even lengths outside a set of
+$O_\varepsilon(K^\varepsilon)$ exceptions up to $K$.
+The method constructs two polynomial equations from the common
+exponential parameter. It bounds their intersection by specializing
+the length while keeping the slope parameter free. To treat
+arbitrarily large odd-length points we use the Evertse--Ferretti
+grid theorem for groups of lengths dividing one integer.
+The argument also applies to sufficiently accurate integer approximations
+in the stated height ranges. None of the bounds excludes one isolated
+representation. This is an unrefereed proof draft.
+\end{abstract}
+
+\section{The separation theorem}
+Write
+\[
+ F_j(n)=\prod_{i=1}^j(n+i),\qquad
+ G_j(T)=\prod_{i=1}^j(T+2i-j-1).
+\]
+A representation at length $j\ge2$ means $n,m\in\Z$, $n\ge0$,
+$m\ge n+j$ and $F_j(m)=4F_j(n)$. Its doubled centres are
+$X=2m+j+1$, $Y=2n+j+1$, so $G_j(X)=4G_j(Y)$.
+Let $\rho_j(W)$ be the unique real $r>1$ with
+$G_j(rW)=4G_j(W)$ for $W>j-1$. For $j\ge2$,
+$1<\rho_j(W)<4^{1/j}\le 1+2/j$, by pairing opposite offsets and
+using the binomial theorem. Thus $Y>j^2$ in a representation.
+All logarithms are natural.
+
+\begin{theorem}\label{main}
+There is an absolute integer $C\ge1$ with the following properties.
+Take integers $A\ge2$, $1\le a,b\le A$ with $\gcd(a,b)=1$, and $k\ge2$.
+Suppose that positive integers $X,Y,U,V$ satisfy
+\begin{gather}
+ \max(ak,bk)<Y\le V\le Y^A,\qquad
+ (ak,X,Y)\ne(bk,U,V),\label{box}\\
+ |X/Y-\rho_{ak}(Y)|\le Y^{-A^C},\qquad
+ |U/V-\rho_{bk}(V)|\le V^{-A^C}.\label{near}
+\end{gather}
+Then
+\begin{enumerate}
+\item either $\log k\le A^C$ or $\log Y\le A^C\log(2k)$,
+\item outside a set of at most $A^C$ base lengths $k$ depending
+only on $A$, one has $\log Y\le A^C\log^2(2k)$.
+\end{enumerate}
+The same conclusions hold with zero errors for exact representations
+under \eqref{box}. No value of $C$ is optimized or evaluated here.
+\end{theorem}
+
+\begin{corollary}\label{power}
+There is an absolute $\delta>0$ such that for all sufficiently large $k$
+and coprime $a,b\le(\log k)^\delta$, distinct representations at
+$ak,bk$ with $Y\le V$ satisfy
+\[
+ \boxed{\log V>(\log k)^\delta\log Y.}
+\]
+In particular, for every fixed $B>1$, every interval $[N,N^B]$
+with $N\ge2$ contains at most one earlier centre at each sufficiently
+large length, uniformly in $N$.
+\end{corollary}
+\begin{proof}
+We use the project's Vinogradov--Korobov gap deduction \cite{VK},
+which gives $\log Y>(\log j)^{4/3}$ for every representation of
+sufficiently large length $j$. Its analytic input is Proposition
+1.12(i) of \cite{MRTST}. For convenience we recall the deduction
+below. Use $A=\lceil(\log k)^\delta\rceil$ with $C\delta<1/3$.
+Neither alternative in part 1 is then possible. Take $a=b=1$ for
+the interval assertion.
+\end{proof}
+
+\paragraph{The lower height input.}
+Suppose along a sequence of representations that
+$\log Y\le (\log j)^{4/3}$, and put $d=m-n$.
+The extreme factor ratios give $m,n\asymp jd$ as $j\to\infty$.
+For primes $p\le j$, deleting a factor of $F_j(m)$ with maximal
+$p$-valuation leaves valuation at most $v_p((j-1)!)$ by spacing.
+For $p>j$ and $j\ge4$, each occurring power matches in one term
+on each side and divides some $d+i-i'$. The rough part of $F_j(m)$
+therefore divides the rough part of
+$\prod_{|u|<j}(d+u)$, a multiple of $(2j-1)!$.
+The part of this factorial above $j$ is $\exp(O(j))$ or smaller, by
+the prime number theorem. Hence
+\[
+ (m+1)^j\le F_j(m)\le
+ (j-1)!(m+j)^{\pi(j)}(2d)^{2j}\exp(O(j))/(2j-1)!.
+\]
+It follows that $\log d\ge2\log j-O(1+(\log j)^{1/3})$.
+For every fixed nonzero integer vector $(h,l)$, the phase numerator
+$D=hm+ln$ has $|D|\gg d$ eventually, including when $h=-l$.
+Apply the cited proposition with $P=2j$, interval $(2j,3j]$,
+phase $D/p$, $\varepsilon=1/12$ and error $O(P\log^{-3}P)$.
+The size hypothesis follows from $4/3<3/2-1/12$.
+Integration by parts gives $O(j^2/(|D|\log j))$ for its integral.
+Weyl's criterion gives joint equidistribution of
+$(\{m/p\},\{n/p\})$. The rectangle $(3/4,1)\times(0,1/4)$
+supplies a prime dividing only the later product, a contradiction.
+This uses the separating-prime idea of Yu \cite{Yu}.
+
+\section{A free slope parameter}
+Throughout the proof, $\pa$ denotes a positive bound $A^{O(1)}$
+with absolute implied exponent, allowed to increase at different
+occurrences. For integer polynomials use logarithmic height
+$\hgt P=\log(2+\|P\|_1)$, with the sum over all coefficients.
+For rational coefficients we bound the height after clearing a common
+denominator and the logarithm of that denominator. A polynomial-size
+bound below refers to degrees and logarithmic heights.
+Only a fixed number of variables is used in each coefficient ring.
+
+Use independent indeterminates $K,z$. The two lengths will be
+$J=aK,bK$, with leading slopes $w=z^b,z^a$, respectively. When
+$K=k$ and $z=z_k=4^{1/(abk)}$, their two ratios are both four.
+For a positive integer $J$ define
+\[
+ M_i(J)=J^{-1}\sum_{l=1}^J (2l-J-1)^i,\qquad
+ B_J(s)=\exp\left(-\sum_{i\ge1} M_i(J)s^i/i\right).
+\]
+Odd moments vanish and the even moments are polynomials in $J$ of
+degree at most $i$ over $\Q$, by summation of powers (the sum
+before dividing by $J$ vanishes at $J=0$).
+Thus these series are also defined for indeterminate $J$.
+One has $B_J(s)^J=\prod_l(1+(2l-J-1)s)$ for integer $J$.
+Define $R_J(w,s)$ with constant term $w$ by
+\begin{equation}\label{R}
+ R B_J(s/R)=w B_J(s).
+\end{equation}
+The derivative in $R$ at $s=0$ is one. It follows that the unique
+formal solution is even in $s$. For integer $J$ it satisfies
+\begin{equation}\label{spec}
+ \prod_{l=1}^J(R+(2l-J-1)s)=w^J\prod_{l=1}^J(1+(2l-J-1)s).
+\end{equation}
+
+\begin{lemma}\label{series}
+The coefficient of $s^i$ in $R_J$ lies in $\Q[J,w,w^{-1}]$,
+has $J$-degree at most $i$ and $w$-exponents between $1-i$ and $1$.
+Through order $M$ the coefficients have degrees and logarithmic
+heights polynomial in $M+A$ after either substitution for $J,w$.
+At the numerical parameters for \eqref{near}, the two series are
+bounded by $4$ on $|s|\le (100Ak)^{-1}$. Their values at $s=1/Y$
+and $t=1/V$ are the respective real slopes when $Y>100Ak$.
+\end{lemma}
+\begin{proof}
+Let $f_J(s)=s/B_J(s)$ and $g_J$ be its compositional inverse.
+Then $s/R=g_J(f_J(s)/w)$. Equivalently,
+\[
+ R=w B_J(s)\, D_J(f_J(s)/w),\qquad D_J(v)=v/g_J(v).
+\]
+Every expression here respects the grading giving $M_i$ weight
+$i$ in the coefficient of order $i$. This gives the degree bounds.
+For the height claim, interpolation at $J=1,\ldots,i+1$ gives
+the moment polynomials with logarithmic heights and common
+denominator logarithm polynomial in $M$. Formal exponentiation
+through $M$ uses products of at most $M$ input coefficients and
+factorials up to $M!$. For the inverse use
+$[v^i]g_J(v)=[s^{i-1}] B_J(s)^i/i$ for $i\ge1$.
+Reciprocation of a unit constant series uses the finite geometric
+sum after truncation. These fixed stages, composition and the final
+substitutions preserve the asserted polynomial bounds.
+
+For the numerical assertion, $1\le w\le2$. On $|Js|\le 1/100$,
+$|\log B_J(s)|\le 1/99$, and on $|R-w|=1/2$ one has
+$|\log B_J(s/R)|\le 1/49$. Thus the left side of \eqref{R}
+minus the right differs from $R-w$ by less than $1/2$ there.
+Rouch\'e's theorem gives one simple root in the disk and hence
+the bounded analytic branch. For real positive $s$ in this range
+it is real and positive, with $R/s>J-1$. Equation \eqref{spec}
+and monotonicity identify it.
+\end{proof}
+
+\subsection{Size at the numerical slope}
+We use two elementary consequences of published transcendence bounds.
+Both are needed only for polynomials in the free slope, never for
+algebraic points of the original product curve.
+
+\begin{lemma}\label{sep}
+Let $P(K,z)$ be nonzero in $\Z[K,z]$ of degrees and logarithmic
+height bounded by $\pa$.
+\begin{enumerate}
+\item For $\log k$ larger than a suitable $\pa$,
+\[
+ |P(k,z_k)|\ge \exp(-\pa\log(2k)).
+\]
+\item For $k$ larger than a suitable $\pa$, if $P(k,z)$ is
+not the zero polynomial, then
+\[
+ |P(k,z_k)|\ge \exp(-\pa\log^2(2k)).
+\]
+\end{enumerate}
+The bounds hold for Laurent polynomials with the same bounds on
+absolute exponents. They extend to rational coefficients after clearing
+denominators of polynomial logarithmic size.
+\end{lemma}
+\begin{proof}
+Clear a power of $z$ if necessary. Write $d=\deg_K P$ and
+$Q(v,T)=v^dP(1/v,1+T)$. Let $Q_r$ be its first nonzero
+homogeneous layer. Then at $c=\log(4)/(ab)$,
+\[
+ Q(v,e^{cv}-1)=v^r Q_r(1,c)+O(\exp(\pa)|v|^{r+1})
+ \quad (|v|\le 1/2).
+\]
+The error follows by Cauchy's estimate at radius one.
+The transcendence measure for $\log 4$ in \cite{W} (Fig.~1,
+the row for $\log\alpha$) gives
+$|Q_r(1,c)|\ge\exp(-\pa)$, since $(ab)^r Q_r(1,T/(ab))$
+is a nonzero integer polynomial of polynomial size.
+Putting $v=1/k$ proves part 1.
+
+For part 2, $P(k,z)$ has degree $D\le\pa$ and logarithmic height
+$\le\pa\log(2k)$. The degree of $z_k$ is $abk/\gcd(2,abk)$,
+by Eisenstein for $2^{1/(abk)}$ and the corresponding reduced
+exponent. It exceeds $D$. For each complex root $\alpha$ of $P(k,z)$
+at distance less than $1/(2abk)$ from $z_k$, its degree is at most
+$D$ and its absolute logarithmic height is $\le\pa\log(2k)$
+by the Mahler measure bound. Apply Matveev's theorem in the
+general complex form of \cite[Theorem 9.4]{BMS} to
+$\alpha^{abk}/4-1\ne0$. Indeed $z_k$ is the only root of
+$z^{abk}=4$ within the indicated radius and has too large a
+degree. The logarithms of the two bases can
+be taken bounded, their degrees and the field degree are
+$\le\max(1,D)$ and the maximum exponent is $abk$. Thus the
+modulus is at least $\exp(-\pa\log^2(2k))$. The derivative of
+$z^{abk}/4$ on the joining segment is $O(abk)$.
+This proves the same type of bound for each distance, including
+the roots farther away. Multiply the root distances with multiplicity
+and use the nonzero integer leading coefficient. A nonzero constant
+is immediate.
+\end{proof}
+
+In the rest of the proof write $L=\log Y$ and let $H_0$ denote
+$\log(2k)$ in case 1 and $\log^2(2k)$ in case 2. We argue with
+$L$ larger than a suitable $\pa H_0$ and with the corresponding
+length condition of Lemma~\ref{sep}. Only polynomially many
+nonzero polynomials of polynomial size will be tested.
+For case 2 we remove the integers $k$ where any of these becomes
+identically zero as a polynomial in $z$. Their number is polynomial
+by bounding the number of roots of any one nonzero coefficient per test in $\Z[K]$.
+This convention also covers tests involving $K$ alone.
+All polynomial choices are made symbolically, before $k$ is given.
+
+\section{Two independent equations from the two expansions}
+In this section $s,t$ are formal variables. Set
+\[
+ R=R_{aK}(z^b,s),\qquad S=R_{bK}(z^a,t),\qquad
+ \Phi=(R/s,1/s,S/t,1/t).
+\]
+For $H\in\Q[K,X,Y,U,V]$ of degrees at most $D$ in each pair
+$(X,Y),(U,V)$ put
+\[
+ [H]_D=s^D t^D H(K,\Phi).
+\]
+Through total order $M$ its coefficients are Laurent polynomials
+in $z$ of absolute exponents $\le 2A(2D+M)$, with degrees in
+$K$ at most $\deg_K H+M$. For $M,D$ and the size of $H$
+bounded by $\pa$, the logarithmic heights, including a common
+denominator, are bounded by $\pa$, by Lemma~\ref{series}.
+
+\paragraph{From vanishing coefficients to vanishing integer values.}
+We will construct identities of the form
+\begin{equation}\label{aux}
+ [H]_D = Q [h]_d+ O_{\mm}(M),\qquad \mm=(s,t),\quad M=2AD+3.
+\end{equation}
+Here $O_{\mm}(M)$ means a member of $\mm^M$ in the formal series
+ring. $H,h$ have integer coefficients, $Q$ is a polynomial in
+$s,t$ with coefficients rational functions of $K,z$, and all sizes
+are polynomial. The term with $h$ can be absent. Include each
+nonzero denominator among the tests of Lemma~\ref{sep}.
+
+At the numerical parameters on the polydisk of radius
+$r_0=(100Ak)^{-1}$ the difference in \eqref{aux} has modulus
+at most $\exp(\pa H_0)$ by the last two lemmas. At $s=1/Y,t=1/V$
+its modulus is at most $\exp(\pa H_0)Y^{-M}$ by applying the
+one-variable Schwarz bound along the radial line, absorbing $r_0^{-M}$.
+Substitution of the actual ratios for $R,S$ in the two bracketed
+polynomials costs at most $\exp(\pa H_0)Y^{-A^C}$ by \eqref{near}
+and the polynomial derivative bound on $|R|,|S|\le4$.
+If $h(k,X,Y,U,V)=0$ or the term is absent, multiplication by
+$Y^D V^D\le Y^{2AD}$ shows $|H(k,X,Y,U,V)|<1$.
+Here and below $C$ is chosen last, so $A^C\ge M$ and all
+stated size requirements hold. Integrality forces $H$ to vanish.
+
+\begin{lemma}\label{two}
+With the indicated height and length conditions, every pair
+\eqref{box}--\eqref{near} lies on one of a polynomial number of
+systems
+\[
+ h(K,X,Y,U,V)=H(K,X,Y,U,V)=0\qquad(K=k).
+\]
+Each system has polynomial size, and $h,H$ are coprime over
+$\Q(K)$ in the four point coordinates. They may be taken nonconstant
+in these coordinates.
+\end{lemma}
+\begin{proof}
+Use all monomials of total degree at most $D$ in four variables
+and coefficients in $\Q(K)$. For \eqref{aux} with $Q=0$ the
+first $M$ layers give at most
+$O(M^2 A(D+M))=O(A^4 D^3)$ linear equations, by comparing
+individual powers of $z$. There are $\binom{D+4}4$ unknowns.
+Some $D\le\pa$ suffices. A nonzero kernel vector can be taken
+as minors of an independent set of rows with one extra column,
+or a coordinate vector for rank zero. Clearing the common rational
+denominator gives a polynomial-size nonzero first equation $H_1$.
+Indeed a determinant of polynomial order adds at most the sum of
+the entry degree bounds and, for logarithmic 1-norms, the sum of
+the bounds plus the logarithm of the factorial of the order.
+
+Factor $H_1$ in $\Z[K,X,Y,U,V]$. Factors in $K$ alone are
+included in the tests above. The remaining irreducible factors
+$h$ are of polynomial size. To see the height assertion use
+Kronecker substitution by powers of one variable with radix
+$1+\deg H_1$ (total degree). It is injective on the exponent
+boxes of all factors and the product. The univariate image has
+polynomial degree since the number of variables is fixed. For each
+integral factor the coefficient sum is at most two to its degree
+times the Mahler measure of the product. Since $H_1$ must vanish,
+one such $h$ must vanish. Write $d$ for its total point degree.
+
+We explain why $f=[h]_d$ has a nonzero term of total order
+at most $\pa$. Specialize $K$ to a positive integer $l$ larger
+than $2d$ and keeping $h$ nonzero. One can take $l\le\pa$.
+Keep $z$ transcendental. Each polynomial \eqref{spec} in its
+slope variable is monic and has simple distinct roots at zero in
+the local parameter, so all roots are formal power series over
+$\overline{\Q(z)}$. Form the product of $[h]_d$ over every
+combination of these roots. It is a polynomial in $s,t$ by symmetry,
+of degree $\le\pa$ by the resultant degree bound.
+No factor vanishes identically. Indeed, each single pair over
+$\overline{\Q(z)}$ lies on an irreducible plane curve of degree
+$J$ given by $G_J(X)-w^JG_J(Y)=0$. The projective curve is
+smooth because the points at infinity are simple, and an affine singularity
+would make $w^J$ a ratio of nonzero critical values of $G_J$,
+which are algebraic numbers. A smooth plane curve is irreducible
+by B\'ezout. Since the two local parameters are independent,
+the two formal pairs give the generic point of the product of
+these curves (the two reciprocal parameters are algebraically
+independent). A nonzero polynomial of degree less than each
+length cannot vanish on that product, by division by the two
+monic equations. Thus the order of $f$ is bounded by the degree
+of the nonzero product after this specialization.
+
+For a second equation choose a point variable occurring in $h$
+and omit it. Use all monomials of total degree $\le D$ in the other
+three variables, for a new $D$. We reduce their bracketed expansions
+by the same series $f$. Here are details ensuring that the number
+of equations grows only quadratically in $D$ with a polynomial
+factor in $A$.
+
+Let $e$ be the first total order of $f$, $B=e+2$, and give $s,t$
+weights $B,B+1$. There is a unique least weight monomial $s^i t^j$
+of $f$, with $i+j=e$. In a layer of total degree $e$ the weights
+are distinct and every later layer has strictly larger weight.
+Let $c(K,z)$ be the leading coefficient. Work below weight
+$T=(B+1)(2AD+3)$. In order of increasing weight, cancel each
+monomial divisible by $s^i t^j$ by subtracting a monomial multiple
+of $f/c$. Every new term has strictly greater weight. The remainder
+has at most $(i+j)(T+1)$ possible positions, by $s$-exponent
+$<i$ or $t$-exponent $<j$. This includes the case $e=0$ with
+empty remainder.
+
+After multiplication by $c^{T+1}$, the coefficients of the
+remainders and quotients have $z$-exponents bounded in absolute
+value by $\pa(D+1)$, where the polynomial factor is independent
+of $D$. Indeed every contribution follows a path of at most $T$
+cancellations. If a step uses an exponent $(i',j')$ of $f$, the
+change in total degree is $i'+j'-e\ge0$. The sum of these changes
+is at most $T$, so the sum of the orders used is $\le T+eT$.
+The linear exponent bound for brackets gives the claim, including
+the padding by powers of $c$. The same argument gives polynomial
+degrees in $K$ and polynomial logarithmic heights in $A+D$ by
+using a common denominator for the truncations, raised to $O(T+1)$,
+and at most $(T+1)^{O(T+1)}$ paths, with polynomial logarithmic
+cost per factor. This argument also applies to ties between
+different monomials of the same weight since no cancellation
+creates a new term of that weight.
+
+Consequently vanishing of the remainder imposes at most
+$\pa(D+1)^2$ equations over $\Q(K)$, while there are
+$\binom{D+3}3$ unknowns. Choose $D\le\pa$ sufficiently large
+and use minors as before. Terms of weight $\ge T$ have total
+degree $\ge 2AD+3$, giving \eqref{aux} with the computed quotient.
+The second polynomial $H$ must vanish at the point. It is coprime
+to $h$ by the missing variable and irreducibility of $h$.
+A nonzero polynomial in $K$ alone would already exclude the case
+by the tests. This constructs the asserted finite family.
+\end{proof}
+
+\section{Bounded-degree surfaces and a grid argument}
+We need two geometric facts in characteristic zero. Degree is
+the degree of the projective closure. We use the usual B\'ezout
+inequality for the sum of component degrees and the fact that
+linear projection does not increase the degree of the image closure.
+For the latter fact, intersect the image with general hyperplanes
+of complementary codimension, pull them back, and cut any remaining
+fibre dimension by general hyperplanes. Each general image point
+contributes at least one point to the resulting degree bound.
+
+\begin{lemma}\label{grid}
+Let an irreducible complex plane curve of degree at most $D$
+contain $N$ distinct integer points in a square $[-M,M]^2$.
+If $N\ge M/H$ with $H\ge1$ and $M$ is sufficiently large
+polynomially in $D+H$, the curve is a line.
+\end{lemma}
+\begin{proof}
+Suppose it is not a line. If the curve differs from its complex
+conjugate it has at most $D^2$ real points by B\'ezout. Otherwise
+take a real equation. Partition the square into $q^2$ cells by
+equally spaced lines. At most $2(q+1)D$ intersection points lie
+on the partition lines, so at most $8(q+1)D$ closed cells meet
+the curve on their boundary. A cell with a real point and no
+boundary meeting has a real point of least first coordinate in
+its interior. At that point the equation and its derivative in
+the second coordinate vanish, by the implicit function theorem.
+There are at most $D(D-1)$ such points. Thus with
+$q=\lfloor M/(100 H D)\rfloor$ at most $N/2$ cells are occupied
+for $M$ sufficiently large polynomially. Assign boundary points
+once. In each occupied cell pair one chosen point with each
+other point. This gives at least $N/2$ ordered pairs of distinct
+points with both differences $O(HD)$. One nonzero integer
+difference occurs more than $D^2$ times for $M$ sufficiently
+large polynomially. B\'ezout gives invariance under translation
+by that difference. The orbit of any point is then infinite on a
+line, impossible for an irreducible nonlinear curve.
+\end{proof}
+
+\begin{lemma}\label{surface}
+Let $p=al$, $q=bl$, $a,b\le A$, $l$ a positive integer.
+On an irreducible surface of degree at most $D$ over
+$\overline{\Q}$ with both projections $(x,y)$ and $(u,v)$
+dominant, suppose
+\begin{equation}\label{cross}
+ G_p(x)G_q(v)=G_p(y)G_q(u).
+\end{equation}
+For $l$ sufficiently large polynomially in $A+D$ this forces
+$p=q$, $u=\pm x$ and $v=\pm y$.
+\end{lemma}
+\begin{proof}
+Work in the function field of the surface over $\overline\Q$.
+It is finite over $\overline\Q(x,y)$. Each of $u,v$ satisfies
+an irreducible equation over the polynomial ring in $x,y$ of
+total degree at most $D$, by projection to three coordinates.
+Denote the equation for $u$ by $P(x,y,u)$. For all but at most
+$2D$ roots $\xi$ of $G_p$, both leading coefficients in $u,v$
+are nonzero at $x=\xi$ as polynomials in $y$. Extend the valuation
+of $x-\xi$ over $\overline\Q(y)$ to the surface function field.
+The two variables $u,v$ are integral there by their equations.
+In the residue field $G_p(y)$ is nonzero, so \eqref{cross} forces
+the residue of $u$ to be a root $\eta$ of $G_q$.
+Hence $P(\xi,y,\eta)$ is identically zero in $y$.
+
+The coefficients of $P$ in $y$, viewed as polynomials in $x,u$,
+now have at least $p-2D$ distinct common zeros. If their gcd
+is constant, there are at most $D^2$ common zeros by considering one
+nonzero coefficient and a linear combination of the others avoiding
+each of its irreducible factors, or a nonzero constant directly.
+Irreducibility therefore forces $P$ to be independent of $y$.
+Applying the same argument at the roots of $G_p(y)$ proves that
+$v$ is algebraic over $\overline\Q(y)$.
+
+The element $G_p(x)/G_q(u)=G_p(y)/G_q(v)$ is constant. Otherwise
+both $x,y$ would be algebraic over the field generated by this
+nonconstant element, contradicting dominance. Write the nonzero
+constant as $\gamma$. The curve $P(x,u)=0$ contains the integer
+points $(\xi,\eta)$ above and has degree at most $D$. They lie
+in the square with $M=\max(p,q)$, and their number is at least
+$M/(2A)$ for large $l$. Lemma~\ref{grid} makes this curve a line.
+Both coordinates are nonconstant, so $u=cx+d$ with $c\ne0$.
+Comparing degrees in $G_p(x)=\gamma G_q(cx+d)$ gives $p=q$.
+The affine map permutes the centred roots, giving $d=0$ by
+their mean and $c=\pm1$ by their extreme values. The argument
+for $v$ is identical.
+\end{proof}
+
+\section{Eliminating the remaining formal intersections}
+Fix one of the systems $h,H$ of Lemma~\ref{two}. For each
+$P=h,H$ use its \emph{own} degrees $d_1,d_2$ in the first and
+second pair, and define
+\[
+ f_P=s^{d_1}t^{d_2} P(K,\Phi).
+\]
+If $a=b$ (thus $a=b=1$), let $j_\sigma(P)$ be the largest
+$j$ with
+\[
+ P\in (U-\sigma X,V-\sigma Y)^j
+ \quad\text{over }\Q(K),\qquad \sigma\in\{1,-1\}.
+\]
+Otherwise put both $j_\sigma=0$. Define
+\[
+ f_P^*=\frac{f_P}{(t-s)^{j_+(P)}(t+s)^{j_-(P)}}.
+\]
+These are formal series without negative powers. Indeed the
+restrictions at $t=\sigma s$ identify the two pairs up to sign by
+evenness of $R$. Divisibility holds first with $s$ inverted and
+then in the power series ring since the prime $t-\sigma s$ does
+not divide $s$. Division acts on each homogeneous layer by a monic
+polynomial in $t$, so it commutes with specialization of $K$.
+The coefficients through polynomial order have polynomial size.
+For example division by one linear factor uses cumulative signed
+sums in a layer, and there are at most $\deg P$ divisions.
+The analytic bounds $\exp(\pa H_0)$ continue to hold on a
+polydisk of radius $(400Ak)^{-1}$, since at layer $n$ the original
+bound on coefficients is $\exp(\pa H_0)(100Ak)^n$.
+The additional factor is at most $(n+1)^{\deg P}$ before shifting
+the layer down by at most $\deg P$. The geometric sum at the
+smaller radius gives the claimed bound.
+
+\begin{proposition}\label{finite}
+For some $B\le\pa$ and some nonzero Laurent polynomial $D_0(K,z)$
+of polynomial size there are polynomials $E_1,E_2$ in $s,t$
+with coefficients of polynomial size in $\Q[K,z,z^{-1}]$ such that
+\begin{equation}\label{hard}
+ D_0(K,z)s^B=E_1 f_h^*+E_2 f_H^*
+                    \pmod{\mm^{B+1}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first bound the local intersection at a suitably chosen
+\emph{integer} $K=l$, leaving $z$ transcendental.
+We may take $l\le\pa$ as large polynomially in $A$ and the point
+degrees as needed for Lemma~\ref{surface}. We keep both bidegrees,
+the orders $j_\sigma$ and coprimality. To justify the choice,
+preserve one nonzero coefficient for each degree and first nonzero
+normal layer. For each point variable in which both equations
+have positive degree take their resultant in that variable.
+It is nonzero by coprimality over the other variables, by Gauss's
+lemma. Preserve one nonzero coefficient of each such resultant.
+Preserving the individual variable degrees suffices for variables
+absent from one equation. These tests exclude only polynomially
+many specializations by the determinant bound. A common factor
+over $\overline\Q$ would depend on some variable, contradicting
+one of these tests.
+
+Put $E=\overline{\Q(z)}$ for this local calculation. The ring
+$E[[s,t]]$ is a unique factorization domain. We show that the
+two stripped series are coprime in this ring.
+
+\paragraph{Axes.}
+At $s=0$, the top homogeneous part of $P$ in $X,Y$ is evaluated
+at $(z^b,1)$ and is a nonzero polynomial in $U,V$ over $E$.
+Its degree is less than $bl$ and it cannot vanish identically
+on the second formal branch, by the smoothness argument of
+Lemma~\ref{two}. The prefactor $t^{d_2}$ causes no identity.
+Thus $s$ does not divide $f_P$. The same argument applies to $t$.
+
+\paragraph{Exact diagonal orders.}
+For $a=b=1$ put $x=R_l(z,s)/s$, $y=1/s$. They are algebraically
+independent over $\overline\Q$, since $y$ is transcendental over
+$E$ and $z^l=G_l(x)/G_l(y)$. With $t$ varying at fixed $z$ the
+tangent slope at $t=\sigma s$ is
+\[
+ \frac{du}{dv}
+ =\frac{G_l(x)G_l'(y)}{G_l'(x)G_l(y)}=:\Theta,\qquad
+ \frac{dv}{dt}=-t^{-2}\ne0.
+\]
+Here we used parity at the negative diagonal.
+The first nonzero homogeneous layer of $P$ in
+$(U-\sigma X,V-\sigma Y)$ has degree $j_\sigma$.
+Evaluating that layer at $(\Theta,1)$ cannot give zero. Indeed the
+numerator and denominator displayed for $\Theta$ are coprime in
+$\overline\Q[x,y]$, as $G_l$ has simple roots. If a nonconstant
+polynomial in a slope variable vanishes there, its leading coefficient
+is divisible by the denominator, by the rational root test.
+The coefficient degrees are at most $\deg P<l$. A nonzero constant
+in the slope cannot vanish either. Taylor expansion over $E((s))$
+therefore gives exactly $j_\sigma$ factors of $t-\sigma s$.
+This also rules out further such factors in $E[[s,t]]$.
+
+\paragraph{All other components.}
+Suppose a common irreducible factor remains. Pass to the fraction
+field of the quotient by that factor. Neither $s$ nor $t$ is zero.
+Each is transcendental over $E$ since it lies in the maximal ideal of
+the quotient and a nonzero element algebraic over the algebraically
+closed coefficient field would be a unit. Put $(x,y,u,v)=\Phi$
+in this field with $K=l$. Equation \eqref{spec} gives
+\[
+ G_{al}(x)/G_{al}(y)=z^{abl}=G_{bl}(u)/G_{bl}(v).
+\]
+Over $\overline\Q$, each pair thus has transcendence degree two.
+The whole tuple has transcendence degree at most two since it lies
+on the two coprime equations. Its locus is a surface of degree at
+most $\deg h\deg H$ by B\'ezout, with both projections dominant.
+Lemma~\ref{surface} gives $a=b$ and $v=\pm y$. Both possibilities
+were removed. This proves coprimality.
+
+\paragraph{A polynomial bound for the local length.}
+For each unstripped series form the product over roots of
+\eqref{spec} as in Lemma~\ref{two}, using $d_1,d_2$ for the
+two degrees. Both products are nonzero. Their product $N(s,t)$
+is a polynomial of degree $n\le\pa$, divisible in $E[[s,t]]$
+by both stripped series. For clarity, in the polynomial obtained
+by inserting two independent slope variables the degrees are
+polynomial. Eliminate first one monic equation \eqref{spec} and
+then the other by two resultants. Their matrix orders and entry
+degrees are polynomial, so the product degree is polynomial.
+
+If either series is a unit, the local length is zero. Otherwise
+let $N_0$ be the polynomial squarefree part of $N$. It is also
+squarefree in the completed local ring. Indeed a generic directional
+derivative $\partial N_0$ is coprime to $N_0$ as polynomials in
+characteristic zero, so their local quotient has length
+$\le n(n-1)$ by plane B\'ezout, unchanged under completion.
+A repeated formal factor would divide both, which is impossible.
+Let $f,g$ be the respective products of distinct nonunit formal
+prime factors of $f_h^*, f_H^*$. Up to units, $fg$ divides $N_0$
+by coprimality. Both $N_0$ and $\partial N_0$ belong to $(f,g)$
+by the product rule. Thus its colength is at most $n(n-1)$.
+Also $f^n,g^n$ are multiples of the respective stripped series,
+since $N$ has order at most $n$. The quotient by $(f^n,g^n)$
+is spanned by $f^i g^j$, $0\le i,j<n$, times lifts of a basis
+modulo $(f,g)$, by successive reduction in that ideal.
+This bounds the required colength by $n^4$.
+
+\paragraph{Lifting the finite calculation.}
+Take $B=\max(1,n^4)$. In the ring truncated modulo $\mm^{B+1}$
+use the matrix whose columns are all monomial multiples of the
+two stripped series, with multiplier degree at most $B$.
+At $K=l$ its cokernel has dimension at most $B$, so a nonzero
+minor gives the same upper bound over $\Q(K,z)$.
+In the truncated local quotient the $B$th power of the maximal
+ideal is zero, since otherwise $B+1$ successive layers starting in
+degree zero would all be nonzero by nilpotence. Consequently
+$s^B$ is in the column span. Solve with a maximal nonzero minor
+over the generic field and clear denominators to obtain \eqref{hard}.
+The coefficient and matrix bounds give polynomial size, including
+the degrees in $s,t$. Only the rank bound needs to pass from one specialization
+to the generic field. The right hand side is handled there.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Include $D_0$ among the tests in Lemma~\ref{sep}.
+At $s=1/Y,t=1/V$ the values of $f_h,f_H$ have modulus
+at most $\exp(\pa H_0)Y^{-A^C}$ because the actual integer
+point satisfies both equations. If $a=b$, then $Y\ne V$ since
+otherwise \eqref{near} gives $|X-U|<1$, contrary to distinctness.
+In this case $|s-t|\ge1/(YV)$ and $s+t\ge1/Y$.
+Thus each stripped value is at most
+$\exp(\pa H_0)Y^{-A^C+\pa}$ since $V\le Y^A$.
+If $a\ne b$ no division is made, even if $Y=V$.
+
+Apply the same radial Schwarz bound to the remainder
+in \eqref{hard} on the smaller polydisk. The coefficients of the
+multipliers are bounded by $\exp(\pa H_0)$ there. Taking $C$ large
+enough that $A^C$ exceeds $B+1$ plus the polynomial loss from the
+two divisions, we obtain
+\[
+ \exp(-\pa H_0)Y^{-B}\le |D_0(k,z_k)|Y^{-B}
+       \le \exp(\pa H_0)Y^{-B-1}.
+\]
+This contradicts $L$ larger than a suitable $\pa H_0$.
+
+All choices had polynomial degrees and logarithmic sizes in $A$.
+In particular the power of $A$ in the comparison precision is
+chosen after the two equations, the specialization and the final
+minor have been constructed. The first separation estimate applies
+for $\log k>A^C$ on increasing $C$. For the second, discard the
+small integers $k$ required by that estimate and the roots of the
+finitely many coefficient tests for each system. The number remains
+$\le A^C$ after taking the union over at most $A^2$ choices of
+$a,b$. This proves both claims with one absolute $C$.
+\end{proof}
+
+\section{Consequences for the number of representations}
+Let $r(k)$ count the representations at length $k$.
+\begin{corollary}\label{counts}
+As $k\to\infty$ one has
+\[
+ r(k)\ll\log k,\qquad
+ r(k)\ll\frac{\log k}{\log\log k}\quad (2\mid k).
+\]
+For every $\varepsilon>0$, with at most $O_\varepsilon(T^\varepsilon)$
+exceptional even $k\le T$, one has
+$r(k)\ll_\varepsilon 1+\log\log(3k)$.
+\end{corollary}
+\begin{proof}
+For even $k=2h$ we only need the coarse consequence
+$\log Y=O(k\log k)$ of Part IX \cite{IX}. Here is a short
+independent proof. For large positive $x$ write
+\[
+ \sqrt{G_k(x)}=x^h\sum_{i\ge0} b_i x^{-i}
+             =P(x)+E(x),\qquad \deg P=h.
+\]
+The branch has $b_0=1$. The binomial series gives
+$4^i b_i\in\Z$ since $4^i\binom{1/2}{i}$ is integral
+(for $i\ge1$ it is a signed double Catalan number).
+Cauchy's bound on $|1/x|=1/(2k)$ gives
+$|b_i|\le 2^k(2k)^i$ by the product formula.
+There is a first $i_0\in(h,2h]$ with $b_{i_0}\ne0$, else
+$G_k=P^2$ by comparing all polynomial terms after squaring,
+contrary to simple roots. Hence $|b_{i_0}|\ge 4^{-k}$.
+For $x\ge(100k)^{10k}$ the sum of the terms of $E(x)$
+after this first term has modulus less than one tenth the
+modulus of that term. Indeed its ratio is bounded by
+$8^k(2k)^{i_0}(2k/x)/(1-2k/x)$. Also $|E(x)|<4^{-h}/4$
+by the same coefficient bounds. Thus if $X>Y$ are both in this
+range, $0<|E(X)|<2|E(Y)|$ and
+$0<|2E(Y)-E(X)|<4^{-h}$. This is incompatible with
+$P(X)-2P(Y)=2E(Y)-E(X)$, since the left side belongs to
+$4^{-h}\Z$. This proves the coarse bound.
+Corollary~\ref{power} gives the second bound since each successive
+$\log Y$ grows by a factor greater than $(\log k)^\delta$
+and the first is at least $2\log k$.
+
+For the last bound take $0<\theta<1/2$ so that
+$\theta(C+1)<\varepsilon$. Remove the exceptional sets of
+Theorem~\ref{main}(2) for $2\le A\le T^\theta$ with $a=b=1$.
+Their total size is $O_\varepsilon(T^\varepsilon)$.
+Write $L_i=\log Y_i$ in increasing order and
+$W_i=L_i/\log^2(2k)$. Up to $W_i=16^{2C}$ there are
+$O(1)$ entries by Corollary~\ref{power}.
+Above that value use
+$A=\lfloor\min(k^\theta,W_i^{1/(2C)})\rfloor$ for sufficiently
+large $k$. Since $A^C<W_i$, Theorem~\ref{main}(2) gives
+$W_{i+1}>A W_i$ if a next solution exists.
+Until the cap $k^\theta$ is reached this implies
+$W_{i+1}\ge W_i^{1+1/(4C)}$.
+As $W_i=O(k)$ there are $O(\log\log k)$ such steps.
+Thereafter the factor is at least $k^{\theta/2}$,
+allowing $O_\varepsilon(1)$ more.
+
+For the all-length bound we detail the use of the interval theorem
+of Evertse and Ferretti \cite[Theorem 3.3]{EF}, following
+Part XLIII \cite{XLIII}. Write $\lambda=4^{1/k}$,
+$B_1=(k^2-1)(\lambda-\lambda^{-1})/6$. The quadratic terms
+of \eqref{R} give
+\[
+ X/Y=\lambda-B_1/Y^2+O(k^4/Y^4)
+\]
+by $M_2(k)=(k^2-1)/3$ and the analytic bound in Lemma~\ref{series}.
+Use primitive points $\mathbf x=(X^2,XY,Y^2,1)$ of height $H=X^2$
+and the four forms in coordinates $(u,v,w,t)$
+\[
+ u-\lambda^2w+2\lambda B_1 t,\quad v-\lambda w+B_1 t,
+ \quad t,\quad w.
+\]
+For sufficiently large $k$ the first two are $O(k^4/Y^2)$, hence
+at most $H^{-3/4}$ in absolute value, by the lower height input.
+The absolute determinant is one, coefficient degrees are at most $k$,
+and inhomogeneous multiplicative heights are $O(k^2)$ since
+$24$ clears algebraic denominators and every conjugate of $\lambda$
+has modulus $\lambda$. In \cite[(3.1)--(3.7)]{EF} take
+ground field $\Q$, the real place only, $n=R=4$, $D=k$,
+normalized exponents $(-7/4,-7/4,-1,0)$ and $\varepsilon=1/2$.
+Rationality makes the Galois maximum on the point immaterial.
+Outside one proper rational subspace and an initial polynomial
+height range excluded by the lower bound, $H$ lies in
+$O(\log k)$ intervals $[Q,Q^\omega)$ with $\omega=O(\log k)$.
+Since $\log H=2\log Y+O(1)$, each contains only $O(1)$ solutions
+by Corollary~\ref{power}.
+
+For the one proper subspace, process its points in order, beginning
+a group whenever the rational span increases. There are at most
+three groups. At the start of a group of height $H_*$, minors
+give a relation $au+bv+cw+dt=0$ on that span, with integral
+coefficients of modulus $\le6H_*^3$ and $(a,b,c)\ne0$.
+Indeed the span contains a vector with last coordinate one.
+The expansion implies
+$Y^2|a\lambda^2+b\lambda+c|\ll k^2H_*^3$.
+The degree-two case of the root argument in Lemma~\ref{sep}(2)
+with logarithmic polynomial height $O(\log H_*)$ gives
+$\log Y\ll\log(2k)\log H_*$. Each group therefore also has
+$O(1)$ points. This proves the first bound.
+\end{proof}
+
+
+\section{A density-one exclusion at even lengths}
+We can use comparisons between \emph{different} lengths to restrict
+the presence of even one point at each length. For the following
+statement the height bound at odd lengths is intentional.
+
+\begin{theorem}\label{density}
+For $T$ sufficiently large we have
+\begin{equation}\label{even}
+ \sum_{\substack{T\le j<2T\\2\mid j}} r(j)
+ \ll \frac{T}{\log\log T}.
+\end{equation}
+Thus the even lengths admitting any representation have relative
+density zero among even lengths. At either parity, counting only
+representations with $\log\log Y\le B$ for $B\ge1$, we have
+\begin{equation}\label{both}
+ \sum_{T\le j<2T}\#\{(m,n)\text{ representing four at }j:
+                        \log\log Y\le B\}
+ \ll \frac{T}{\log\log T}+\frac{TB}{(\log T)^2}.
+\end{equation}
+In particular, for each fixed $\eta>0$ the same bound as in
+\eqref{even} holds over \emph{all} lengths in the interval with
+$\log\log Y\le(\log T)^{2-\eta}$.
+\end{theorem}
+
+\begin{lemma}\label{pack}
+For $4\le H\le T^{1/4}$ every integer $j$ in $[T,2T)$ can be
+assigned a factorization $j=r d$, $1\le d\le H$, in such a way
+that there are $O(T/\log H)$ possible values of $r$.
+\end{lemma}
+\begin{proof}
+If $j$ has a divisor in $(\sqrt H,H]$, take one for $d$, so
+$r\le2T/\sqrt H$. Otherwise the part composed of all prime powers
+of primes $\le\sqrt H$ is at most $\sqrt H$ since otherwise
+multiplying the prime factors with multiplicity up to the first
+crossing produces a forbidden divisor. Use this part for $d$.
+Then $r$ has no prime factor $\le\sqrt H$.
+
+Here is the elementary square-weight sieve estimate needed for
+the latter count. Let $D=\lfloor\sqrt H\rfloor$,
+$G=\sum_{q\le D}\mu(q)^2/\varphi(q)$ and
+$y_q=\mu(q)/(\varphi(q)G)$ for $q\le D$.
+The squarefree count up to an integer $x$ is at least
+$x(1-\sum_{n\ge2}n^{-2})$ by deleting multiples of squares,
+so $G\gg\log(2D)$ by partial summation.
+Choose $\lambda_d/d=\sum_{q\le D,\,d\mid q}\mu(q/d)y_q$.
+Then $\lambda_1=1$, $|\lambda_d|\le d$ and
+$\sum_{d\le D,\,q\mid d}\lambda_d/d=y_q$ by inversion.
+Each rough $r$ contributes one to
+\[
+ \sum_{r\le2T}\left(\sum_{\substack{d\mid r\\d\le D}}\lambda_d\right)^2
+ = 2T\sum_{q\le D}\varphi(q)y_q^2+O(D^4)
+ = 2T/G+O(D^4).
+\]
+Use $1/\operatorname{lcm}(d,e)=\sum_{q\mid d,\,q\mid e}\varphi(q)/(de)$
+to get the first equality. Since $D^4\le T^{1/2}$ this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{density}]
+For each choice $H$ use the assignment of Lemma~\ref{pack}.
+Two representations assigned the same $r$ have lengths $rd,re$
+with $d,e\le H$. On taking $g=\gcd(d,e)$ they are at proportional
+lengths $ak,bk$ with $k=rg\ge T/H$, and $a,b$ the two coprime
+multipliers $d/g,e/g$, ordered to make $Y\le V$.
+This includes $d=e$ for two different points at one length.
+
+First consider $\log Y\le(\log T)^4$. Set
+$H=\lfloor(\log T)^{\delta/2}\rfloor$, using
+Corollary~\ref{power} and decreasing $\delta$ if necessary.
+It is at most $(\log k)^\delta$ for large $T$. Consecutive
+ordered values of $\log Y$ for the same $r$ have ratio greater
+than $(\tfrac12\log T)^\delta$, while the first exceeds
+$\log T$. Hence there are $O(1)$ per $r$, giving
+$O(T/\log\log T)$ points.
+
+For larger heights use the constant $C$ of Theorem~\ref{main}.
+Fix $\theta=1/(8(C+1))$ and put $W_0=(\log T)^4$. Recursively set
+\[
+ H_i=\left\lfloor\min(W_i^\theta,T^\theta)\right\rfloor,\qquad
+ W_{i+1}=H_i W_i .
+\]
+Use in band $W_i\le\log Y<W_{i+1}$ the assignment with $H=H_i$.
+Discard all lengths $j$ in this band of the form $d'k$ with
+$1\le d'\le H_i$ and $k$ one of the exceptional base lengths of
+Theorem~\ref{main}(2) for $A=H_i$. There are at most
+$H_i^{C+1}\le T^{1/8}$ discarded lengths in the band. Their
+total number of representations is $O(T^{1/8}\log T)$ by
+Corollary~\ref{counts}. For the others, two points assigned to
+the same $r$ would have $V\le Y^{H_i}$ and nonexceptional
+base $k$ as above. But
+\[
+ H_i^C\log^2(2k)\le W_i^{1/8}\log^2(4T)<W_i
+\]
+for large $T$. This contradicts Theorem~\ref{main}(2).
+There is at most one remaining point per $r$ and thus
+$O(T/\log H_i)$ points in all, absorbing the discarded lengths.
+
+While $W_i<T$, we have $\log H_i\ge(\theta/2)\log W_i$
+and $\log W_{i+1}\ge(1+\theta/2)\log W_i$.
+Their reciprocal $\log H_i$ weights sum to $O(1/\log\log T)$
+by a geometric series. Once $W_i\ge T$, the remaining bands
+that start below $\log Y=e^B$ number $O(1+B/\log T)$,
+each costing $O(T/\log T)$. This proves \eqref{both}.
+For even lengths the coarse Runge bound above permits $B=O(\log T)$
+for \emph{all} points. Summing over dyadic intervals (or
+treating $j<\sqrt T$ separately) yields the stated density conclusion.
+\end{proof}
+
+\section{Removing the height restriction for the set of lengths}
+We give a second argument for very large points, including those at
+odd lengths. We count the lengths supporting a point. A length is
+counted just once in this section's main conclusion.
+\begin{theorem}\label{all}
+For all sufficiently large $T$,
+\[
+ \#\{T\le j<2T:r(j)>0\}\ll T/\log\log T.
+\]
+More precisely the number of such lengths admitting a representation
+with $\log Y\ge T$ is
+$O(T(\log\log T)^2/\log T)$.
+In particular the set of lengths admitting any representation has
+natural density zero.
+\end{theorem}
+
+The new issue is that height bands can be arbitrarily far apart.
+We give a common-field argument using the grid nonvanishing theorem
+of Evertse and Ferretti \cite[Proposition 12.1]{EF}. We use that
+proposition for a single polynomial with \emph{different} changes of
+coordinates in its blocks. We do not apply a fixed-target interval
+bound to varying linear forms.
+
+\begin{lemma}\label{shared}
+Fix $\beta>0$. Consider any list of representations of lengths
+$T\le j<2T$, each dividing a positive integer $L$ with
+$\log L\le(\log T)^{10}$. Suppose that $\log Y\ge T$ and that,
+in increasing order, successive $\log Y$ values have ratio
+at least $T^\beta$. For $T$ sufficiently large in terms of $\beta$
+the list has $O_\beta(\log L)$ members.
+\end{lemma}
+\begin{proof}
+We supply the lattice and height details. Constants below are
+absolute unless indicated.
+
+\paragraph{An individual point.}
+Let $\mathbf x=(X^2,XY,Y^2,1)$ and $H=X^2$ as in the proof of
+Corollary~\ref{counts}, using $j$ for the length. Let $M$ be the
+matrix of the four forms used there. Its determinant has absolute
+value one. Any nonzero integral linear relation
+$(a,b,c,d)\cdot\mathbf x=0$ satisfies
+\begin{equation}\label{rel}
+ \log\|(a,b,c,d)\|_\infty\gg \log H/\log T.
+\end{equation}
+Indeed, putting $Z=\|(a,b,c,d)\|_\infty$,
+$0<|a\lambda^2+b\lambda+c|\ll T^2Z/H$, where $\lambda=4^{1/j}$.
+The root estimate from Lemma~\ref{sep}(2) for this polynomial
+gives a lower bound $\exp(-O(\log(2Z)\log T))$ by the same
+Matveev argument, now with root heights $O(\log(2Z))$.
+Since $\log H\ge T$ this proves \eqref{rel}.
+
+Put $w=(-5/8,-5/8,1/8,9/8)$ and
+$D=\operatorname{diag}(H^{-w_i})$.
+The lattice $DM\Z^4$ has determinant one and
+$\|DM\mathbf x\|_\infty\le H^{-1/8}$.
+Let $\mu_1\le\cdots\le\mu_4$ be its successive minima in the
+unit cube. By Minkowski's second theorem their product is
+bounded above and below by positive absolute constants.
+Each lies in $[H^{-3},H^3]$, by the bounds on the entries of
+$DM$ and its inverse. Take independent integral $\mathbf g_i$
+attaining them in order. We can choose $1\le r\le3$ with
+\[
+ \mu_{r+1}>H^{-1/8},\qquad \mu_{r+1}/\mu_r\ge H^{1/40}.
+\]
+Indeed $\mu_1\le H^{-1/8}$ and $\mu_4\gg H^{1/24}$.
+From the last minimum $\le H^{-1/8}$ to the fourth one there
+are at most three steps. For the chosen gap
+$\mathbf x\in W=\operatorname{span}_{\Q}(\mathbf g_1,\ldots,\mathbf g_r)$
+by the definition of the next minimum.
+
+\paragraph{A hyperplane and its grid.}
+Put $b=4-r$ and $N=\binom4b$. Use exterior coordinates on
+$\bigwedge^b\Q^4$ and write $M'=\bigwedge^b M$,
+$D'=\bigwedge^b D$. For each $b$-element index subset $I$ let
+$\nu_I=\prod_{i\in I}\mu_i$. Order them increasingly, writing
+$\nu_1,\ldots,\nu_N$ for the ordered list.
+The wedges of the corresponding $\mathbf g_i$ are independent
+integral vectors $\mathbf v_i$ with
+$\|D'M'\mathbf v_i\|_\infty\ll\nu_i$.
+Moreover
+\[
+ \prod_{i=1}^N\nu_i\asymp1,\qquad
+ \nu_{N-1}/\nu_N=\mu_r/\mu_{r+1}\le H^{-1/40}.
+\]
+The last subset is $\{r+1,\ldots,4\}$. The first $N-1$ wedges
+span the rational hyperplane $\mathcal T$ annihilated by
+wedging with $\mathbf g_1\wedge\cdots\wedge\mathbf g_r$.
+Let $H_2(\mathcal T)$ be the Euclidean norm of a primitive integral
+normal. Its entries are, up to signs and common scaling, the
+$r$-row minors of the basis matrix of $W$. Wedging the primitive
+$r$-vector with a variable vector gives linear equations for
+$W$ with coefficients drawn up to sign from those entries.
+At least one equation is nonzero since $r<4$.
+By \eqref{rel},
+\begin{equation}\label{normal}
+ \log H_2(\mathcal T)\gg\log H/\log T.
+\end{equation}
+
+Here is the elementary real lattice reduction we need, in the
+spirit of Davenport's lemma. Apply column elimination to
+$D'M'\mathbf v_1,\ldots,D'M'\mathbf v_{N-1}$ in this order.
+At each step use as pivot a largest remaining absolute coordinate
+of the current column and clear that row from all later columns.
+Permute rows into pivot order. The resulting columns
+$\mathbf e_j$ are zero in rows $i<j$, with
+$\|\mathbf e_j\|_\infty\ll\nu_j$ since each elimination at most
+doubles a later column norm. Each original column equals
+$\mathbf e_j$ plus a combination of earlier $\mathbf e_i$.
+By subtracting integral multiples of original earlier columns
+in descending order of index we may put every coefficient of
+those earlier $\mathbf e_i$ in $[-1/2,1/2]$.
+Thus we have an integral basis of vectors for the rational space
+$\mathcal T$ (no saturation is needed) whose transformed coordinates
+in row $i$ are $O(\nu_{\min(i,N-1)})$.
+
+Fix a sufficiently small constant $\epsilon>0$ with $N/\epsilon$
+integral. Take the grid of integral combinations of this basis
+with coefficients of modulus at most $N/\epsilon$.
+Undoing the row permutation, write the entries of $D'$ as
+$H^{-w'_i}$. Since $\sum_i w'_i=0$, there are real numbers
+$c_i$ with $|c_i|\le20$ and
+\begin{equation}\label{gain}
+ \sum_{i=1}^N c_i\le-1/50,\qquad
+ |(M'\mathbf y)_i|\ll_\epsilon H^{c_i}
+ \quad\text{at every grid point }\mathbf y.
+\end{equation}
+Indeed use $w'_i$ plus the base-$H$ logarithm of the corresponding
+row bound $\nu_{\min(i,N-1)}$ with its constant omitted.
+The product of these latter bounds is
+$(\prod\nu_i)\nu_{N-1}/\nu_N\ll H^{-1/40}$.
+This gives the stated sum bound for all sufficiently large $T$.
+
+
+\paragraph{Choosing blocks.}
+Write $m=\lceil C_1\log(2L)\rceil$, for a sufficiently large
+absolute $C_1$. If the original list has at least $6m$ points,
+there are $2m$ with the same $r$, hence the same $N$.
+Use the last $m$ of these, with subscripts $h=1,\ldots,m$.
+Write $l_h=\log H_h$. We have
+\begin{equation}\label{spread}
+ l_{h+1}/l_h\ge T^{\beta/2},\qquad
+ l_1\ge T^{\beta m/2}
+\end{equation}
+for large $T$, since $l_h=2\log Y_h+O(1)$.
+Choose a large real $Q\ge 2l_m$ and degrees
+$d_h=\lfloor Q/l_h\rfloor$ so $Q/2\le d_h l_h\le Q$.
+Put $S=\sum_h d_h\le 2Q/l_1$.
+
+\paragraph{Constructing a polynomial over the rationals.}
+In $m$ blocks of $N$ variables choose a polynomial $P$ homogeneous
+of degree $d_h$ in each block. Its ordinary monomials number
+$U=\prod_h\binom{d_h+N-1}{N-1}$. In the separate coordinates
+$\mathbf Z_h=M'_h\mathbf X_h$ impose zero coefficients on all
+monomials with exponent arrays $\mathbf a$ for which
+\begin{equation}\label{badmono}
+ \sum_h l_h\sum_i a_{hi}c_{hi}>-\gamma mQ,
+ \qquad \gamma=1/2000.
+\end{equation}
+Their number is $\le Ue^{-\kappa m}$ with an absolute
+$\kappa>0$. Indeed, choose each block of a uniform random monomial
+independently. By symmetry the expectation in block $h$ is
+$l_hd_h\sum_i c_{hi}/N\le -Q/(100N)$ by the
+$-1/50$ bound in \eqref{gain}. Each block contributes at most
+$20Q$ in modulus, so Hoeffding's inequality applies since $N\le6$.
+
+These coefficient equations can be imposed over $\Q$ at cost
+at most $L$ rows per monomial. To see the size bound directly
+use $\xi=4^{1/L}$. Since $j_h\mid L$, $\lambda_h=\xi^{L/j_h}$
+and $\lambda_h^{-1}=\xi^{L-L/j_h}/4$.
+The entries of $(M'_h)^{-1}=\bigwedge^b(M_h^{-1})$
+are polynomials in $\xi$ modulo $\xi^L=4$, with bounded common
+denominator and coefficient sums $\le T^{O(1)}$. This follows
+by taking minors of the inverse of the original four forms.
+Every multiplication of two reduced polynomials costs a factor
+at most four in coefficient sum in addition to their norms.
+After substitution of all inverse matrices, expanding in
+$1,\xi,\ldots,\xi^{L-1}$ and clearing denominators yields
+integer entries $\le\exp(O(S\log T))$ in modulus.
+We may set each coordinate to zero even if these powers are
+dependent. With $C_1$ large, $LUe^{-\kappa m}\le U/2$.
+
+Hence a nonzero integral $P$ exists satisfying all these equations
+and
+\begin{equation}\label{smallP}
+ \log\|P\|_1\ll S\log T.
+\end{equation}
+Indeed if the matrix entries are bounded by $B_0\ge1$, compare
+the images of integral vectors in $[0,R]^U$ for
+$R=\lceil 4UB_0\rceil$. There are at most
+$(2UB_0R+1)^{U/2}$ images, fewer than the number of vectors.
+Subtract two with the same image and use $\log U=O(S)$.
+Also the coefficient sum in the $\mathbf Z$ coordinates is
+$\le\exp(O(S\log T))$ by the real inverse matrix bounds.
+
+\paragraph{Nonvanishing on the grids.}
+Apply \cite[Proposition 12.1]{EF} to this $P$, the hyperplanes
+$\mathcal T_h$ extended to $\overline\Q$ and the grids above.
+Fix $\epsilon$ small enough that $40\epsilon<\gamma/2$.
+The degree ratios exceed $2m^2/\epsilon$ by \eqref{spread} and
+$m=O((\log T)^{10})$. For the height condition, by \eqref{normal}
+\[
+ d_h\log H_2(\mathcal T_h)\gg Q/\log T,
+\]
+while by \eqref{smallP}
+\[
+ (N-1)(3m^2/\epsilon)^m(S+\log H_2(P))
+ \ll (3m^2/\epsilon)^m Q\log T/l_1=o(Q/\log T).
+\]
+Here $H_2(P)$ is the projective Euclidean height of its
+coefficient vector, at most $\|P\|_1$, and
+$m\log(m+1)=o_\beta(m\log T)$.
+Thus all hypotheses hold. The proposition gives a nonzero divided
+partial derivative value at integral grid points, for orders
+$\alpha_{hi}\ge0$ with
+$\sum_h|\alpha_h|/d_h\le2m\epsilon$, where $|\alpha_h|=\sum_i\alpha_{hi}$.
+
+This value is an integer. To bound it, extract the indicated Taylor
+coefficient after replacing each block by
+$\mathbf y_h+\mathbf Z_h^{\,*}$ in the original variables.
+In the coordinates of \eqref{badmono} each factor becomes a
+grid value plus a linear form in $\mathbf Z_h^{\,*}$ with
+coefficients $O(T^{O(1)})$. The grid bounds \eqref{gain} apply.
+Replacing $|\alpha_h|$ factors by linear terms costs at most
+$20l_h|\alpha_h|$ in the exponent of the height contribution.
+All coefficient sums, constants and binomial factors contribute
+$\exp(O_\epsilon(S\log T))$. The absolute value is at most
+\[
+ \exp\left(-\gamma mQ+20\sum_h l_h|\alpha_h|
+                   +O_\epsilon(S\log T)\right)
+ \le \exp\left((-\gamma+40\epsilon)mQ+o(Q)\right)<1.
+\]
+This contradicts nonvanishing. The original list has fewer than
+$6m$ members, proving the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+Use $\theta=1/(8(C+1))$ as before and $A=\lfloor T^\theta\rfloor$.
+Delete all lengths $j=d'k$ in $[T,2T)$ with $d'\le A$ and $k$
+exceptional in Theorem~\ref{main}(2) for this $A$. There are
+at most $T^{1/8}$ such lengths. For any fixed $r$, consider
+all the remaining points with $\log Y\ge T$ at lengths $rd$,
+$d\le A$. Their successive $\log Y$ have ratio $>A$, by
+reduction by the gcd as in Theorem~\ref{density}, since
+$A^C\log^2(4T)<T$. In particular they have ratio at least
+$T^{\theta/2}$.
+
+Put $Z=(\log T)^8$, $W=T^{\theta/3}$. We first count the lengths
+with fewer than two \emph{distinct} prime factors in $[Z,W]$.
+For $x\ge1$ the count up to $x$ having no such factor is
+\[
+ \ll x\,\frac{\log Z}{\log W}+W^4 .
+\]
+Indeed run the sieve in Lemma~\ref{pack} with $D=\lfloor W\rfloor$
+and indices supported on squarefree numbers built out of these
+primes. This family is divisor closed, so the inversion still works.
+The restricted $G$ is $\gg\log W/\log Z$, because the unrestricted
+sum is $\gg\log W$ and is at most the restricted sum times
+$\prod_{p<Z}(1-1/p)^{-1}\ll\log Z$ by Mertens' estimate.
+For exactly one prime $p$ remove its full power $p^e$, applying
+the same sieve at $x=2T/p^e$.
+Summing over all $p^e\le2T$, $Z\le p\le W$, the error is
+$O(W^5\log T)$, and $\sum 1/p^e\ll\log\log W$.
+Thus there are $O(T(\log\log T)^2/\log T)$ lengths of these
+two types together.
+
+Every other length under consideration can be written
+$j=rpq$ with distinct $p,q$ in the prime range, so $pq\le A$.
+Group $p,q$ in dyadic intervals $[P,2P)$, $[R,2R)$, starting
+at $Z$ and truncating at $W$. Fix the bins and the integer
+$r\le 2T/(PR)$. Select one representation with $\log Y\ge T$
+per qualifying length. Consider the ordered pairs of primes from
+these bins giving selected lengths for this $r$.
+Independently choose a uniform subset of $M=\lceil(\log T)^6\rceil$
+primes from each bin, taking the entire bin if smaller. Even for
+equal bins use two independent samples. For every outcome, all
+the selected lengths whose pairs survive divide the single integer
+\[
+ L=r\prod_{p\text{ in first sample}}p\,
+       \prod_{q\text{ in second sample}}q,\qquad
+ \log L\le(2M+1)\log(2T)\le(\log T)^{10}.
+\]
+Lemma~\ref{shared} with $\beta=\theta/2$ applies to their distinct
+representations. Each selected length gives at most two ordered
+pairs for fixed $r$ by unique factorization, so the number of
+surviving pairs is $O_\theta(M\log T)$.
+Every pair survives with probability at least $M^2/(4PR)$,
+since $P,R\ge Z>M$. Taking expectations bounds the original
+number of pairs by $O_\theta(PR\log T/M)$.
+
+Summing over $r$ and the $O((\log T)^2)$ pairs of bins gives
+$O_\theta(T(\log T)^3/M)$ lengths. With the deleted and
+exceptional lengths this proves the sharper estimate for
+$\log Y\ge T$. The remainder follows from \eqref{both} at
+$B=\log T$. Summing dyadically gives natural density zero.
+\end{proof}
+
+The argument does not require a prior upper bound for the heights
+at odd lengths. It does not control the total multiplicity at the
+lengths with fewer than two prime factors in the indicated range.
+In particular it remains compatible with one point at every
+sufficiently large prime length.
+
+
+\section{The single-point obstruction}
+There is a precise reason for using a pair in this construction.
+Given a fixed nonzero $P(K,X,Y)\in\Z[K,X,Y]$, write
+$d=\deg_{X,Y}P$ and let $P_d$ be the top homogeneous part.
+At any hypothetical sequence of representations with $k\to\infty$,
+\[
+ Y^{-d}P(k,X,Y)
+ =P_d(k,4^{1/k},1)+O_P(k^{O_P(1)}/Y).
+\]
+By Lemma~\ref{sep}(1) the leading term has magnitude at least
+$k^{-O_P(1)}$. Thus no fixed nonzero polynomial in the length
+and two centres can vanish along an infinite such sequence.
+This applies to any fixed finite list. In the paired construction
+the two leading slopes share a parameter, so four coordinates
+leave room to impose all required cancellations. The result
+does not force a second point or exclude a single point.
+In particular we do not decide any new specified length.
+The analytic inputs, the geometry, and the size arguments in this
+manuscript have not been formally verified.
+
+\paragraph{Verification scope.}
+The companion file \texttt{PowerGaps.lean} checks the truncated
+ideal argument conditional on its dimension bound, the ordering
+of the weights, several scalar inequalities and the two elementary
+divisor reductions. The script \texttt{check.py} tests small exact
+series identities, the Laurent denominators, the divisor assignment,
+the exterior gap identity and the elimination and rounding algorithm.
+Neither file verifies Theorem~\ref{main} or Theorem~\ref{all} in full.
+Versions and outputs are recorded in \texttt{checks.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{MRTST} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao
+and J. Ter\"av\"ainen, \emph{Singmaster's conjecture in the interior
+of Pascal's triangle}, Quart. J. Math. 73 (2022), 1137--1177,
+\href{https://arxiv.org/abs/2106.03335}{arXiv:2106.03335},
+Proposition 1.12(i).
+\bibitem{Yu} Y. Yu, \emph{Superpolynomial gap bounds for
+Erd\H{o}s Problem 686}, preprint,
+\url{https://aixiv.online/abs/2612.01971}.
+\bibitem{W} M. Waldschmidt, \emph{Transcendence measures for
+exponentials and logarithms}, J. Austral. Math. Soc. Ser. A 25
+(1978), 445--465, \url{https://doi.org/10.1017/S1446788700021431}.
+\bibitem{BMS} Y. Bugeaud, M. Mignotte and S. Siksek,
+\emph{Classical and modular approaches to exponential Diophantine
+equations I. Fibonacci and Lucas perfect powers}, Ann. of Math.
+163 (2006), 969--1018,
+\href{https://arxiv.org/abs/math/0403046}{arXiv:math/0403046},
+Theorem 9.4 (Matveev's bound).
+\bibitem{EF} J.-H. Evertse and R. G. Ferretti,
+\emph{A further improvement of the quantitative Subspace Theorem},
+Ann. of Math. 177 (2013), 513--590,
+\href{https://arxiv.org/abs/1008.2340}{arXiv:1008.2340}.
+\bibitem{VK} Project, \emph{A Vinogradov--Korobov gap bound for
+Erd\H{o}s 686}, \texttt{literature/Vinogradov-Korobov-Gap.tex}.
+\bibitem{IX} Project, \emph{Positive Runge tails and second-order
+diagonal congruences}, Part IX.
+\bibitem{XLIII} Project, \emph{Quadratic certificates, exceptional
+intervals and two-point spacing}, Part XLIII.
+\end{thebibliography}
+\end{document}
