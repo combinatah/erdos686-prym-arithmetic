@@ -204,6 +204,61 @@ algorithm and in the Matveev estimate can be very large. This is a
 complexity/existence theorem, not a claim of practical runtime or an
 implemented ILP benchmark.
 
+\section{A partial uniform bound for failure of the direct test}
+\begin{corollary}\label{rare}
+Fix $1<\beta<2$. Along integer power windows
+$N_0=k^2$, $U_j=\lfloor N_j^\beta\rfloor$,
+$N_{j+1}=U_j+1$, at most
+$O_\beta(\log(2k)\log\log(3k))$ indices can lack every
+direct quartic certificate. This concerns either parity.
+It does not effectively locate the last such index.
+\end{corollary}
+\begin{proof}
+Embed a quadratic $Y^2P(X/Y)$, $P(t)=at^2+bt+c$,
+in the quartic family using only $j=1$. Put
+$h=\max(|a|,|b|)$ and $C_1=(k^2-1)(\lambda-\lambda^{-1})/6$.
+Then $B_2=0$, $B_1=k^2P(\lambda)$ and
+$B_0=-C_1P'(\lambda)$, the last identity following from the
+first coefficient of the logarithmic slope equation.
+In the difference-monomial basis,
+\[
+ \|v\|_1=k^2|a+b+c|+k|2a+b|+|a|
+ \le k^2|P(\lambda)|+12kh .
+\]
+Indeed $\lambda-1<2/k$ and
+$|\lambda^2-1|\le(2/k)(\lambda+1)$.
+On $|z|<1/2$ the branch estimate of Part LIV gives
+$|r-\lambda|\le2/k$, and therefore
+$|P(r)-P(\lambda)|\le10h/k$.
+By Cauchy's inequality,
+$|B_{-l}|\le10kh\,2^{l+1}$ for $l\ge1$.
+Summing the negative rows and the prescribed tail gives
+\[
+ E(c)\le U^2|P(\lambda)|
+    +\frac{40kh}{M^2-2}
+    +T_M(k^2|P(\lambda)|+12kh)
+ \le 2U^2|P(\lambda)|+50k^3h/N^2 ,
+\]
+where the last inequality uses $M\ge1024$ and $U\ge N$.
+Thus every quadratic certificate satisfying
+\[
+ \dist(C_1P'(\lambda),\Z)>
+             2U^2|P(\lambda)|+50k^3h/N^2
+\]
+also passes the exact Part LIV direct inequality.
+Apply the exceptional-window proof of Part XLIII \cite{chord}
+with its lattice scale $D=2U^2$ instead of $U^2$.
+Its dual tube then has $|w|\le20U^2$ in place of $10U^2$,
+and the same two error bounds. Every subsequent height and
+linear-form estimate in that proof is unchanged up to its
+absolute or $\beta$-dependent constants: in particular
+$U_j\le N_j^\beta$, and $\log N_{j+1}\ge\beta\log N_j$.
+These are the only growth conditions needed for the interval
+count there. The same argument yields the stated bound for
+the stronger quadratic test, hence for the direct quartic test.
+This imports the Evertse--Ferretti interval theorem via Part XLIII.
+\end{proof}
+
 \section{Integer-lattice saturation without an index loss}
 \begin{theorem}\label{saturation}
 Let $c_1,\ldots,c_h\in\Z^8$ be any collection of rows with
@@ -443,7 +498,7 @@ excluded by a further uniform arithmetic argument. The consistency
 of the affine system does not give this statement. At odd lengths
 there is still no effective all-height cutoff from these results.
 The natural next target is the nonlinear monomial relations
-between the four quadratic and quartic coordinates in the
+between the quadratic and quartic coordinates in the
 integral affine system (there are three quadratic coordinates
 and five quartic coordinates). Checking linear congruences alone
 cannot prove their incompatibility. The paper imports the analytic
