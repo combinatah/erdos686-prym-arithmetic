@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\lb}{\log_2}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\length}{\operatorname{length}}
+\title{Part LXVIII. The last minimum and the common zero scheme\\
+\large Multiplication of short sections on the ratio-four curve}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the double-contact lattice of Part LI, we study the proposed
+bound \(O(k+q)\) for the logarithm of the last successive minimum,
+where \(q\le k^2/3\) counts prescribed cells.
+After a small linear increase in degree, the span of the products
+of short sections consists of \emph{all} sections subject to their
+common zero scheme, with cost \(O(k)\) additional bits. This gives
+a reduction to an algebra of dimension \(O(k/A)\) at a coefficient
+budget of \(A(k+q)\) bits, with \(A\) any sufficiently large constant.
+There is no obstruction at infinity. A nonempty residual scheme
+is still possible, even one consisting of a single rational point.
+We give a deterministic test for the remaining directions and a
+sufficient combinatorial condition for the proposed bound.
+We also identify the remaining Euclidean minimum up to an
+additive error using an orthogonal projection. In dimension
+one it is given by a ratio of two explicit determinants.
+The general bound and unrestricted impossibility remain open.
+\end{abstract}
+
+\section{Setup and result}
+Set \(F_k(X)=\prod_{i=1}^k(X+i)\). Let \(C\) be the projective
+plane curve with affine equation \(F_k(X)=4F_k(Y)\), in homogeneous
+coordinates \(X,Y,Z\). We use the geometric integrality of \(C\)
+from Part V \cite{integral}. Its arithmetic genus is
+\((k-1)(k-2)/2\) by \cite{plane}. All grid points
+\(Q_{ij}=(-i,-j)\), \(1\le i,j\le k\), are smooth. For an
+arbitrary subset \(S\) of \(q\le k^2/3\) grid points put
+\[
+  D=2\sum_{Q\in S}Q,\qquad
+  \cL_t=\cO_C(t)(-D),\quad V_t=H^0(C,\cL_t).
+\]
+Thus at a prescribed cell the section and its tangential derivative
+must both vanish. For \(k\le t<2k\) use the Part LI basis for the
+ambient sections before these conditions,
+\begin{equation}\label{basis}
+ B_{ab}=\binom{-X}{a}\binom{-Y}{j}\binom{-Y}{k}^{v},
+\qquad 0\le a<k,\quad b=vk+j,\quad 0\le j<k,\qquad a+b\le t.
+\end{equation}
+Here \(v=0,1\). These are polynomials on the affine chart, homogenized
+to degree \(t\) for the projective interpretation. Define
+\(\Lambda_t\) by integral coordinates in this basis and the stated
+contacts. Put \(\lambda_{\rm last}(t,S)\) equal to the least sup
+norm bound giving a rational spanning set of \(V_t\) in \(\Lambda_t\).
+Throughout this note, spanning means over the field. We do not
+require a basis over \(\Z\).
+
+Take
+\[
+  d=\lfloor 7k/4\rfloor,\quad j_0=d-\lfloor k/40\rfloor,\quad
+  T=\lceil A(k+q)\rceil,\quad
+  W=\operatorname{span}_{\Q}\{v\in\Lambda_{j_0}:\|v\|_\infty\le 2^T\}.
+\]
+Set \(u=\codim_{V_{j_0}} W\). The common zero scheme \(B\)
+means the subscheme with ideal given by the image of
+\(W\otimes\cL_{j_0}^{-1}\to\cO_C\). In particular it records only
+\emph{extra} vanishing at points of \(S\), after removing \(D\).
+All constructions descend to \(\Q\). We can check dimensions,
+images and finite lengths over \(\C\).
+
+\begin{theorem}\label{main}
+There are absolute constants \(A_0,C_0,C_1\) such that for
+\(A\ge A_0\) and all sufficiently large \(k\) the following hold.
+\begin{enumerate}
+\item \(u\le C_0 qk/T\le k/200\).
+The scheme \(B\) has length \(b\le u\), and is disjoint from
+the line at infinity.
+\item If \(u-b\le r\le d-j_0\), then
+\begin{equation}\label{full}
+ W\cdot H^0(\mathbb P^2,\cO(r))=
+                H^0(C,\cI_B\cL_{j_0+r}).
+\end{equation}
+The left side denotes the linear span of products. It is spanned
+by integral coordinate vectors with at most \(T+C_1 k\) bits
+in the sense \(\|v\|_\infty\le 2^{T+C_1 k}\).
+\item In degree \(d\) the resulting subspace maps onto the
+entire \(k\)-dimensional fibre of sections on the hyperplane
+section at infinity. The remaining quotient in degree \(d\)
+is naturally \(H^0(B,\cL_d|_B)\), of dimension \(b\).
+In particular, if \(B\) is empty then
+\(\lb\lambda_{\rm last}(d,S)\le T+C_1 k\).
+\end{enumerate}
+\end{theorem}
+
+The difference from a count of common points is the equality
+\eqref{full}. After multiplication there are no further missing
+linear conditions beyond the scheme, including its multiplicities.
+All constants in this argument can be chosen effectively.
+One may instead take \(A\) growing with \(k\), in which case
+the length bound becomes \(O(k/A)\).
+
+\section{Arithmetic preliminaries}
+For \(j_0-2\le t\le d\), and a zero-dimensional subscheme \(E\)
+of \(C\), we shall use
+\begin{equation}\label{van}
+ kt>k^2-3k+2q+\length E
+   \quad\Longrightarrow\quad H^1(C,\cI_E\cL_t)=0.
+\end{equation}
+Indeed \(\cI_E\cO_C(-D)\) is the ideal of a scheme of length
+\(2q+\length E\), since \(D\) is Cartier. Apply the vanishing
+criterion \cite{vanish}. The slack \(kt-(k^2-3k+2q)\)
+is at least \(k^2/20\) for large \(k\), using \(j_0\ge
+(69/40)k-1\). Thus all extra restrictions below, even on
+schemes of length up to \(k^2/25\), are independent.
+
+To bound \(u\), recall the integer matrix of Part LI \cite{list}.
+At \(Q_{ij}\) take the value and the derivative along
+\[
+ M_k(4(-1)^{j-i}b_i,b_j),\qquad
+ b_i=\binom{k-1}{i-1},\qquad M_h=\operatorname{lcm}(1,\ldots,h).
+\]
+This direction is tangent by the values of \(F_k'\). The entries
+are integers of modulus \(2^{O(k)}\). For example the derivative
+of \(\binom{-X}{a}\) at \(-i\) is
+\(\sum_{s=1}^a(-1)^s\binom i{a-s}/s\) by the binomial addition
+formula. We use \(\lb M_h=O(h)\), which follows e.g.\ by summing
+the binomial coefficient bound for primes on dyadic intervals
+and including the prime powers. There are \(N=O(k^2)\) columns
+and the rank is \(2q\) by \eqref{van}.
+On \([0,2^T]^N\cap\Z^N\) the matrix has at most
+\(2^{2q(T+O(k))}\) images. A fibre of largest size lies
+in an affine translate of \(W\) and has at most
+\((2^T+1)^{\dim W}\) points by coordinate projection. This
+gives \(uT\ll qk\). Choose \(A_0\) large enough that
+\(u\le k/200\).
+
+The nonzero space \(W\) has finite common zero scheme by
+integrality. If its length exceeded \(u\), choose a subscheme
+of length \(u+1\) over \(\C\), possible by a composition series
+of its Artin algebra. Equation \eqref{van} would impose
+\(u+1\) independent conditions on \(W\) inside \(V_{j_0}\),
+a contradiction. At infinity the points satisfy \(X^k=4Y^k\),
+so each closed point over \(\Q\) has degree at least \(k/2\).
+For even \(k\) this follows by Eisenstein on \(x^{k/2}\pm 2\).
+For odd \(k\) use \(2^{1/k}=(4^{1/k})^{(k+1)/2}/2\)
+and Eisenstein. As \(B\) is defined over \(\Q\), it cannot
+contain such a point.
+
+\section{Growth of a generating space}
+Work over \(\C\). Put \(\mathcal M_t=\cI_B\cL_t\).
+These sheaves need not be locally free at singular points.
+Let \(U\subseteq H^0(C,\mathcal M_t)\) generate the sheaf
+at every point, of codimension \(v\le k/200\), with
+\(j_0\le t<d\). Write \(U^+=XU+YU+ZU\).
+
+\begin{lemma}\label{grow}
+The codimension of \(U^+\) in \(H^0(C,\mathcal M_{t+1})\)
+is at most \(\max(0,v-1)\).
+\end{lemma}
+\begin{proof}
+Choose \(v+1\) line sections of \(C\), pairwise disjoint on
+\(C\) and avoiding \(B\) and the singular locus. Their union
+has length \(k(v+1)\). The complete space restricts onto the
+direct sum of their sections, by \eqref{van} applied to their
+union with \(B\). If \(U\) restricted improperly on each
+line section this would cost at least \(v+1\) in codimension.
+Thus there is a linear form \(\ell\) defining a section \(E\)
+on which the restriction of \(U\) is onto.
+Consequently
+\[
+        H^0(\mathcal M_t)=U+\ell H^0(\mathcal M_{t-1}).
+\]
+Choosing a linear form nonvanishing on \(E\) also shows that
+\(U^+\) restricts onto \(E\). Hence multiplication by \(\ell\)
+induces a surjection
+\[
+      H^0(\mathcal M_t)/U
+             \longrightarrow H^0(\mathcal M_{t+1})/U^+ .
+\]
+The kernels of restriction used here are the multiples of
+\(\ell\) because \(E\) avoids \(B\) and \(\ell\) is a
+nonzerodivisor.
+
+Suppose both quotient dimensions equal \(v>0\).
+Using this isomorphism, multiplication by each linear form
+\(a\) induces an endomorphism \(T_a\) of the first quotient,
+with \(T_\ell=1\). These endomorphisms commute. Indeed
+every class has the form \([\ell s]\) for \(s\in
+H^0(\mathcal M_{t-1})\). We have \(T_b[\ell s]=[bs]\). Thus
+the two orders of applying \(T_a,T_b\) both give
+the inverse image of \([abs]\) under the isomorphism.
+
+Choose a nonzero common eigenfunctional in the dual of the
+first quotient. This exists by taking successive invariant
+eigenspaces for \(T_X,T_Y,T_Z\) on the dual.
+Its eigenvalues define a projective point \(P_0\)
+with \(\ell(P_0)=1\). Transfer the functional to the
+second quotient and lift it to \(H^0(\mathcal M_{t+1})\).
+It is nonzero, kills \(U^+\), and kills
+\[
+        a H^0(\mathcal M_t)+b H^0(\mathcal M_t)
+\]
+for independent linear forms \(a,b\) through \(P_0\).
+
+To see the contradiction even at a singularity, the image sheaf
+of \((a,b):\mathcal M_t^{\oplus2}\to\mathcal M_{t+1}\) is
+\(\mathcal I_{P_0}\mathcal M_{t+1}\) if \(P_0\in C\), and
+all of \(\mathcal M_{t+1}\) otherwise. The kernel contains
+\(\mathcal M_{t-1}\) via \((-b,a)\) with finite-length
+cokernel, as is seen at the generic point, using torsion
+freeness for injectivity. Its \(H^1\) vanishes by \eqref{van}
+and vanishing of \(H^1\) for finite support. Thus the displayed
+sum surjects onto the sections of the image sheaf. In the
+off-curve case this already contradicts nonvanishing.
+On the curve, \(U^+\) generates \(\mathcal M_{t+1}\) at
+\(P_0\), since \(U\) generates and at least one coordinate
+is a unit there in a local trivialization. Therefore \(U^+\)
+maps onto the fibre modulo the maximal ideal. Together with
+the displayed sum it spans all sections, again a contradiction.
+\end{proof}
+
+The original \(W\) generates \(\mathcal M_{j_0}\) by the
+definition of \(B\). Its codimension in this new space is
+\(u-b\). The generating property persists after multiplication.
+Iterating Lemma~\ref{grow} proves \eqref{full}. Moreover
+\eqref{van} applied to \(B\) together with the hyperplane
+section at infinity proves the asserted surjectivity there,
+and restriction to \(B\) identifies the quotient.
+
+\section{Returning to the integral basis}
+The growth argument does not choose field-linear combinations
+of bounded height. We instead keep an explicitly bounded
+\emph{spanning family} of products. The distinction matters for
+the last minimum.
+
+\begin{lemma}\label{newton}
+In degree at most \(d<2k\), the reduction on \(C\) of any
+integer-valued polynomial in \(x=-X,y=-Y\) whose ordinary
+Newton coefficients are integral and at most \(2^H\) in
+modulus has coordinates in \eqref{basis} with common denominator
+dividing \(M_{2k}^2\). After multiplication by this common
+denominator their moduli are at most \(2^{H+O(k)}\).
+In particular products of a vector of \(W\) of sup norm at
+most \(2^T\) in the integral lattice with
+\(\binom{x}a\binom{y}b\), \(a+b\le r\le d-j_0\), give
+integral vectors of norm at most \(2^{T+O(k)}\) after this
+same multiplication.
+\end{lemma}
+\begin{proof}
+The ordinary Newton basis is \(\binom{x}a\binom{y}b\).
+Products \(\binom{x}a\binom{x}b\) expand integrally, by
+counting the sizes of the unions of the two sets.
+The coefficients are at most \(3^{a+b}\).
+A shift of the variable by an integer of modulus \(O(k)\)
+also uses integral coefficients of size \(2^{O(k)}\),
+by the binomial addition formula.
+
+Use the relation
+\(\binom{x-1}k=4\binom{y-1}k\) on \(C\).
+For \(a\ge k\) write
+\[
+ \binom xa=\binom{x-1}a+\binom{x-1}{a-1},\qquad
+ \binom{x-1}i=\binom{x-1}k
+       \frac{\binom{x-1-k}{i-k}}{\binom ik}\quad (i\ge k).
+\]
+Keep the term with \(i=k-1\), if present, without this last
+substitution. After replacing the common factor, all
+\(x\)-degrees are below \(k\). Expand the \(y\)-products in
+ordinary Newton coordinates. For \(b\ge k\) now use
+\[
+               \binom yb=\binom yk
+                   \frac{\binom{y-k}{b-k}}{\binom bk}.
+\]
+Neither step increases total degree. Every \(\binom ik\)
+for \(k\le i<2k\) divides \(M_{2k}\), since in the factorial
+valuation formula the contribution at each prime power is
+zero or one. There are only polynomially many terms and
+a bounded number of expansions. This gives the stated
+common multiplier and bound. For the last assertion first
+expand the \(y\)-products already present in \eqref{basis}
+and the multiplying polynomials.
+\end{proof}
+
+These multiplying polynomials after homogenization span the
+plane forms of degree \(r\). Lemma~\ref{newton} therefore
+finishes the assertion on coefficients in Theorem~\ref{main}.
+
+\section{A finite quotient test}
+Write \(R_B=H^0(B,\cO_B)\), an algebra of dimension \(b\).
+It is an affine algebra because \(B\) misses infinity.
+An invertible module over it is free of rank one,
+by decomposing into local Artin rings. In restricting sections
+to \(B\), trivialize the \(Z\)-twists with \(Z\), and choose
+one generator for the restriction of \(\cO_C(-D)\).
+For a point already in \(S\) this uses a local generator
+vanishing to order two, before taking the restriction.
+In particular plain evaluation of the polynomial there would
+not be the correct test.
+
+\begin{corollary}\label{test}
+Let \(B\ne\varnothing\), and take any family of integral sections
+in degrees \(j_0\le e\le d-b+1\) with at most \(T'\) bits,
+\(T'\ge T\). Let \(\alpha_\ell\in R_B\) be their restrictions
+under the indicated trivializations.
+If these elements generate the unit ideal, then
+\[
+                \lb\lambda_{\rm last}(d,S)\le T'+O(k).
+\]
+It even suffices that the extra sections have no common
+geometric zero on the support of \(B\), interpreted after
+removing \(D\).
+\end{corollary}
+\begin{proof}
+In \(R_B\) the subspaces generated by the monomials of
+degree at most \(i\) start with dimension one and increase
+strictly until reaching \(b\). Indeed equality at a step
+gives stability under \(X,Y\), and the two coordinates generate
+the algebra. Thus monomials up to degree \(b-1\) suffice.
+Products of the additional sections with plane forms of
+complementary degree through \(d\) therefore span the whole
+quotient when the ideal is the unit ideal. Combine them with
+\eqref{full} and use Lemma~\ref{newton}. The last assertion
+follows by testing maximal ideals, regardless of nilpotents.
+\end{proof}
+
+This test has a version for the exclusion of a single point.
+If the extra restrictions generate only a proper ideal \(J\),
+the same products together with the products in \eqref{full}
+span precisely the sections whose restrictions belong to \(J\).
+The remaining quotient is \(R_B/J\) after trivialization.
+Any point of \(C\) outside \(S\) where every such product
+vanishes must lie in \(\operatorname{Spec}(R_B/J)\).
+For \(b=1\), a single nonzero restriction suffices, whereas
+zero restrictions give no further gain.
+
+\section{The metric on the remaining quotient}
+Dimension alone gives no bound on the size of a lift. Here is
+one way of retaining the metric without an uncontrolled choice
+of basis in a quotient. In degree \(d\), write \(N\) for the
+number of coordinates, \(h=\dim V_d\),
+\[
+ U=H^0(C,\cI_B\cL_d),\qquad
+ M=\sqrt{N}\,2^{T+C_1 k}.
+\]
+Use the Euclidean metric on the real coefficient space.
+Write \(\pi\) for the orthogonal projection from \(V_d\otimes\mathbb R\)
+onto its subspace perpendicular to \(U\), and
+\(\Gamma=\pi(\Lambda_d)\). This is a lattice of rank \(b\)
+because the subspace is rational, so the matrix of the
+projection in ambient coordinates has bounded denominators
+for each fixed \(k,S,W\).
+Let \(\lambda_{r,2}\) denote a Euclidean successive minimum.
+
+\begin{theorem}\label{metric}
+If \(b>0\), then
+\[
+ \lambda_{b,2}(\Gamma)\le \lambda_{h,2}(\Lambda_d)
+ \le\max\left\{M,
+  \sqrt{\lambda_{b,2}(\Gamma)^2+(h-b)M^2/4}\right\}.
+\]
+In particular, for fixed \(A\) the proposed \(O(k+q)\) bit
+bound is equivalent to the same upper bound for the logarithm
+of the last minimum of \(\Gamma\).
+\end{theorem}
+\begin{proof}
+Projection contracts distances and preserves spanning of
+the quotient. Conversely choose \(h-b\) independent vectors
+in \(\Lambda_d\cap U\) of Euclidean length at most \(M\)
+from Theorem~\ref{main}. Lift \(b\) independent vectors of
+\(\Gamma\) attaining the last bound to \(\Lambda_d\).
+For each lift, use Gram--Schmidt on the chosen vectors in
+\(U\), then work backwards, subtracting an integer multiple
+of each original vector to round its component along the
+corresponding orthogonal vector to within half its length.
+Later subtractions preserve components already treated.
+Each orthogonal vector has length at most \(M\). The squared
+length of the remaining component in \(U\) is thus at most
+\((h-b)M^2/4\). The lifts still have independent projections.
+Finally the Euclidean and maximum norms differ by at most
+\(\sqrt{N}\), with \(N=O(k^2)\).
+\end{proof}
+
+When \(b=1\) the scheme is a rational point. Represent restriction
+there by an integral row \(p\) on the ambient coordinates
+after clearing denominators. At a cell of \(S\) this is the
+coefficient of order two in a local parameter on the curve.
+With \(A_S\) the degree \(d\) matrix of double contacts, put
+\[
+ w=\operatorname{proj}_{V_d}(p^{\mathsf T}),\quad
+ g=\gcd\{pz:z\in\Lambda_d\},\qquad
+ \Delta(A)=\frac{\sqrt{\det(AA^{\mathsf T})}}{\delta(A)},
+\]
+where \(\delta(A)\) is the positive gcd of the maximal minors
+of a full row rank integral matrix \(A\). The empty determinant
+and empty minor are one. With \(A_{S,p}\) obtained by appending
+\(p\) to \(A_S\), we have
+\begin{equation}\label{one}
+ \lambda_{1,2}(\Gamma)=\frac{g}{\|w\|_2}
+           =\frac{\Delta(A_S)}{\Delta(A_{S,p})}.
+\end{equation}
+Indeed \(w\ne0\) by surjectivity, and the projections have
+signed coordinate \(pz/\|w\|_2\). To verify the second equality,
+put \(A_S\) in Smith form by unimodular operations, applying
+the same column operations to \(p\). Maximal-minor gcds
+are unchanged, by multilinearity and invertibility over \(\Z\).
+The ratio of the stacked and original gcds is the gcd of the
+new entries of \(p\) beyond the pivot columns, exactly \(g\).
+In the original metric the Gram determinant increases by a
+factor of \(\|w\|_2^2\) on adjoining \(p\).
+
+There is also an exact local calculation for the numerator.
+It holds for any affine integral \(P=(m,n)\in C\) outside
+the grid, using the unscaled evaluation row \(p\) at \(P\),
+regardless of \(b\). Let \(l>k\) be prime, and suppose
+the curve modulo \(l\) is geometrically integral. Then
+\begin{equation}\label{good}
+ v_l(g)=
+ \begin{cases}
+  2\min(v_l(m+i),v_l(n+j))&
+        \text{if }P\bmod l=Q_{ij}\in S,\\
+  0&\text{if }P\bmod l\notin S .
+ \end{cases}
+\end{equation}
+In fact the polynomial basis remains a basis modulo \(l\)
+by triangularity, since all factorials used have index at
+most \(k\). All tangent scalings are units. Equation \eqref{van}
+in this characteristic gives full row rank of the contact
+matrix and surjectivity for one further condition. Thus by
+Smith form its integral kernel maps onto the kernel modulo
+\(l\). Outside \(S\) choose the extra value to be one.
+At a prescribed cell, choose the extra coefficient of order
+two to be one. This coefficient can be taken in the parameter
+\(Y+j\) on the integral local branch over \(\Z_l\), since
+both partial derivatives of the equation are units. Indeed
+solving recursively for \(X+i\) gives an integral power series
+with unit linear coefficient, converging at \(Y+j=n+j\)
+and giving the unique root in the specified residue class.
+The two coordinate increments therefore have equal valuation.
+All integral kernel sections have zero constant and linear
+coefficients on this branch. For the chosen lift the quadratic
+coefficient is a unit, proving \eqref{good}. No assertion of
+good reduction at all primes above \(k\) is needed.
+
+\section{A sufficient condition by interpolation at the cells}
+Here is a different, constructive sufficient condition which
+does not use the common zero scheme. It also supplies control
+cases for the numerical investigation.
+
+\begin{theorem}\label{strip}
+Fix a finite family of nonzero integer linear forms on
+\(\Z^2\), with coefficients bounded independently of \(k\).
+For each \(p=(i,j)\) indexing a cell of \(S\), suppose we
+can cover all the other indices of \(S\) by lines
+\[
+                 \psi(x,y)=a,\qquad a\in I_\psi(p),
+\]
+where the \(\psi\)'s belong to the fixed family.
+Require that no such line contains \(p\) and that
+\(\sum_\psi |I_\psi(p)|\le\lfloor (d-1)/2\rfloor\).
+If each \(I_\psi(p)\) is a union of at most \(B_0\) disjoint
+intervals of consecutive integers, then
+\[
+       \lb\lambda_{\rm last}(d,S)
+              \ll k\min(B_0+1,\log(2k)).
+\]
+In particular this proves the proposed \(O(k+q)\) bound
+in this class when \(B_0=O(1+q/k)\), or when \(q\gg k\log k\).
+The constants may depend on the fixed family.
+\end{theorem}
+\begin{proof}
+Discard all unused offsets outside the range of \(\psi\) on
+the grid. For one interval \([a,a+r-1]\) use
+\[
+       \frac{\binom{\psi(x,y)-a}{r}}
+            {\binom{\psi(p)-a}{r}} .
+\]
+The denominator, in absolute value, is an ordinary binomial
+coefficient with upper index \(O(k)\), even for a negative
+upper argument, so divides \(M_{Ck}\) for some fixed integer
+\(C\). The product \(U_p\) of these quotients is one at \(p\)
+and zero at every other selected cell. The common multiplier
+for the \(U_p\) can be taken as \(M_{Ck}^{O(B_0)}\).
+Alternatively use single linear factors divided by their
+values at \(p\). For each \(\psi\) these nonzero integer
+differences are distinct of magnitude at most \(Ck\).
+Their product divides \(((Ck)!)^2\), so a common multiplier
+of \(O(k\log(2k))\) bits also suffices. Denote the better
+common multiplier by \(M\).
+
+In the interval construction the unnormalized product is
+integer-valued. On \(0\le x,y\le d\) the absolute value of
+each unnormalized binomial is \(2^{O(k)}\), giving a bound
+\(2^{O((B_0+1)k)}\) on the product. For the single-factor
+construction the corresponding bound is \(2^{O(k\log(2k))}\).
+Finite differences at zero express Newton coefficients
+integrally, with at most an extra factor \(2^d\). Thus all
+the \(U_p\) have integral Newton coefficients after multiplying
+by \(M\), with bit size \(O(k\min(B_0+1,\log(2k)))\).
+
+Let \(D_p\) denote the integer-scaled derivative at \(Q_{ij}\)
+used for the contact matrix, now written in \(X,Y\). Identify
+\(U_p\) with \(U_p(-X,-Y)\) in these coordinates. Then
+\[
+        H_p=U_p^2,\qquad J_p=(Y+j)U_p^2
+\]
+have degree at most \(d\). Both vanish to order at least two
+at every other cell of \(S\). Their two contact columns
+at \(Q_{ij}\) are \((1,D_p H_p)\) and \((0,M_k b_j)\).
+Consequently a right inverse for the two conditions there
+is given by the sections
+\[
+       H_p-\frac{D_p H_p}{M_k b_j}J_p,\qquad
+                              \frac{J_p}{M_k b_j}.
+\]
+The same formula is used at every cell. The extra common
+denominator costs \(O(k)\) bits apart from a bounded power
+of \(M\), since \(b_j\mid M_k\). The derivative \(D_p H_p\)
+has denominator dividing \(M^2 M_{2k}\) by the finite
+binomial derivative formula. Apply Lemma~\ref{newton} to
+convert to \eqref{basis}. The whole right inverse \(U\)
+has a common denominator and numerator sizes within the
+asserted logarithmic bound. If \(A_S\) is the contact matrix,
+the columns of \(1-UA_S\) span its kernel. Clearing the
+common denominator proves the result.
+\end{proof}
+
+For a dense control example let \(k\) be a sufficiently large
+multiple of \(20\). Prescribe all cells with
+\[
+            9k/20\le |i-j|\le 11k/20.
+\]
+Every row and column meets the support. To isolate a selected
+cell, use the other difference levels, then the other first
+coordinates along its diagonal. The total count is at most
+\(k/5+1+11k/20\), below the available bound.
+At most five intervals are needed. This is a lattice example,
+with no arithmetic realization claimed. A sparse, irregular
+support need not admit such covers.
+
+\section{Application to the last exceptional point}
+Here we spell out what is needed in order for the last minimum
+to give an exclusion. Suppose
+\[
+ F_k(m)=4F_k(n),\quad n\ge0,\quad m\ge n+k,\quad
+ P=(m,n),\quad L=\lb(n+k),\quad H=L-\lb k .
+\]
+Take \(S\) to be precisely the cells whose \(\gcd(m+i,n+j)\)
+has part \(r_{ij}>1\) supported on primes greater than \(k\).
+Put \(R=\prod_S r_{ij}\). Then
+\begin{equation}\label{size}
+ \lb R\ge(1-o(1))kH,\qquad q\lb k\le kL,\qquad
+                         H\ge\lb k-O(1).
+\end{equation}
+Indeed \(n+k\ge k^2/3\) by the extreme separation and
+\((1+k/(n+k))^k\le4\).
+Each prime above \(k\) occurs in at most one term of either
+block, with matching power by the equation. For a prime at
+most \(k\), delete one maximal valuation term of the earlier
+block. The remaining valuation is at most that of \((k-1)!\).
+Thus \(\lb R\ge k\lb(n+1)-\lb((k-1)!)-\pi(k)L\).
+Use \(\pi(k)=O(k/\lb k)\) and \(L\le 3H\) eventually,
+as in Part LI.
+
+Every \(\Lambda_d\) section \(G\) satisfies \(R^2\mid G(P)\)
+by \cite{list}. Indeed all basis denominators are units at the
+matching primes. At \(Q_{ij}\), Taylor expansion of the defining
+equation modulo \(r_{ij}^2\) puts \(P-Q_{ij}\) in the tangent
+direction modulo that square, since \(F_k'(-i)\) is a unit.
+Both the value and that derivative of \(G\) vanish. Coprimality
+gives the stated divisibility. On the other hand, a section with
+sup norm at most \(2^J\), if nonzero at \(P\), satisfies
+\begin{equation}\label{norm}
+                        2\lb R\le J+dH+O(k).
+\end{equation}
+For the upper bound use \(m+k\le 2(n+k)\), bound the
+basis element of degree \(s=a+j+vk\) by
+\((2(n+k))^s/(a!j!(k!)^v)\), and apply \(k^i/i!\le e^k\)
+to each factorial. There are only \(O(k^2)\) coordinates.
+
+As \(V_d\) separates \(P\) from \(D\) by \eqref{van}, any
+integral spanning set contains a member nonzero at \(P\).
+Equations \eqref{size} and \eqref{norm} prove the necessary bound
+\begin{equation}\label{target}
+ \lb\lambda_{\rm last}(d,S)\ \ge\
+       (1/4-o(1))kH\ \gg\ (k+q)\lb k
+\end{equation}
+for every hypothetical solution with \(3q\le k^2\).
+For the last comparison use \(q\lb k\le kL\le 3kH\).
+In particular Theorem~\ref{strip} with \(B_0=O(1+q/k)\)
+or \(q\gg k\log k\) would exclude such supports.
+The proof of Theorem~\ref{main} shows more precisely that,
+for every fixed \(A\ge A_0\), \(P\) must occur in \(B\).
+Indeed at \(P\notin S\), all the original sections at degree
+\(j_0\) vanish by the same size test. One can even take
+\(A=c_0\lb k\) for a sufficiently small absolute \(c_0>0\),
+so the exact quotient has dimension \(O(k/\log k)\) at
+a height that still forces the point.
+
+For any length of \(B\) containing this hypothetical \(P\),
+use its evaluation row \(p\) and project just onto the line
+perpendicular in \(V_d\) to the kernel of evaluation at \(P\).
+The calculation of \eqref{one} applies to this projection
+regardless of other points in \(B\). We have \(R^2\mid g\)
+and \(\|w\|_2\le\|p\|_2\le 2^{dH+O(k)}\). Thus necessarily
+\[
+       \lb\frac{\Delta(A_S)}{\Delta(A_{S,p})}
+                              \ge(1/4-o(1))kH .
+\]
+If \(b=1\), the left side is exactly \(\lb\lambda_{1,2}(\Gamma)\).
+For \(b>1\), an upper bound on these ratios just for the
+relevant rational point evaluations would already suffice
+for exclusion, without bounding all directions in \(\Gamma\).
+Formula \eqref{good} shows why local divisibility at primes
+of geometrically integral reduction can be compatible with this
+large minimum. The determinant ratio in \eqref{one} still
+requires a global estimate to exclude the point.
+
+For even \(k\), the bound \(3q\le k^2\) holds eventually by
+the Part IX upper bound \(L\le(k/2)\lb k+O(k)\)
+and \(q!\le R\), as explained in Part LI.
+For odd lengths the condition on \(q\) must be checked.
+Neither an upper bound of \(o((k+q)\lb k)\) on the last
+minimum for every required support nor the exclusion of a
+single rational point in the residual scheme is established.
+
+\section{Scope}
+The finite tests construct integral vectors in the displayed
+basis, verify independent spanning over the rationals, and
+check multiplication and restriction on synthetic schemes.
+They give upper bounds on the successive minima. The
+companion Lean file treats selected algebraic constituents only.
+The growth lemma, the arithmetic application and the full
+conclusion are written mathematics for review.
+The companion addendum \texttt{Taylor-Data.tex} extends the
+support range of the short-list construction by changing
+the contact order and the integral basis.
+
+\begin{thebibliography}{9}
+\bibitem{list} Project, Part LI, \emph{Double contact and a short
+list from the occupied grid}, \texttt{lengths/part51/Residual.tex}.
+\bibitem{integral} Project, Part V addendum,
+\texttt{lengths/part5/Addendum.tex}.
+\bibitem{plane} Stacks Project, Section 53.9,
+\emph{Plane curves}, \url{https://stacks.math.columbia.edu/tag/0BYA}.
+\bibitem{vanish} Stacks Project, Lemma 53.22.1,
+\url{https://stacks.math.columbia.edu/tag/0E3A}.
+\end{thebibliography}
+\end{document}
