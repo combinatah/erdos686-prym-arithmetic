@@ -4,6 +4,19 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**Part LXVI.** [Distribution of common prime powers](lengths/part66/Translated-Grid.tex) gives necessary conditions on one hypothetical solution at either parity. Write \(F_k(x)=\prod_{i=1}^k(x+i)\), \(L=\log(n+k)\), \(K=\log(2k)\), \(W=\min(k^2,L/K)\). For any \(a,b=O(k)\) the draft proves
+
+\[
+\frac{\log\gcd(F_k(m+a),F_k(n+b))}{kL}
+=(1-|a|/k)_+(1-|b|/k)_+ + O(W^{-1/10}).
+\]
+
+* For any consecutive half of each block the gcd of the two subproducts has logarithm \((1/4+o(1))kL\). The quantitative estimates use a count of zeros of one polynomial at many translates of the same candidate. For \(W\to\infty\) along hypothetical solutions we invoke [Part LXIV](lengths/part64/Separating-Primes.tex) and its published prime distribution input.
+* There are mean-square estimates after splitting by position and by residue class, a uniform bound for all real additive frequencies, and a version for every pair of fixed independent integral linear forms. In particular, for \(kW^{-1/5}=o(h)\), \(h=o(k)\), almost all \(|t|\le h\) leave a quotient of logarithm \(o(L)\) on dividing \(m-n+t\) by its gcd with \(F_k(n)\). The same holds for \(m+n+k+1+t\).
+* **The unrestricted exclusion remains open.** Abstract arrays supported on \((1/16+o(1))k^2\) cells satisfy these distribution tests and all straight-line mass bounds in the note, with normalized energy \(16+o(1)\). The arrays are not proposed integer solutions.
+
+[Exact tests](lengths/part66/check.py) · [Seventeen supporting Lean lemmas](lengths/part66/TranslatedGrid.lean) · [Verification record](lengths/part66/checks.txt). The main arguments are written proofs for review.
+
 **Part LXV.** [Few prime divisors in a single pair of blocks](lengths/part65/Two-Covers.tex) and [the incidence argument](lengths/part65/Incidence.tex) give restrictions on a single hypothetical solution to \(\prod_{i=1}^k(m+i)=4\prod_{j=1}^k(n+j)\), with \(m\ge n+k,\ n\ge0\). Put \(L=\log(n+k)\), \(K=\log(2k)\), and let \(\omega\) count distinct prime divisors. **The unrestricted exclusion remains open.**
 
 * **At all heights for odd \(5\le k\le16383\)** the [finite separation proof](lengths/part65/Finite-Separation.tex) excludes a second term in the same block with \(\omega\le2\). More strongly at most one term per block can have residual at most \(2^{10850}\) after taking the gcd with a product of any two opposite terms. It uses Part LXIV up to \(Y=2^{65536}\) and three independent integer quadratics at every length above that height. The [replay](lengths/part65/run-separation.sh) and [verification record](lengths/part65/separation-checks.txt) cover all 8190 odd lengths. Solutions with larger residuals remain possible under this test.
