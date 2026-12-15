@@ -4,6 +4,8 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**Part LIV.** [Quartic windows and explicit candidate lists](lengths/part54/Quartic-Windows.tex) constructs \(O(\log k)\) candidate pairs covering all heights at each even \(k\ge1024\). [Exact certificates](lengths/part54/check.mjs) exclude \(k=4102,4104\) at all heights and \(k=4103\) through doubled earlier centre \(2^{131072}\). These are individual lengths.
+
 **Length five is excluded by an external result.** In [Thomas Julsgaard's preprint](https://aixiv.online/pdf/2612.03214), Proposition 7.5 and Table 6 imply \(y<2^{6138}\) for every \(P(x)=4P(y)\) with \(x>y\ge3\). Proposition 3.2(a) gives an empty list through \(2^{23479}\). The argument requires no equality of least common multiples. The [Kummer note](ratio4/Erdos686-Ratio4.tex) already recorded this. The later references to a remaining length-five point in Parts XLIII and XLIV describe a limitation of those methods. We rely on the preprint's upper bound as an external input.
 
 **The general problem remains open in this project.** [Part XLV](lengths/part45/Height-Separation.tex) excludes ratio four at length seven for \(0\le n\le2^{134217728}\), \(m\ge n+7\), directly for the product equation. [Part XLVI](lengths/part46/Grid-Variance.tex) bounds the mean-square deviation of all cross-block log gcds for every length and height. [Part XLVII](lengths/part47/Newton-Moments.tex) removes a logarithmic loss at large heights. Its error is too large to imply nonexistence in the even-length Runge range.
@@ -506,3 +508,15 @@ Part LIII below shows why the first family’s two interval gcd tests fail for a
 The replacement keeps both coordinates together, removes the grid and two families of forbidden gaps, and separates the remaining points using \(T=X+Y^2+bY\). For sufficiently large even \(k\) the resulting primitive squarefree polynomial \(E_k\) has exactly four distinct monic integral linear factors per disjoint solution and no others. Hence a prime with \(\deg\gcd(\overline E_k,(T^p-T)^4)<4\) suffices for exclusion. Existence of such a prime uniformly remains open.
 
 The proof is unrefereed. Lean 4.36.0 checked 22 constituent lemmas. Exact controls include 3,200 quadratic divisibility checks, 6,076 finite-field counts, false matches in separate projections, and a disjoint positive control with multiplier 495. No new length is excluded and the full asymptotic construction has not been executed.
+
+### Part LIV. Constructing at most five integer candidates in a power interval
+
+[LaTeX proof](lengths/part54/Quartic-Windows.tex) · [Verifier and candidate listing](lengths/part54/check.mjs) · [Exact run](lengths/part54/checks.txt) · [Lean audit](https://github.com/combinatah/erdos686-prym-arithmetic/actions/runs/49428000276)
+
+**For either parity, \(k\ge1024\), \(N\ge k^2\), the interval \(N\le Y\le N^{4/3}\) can be reduced to at most five explicit pairs in bit complexity polynomial in \(\log N\)** before checking the original products. Here \(X=2m+k+1\) and \(Y=2n+k+1\). The exponent is \(3/2\) for \(k\ge4096\). With Part IX this constructs \(O(\log k)\) actual candidate positions covering every height at each even length. Part XLII already bounded the count of solutions. Part LIV constructs the list without the unknown prime matching.
+
+The lattice has rank eight. A quartic is almost constant on the real branch, so its integer value is forced. An exact polynomial calculation in two parameters bounds a Taylor determinant uniformly. A rational inequality of degree at most 224 leaves at most 25 earlier centres. Applying Part XLII's determinant with a perturbation bound to approximate pairs leaves at most five. This avoids the algebraic norm separation step for constructing candidates. No uniform argument excludes all of them.
+
+The direct distance inequalities give computer-assisted exclusions at **4102 and 4104 for all starts**, and at **4103 through \(Y=2^{131072}\)**. The two low intervals at each length use quartics. The upper intervals use Part XLIII. The three proofs require no scan of candidate pairs. The general list routine also has controls for an inconclusive distance test and a planted zero of an auxiliary equation.
+
+Run `node lengths/part54/check.mjs` for all checks. Nine new arithmetic lemmas passed the Lean 4.19 build with only the standard foundational axioms. The analytic arguments, interpolation, lattice construction and certificate computations are outside Lean. This work is unrefereed and leaves the unrestricted problem open.

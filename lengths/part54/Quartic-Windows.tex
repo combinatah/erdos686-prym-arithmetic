@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lb}{\log_2}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\coef}[1]{[z^{#1}]}
+\setlength{\emergencystretch}{2em}
+\title{Part LIV. Five integer candidates in a power interval\\
+\large Quartic certificates for the ratio four in Erd\H{o}s problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A lattice of rank eight and a fixed number of Taylor coefficients
+give a list of at most five possible integer pairs in each interval
+$N\le Y\le N^{4/3}$ of doubled centres, for $k\ge1024$ and
+$N\ge k^2$. The exponent can be increased to $3/2$ for $k\ge4096$.
+The list takes polynomial time in $\log N$ to construct, before
+checking the original products. It requires neither the prime
+matching nor a lower bound on the norm of a leading form.
+For even lengths this gives $O(\log k)$ explicitly computable
+pairs at all heights. We also give direct exclusion certificates at
+lengths 4102 and 4104 at every height and at 4103 up to $2^{131072}$.
+The general exclusion of the candidates and an adequate uniform
+bound at odd lengths remain open.
+\end{abstract}
+
+\section{Statement and scope}
+Write $F_k(t)=\prod_{i=1}^k(t+i)$ and consider
+\begin{equation}\label{ratio}
+ F_k(m)=4F_k(n),\qquad m,n\in\Z,\qquad n\ge0,\quad m\ge n+k.
+\end{equation}
+Set $X=2m+k+1$, $Y=2n+k+1$, $\lambda=4^{1/k}$.
+The centred equation uses the offsets $2i-k-1$. Pairing opposite
+offsets gives $1<X/Y<\lambda<1+2/k$, hence $Y>k^2$.
+Indeed each noncentral pair contributes more than $(X/Y)^2$
+and $X-Y\ge2k$. We use the upper estimate for $\lambda$ only
+for the large lengths under consideration.
+
+\begin{theorem}\label{list}
+Let $k\ge1024$ and $N\ge k^2$ be integers. Set
+$\beta=4/3$, or take $\beta=3/2$ if $k\ge4096$.
+In deterministic bit complexity polynomial in $\log N$ one can
+produce a list of at most five pairs $(X,Y)$ containing all
+solutions in $N\le Y\le N^\beta$.
+\end{theorem}
+
+\begin{corollary}\label{even}
+For every even $k\ge1024$ a list of $O(\log k)$ integer pairs
+covers the whole problem at this length. It can be constructed
+and tested in time polynomial in $k$. Before testing, a polynomial
+of degree $O(\log k)$ with integer coefficients suffices to
+retain the four reflected points for every genuine solution.
+For either parity a prescribed upper bound $Y\le H$, $H>k^2$,
+requires $O(1+\log(\log H/\log k))$ intervals.
+\end{corollary}
+\begin{proof}
+Start at $N=k^2$, replace $N$ by $\lfloor N^\beta\rfloor+1$
+after each interval, and stop upon passing the desired bound.
+At even $k$ use the bound from Part IX \cite{runge}
+\begin{equation}\label{cap}
+       Y^\nu< 2^{k+1} k^{\nu-1}\sqrt{(k-1)!},\qquad
+       \nu=\begin{cases}1&k\equiv2\pmod4,\\2&4\mid k.\end{cases}
+\end{equation}
+In particular $k^k$ suffices here. The largest working bit length
+of a centre is $O(k\log k)$. Exact products for the retained pairs
+have $O(k^2\log k)$ bits each.
+
+To retain signs, discard pairs failing the elementary size, parity
+or disjointness conditions, and remove duplicates. Let $B$ exceed
+twice the largest surviving $|X|$, using 1 for an empty list. Form
+the product over the remaining pairs of
+\[
+                \prod_{\epsilon,\eta=\pm1}
+                         (T-\epsilon X-B\eta Y).
+\]
+All images are distinct by reduction modulo $B$ and the size
+bound. These images encode indexed candidates. At odd lengths one may keep
+only simultaneous signs, since individual reflections change the sign
+of a block product. The monic quartic
+test of Part LIII \cite{false} on this product by itself is
+vacuous if a candidate survives. Instead, test the candidate
+equation, which can be done at any modulus before exact comparison.
+
+For clarity, sign collisions can also be quantified in a projection
+whose roots have yet to be recovered. For any integral $B$ the
+discriminant of a single indicated quartic is
+\[
+ 2^{12} B^4 X^4 Y^4 (X^2-B^2Y^2)^2 .
+\]
+Indeed its six differences up to sign are $2X,2X,2BY,2BY$ and
+$2(X\pm BY)$. This expression divides the discriminant of any
+monic integral multiple of the quartic by the product formula
+with the squared resultant. At $B=1$ it becomes
+$2^{16}X^4Y^4(m-n)^2(m+n+k+1)^2$. This identity concerns the
+displayed linear projection. Its discriminant may vanish if other
+pairs collide, and no small upper bound for it is assumed.
+\end{proof}
+
+\begin{theorem}[Finite certificates]\label{actual}
+Equation~\eqref{ratio} has no solution for $k=4102$ or $4104$.
+At $k=4103$ it has none with $2n+4104\le2^{131072}$.
+\end{theorem}
+
+Part XLII \cite{gap} already bounded the number of actual even-length
+solutions by $O(\log k)$. The point here is to \emph{construct}
+a short list without knowing any one of them. The archimedean
+construction replaces the $2^{O(k/\log k)}$ degree arising from
+the explicit local choices of Parts LII--LIII
+\cite{windows,false}. The old test could force overlapping roots.
+Here we only approximate the positive branch on the disjoint range.
+We use the determinant approach surveyed by Bloom and Lichtman
+\cite{BL}, LLL \cite{LLL}, and the specific analytic estimates in
+Parts XLII--XLIII \cite{gap,quadratic}. These inputs do not
+assert the new list construction.
+
+\section{An integral quartic in each interval}
+Put $M=N/k\ge k$ (a rational number), $U=\lfloor N^\beta\rfloor$,
+$z=k^2/Y^2$, and
+\[
+ t=1-\lambda^{-2},\qquad \ell=\lambda t/2,\qquad
+ r(z)=\lambda-\ell w(z),\qquad s(z)=k(r(z)-1).
+\]
+We use the analytic slope lemma of Part XLII. At a solution
+$r(z)=X/Y$, the function $w$ is analytic on $|z|<1/2$ with
+$w(0)=0$, $|w|\le1$, and $1<k\ell<2$.
+Thus $|s|\le4$ there. In particular
+\[
+              |\coef{v}s^i|\le4^i2^v\qquad(v\ge0).
+\]
+For later computation put $u=k^{-2}$ and
+$\mu_j=k^{-1}\sum_{i=1}^k((2i-k-1)/k)^{2j}$. We have
+\begin{equation}\label{series}
+ \log(r/\lambda)=\sum_{j\ge1}\frac{\mu_j z^j}{2j}
+                                  (r^{-2j}-1).
+\end{equation}
+This follows by taking the logarithm after pairing the offsets.
+As a formal series it determines all coefficients recursively.
+
+Consider the eight nonconstant monomials
+\[
+       (X-Y)^iY^{2j-i},\quad j=1,2,\quad 0\le i\le 2j .
+\]
+For integer coefficients $c_{ji}$ let $Q$ be their linear
+combination, $b_{ji}=k^{2j-i}$, $v_{ji}=b_{ji}c_{ji}$. On our
+branch, putting $x=Y/k$ gives
+\begin{equation}\label{analytic}
+ Q=\sum_{j,i}v_{ji} x^{2j}s(x^{-2})^i
+   =\sum_{a\le2} B_a x^{2a},\qquad
+ B_a=\sum_{j\ge a,i} v_{ji}\coef{j-a}s^i .
+\end{equation}
+Let $\mathcal A=\{2,1,-1,-2,-3,-4,-5,-6\}$ and
+$W_a=(U/k)^{2a}$ for $a>0$, $W_a=M^{2a}$ for $a<0$.
+
+\begin{lemma}\label{quartic}
+There is an effectively constructible nonzero $Q$ as above with
+\[
+                 |Q-B_0|<49/100
+           \quad(N\le Y\le U)
+\]
+on the branch. This statement concerns every real argument in
+the interval. Thus all integer solutions satisfy $Q(X,Y)=d$ for
+one specified integer $d$, or the entire interval is excluded.
+\end{lemma}
+\begin{proof}
+Put $H=M^{12}$. Form an integer matrix $A$ with eight rows by
+rounding the entries
+\[
+           H W_a b_{ji}\coef{j-a}s^i
+\]
+to within one unit, with zero for negative coefficient index.
+This weak rounding precision avoids any decision about exact
+ties. Apply LLL to the eight-dimensional integral lattice of
+vectors $(v,Ac)$ in sixteen real coordinates.
+
+Here are the determinant bounds including the rounding errors.
+With $D=\operatorname{diag}(b_{ji})$ and $R=AD^{-1}$ the
+covolume is $\det D\sqrt{\det(I+RR^{\mathsf T})}$ by the Gram
+identity. The first factor is $k^{13}$. The second is at most the
+product over $a$ of $\sqrt{1+\|R_a\|_2^2}$ by Hadamard.
+For positive $a$ each such factor is at most $2^{13}M^{12+pa}$,
+where $p=10/3$ for $\beta=4/3$ and $p=4$ for $\beta=3/2$.
+Indeed $U^2/k^2\le M^{4\beta-2}$ since $k\le M$. For
+$a=-l$, $1\le l\le6$, the bound is
+$2^{13+l}M^{12-2l}$. In each estimate use eight entries of
+size at most $2^{10+\max(0,-a)}H W_a+1$.
+Therefore the covolume is at most
+\[
+           2^{125} M^{13+24+3p+30}=2^{125} M^{67+3p}.
+\]
+The first reduced vector has norm at most $2^{7/4}$ times
+the eighth root of this bound \cite[Proposition 1.6]{LLL}.
+For $p=10/3$, $M\ge2^{10}$ this is below $H/64$,
+and for $p=4$, $M\ge2^{12}$ it is below $H/256$.
+The vector is nonzero and $D$ is invertible, so $Q\ne0$.
+
+In particular $\|c\|_1\le\|v\|_1\le\sqrt8 H/64$.
+Consequently $W_a |B_a|\le (1+\sqrt8)/64<23/384$
+for all eight rows. The absolute tail for $a\le-7$ is at most
+\[
+       \|v\|_1\,2^{10}\frac{(2/M^2)^7}{1-2/M^2}
+       \le\frac{3\cdot2^{17}}{64(M^2-2)}<1/100.
+\]
+Summing gives the stated bound. Compute a rational approximation
+to $B_0$ of error below $1/200$ and round it to the nearest integer.
+Every solution must have that integer value, including when a
+choice of rounding convention would otherwise matter. A tie excludes
+the interval.
+\end{proof}
+
+For exclusion one can try \emph{any} integer vector and use the
+stronger direct test
+\begin{equation}\label{direct}
+ \dist(B_0,\Z)>
+ \sum_{a\in\mathcal A} W_a |B_a|
+ +\|v\|_1\,2^{10}\frac{(2/M^2)^7}{1-2/M^2}.
+\end{equation}
+This test does not require an LLL guarantee or either restriction
+on $\beta$, since \eqref{analytic} and the tail bound still apply.
+Its success on all intervals is an open issue.
+
+\section{A uniform lower bound on a Taylor coefficient}
+This section prevents the auxiliary equation from being so close
+to an identity that its useful precision grows with $k$.
+Write $z^2(Q-d)$ on the branch as a combination of
+\begin{equation}\label{nine}
+       1,s,s^2,s^3,s^4,\quad z,zs,zs^2,\quad z^2 .
+\end{equation}
+The coefficients are the eight $v_{ji}$ and $-d$. Divide them
+by their maximum absolute value, which is positive, and call the
+normalized function $R(z)$.
+
+\begin{lemma}\label{minor}
+For every $k\ge1024$,
+\[
+       \max_{0\le j\le8}|\coef j R|>2^{-254},\qquad
+       |\coef j R|\le 2304\cdot 2^j\quad(j\ge0).
+\]
+The first bound uses a finite calculation over the integers.
+\end{lemma}
+\begin{proof}
+Replacing $s$ by $w$ in \eqref{nine} changes the absolute
+determinant of the first nine coefficient rows by a factor
+$(k\ell)^{13}$ in passing from $w$ to $s$, by triangularity.
+This exceeds one. Delete the three columns $1,z,z^2$ in the
+$w$ matrix and their pivot rows. It suffices to bound
+\[
+ D(u,t)=\det\big(\coef v(w,w^2,w^3,w^4,zw,zw^2)\big)_{v=3}^8.
+\]
+The following recurrences specify an exact bivariate polynomial.
+First $\mu_0=1$ and
+\[
+ \mu_v=\frac1{2v+1}
+         -\sum_{l=1}^v\binom{2v}{2l}\frac{u^l}{2l+1}\mu_{v-l}.
+\]
+This follows by summing the differences of the $(2v+1)$st
+powers at the two endpoints of each cell of width $2/k$
+in $[-1,1]$. With $b=(2/t)\log(\lambda/r)$ put
+\[
+ b=\sum_{j\ge1}\frac{\mu_j z^j}{jt}
+               (1-(1-t)^j e^{jtb}),\qquad
+ w=\frac{2}{t}(1-e^{-tb/2}).
+\]
+These are just \eqref{series}. For $E=e^{\gamma t b}$ the
+recursion is
+\[
+ E_0=1,\qquad E_v=\frac{\gamma t}{v}
+             \sum_{l=1}^v l b_l E_{v-l}.
+\]
+Inductively $b_v,w_v$ have degrees at most $(v,v-1)$ in
+$(u,t)$, since $E_v$ for $v\ge1$ has degrees at most $(v,v)$
+and is divisible by $t$. For the initial term use
+$t\mid1-(1-t)^v$. Thus $D$ has degrees at most $(31,18)$.
+Indeed the row indices sum to 33, the two shifts cost two
+and the positive powers of $w$ in the columns sum to 13.
+
+Here is the finite certificate implemented by \texttt{checkMinor}
+in \texttt{check.mjs}. Set $A=(17!)^3$. Evaluate the recurrences
+through order 8 at $u=0,\ldots,31$ and $t=1,\ldots,19$, scaling
+each coefficient of order $v$ by $A^v$. These formal inputs
+are used only for interpolation. The determinant using the
+scaled $w_v$ and the two shifts is $A^{31}D$.
+Interpolate in each variable by forward differences, with factors
+$31!$ and $18!$ to clear denominators. Let $c_{ij}$ be the
+coefficients of $D$ multiplied by $D_*=31!\,18!\,A^{31}$.
+The exact calculation checks
+\[
+ E_*=\sum_{i+j>0}|c_{ij}|\,2^{-20i-8j},\qquad
+ 10^6 E_*\le544824|c_{00}|,\qquad
+              2^{106}(|c_{00}|-E_*)>D_*.
+\]
+All divisions in the scaled recursion are checked for exactness.
+Since $u\le 2^{-20}$ and $0<t<2\log(4)/k<2^{-8}$, the
+absolute determinant is greater than $2^{-106}$ uniformly.
+
+The original matrix in $s$ has entries of absolute value at most
+$2^{16}$ by Cauchy. Its cofactors are at most
+$8!\,2^{128}<2^{144}$. Inverting it shows that one of the nine
+Taylor coefficients has absolute value greater than
+$1/(9\cdot2^{250})>2^{-254}$. The upper bound follows from the
+nine normalized coefficients and $|s|\le4$.
+\end{proof}
+
+\section{Finding the integers without a degree-$k$ elimination}
+Choose a rational polynomial $p$ of degree at most 112 by
+approximating each of the first 113 Taylor coefficients of $R$
+to error at most $M^{-210}$. For $0\le z\le M^{-2}$ we have
+\[
+ |p(z)-R(z)|\le
+ 2M^{-210}+\frac{2304(2/M^2)^{113}}{1-2/M^2}<M^{-209}.
+\]
+Thus every solution satisfies the rational inequality
+\begin{equation}\label{recover}
+                |p(k^2/Y^2)|\le M^{-209}.
+\end{equation}
+
+\begin{lemma}\label{twentyfive}
+At most 25 integers $Y\in[N,U]$ satisfy \eqref{recover}.
+\end{lemma}
+\begin{proof}
+Their distinct parameters $z$ have mutual distances at least
+$k^2/U^3\ge M^{-7}$ by the derivative of $k^2/Y^2$,
+$U\le N^{3/2}$ and $k\le M$. Suppose there were 26.
+Let $I$ denote interpolation of a function at these nodes by a
+polynomial of degree at most 25. Lagrange interpolation applied
+to $p$ bounds every coefficient of $Ip$ by
+\[
+               26\cdot2^{25}M^{175-209}<2^{-300}.
+\]
+The high powers in $p$ could, in principle, change the low
+coefficients of $Ip$. To quantify this, for $j\ge26$ the
+order-$l$ divided difference of $z^j$ at the first $l+1$ nodes
+is at most $\binom jl M^{-2(j-l)}$ for $l\le25$. This follows
+from the complete homogeneous polynomial formula, or the
+divided-difference mean value theorem. In its Newton expansion
+the corresponding product of $l$ linear terms has coefficient
+of degree $r\le l$ at most $\binom lr M^{-2(l-r)}$ in absolute
+value. Hence
+\[
+              |\coef r I(z^j)|\le2^{j+26}M^{-2(j-r)}
+                                 \quad(0\le r\le8).
+\]
+Here we used $\binom jl\le2^j$ and
+$\sum_{l=0}^{25}2^l<2^{26}$. By Lemma~\ref{minor},
+$|\coef j p|\le 2^{12+j}$. Interpolation fixes degrees through 25,
+so for $r\le8$,
+\[
+ |\coef r(p-Ip)|
+ \le\sum_{j\ge26}2^{38+2j}M^{-2(j-8)}
+ \le\frac{2^{90} M^{-36}}{1-4/M^2}<2^{-268}.
+\]
+This contradicts the lower bound of Lemma~\ref{minor} after
+allowing the coefficient approximation error.
+\end{proof}
+
+The integers satisfying \eqref{recover} can be found without
+scanning the interval. Clearing denominators gives two polynomial
+sign conditions in $Y$ of degree at most 224. One may isolate
+their real roots using, for example, \cite{roots}. Alternatively,
+for a polynomial $g$ recursively split the integer interval
+according to the signs of $g(Y+1)-g(Y)$ on $[N,U-1]$. On
+each resulting run, including its right successor, $g$ is
+monotone. Binary search gives its sign runs, merging endpoints
+and equal neighbours. Constant polynomials and singletons are
+immediate. A degree-$d$ polynomial has at most $2d+1$ sign
+runs by the real root bound unless identically zero.
+Intersect the two answers and use Lemma~\ref{twentyfive}.
+
+All coefficient approximations here require only polynomial
+bit complexity in $\log N$. For example compute $\lambda$ via
+the convergent series for $\log 4=4\operatorname{arctanh}(1/3)$
+and the exponential series with argument $\log(4)/k$, using
+geometric bounds on their tails. A number of terms linear in
+the required bit accuracy suffices. Compute moments by the
+recursion in Lemma~\ref{minor}, then use \eqref{series} with
+formal series arithmetic through fixed order. The number of
+operations is bounded independently of $k,N$. One can use
+$\lambda$ as the only inexact input, with a rational interval
+of polynomial bit length and outward arithmetic. In this
+recursion all divisions are by fixed nonzero integers, powers
+of $k$ or powers of $\lambda$. Here $1<\lambda<2$. The remaining scalings are rational of bit length
+$O(\log N)$, including the coefficients bounded by LLL. Thus
+error amplification is at most $N^{O(1)}$ by fixed depth.
+The rank and ambient dimension for LLL are fixed, so its
+polynomial bit bound also applies. None of these operations
+requires expanding a polynomial of degree $k$.
+
+\section{From 25 to five even for approximate points}
+For each remaining $Y$ approximate $r(k^2/Y^2)$ by a rational
+$\widehat r$ to error $\le M^{-110}$. The same fixed order 112
+is sufficient by Cauchy. Retain only integers $X$ satisfying
+\[
+      |X/Y-\widehat r|\le M^{-110},\qquad X-Y\ge2k,\qquad
+      X\equiv Y\equiv k+1\pmod 2 .
+\]
+There is at most one per $Y$ since $Y\le N^{3/2}\le M^3$.
+No solution has been lost.
+
+Here it would not suffice to cite the four-point gap for actual
+solutions. We check its stability. For four retained points with
+increasing $Y_i$, put $\widetilde w_i=(\lambda-X_i/Y_i)/\ell$.
+Then $|\widetilde w_i-w(z_i)|\le2 M^{-109}$, and replacing
+$w(z_i)^2$ by $\widetilde w_i^2$ costs at most $6 M^{-109}$.
+Since node spacing is at least $M^{-7}$, the order-two and
+order-three divided differences of either column change by at most
+$24 M^{-88}$ by their Lagrange formulas.
+
+In Part XLII \cite[section on the nonzero determinant]{gap}
+the determinant with rows $(1,z_i,w(z_i),w(z_i)^2)$ divided by
+the Vandermonde is the order-two and order-three minor. Its
+value at zero nodes exceeds $40/10^6$ and is less than
+$1/2400$, with variation below $24/10^6$. More precisely the
+upper bound there at zero nodes is
+\[
+        \frac{12+1524/49+781/(9\cdot49)}{3\cdot42525}.
+\]
+The entries have modulus below one. The additional perturbation
+of the minor is less than $10^{-6}$, so the perturbed quotient
+is positive and below $1/2000$.
+The determinant with rows $(Y_i^2,X_iY_i,X_i^2,1)$ is therefore a
+nonzero integer, and has absolute value at least 64 by parity.
+Indeed at odd $k$ its first three columns are divisible by 4,
+and at even $k$ subtract the last column from each of the first
+three, obtaining factors $8,2,8$. Using the change-of-basis
+factor $\ell^3/k^2$ and $|z_i-z_j|\le k^2/Y_i^2$ for $i<j$ gives
+\[
+ 64 \le |\det|<
+ \frac{k^7Y_4^2}{250Y_1^4Y_2^2},\qquad
+             k^{7/2}Y_4>Y_1^2Y_2 .
+\]
+With six points apply this to the first four and the last four.
+Then $k^{7/2}Y_4>N^3$ and $k^{7/2}Y_6>N^2Y_4$ imply
+$k^7Y_6>N^5$. But $k^7\le N^{7/2}$ and $Y_6\le N^{3/2}$.
+This proves Theorem~\ref{list}.
+
+\section{Reproducible proof of Theorem~\ref{actual}}
+The three lengths were chosen to cover both even congruence
+classes and one intervening odd case. The proof uses no scan
+of starts, no factorization of either block and no assumption
+that an auxiliary polynomial is irreducible.
+For each length two direct quartic inequalities \eqref{direct}
+cover $[k^2,2^{42}]$ and $[2^{42},2^{112}]$.
+The entries below are lower bounds for the distance and upper
+bounds for the error, all in units of $1/4096$.
+\[
+\begin{array}{r|rr|rr|r|r}
+ &\multicolumn{2}{c|}{\text{first interval}}&
+  \multicolumn{2}{c|}{\text{second interval}}&
+  \text{quadratics}&\text{last exponent}\\
+ k&\text{distance}&\text{error}&\text{distance}&\text{error}&&\\\hline
+ 4102&611&1&1861&1&14&31000\\
+ 4103&417&1&451&1&18&131072\\
+ 4104&692&1&2020&1&13&16000
+\end{array}
+\]
+The second quartic interval in particular extends beyond the
+guaranteed width of Lemma~\ref{quartic}. Its direct bounds suffice.
+
+For transparency, the companion code uses two distinct operations.
+The search rounds eight rows of the indicated lattice and uses a
+fraction-free basis reduction to suggest integer coefficients.
+The check computes independent interval bounds from the supplied
+coefficients. In scale $D=2^{1536}$ it encloses $\lambda$ between
+$L/D$ and $(L+1)/D$. Repeated squaring with lower and upper
+rounding, at 64 more bits, verifies the bracket by comparison
+with 4. The proposal by inverse iteration has no role in the
+validity of that comparison. Interval arithmetic on
+\eqref{series} through order eight uses the finite sums of the
+actual powers of the offsets. If $B_0\in[l,h]/D$, the code uses
+$\dist(l,D\Z)-(h-l)$ as lower bound in scaled units.
+Each other row uses the larger absolute endpoint. The tail
+uses the actual $\ell^1$ norm of $v$ from \eqref{analytic}.
+
+For the upper intervals the checker employs Part XLIII,
+Theorem 1 \cite{quadratic}. For $P(T)=aT^2+bT+c$,
+$H_0=\max(|a|,|b|)$, and
+$C=(k^2-1)(\lambda-\lambda^{-1})/6$, it suffices that
+\begin{equation}\label{high}
+ \dist(CP'(\lambda),\Z)>
+             2^{2j}|P(\lambda)|+50k^3 H_0\,2^{-2i}
+\end{equation}
+to exclude $2^i\le Y\le2^j$. Begin at $i=112$, take
+$j=\lfloor3i/2\rfloor$ capped at the last exponent, then set
+$i=j$ until completion. The search for small triples is adapted
+from \texttt{lengths/part43/verify\_five.py}.
+
+Here are the error checks for this part. Let $D$ now be the
+power of two at precision $3(j+10)+110$, $L$ the new lower
+numerator, $A=\lfloor L^2/D\rfloor$ and $W=\lfloor D^2/L\rfloor$.
+Then $|D\lambda^2-A|<4$, since $\lambda<3/2$,
+and $|D/\lambda-W|\le2$, also checked directly.
+Hence $D|P(\lambda)|\le|aA+bL+cD|+6H_0$. Further,
+\[
+ |6DCP'(\lambda)-(k^2-1)(2a(A-D)+b(L-W))|
+                    \le 16k^2 H_0.
+\]
+Thus \eqref{high} is certified by distances to multiples of $6D$
+and integer arithmetic. The output \texttt{checks.txt} gives
+the successive exponents, rounded-down distance lower bound and
+rounded-up error upper bound, again in units of $1/4096$.
+The code compares before display rounding.
+
+Finally at 4102 and 4104 equation \eqref{cap} puts $Y$ below
+the final endpoint. For $k<8192$ the logarithm of the right
+side in \eqref{cap} is bounded by
+$k+1+13(\nu-1)+13(k-1)/2$. This is less than 31000 for 4102
+and less than $2\cdot16000$ for 4104. This proves the
+computer-assisted assertions. At 4103 we have used no
+all-height estimate.
+
+\section{Verification and remaining question}
+Run the following from the repository root with a modern Node.js.
+The second command prints a candidate list for one example.
+\begin{verbatim}
+node lengths/part54/check.mjs
+node lengths/part54/check.mjs list 4102 16826404 68719476736
+\end{verbatim}
+The source uses integer arithmetic for certificate comparisons.
+The optional list command expects the length as a safe integer and
+the two endpoints as integers. It checks its precision and the
+required error bounds, and can stop on an implementation limit.
+Such a stop is inconclusive. The complexity theorem concerns the
+algorithm with arbitrary precision. For the fixed Taylor order,
+the list routine alternatively computes the moment sums recursively
+by telescoping adjacent odd powers, and convolves the powers
+of $1/r^2$. To check the slope at a surviving $Y$, it rounds down
+each Horner step. The series input widths and rounding errors
+are bounded separately by $M^{-110}/16$ per coefficient or step.
+The geometric sum and the tail beyond order 112 give total error
+less than $M^{-110}$.
+
+As controls, 200 polynomial sign partitions are compared with
+direct evaluation. At 4102 and $k^2\le Y\le2^{36}$ the planted
+equation $Y^2-50479219^2=0$ recovers the prescribed integer
+before the slope filter. This tests recovery only. On the same
+interval multiplying a successful coefficient vector by 1337939376
+makes the tested distance lower bound smaller than the error
+upper bound (displayed 722 versus 820). The error is still below
+one half. The forced constant and \eqref{recover} then leave
+no integer. This is a test of the second route, with no additional
+exclusion credited to it.
+
+Nine arithmetic lemmas in the \texttt{Erdos686.Quartic} namespace
+of \texttt{lean/Erdos686.lean} passed the project Lean 4.19
+build and axiom audit \cite{audit}. They cover the two logarithmic
+budgets, rounding, the tail, uniqueness, a distance contradiction,
+the parameter difference and the six-point contradiction.
+The LLL, analytic and interpolation arguments, determinant
+calculation and interval runs remain outside Lean.
+This work is unrefereed.
+
+The short list supplies positions one can check, with the cost
+of the final product comparison separated. It does not show
+that the list is always empty. The concrete uniform target is
+to rule out the simultaneous near-integer events for the forced
+quartic and the slope, or to find a contradiction from the exact
+product at the surviving pairs. A proof that some integer vector passes the direct distance
+test on every power interval would suffice at both parities
+above the threshold. For a full proof one must also settle
+the remaining lower lengths. No conjectural uniform radical
+inequality is used.
+
+\begin{thebibliography}{10}
+\bibitem{runge} Project, Part IX, \texttt{lengths/part9/Positive-Runge-Tails.tex}.
+\bibitem{gap} Project, Part XLII, \texttt{lengths/part42/Four-Point-Gap.tex}.
+\bibitem{quadratic} Project, Part XLIII, \texttt{lengths/part43/Quadratic-Separation.tex}.
+\bibitem{windows} Project, Part LII, \texttt{lengths/part52/Windows.tex}.
+\bibitem{false} Project, Part LIII, \texttt{lengths/part53/FalseFactors.tex}.
+\bibitem{BL} T. F. Bloom and J. D. Lichtman,
+\emph{The Bombieri--Pila determinant method},
+Essential Number Theory 4 (2025), 327 ff.
+\url{https://doi.org/10.2140/ent.2025.4.327}.
+\bibitem{LLL} A. K. Lenstra, H. W. Lenstra Jr. and L. Lov\'asz,
+\emph{Factoring polynomials with rational coefficients},
+Math. Ann. 261 (1982), 515--534.
+\url{https://doi.org/10.1007/BF01457454}.
+\bibitem{roots} M. Sagraloff and K. Mehlhorn,
+\emph{Computing Real Roots of Real Polynomials}.
+\url{https://arxiv.org/abs/1308.4088}.
+\bibitem{audit} Lean verification, commit \texttt{2a62c42}.
+\url{https://github.com/combinatah/erdos686-prym-arithmetic/actions/runs/49428000276}.
+\end{thebibliography}
+\end{document}
