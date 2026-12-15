@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Congruence lattices and the centered real window}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+Use \(F_k(t)=\prod_{i=0}^{k-1}(t+i)\), \(k\ge2\), positive starts \(m=n+d\), \(d\ge k\), and multiplier four. The local tangent congruence is recalled from previous work; we do not claim novelty over the existing interpolation and lattice arguments in Parts LXIV--LXVIII. No new length exclusion or application of the general arithmetic tensor comparison theorem is claimed.
+\begin{proposition}
+For every matched prime power \(q=p^a\), \(p>k\), with indices \(i,j\), put \(\delta=i-j\), \(C=c_i\), \(E=c_i-4c_j\), where \(c_i=(-1)^ii!(k-1-i)!\). The local lattice in coordinates \((n,d,h)\) given by
+\[
+q\mid n+jh,\quad q\mid d+\delta h,\quad
+q^2\mid C(d+\delta h)+E(n+jh)
+\]
+has Smith factors \(1,q,q^2\). For any finite family of distinct matched primes, their intersection has Smith factors \(1,Q,Q^2\), where \(Q=\prod q\).
+\end{proposition}
+\begin{proof}
+Use the unimodular variables \(U=n+jh,V=d+\delta h,h\). Since \(C\) is a unit modulo \(q\), choose \(r\equiv-EC^{-1}\pmod q\). The conditions are equivalent to \(q\mid U,\ q^2\mid V-rU\). Indeed \(U=q u,V=q v\), and the third condition is \(Cv+Eu\equiv0\pmod q\); the converse follows by reversing the steps. This is a unimodular triangular change from the diagonal lattice. For the intersection choose \(J\equiv j\pmod{q^2}\), \(D\equiv\delta\pmod{q^2}\), and \(R\equiv r\pmod q\) at all selected primes by CRT. With \(U=n+Jh,V=d+Dh\), all conditions are equivalent to \(Q\mid U,\ Q^2\mid V-RU\). The Smith factors follow.
+\end{proof}
+In particular the covolume is \(Q^3\). But the affine slice \(h=1\) may contain a short point even at arbitrarily large covolume: the offsets of the lattice depend on the signature. Hence this does not prove nonexistence.
+
+\begin{proposition}[Centered real window]
+Let \(A=(k-1)/2\), \(Y=n+A\), \(X=m+A\), \(\alpha=4^{1/k}\). For an actual solution with \(n\ge k\),
+\[
+0<Y-\frac{d}{\alpha-1}
+\le \frac{\alpha(k^2-1)Y}{12(Y^2-A^2)}
+<\frac{3k^2}{16Y}.
+\]
+If \(n\ge k^2\), then
+\[
+n=\left\lfloor\frac d{\alpha-1}-A\right\rfloor+1.
+\]
+\end{proposition}
+\begin{proof}
+For \(t>A\), let \(L(t)=\log F_k(t-A)-k\log t\). Pairing offsets of opposite sign gives \(L(t)=\sum_{a>0}\log(1-a^2/t^2)\), where \(a\) ranges over the positive centered offsets. Thus \(L'(t)>0\), and
+\[
+L'(t)\le\frac{\sum_{i=0}^{k-1}(i-A)^2}{t(t^2-A^2)}
+=\frac{k(k^2-1)}{12t(t^2-A^2)}.
+\]
+The ratio equation gives \(X=\alpha Y\exp(-(L(X)-L(Y))/k)\), so \(d<(\alpha-1)Y\). Using \(1-e^{-u}\le u\) for \(u\ge0\) and integrating the displayed derivative bound gives
+\[
+\frac{\alpha Y-X}{\alpha-1}
+\le\frac{\alpha(k^2-1)d}{12(\alpha-1)(Y^2-A^2)}
+<\frac{\alpha(k^2-1)Y}{12(Y^2-A^2)}.
+\]
+Since \(A/Y<1/3\) and \(\alpha\le2\), the claimed strict upper bound follows. The left side is \(Y-d/(\alpha-1)>0\). When \(n\ge k^2\) this error is below one, proving the integer formula.
+\end{proof}
+\begin{proposition}[Exactness of sufficiently complete congruences]
+Fix \(\epsilon>0\). For all sufficiently large \(k\), take \(n\ge k^{2+\epsilon}\), \(d\ge k\), \(d\le 2(n+k-1)/k\), and \(m=n+d\). For each prime \(p>k\) dividing \(F_k(n)\), suppose its full power \(q=p^{v_p(F_k(n))}\) divides a factor of the upper block and satisfies the tangent congruence at the two matching indices. Then \(F_k(m)=4F_k(n)\).
+\end{proposition}
+\begin{proof}
+Let \(Q=\prod_{p>k}p^{v_p(F_k(n))}\). Taylor expansion at the two roots and the hypotheses give \(Q^2\mid G=F_k(m)-4F_k(n)\). Removing one maximal-valuation term for each prime at most \(k\) leaves a contribution dividing \((k-1)!\): for each \(p^\ell\), after removing such a term there are at most \(\lfloor(k-1)/p^\ell\rfloor\) multiples. Hence
+\[
+\log Q\ge k\log n-\log((k-1)!)-\pi(k)\log(n+k-1).
+\]
+By \(\pi(k)=o(k)\), the hypothesis on \(n\) implies
+\[
+2\log Q-k\log n\ge
+\left(1-\frac{2}{2+\epsilon}-o(1)\right)k\log n
+\]
+uniformly in \(n\). On the other hand \(|G|\le5(5n)^k\) by the given upper bound on \(d\). Thus \(Q^2>|G|\) for sufficiently large \(k\). Divisibility forces \(G=0\).
+\end{proof}
+This gives a necessary-and-sufficient certificate in the specified region when full prime support of the lower block is included; it does not bound the allowed signatures or displacements. The cubic-height restriction in the previous discussion, if used, places sufficiently large hypothetical solutions in this region. The existing Part LXVIII interpolation attack is stronger in its handling of support patterns. The new lattice calculation is a low-dimensional companion rather than a resolution of its isolated-point obstruction.
+
+\paragraph{Formalization scope.} \texttt{AdelicLattice.lean} contains nine candidate supporting Lean declarations, with no explicit \texttt{sorry}, \texttt{admit}, or axiom declarations. They cover the determinant identity, list-product first-order expansion, tangent divisibility, local normal form, basis determinant, and a bounded-multiple lemma. The full CRT, Smith-form, analytic and asymptotic arguments are not formalized. No local Lean or Mathlib installation is available and network access to the installation server failed; the file has not been kernel checked. Exact Python tests are not formal proofs.
+\end{document}
