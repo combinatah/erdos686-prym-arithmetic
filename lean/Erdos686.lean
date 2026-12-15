@@ -2041,3 +2041,85 @@ end Erdos686
 
 #print axioms Erdos686.degree_weighted_contact_loss
 #print axioms Erdos686.runge_outer_cut_ratio_budget
+
+/-! Part LIV. Arithmetic of the quartic window and the last spacing
+step. The analytic expansions, lattice construction, determinant estimate,
+interpolation and the concrete interval certificates are separate. -/
+namespace Erdos686.Quartic
+
+theorem rank_budget_small (m : ℝ) (hm : 10 ≤ m) :
+    14 + 125 + 77*m < 8*(12*m-6) := by linarith
+
+theorem rank_budget_large (m : ℝ) (hm : 12 ≤ m) :
+    14 + 125 + 79*m < 8*(12*m-8) := by linarith
+
+theorem cleared_window (x y h : ℝ) (hh : 0 < h)
+    (hy : |y| ≤ h / 64) (he : |h*x-y| ≤ (17/6)*h / 64) :
+    |x| ≤ 23 / 384 := by
+  have hu : |h*x| ≤ |h*x-y| + |y| := by
+    simpa using abs_add_le (h*x-y) y
+  rw [abs_mul, abs_of_pos hh] at hu
+  apply le_of_mul_le_mul_left _ hh
+  linarith
+
+theorem eight_terms (u t : ℝ) (hu : |u| ≤ 8 * (23 / 384 : ℝ))
+    (ht : |t| ≤ 1 / 100) : |u + t| < 49 / 100 := by
+  have h := abs_add_le u t
+  linarith
+
+theorem unique_constant (a b : ℤ) (x : ℝ)
+    (ha : |(a : ℝ)-x| < 1/2) (hb : |(b : ℝ)-x| < 1/2) : a = b := by
+  have h₁ : (a : ℝ) < (b : ℝ)+1 := by
+    linarith [(abs_lt.mp ha).2, (abs_lt.mp hb).1]
+  have h₂ : (b : ℝ) < (a : ℝ)+1 := by
+    linarith [(abs_lt.mp hb).2, (abs_lt.mp ha).1]
+  have p : a < b+1 := by exact_mod_cast h₁
+  have q : b < a+1 := by exact_mod_cast h₂
+  omega
+
+theorem certificate (B V E : ℝ) (a : ℤ)
+    (h : |(a : ℝ)-B| ≤ E) (gap : E + |B-V| < |(a : ℝ)-V|) : False := by
+  have ht : |(a : ℝ)-V| ≤ |(a : ℝ)-B| + |B-V| := by
+    simpa using abs_add_le ((a : ℝ)-B) (B-V)
+  linarith
+
+theorem tail_scale (m : ℝ) (hm : 1024 ≤ m) :
+    100 * 3 * 2^17 < 64 * (m^2-2) := by
+  nlinarith [sq_nonneg (m-1024)]
+
+theorem parameter_gap (a b k : ℝ) :
+    k^2*b^2 - k^2*a^2 = k^2*(b-a)*(b+a) := by ring
+
+theorem six_impossible (N b y₄ y₆ : ℝ) (hn : 0 < N) (hb : 0 < b)
+    (hk : (b^2)^2 ≤ N^7) (hu : y₆^2 ≤ N^3)
+    (h₄ : N^3 < b*y₄) (h₆ : N^2*y₄ < b*y₆) : False := by
+  have h : N^5 < b^2*y₆ := by
+    calc
+      N^5 = N^2*N^3 := by ring
+      _ < N^2*(b*y₄) := mul_lt_mul_of_pos_left h₄ (by positivity)
+      _ = b*(N^2*y₄) := by ring
+      _ < b*(b*y₆) := mul_lt_mul_of_pos_left h₆ hb
+      _ = b^2*y₆ := by ring
+  have hs := mul_lt_mul_of_pos_left h (show 0 < N^5 by positivity)
+  have ht := mul_lt_mul_of_pos_right h (show 0 < b^2*y₆ from
+    lt_trans (by positivity) h)
+  have hl : (N^5)^2 < (b^2*y₆)^2 := by nlinarith only [hs, ht]
+  have he : (b^2*y₆)^2 = (b^2)^2*y₆^2 := by ring
+  rw [he] at hl
+  have hbnd : (b^2)^2 ≤ N^7 := by
+    exact hk
+  have hf := mul_le_mul hbnd hu (sq_nonneg _) (by positivity)
+  have heq : (N^5)^2 = N^7*N^3 := by ring
+  rw [heq] at hl
+  exact (not_lt_of_ge hf) hl
+
+end Erdos686.Quartic
+#print axioms Erdos686.Quartic.rank_budget_small
+#print axioms Erdos686.Quartic.rank_budget_large
+#print axioms Erdos686.Quartic.cleared_window
+#print axioms Erdos686.Quartic.eight_terms
+#print axioms Erdos686.Quartic.unique_constant
+#print axioms Erdos686.Quartic.certificate
+#print axioms Erdos686.Quartic.tail_scale
+#print axioms Erdos686.Quartic.parameter_gap
+#print axioms Erdos686.Quartic.six_impossible
