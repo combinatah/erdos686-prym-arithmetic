@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Positive auxiliary cones and a Prouhet obstruction for double contacts}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+This note treats supporting obstructions, not a new length exclusion or a proof of impossibility. Literature novelty and comparison with every earlier project part are not established. We do not invoke the general arithmetic tensor comparison theorem.
+
+Let \(F_k(t)=\prod_{i=0}^{k-1}(t+i)\) and suppose \(F_k(m)=4F_k(n)\), \(m\ge n+k\), \(n\ge1\). Put \(c_i=F_k'(-i)\) and \(q_{ij}=\gcd(m+i,n+j)_{>k}\), the part supported on primes greater than \(k\); the \(q_{ij}\) are pairwise coprime.
+
+\begin{proposition}[Positive certificate cone]
+For \(U,V\subseteq\{0,\ldots,k-1\}\) with \(|U|=|V|=l<k\), define
+\[
+ P_{U,V}(X,Y)=4\prod_{j\in V}(Y+j)-\prod_{i\in U}(X+i).
+\]
+At a hypothetical solution \(0<P_{U,V}(m,n)<4(n+k-1)^l\).
+\end{proposition}
+\begin{proof}
+The two complementary products \(A=\prod_{i\notin U}(m+i)\), \(B=\prod_{j\notin V}(n+j)\) satisfy \(A>B>0\), since each factor of the first exceeds every factor of the second and their sizes are equal and nonzero. The equation gives \(P_{U,V}(m,n)=4\prod_{j\in V}(n+j)(1-B/A)\).
+\end{proof}
+For a nonzero nonnegative integral combination \(\lambda\) of generators of degree at most \(l<k\), let \(P=\sum\lambda_{U,V}P_{U,V}\). Then \(0<P(m,n)<4\|\lambda\|_1(n+k-1)^l\). If \(P(-i,-j)=0\), \(q_{ij}\mid P(m,n)\); if also \(4c_jP_X(-i,-j)+c_iP_Y(-i,-j)=0\), then \(q_{ij}^2\mid P(m,n)\). For the latter, write \(u=m+i,v=n+j,q=q_{ij}\). Taylor expansion gives \(q^2\mid c_i u-4c_jv\), and \(c_i(P_Xu+P_Yv)=P_X(c_i u-4c_jv)\). Since \(c_i\) is coprime to \(q\), the linear part and hence the evaluation vanish modulo \(q^2\).
+Thus for a prescribed contact pattern \(a_{ij}\in\{0,1,2\}\),
+\[
+ \prod q_{ij}^{a_{ij}}<4\|\lambda\|_1(n+k-1)^l .
+\]
+A violation is an exclusion certificate with no possible accidental zero at the candidate.
+
+\paragraph{Feasibility and height.} The contact constraints on \(\lambda\) are homogeneous integer linear equations, say \(M\lambda=0\) with \(h\) rows. Normalize \(\sum\lambda=1,\lambda\ge0\). If feasible over the reals, a feasible vector of minimal support has \(t\le h+1\) independent augmented columns: a dependence with coefficient sum zero allows movement to the boundary and reduces support. Choose \(t\) independent rows including the normalization row (which cannot lie in the span of the homogeneous rows). By Cramer's rule, multiplication by the absolute determinant gives nonnegative integral coefficients of total weight equal to that determinant, at most \(t!B^{t-1}\), where \(B\ge1\) bounds entries of \(M\). One can take \(B=5k^l+2(k-1)!l k^{l-1}\) for \(l\ge1\), using tangent rows divided by four. This is an explicit but potentially very large coefficient bound. There is no polynomial-time claim for enumeration of all generators or supports.
+
+\begin{proposition}[Connected contact graph restriction]
+Suppose \(P(X,Y)=4B(Y)-A(X)\) lies in this cone and has actual degree \(1\le l<k\), so \(A,B\) both have degree \(l\). Any connected component of the simple-contact bipartite graph has at most \(l\) row vertices and \(l\) column vertices. Any connected component of the double-contact graph has at most \(\lfloor k/2\rfloor\) vertices on either side.
+\end{proposition}
+\begin{proof}
+On a component, \(A(-i)\) and \(4B(-j)\) share a constant value; more than \(l\) roots of \(A-u\) or \(4B-u\) would force constancy. For double contacts, additionally \(A'(-i)/c_i=B'(-j)/c_j\) shares a value \(v\). Then \(A-u-vF_k\) has a double zero at each row root. Its degree is at most \(k\), so more than \(k/2\) rows force it to vanish identically. Since \(l<k\), this implies \(v=0\) and \(A\) constant, a contradiction. The column argument is the same.
+\end{proof}
+
+\begin{proposition}[Balanced Prouhet obstruction]
+If \(k\) is even and a double-contact component has exactly \(k/2\) row vertices \(R\), then
+\[
+ l\ge k/2,\qquad
+ \deg(F_{R^c}-F_R)\le l-k/2,\qquad
+ (Z-1)^{k-l}\mid \sum_{i\in R}Z^i-\sum_{i\notin R}Z^i
+\]
+where \(F_R(T)=\prod_{i\in R}(T+i)\). In particular
+\[
+ l\ge k-2^{v_2(k)}+1.
+\]
+The same holds for column vertices. Also \(l\ge k-O(\sqrt{k})\), by the published Borwein--Erdelyi--Kos bound for multiplicity at one of a polynomial with coefficients in \(\{-1,1\}\).
+\end{proposition}
+\begin{proof}
+In the preceding notation \(v\ne0\) (otherwise \(A-u\) has at least \(k>l\) zeros counted with multiplicity). Leading coefficients give \(A-u-vF_k=-vF_R^2\). Thus \(A-u=vF_R(F_{R^c}-F_R)\), proving the degree statement. The monic polynomials of degree \(k/2\) have equal elementary symmetric coefficients of orders through \(k-l-1\), and Newton identities give equality of the corresponding power sums. Including the equal cardinality, the signed generating polynomial has a zero of order at least \(k-l\) at one. Reducing modulo two gives \(1+Z+\cdots+Z^{k-1}\), whose order at one is exactly \(2^{v_2(k)}-1\): write \(k=2^e u\) with \(u\) odd and use \(Z^k-1=(Z^u-1)^{2^e}\) in characteristic two. The final estimate follows from P. Borwein, T. Erdelyi and G. Kos, \emph{The multiplicity of the zero at 1 of polynomials with constrained coefficients}, Acta Arith. 159 (2013), 387--395, the case \(L=1,p=\infty\). This is an external input, not formalized here.
+\end{proof}
+
+\paragraph{Uniform mass barrier.} For any such nonconstant \(P\) of degree \(l\), its leading homogeneous part is a positive multiple of \(4Y^l-X^l\), which is nonzero at every infinity point of the degree-\(k\) curve (where \(|X/Y|=4^{1/k}\)). Hence the two projective curves share no component, since every positive-degree plane projective component meets the line at infinity. By Bezout, \(\sum a_{ij}\le kl\), with simple and double contacts counted as above. Put \(H=\sum w_{ij}\), \(w_{ij}=\log q_{ij}\), \(L=\log(n+k-1)\); then \(H\le kL\). To violate the positive certificate inequality it is necessary that
+\[
+ \sum a_{ij}(w_{ij}-H/k^2)\ge l(L-H/k)+\log(4\|\lambda\|_1).
+\]
+In particular a perfectly uniform abstract mass array cannot give a contradiction with this cone. This says nothing about realization of such an array by integers. It also does not rule out nonseparable or metric-sensitive auxiliary functions with different height savings.
+
+\paragraph{Explicit example at length seven.} In doubled centered coordinates \(X=2m+6,Y=2n+6\), write \(f(T)=T(T^2-4)(T^2-16)(T^2-36)\) and \(p(T)=T(T^2-16)(T^2-6)\). The identity
+\[
+ 16p(T)=f(T)/(T^2-4)+15 f(T)/(T^2-36)
+\]
+is polynomial, so \(4p(Y)-p(X)>0\) at a solution by the deletion argument. The ratio \(p'/f'\) is \(-1/24\) at each of \(-4,0,4\), and both polynomials vanish there. Consequently \(4p(Y)-p(X)\) has double contact at the nine cells \(\{-4,0,4\}^2\) in the centered grid. If \(Q_S\) is the product of their weights, \(Q_S^2<4Y^5\), since \(p(Y)<Y^5\). This is a nontrivial concentrated-mass restriction, not a new exclusion of length seven.
+
+\paragraph{Verification.} The companion Python file was executed locally, with 31,346 exact constituent checks including 17,576 balanced partitions for even \(k\le16\). The Lean source contains six candidate declarations without explicit placeholders. Neither Lean nor Lake was found locally, and github.com did not resolve in the container. No kernel verification is claimed. The combinatorial graph argument, Cramer's rule, Bezout and external Littlewood theorem are not formalized. The key open problem is whether actual arithmetic mass forces a violating positive certificate, or whether a nonseparable sign-definite construction with better archimedean savings is necessary.
+\end{document}
