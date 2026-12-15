@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title{Part LXV, addendum. When one block attains the bound\\
+\large An unconditional restriction on the opposite block}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If \(s\) selected terms in one block have a total of \(s^2\)
+distinct-prime counts, at most \(s-1\) terms in the other block
+can have a bounded number of prime factors at sufficiently large
+length and height. We give polynomial dependence on the parameters.
+In particular any \(s\) terms from the first and \(r\) terms
+from the second, \(sr>0\), must have total distinct-prime count
+at least \(s^2+r^2+1\), once the thresholds in this note hold.
+A prime that divides two selected terms contributes once to
+each of their counts. This uses only weighted integer interpolation and
+the separation lemma of the main note.
+\end{abstract}
+
+\section{Results}
+Use integers \(k\ge2,\ n\ge0,\ m\ge n+k\) with
+\[
+ \prod_{i=1}^k(m+i)=4\prod_{j=1}^k(n+j),\quad
+ K=\log(2k),\quad L=\log(n+k).
+\]
+Use either ordering \((x,y)\) of \(m,n\), and set
+\(A_i=x+i,\ B_j=y+j,\ g_{ij}=\gcd(A_i,B_j)\).
+All indices are between 1 and \(k\). Write \(\omega(u)\)
+for the number of distinct prime divisors of \(u\).
+We will use a threshold with an effective absolute constant \(C\),
+taken sufficiently large throughout,
+\begin{equation}\label{cut}
+               k>2D,\qquad L>C D^7\log(2D)K^2 .
+\end{equation}
+In particular the terms lie between \(n\) and \(3n\), with
+\(n\ge k\), by the extreme ratios. Any relation of degree at most
+\(D\) and logarithmic coefficient norm \(O(D^3K)\), with the
+absolute constants below, contradicts \eqref{cut} by
+\cite[Lemma 3]{TC}.
+
+\begin{theorem}\label{opp}
+Let \(s,M\ge1\) be integers. Set
+\[
+          v=s^2+1,\qquad u=(M+1)v,\qquad D=su+v-1 .
+\]
+Under \eqref{cut}, if a set \(I\) of \(s\) indices satisfies
+\(\sum_{i\in I}\omega(A_i)\le s^2\), then
+\begin{enumerate}
+\item the sum equals \(s^2\),
+\item at most \(s-1\) of all the opposite terms have
+\(\omega(B_j)\le M\).
+\end{enumerate}
+Here \(M\) need not equal \(s\).
+\end{theorem}
+
+\begin{corollary}\label{sum}
+Let \(s,r\ge1\), \(a=\max(s,r)\). Use \eqref{cut} with
+\(D=(a(a+1)+1)(a^2+1)-1\).
+For every \(I,J\) with \(|I|=s,\ |J|=r\),
+\[
+          \sum_{i\in I}\omega(A_i)+\sum_{j\in J}\omega(B_j)
+                    \ge s^2+r^2+1 .
+\]
+In particular if \(a=t\), at most \(2t-1\) of the \(2k\)
+terms have at most \(t\) distinct prime divisors.
+\end{corollary}
+
+\section{Two interpolation observations}
+For any term \(A_i\), choose a set \(J_i\) of at most
+\(\omega(A_i)\) opposite positions as in \cite[Lemma 2]{TC}.
+Each prime has a maximizing position on the other side. With
+\(c_i=A_i/\gcd(A_i,\prod_{j\in J_i}B_j)\) this gives
+\[
+ c_i\le4k^{\omega(A_i)},\qquad
+        \prod_{j\in J_i}g_{ij}\ \ge\ A_i/c_i .
+\]
+The second inequality follows at each prime by summing the
+minimum valuations. Use the same construction for any selected
+opposite term \(B_j\), with positions in the first block.
+All gcds in this note include the small primes.
+
+\begin{lemma}\label{mass}
+Let \(e_{ij}\) be nonnegative integer weights and \(d\ge1\).
+If
+\[
+               \sum_{ij} e_{ij}(e_{ij}+1)<(d+1)(d+2),
+\]
+there is a nonzero integral polynomial \(P\) of degree at most
+\(d\) and \(h(P)=\log(2+\|P\|_1)\ll d^3K\) such that, when
+\(P(x,y)\ne0\),
+\begin{equation}\label{log}
+           \sum_{ij}e_{ij}\log g_{ij}
+             \le dL+O\left(d^3 K+
+                        q K\sum_{ij} e_{ij}\right)
+\end{equation}
+where \(q\) counts the positive weights.
+\end{lemma}
+\begin{proof}
+Impose ambient vanishing to order \(e_{ij}\) at \((-i,-j)\)
+for each positive weight. The dimension inequality and the
+signed-minor construction in \cite{TC}, here retaining all
+monomials, give \(P\) as stated. Its translated expansion gives
+\(g_{ij}^{e_{ij}}\mid P(x,y)\).
+For two distinct cells the gcd of their labels divides a
+nonzero index difference of modulus at most \(k\). Consequently
+\[
+ \prod_{ij}g_{ij}^{e_{ij}}\ \mid\
+ P(x,y)\prod_{\alpha<\beta}
+           \gcd(g_\alpha,g_\beta)^{\max(e_\alpha,e_\beta)}
+\]
+where the cells of positive weight are ordered arbitrarily.
+For each prime use a cell maximizing the weighted valuation
+for the first factor, bounding every other weighted valuation
+by its pair with that maximizing cell. This uses
+\(\min(au,bv)\le\max(a,b)\min(u,v)\) for nonnegative numbers.
+The sum of the pair exponents is at most \(q\sum e_{ij}\).
+Now \(\log |P(x,y)|\le dL+O(d^3K)\) when nonzero, proving
+\eqref{log}.
+\end{proof}
+
+\begin{lemma}\label{one}
+For \(s\) terms in one block, \(\sum_{i\in I}\omega(A_i)\ge s^2\)
+whenever \eqref{cut} holds with \(D\ge s^3\).
+\end{lemma}
+\begin{proof}
+Suppose the sum is at most \(s^2-1\). Put \(w=s^2\) and use
+Theorem 4 of \cite{TC} on the sets \(J_i\) with every weight
+\(w\). These sets may be taken nonempty since the terms exceed
+one. The required strict inequality follows from
+\[
+ (sw)(sw+3)-(s^2-1)w(w+1)=w(w+3s-s^2+1)>0.
+\]
+The least common multiple of the \(c_i\) has logarithm
+\(O(s^2 K)\). Thus we have a nonzero relation of degree at
+most \(s^3\) and logarithmic height \(O((s^3)^3 K)\),
+contradicting \eqref{cut}.
+\end{proof}
+
+\section{One column testing all the selected rows}
+\begin{proof}[Proof of Theorem~\ref{opp}]
+Part 1 follows from Lemma~\ref{one}. Fix the sets \(J_i\)
+of the selected rows and let \(R=\{(i,h):i\in I,\ h\in J_i\}\).
+Thus \(|R|\le s^2\).
+Take any \(j\) with \(\omega(B_j)\le M\), and write \(S\)
+for the at most \(M\) cells of its chosen cover. We show that
+\begin{equation}\label{full}
+                         |R\cap S|=s .
+\end{equation}
+Suppose \(|R\cap S|\le s-1\). Use weights
+\(e=u\,\mathbf{1}_R+v\,\mathbf{1}_S\) with \(u,v\) as in the
+theorem. Then
+\[
+ \sum e_{ih}(e_{ih}+1)
+ \le s^2u(u+1)+Mv(v+1)+2(s-1)uv .
+\]
+The difference of \((D+1)(D+2)\) and this upper bound is
+\begin{align*}
+  2uv-(M-1)v^2-(s^2-s)u-(M-1)v
+    &=v\big(2s^2+s(M+1)+4\big)>0.
+\end{align*}
+On the other hand the cover inequalities give
+\[
+             \sum e_{ih}\log g_{ih}
+               \ge (su+v)L-O\big((s^2u+Mv)K\big).
+\]
+Here \(q\le s^2+M\ll D,\ \sum e_{ih}\le s^2u+Mv\ll D^2\).
+By Lemma~\ref{mass} with \(d=D\), either
+\(L\ll D^3K\) or a nonzero polynomial of degree \(\le D\)
+and logarithmic height \(O(D^3K)\) vanishes at \((x,y)\).
+Both contradict \eqref{cut}. This proves \eqref{full}.
+
+Every such column therefore belongs to every one of the sets
+\(J_i\). If there were \(s\) such columns, choose their index
+set \(J\). The limit \(\sum_i|J_i|\le s^2\) forces \(J_i=J\)
+for all \(i\in I\). Write \(U=\prod_{i\in I}A_i\),
+\(V=\prod_{j\in J}B_j\) and
+\[
+             b=\prod_{i\in I} c_i\prod_{i<h,\ i,h\in I}(h-i).
+\]
+Then \(U\mid bV\). Indeed each \(A_i\mid c_i V\), and the
+pair factors account for the difference between the product
+and the least common multiple of the \(A_i\), prime by prime.
+As \(\log b=O(s^2K)\) and \(V/U\le3^s\), the integer
+\(z=bV/U\) gives the relation
+\[
+                 b\prod_{j\in J}(Y+j)-z\prod_{i\in I}(X+i)
+\]
+of degree \(s\) and height \(O(s^2K)\) at \((x,y)\).
+Its coefficient of \(Y^s\) is \(b\ne0\). This is the final
+contradiction to \eqref{cut}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{sum}]
+Each side separately has total at least its squared size by
+Lemma~\ref{one}. If the combined sum equals \(s^2+r^2\), the
+two individual sums equal their respective bounds. The smaller
+group, of size \(b=\min(s,r)\), has at least one term with
+at most \(b\) prime divisors. For the larger group apply
+\eqref{full} to this opposite term with \(s\) there replaced by
+\(a\) and \(M=a\). Its cover must contain at least \(a\)
+positions. Hence \(b=a\). When both groups have size \(a\), no term of the second
+group can have fewer than \(a\) prime factors, by the same
+cover argument. The total \(a^2\) forces every count to equal
+\(a\), contradicting part 2 of Theorem~\ref{opp}.
+
+For the last assertion, when \(t\ge2\) we have
+\(D=(t(t+1)+1)(t^2+1)-1\ge(t+1)^3\), since the difference
+is \(t^4-t^2-2t-1>0\).
+Thus \(t+1\) terms on one side with \(\omega\le t\)
+contradict Lemma~\ref{one}. For \(t=1\) even one prime power
+gives a forbidden linear relation by Lemma 2 and Theorem 4
+of \cite{TC} with one covering position and weight one.
+Thus \(2t\) such terms would require exactly \(t\) on each
+side, against the just-proved strict bound.
+\end{proof}
+
+\section{An all-height consequence using Part LXIII}
+Fix \(0<\eta<1/4\). Assuming the exceptional-representation theorem
+of the project proof draft \cite{E}, there exists \(\gamma>0\)
+such that the following holds for all sufficiently large \(T\).
+Among all representations with
+\(T\le k\le\exp((\log T)^{5/4-\eta})\), at most one can violate
+any of the following bounds at any height.
+\begin{enumerate}
+\item For any \(1\le s\le(\log k)^\gamma\), the total for \(s\)
+terms of one block is at least \(s^2\).
+\item For any \(1\le s,r\le(\log k)^\gamma\), the total for
+\(s,r\) terms in the two blocks is at least \(s^2+r^2+1\).
+\item For any \(1\le t\le(\log k)^\gamma\), at most \(2t-1\)
+terms have \(\omega\le t\).
+\end{enumerate}
+To see this, use the same interpolation arguments, retaining
+the forbidden polynomial relations instead of applying
+separation to them. If the largest size parameter is \(a\),
+the degree is \(O(a^4)\), and the logarithmic height is
+\(O(a^{12}K)\). The only other alternative was \(L\ll a^{12}K\).
+The reciprocal-prime lower bound recalled in \cite{E} gives
+\(L\gg(\log k)^{5/4}\) for sufficiently large \(k\), excluding
+that alternative for \(12\gamma<1/4\). Choose also
+\(12\gamma<\delta\) for the exponent in \cite[Theorem 1]{E}.
+Each violation then places the representation in the single
+exceptional class of that theorem, which proves the assertion.
+In particular only \(O_\eta(1+\log\log\log(20X))\) lengths
+up to \(X\) can admit a violation, by iterating those intervals.
+
+\paragraph{Scope.}
+This proof does not assume the radical inequality of the
+supplement. It leaves open the case where both blocks have
+many prime factors per term. The all-height consequence leaves open one exceptional
+representation per indicated interval.
+
+\begin{thebibliography}{9}
+\bibitem{TC} Project, Part LXV, \emph{Few prime divisors in a
+single pair of blocks}, \texttt{lengths/part65/Two-Covers.tex}.
+\bibitem{E} Project, Part LXIII, \emph{Separation of exceptional
+slopes at unrelated block lengths}, proof draft,
+\texttt{lengths/part63/Exceptional-Slopes.tex}.
+\end{thebibliography}
+\end{document}
