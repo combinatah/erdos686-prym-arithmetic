@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Integral filtered duality and partial-grid saturation}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We give a uniform largest Smith factor bound for certain partial-grid projection matrices, and a one-degree residual-point saturation theorem. Neither yet bounds the short post-contact spaces in the forcing degree range. The ratio-four problem remains open. The separate replay below extends the even-length exclusions by one length. No priority or kernel-verification claim is made.
+
+\section{Integral filtered duality}
+Write \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(M=\operatorname{lcm}(1,\ldots,k)\), \(w=F(Y)/(k!M)\), and \(C:F(X)=4F(Y)\). Fix \(L\ge1\). The quotient
+\[
+ A_{\mathbb Q}=\mathbb Q[X,Y]/(F(X)-4F(Y),F(Y)^L)
+\]
+has basis \(b_{r,s,v}=\binom{-X}{r}\binom{-Y}{s}w^v\), with \(0\le r,s<k,0\le v<L\). Its integral span \(A\) identifies with \(\prod_z\mathbb Z[w]/(w^L)\), over the grid \(z=(-i,-j)\), by the unimodular scaled Taylor interpolation of the preceding note. In particular it is a ring. Indeed the branches \(X_z=-i+MU_i(w),Y_z=-j+MV_j(w)\) are integral formal series, with zero constant terms in \(U_i,V_j\), obtained from
+\[
+ U_i\prod_{\ell\ne i}(1+MU_i/(\ell-i))=(4k!/c_i)w,\quad
+ V_j\prod_{\ell\ne j}(1+MV_j/(\ell-j))=(k!/c_j)w,
+\]
+where \(c_i=(-1)^ii!(k-1-i)!\). Binomial expansion and the Pascal diagonal blocks give the integral isomorphism. The degree filtration \(A_{\le d}\) is the span of basis elements of degree at most \(d\); this agrees with intersection with the rational degree filtration, by triangularity and monic normal form. The top degree is \(D_*=(L+1)k-2\).
+
+Let \(\psi\) extract the coefficient of the unique top basis element. Then
+\[
+ \psi(H)=\sum_z [w^{L-1}]\,H_z(w)\eta_z(w),\qquad
+ \eta_z(w)=\frac{(k-1)!^2}{F'(X_z(w))F'(Y_z(w))}.
+\]
+To see this, use the Lagrange formula for the leading \(X^{k-1}\) coefficient of the monic remainder, then the residue formula for the leading \(Y^{Lk-1}\) coefficient, summing residues of that coefficient times \(dY/F(Y)^L\). Change variable \(F(Y)=k!Mw\) and multiply by \((k-1)!^2(k!M)^{L-1}\). These are formal residues over \(\mathbb Q\). The constant of \(\eta_z\) is \((-1)^{i+j}\binom{k-1}{i}\binom{k-1}{j}\); the remaining factor is an integral unit series, by differentiating the branch equations. Each binomial coefficient divides \(M\), by the factorial valuation formula. The pairing \(\psi(HG)\) is thus integral, with inverse denominator dividing \(M^2\), independently of \(L\). Locally its block Smith factors are the absolute constant of \(\eta_z\), repeated \(L\) times. Degrees and complementary basis counts give \((A_{\le d}\otimes\mathbb Q)^\perp=A_{\le D_*-d-1}\otimes\mathbb Q\).
+
+For a grid subset \(S\), let \(O\) be its complement. Write \(\sigma_S(d)\) for the exponent of the torsion of the cokernel of projection \(A_{\le d}\to A_S\); use exponent one for zero torsion. Define \(\tau_O(e)\) similarly.
+\begin{theorem}
+For \(e=D_*-d-1\),
+\[
+ \sigma_S(d)\mid M^2\tau_O(e),\qquad \tau_O(e)\mid M^2\sigma_S(d).
+\]
+At every prime greater than \(k\) the nonunit Smith factors coincide, prime by prime. The rational cokernel dimension of the first projection is the rational kernel dimension of the complementary projection.
+\end{theorem}
+\begin{proof}
+The map \(f:A_O\to A/A_{\le d}\) has the same cokernel as the first projection. Its transpose has the same nonzero Smith factors. The pairing identifies the complementary projection \(g:A_{\le e}\to A_O\) with this transpose over \(\mathbb Q\). Integrally the diagram is \(\gamma g=f^*\beta\), where \(\beta:A_{\le e}\to(A/A_{\le d})^*\) and \(\gamma:A_O\to A_O^*\) are injective with cokernels killed by \(M^2\). This follows by extending the annihilating functional to \(A\) and applying the inverse pairing, or by using the local block pairing. Replacing the source by a sublattice containing its \(M^2\)-multiple increases the torsion exponent by a divisor of \(M^2\); replacing the target by an overlattice of the same kind does likewise. This follows by comparing the image with its saturation in the target. Thus the exponent of the common composite is a multiple of each of the two original exponents and divides each times \(M^2\). Away from \(M\) the diagram consists of isomorphisms on the vertical maps. Rational ranks give the last assertion.
+\end{proof}
+
+\section{Uniform bound in a partial-grid degree range}
+Suppose \(L\ge2\), \(1\le r<k\), and each row \(Y=-j\) contains at least \(r\) omitted cells. Choose exactly \(r\) of their indices \(I_j\) and write \(g_j(X)=\prod_{i\in I_j}(X+i)\), with coefficient \(E_h(j)\) of \(X^{r-h}\). Put \(d=D_*-r-1\). Consider the finite differences \(\Delta^{h+1} E_h(j)\) on the available rows, for \(1\le h\le r\).
+\begin{theorem}
+The projection at degree \(d\) is rationally surjective. If any of these differences is a nonzero integer \(\delta\), then
+\[
+ \sigma_S(d)\mid M^2((k-1)!)^2|\delta|.
+\]
+Otherwise there is \(c_0\in\{0,1,-1\}\) such that
+\[
+ \sigma_S(d)\mid M^3((k-1)!)^3 k!\,|4-c_0|.
+\]
+In particular \(\log\sigma_S(d)=O(k\log k)\), independently of \(L\) and of the chosen mask. Its part supported above \(k\) is at most \(\max(5,(2(k-1))^r)\).
+\end{theorem}
+\begin{proof}
+It suffices to use the chosen \(r\) omissions per row, since a larger omitted set reduces the torsion exponent of the injective complementary map. If all differences vanish, Newton interpolation gives a monic polynomial \(G_0(X,Y)\) of total degree \(r\) with rows \(g_j\): the coefficient of \(X^{r-h}\) has \(Y\)-degree at most \(h\). Monic division of \(F(X)\) by \(G_0\) has remainder of total degree at most \(k\), vanishing identically in \(X\) at every \(Y=-j\). The remainder is \(c_0F(Y)\). If \(c_0\ne0\), the characteristic-zero factor theorem of Beukers, Shorey and Tijdeman (1999), Theorem 2.1, for equal-length consecutive products implies \(c_0=1\) or \(c_0=-1\) (the latter only at odd length). In particular \(c_0\ne4\). The quotient \(Q_0=(F(X)-c_0F(Y))/G_0\) at a chosen cell is a nonzero integer, namely the product of the complementary row factors. On the ratio-four branch,
+\[
+ Q_0(z)[w]G_0(X_z(w),Y_z(w))=(4-c_0)k!M.
+\]
+A nonzero degree-at-most-\(r\) polynomial vanishing on the chosen grid points must have nonzero constant leading \(X^r\) coefficient (otherwise every row specialization is identically zero and its \(Y\)-degree is less than \(k\)). After normalizing, its rows are \(g_j\), which forces all differences zero and identifies it with \(G_0\). The displayed first derivative identity precludes its vanishing to order two. Thus the complementary projection is injective, proving the rational rank claim.
+
+For the arithmetic estimate fix a prime \(p\) and put \(b=v_p(\tau_O(r))\), \(f=v_p((k-1)!)\), \(c=v_p(M)\). By Smith form there is a primitive scaled-basis polynomial of degree at most \(r\) whose jets vanish modulo \(p^b\). Multiply by \(r!\) and remove its ordinary \(p\)-content to obtain an ordinary primitive polynomial \(H\) over \(\mathbb Z_p\), still with the same jet divisibility: the removed content has valuation at most \(v_p(r!)\), since conversion of ordinary integral monomials to the binomial basis is integral. Put \(a=[X^r]H\). Each \(H(X,-j)-a g_j(X)\) has degree below \(r\) and values divisible by \(p^b\) at the \(r\) omitted roots. Lagrange denominators divide \((k-1)!\), so its coefficients are divisible by \(p^{b-f}\) whenever this exponent is positive. If \(b>2f\), then \(v_p(a)\le f\): otherwise every row coefficient is divisible by \(p^{f+1}\), and interpolation in \(Y\) over all \(k\) rows contradicts primitivity. Normalize \(G=H/a\). Its row coefficients agree with \(E_h(j)\) modulo \(p^{b-2f}\). A nonzero difference therefore gives \(b\le2f+v_p(\delta)\) (also true if \(b\le2f\)). If all differences are zero, interpolation in \(Y\) shows that \(G-G_0\) has coefficients of valuation at least \(b-3f\), using denominators dividing \((k-1)!\). Integral branch substitution and the first jet identity give \(b\le3f+v_p(k!)+c+v_p(4-c_0)\) (automatic if \(b\le3f\)). Apply the duality theorem. Finally, since \(0\le E_h(j)\le\binom rh(k-1)^h\), the difference bound is \(2^h\binom rh(k-1)^h\le(2(k-1))^r\).
+\end{proof}
+The same split-row argument excludes monic factors of \(F(X)-4F(Y)\) over \((\mathbb Z/p^b)[Y][X]\) of \(X\)-degree and total degree \(r<k\), for \(p>k\) and \(p^b>\max(5,(2(k-1))^r)\). Indeed each row must be a product of distinct chosen linear factors modulo \(p^b\), by simple-root lifting. The finite differences must then vanish as integers, and the characteristic-zero lift above forces \(c_0\equiv4\bmod p^b\), impossible. This is a factor-degree bound, not an exclusion of ordinary modular points.
+
+\section{One additional degree suffices for residual-point saturation}
+Suppose the full length-\(L=a+t\) projection on \(S\) at degree \(d\) is rationally surjective with exponent \(\sigma\). Let \(P=(m,n)\) be a hypothetical integral representation with \(n\ge1,m\ge n+k\). Write \(w_0=w(P)=U/V\) in lowest terms. Assign \(p^{v_p(w_0)}\) to the unique cell containing the two matched terms divisible by \(p^{v_p(F(n)/k!)}>k\) whenever \(v_p(w_0)>0\), and write \(q_z\) for the product assigned to cell \(z\), \(R_S=\prod_{z\in S}q_z\). This uniqueness follows by counting excess multiples over those in \(k!\), as in the previous note. Define the exact admissible jet lattice \(I\) by
+\[
+ \sum_{h=0}^{t-1}b_{z,h}U^h V^{t-1-h}\equiv0\bmod q_z^t
+\]
+in each selected block. Its cokernel in the full jet lattice is cyclic of order \(R_S^t\). Let \(J\) be the post-contact map on filtered integral polynomials in the scaled binomial generators of degree at most \(d+1\), vanishing at \(P\) with contact order \(a\) on \(S\).
+\begin{theorem}
+\[
+ M^3\sigma I\subseteq\operatorname{im}J\subseteq I.
+\]
+Thus \(R_S^t\mid \sigma_{\rm res}\mid M^3\sigma R_S^t\) for the largest residual Smith factor, if \(S\) is nonempty.
+\end{theorem}
+\begin{proof}
+The upper inclusion is local Taylor evaluation at \(w_0\) after removing \(w^a\). For the lower inclusion work over \(\mathbb Z_p\). Surjectivity up to the exponent supplies degree-\(d\) preimages of the vectors \(\sigma w^{a+h}\) in a single target block, zero elsewhere. Multiply each by one linear polynomial vanishing at \(P\). Put \(c=v_p(M)\). At an assigned target use \(Y-n\). With \(\lambda_j=k!/c_j\), the series \(V_j(w)=\lambda_j w\) times an integral unit series of constant one, by the implicit equation. Thus \(Y-n\) is \(M\lambda_j(w-w_0)\) times a unit in \(\mathbb Z_p[[w]]\), because \(w_0\in p\mathbb Z_p\). Here \(v_p(M\lambda_j)\le3c\). At a different target from the assigned cell use a coordinate with different index; its constant term has valuation at most \(c\) and its higher coefficients have valuation at least \(c\). Dividing by the scalar of that valuation gives a unit series. If no cell is assigned, use \(Y-n\): writing \(b=v_p(n+j)\), if \(b\le c\) the same argument applies. Otherwise the factorization of \(F(n)\) at the root \(-j\) shows \(v_p(F(n)/k!)=b-v_p(\lambda_j)\). Since the left side is at most \(c\), \(b\le c+v_p(\lambda_j)\le3c\), and all higher coefficients are divisible by \(p^b\). Again the result is a scalar times a unit. The resulting isolated blocks generate the desired local ideals up to \(\sigma p^{3c}\). Integral linear kernels commute with completion, after clearing rational denominators, so these local containments imply the global assertion.
+\end{proof}
+
+For the masks of the preceding theorem this gives logarithmic inflation \(O(k\log k)\) over \(R_S^t\), at degree \(D_*-r\). However to reach the forcing budget \(D\le ak-1\) with a one-degree correction requires complementary degree \(e\ge(t+1)k-1\). Our bound treats only \(e=r<k\). Nor does the projection exponent bound the coefficient heights of its lifts or prove that short auxiliary sections span the required image. These are substantive remaining obstacles. No uniform impossibility follows.
+
+\section{Separate finite computation}
+The interrupted replay for \(k=16406\) is complete. Using the existing written Part LXIV inequalities and Part IX height cutoff, the exact replays returned:
+\begin{verbatim}
+LOWER CHECK 16406 388294826 77 3
+UPPER CHECK 16406 76 139452 14
+\end{verbatim}
+The intervals overlap, and the terminal exponent covers the Runge bound. This extends the contiguous even-length range through 16406, subject to those prior analytic proofs. They have not been independently re-established or kernel checked here.
+
+\paragraph{Verification and literature scope.}
+Executed finite tests include 432 finite-field duality and 432 extra-jet rank checks, 430 outside-grid checks, 136 modular factor searches, 12 scaled residue-pairing matrices, 16 paired Smith comparisons, 30 projection-bound cases, 144 larger complementary projection cases, and 525 local linear-factor tests. The counts include overlapping categories. These tests do not prove the general statements. A larger full-matrix Smith stress run was curtailed; Lean/Lake were unavailable. Classical residue duality, Hermite interpolation and Smith form are established techniques. Related literature includes Beukers--Shorey--Tijdeman (1999), effective reduction irreducibility results of Ruppert (1998) and Gao--Rodrigues (2003), dual evaluation codes and Gorenstein ideals of Lopez--Soprunov--Villarreal (2021), and work on duals of multiplicity codes (2026). The specific filtered integral exponent comparison and split-row bound are candidates for a specialized contribution, not claims of priority. General arithmetic tensor comparison theorems are not invoked.
+\end{document}
