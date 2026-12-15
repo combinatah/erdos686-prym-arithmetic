@@ -4,6 +4,13 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**Part LXV.** [Few prime divisors in a single pair of blocks](lengths/part65/Two-Covers.tex) and [the incidence argument](lengths/part65/Incidence.tex) give restrictions on a single hypothetical solution to \(\prod_{i=1}^k(m+i)=4\prod_{j=1}^k(n+j)\), with \(m\ge n+k,\ n\ge0\). Put \(L=\log(n+k)\), \(K=\log(2k)\), and let \(\omega\) count distinct prime divisors. **The unrestricted exclusion remains open.**
+
+* For \(k\ge5\), two terms in the same block with \(\omega\le2\) force \(L\le10^{12}K^2\). The proof clears two divisibility relations into a nonzero quadratic and applies the published real two-logarithm estimate of Matveev.
+* For fixed \(s,r\ge1\), sufficiently large \(k\), and \(L>C_{s,r}K^2\), the sum of the individual \(\omega\) counts over any \(s\) terms of one block and any \(r\) terms of the other is at least \(s^2+r^2+1\). In particular, for fixed \(t\ge3\) at most \(2t-1\) terms altogether can have \(\omega\le t\) in this range with \(s=r=t\). The note gives the dependence on the parameters up to an effective absolute constant. The all-height exception count separately invokes Part LXIII.
+* [Joint radicals at moving shifts](lengths/part65/Joint-Radicals.tex) separately **assumes Theorem A** of the December 11 OpenAI Vojta preprint. It bounds the number with \(\omega\le t\) by two per block at sufficiently large \(k\) and \(L>C_t K^2\), for each fixed \(t\). Its constants depend on the number of positions selected.
+* [Local checks](lengths/part65/checks.txt) include two Python programs and twelve supporting lemmas with Lean 4.36.0. The proofs are research drafts. These results do not force any term to have few prime factors, and the existing finite exclusion ranges below are unchanged.
+
 **Part LXIV.** [Quadratic recovery and explicit exclusions](lengths/part64/Quadratic-Recovery.tex) treats \(F_k(m)=4F_k(n)\), \(F_k(n)=\prod_{i=1}^k(n+i)\), \(n\ge0\), \(m\ge n+k\). Write \(Y=2n+k+1\). This is a computer-assisted proof draft. **The unrestricted problem remains open.**
 
 | Block lengths | Excluded range |
