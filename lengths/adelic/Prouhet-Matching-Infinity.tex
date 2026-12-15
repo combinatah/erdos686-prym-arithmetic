@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Full-prime matching, Prouhet partitions and the infinity-degree barrier}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+This supporting note uses positive starts and zero-based indices. It gives an independent finite proof at length eight (already excluded by the project), necessary inequalities for arbitrary even lengths, and a sparse-support height exclusion at odd lengths. No new individual length exclusion, literature novelty, or application of the general arithmetic tensor comparison theorem is claimed.
+Write \(F_k(t)=\prod_{i=0}^{k-1}(t+i)\). Assume \(F_k(m)=4F_k(n)\), \(m\ge n+k\), \(n\ge1\).
+\begin{proposition}[Matching every prime]
+For each \(p\mid F_k(n)\), choose indices \(i_p,j_p\) of maximal \(p\)-valuation in the upper and lower blocks, respectively. Put \(a_p=\min(v_p(m+i_p),v_p(n+j_p))\), and \(Q=\prod_p p^{a_p}\). Then \(F_k(n)/Q\mid(k-1)!\), so
+\[
+ Q\ge F_k(n)/(k-1)!\ge n^k/(k-1)!.
+\]
+Each selected prime power divides both terms at its cell. Different cells have coprime assigned weights.
+\end{proposition}
+\begin{proof}
+After removing a maximal-valuation term of a block, the remaining number of multiples of \(p^b\) is at most \(\lfloor(k-1)/p^b\rfloor\): if there were a multiple then the maximal term was one. Summing gives a residual valuation at most \(v_p((k-1)!)\). Since \(v_p(F_k(m))\ge v_p(F_k(n))\), both maximal valuations are at least \(v_p(F_k(n))-v_p((k-1)!)\). This proves the divisibility. The construction selects one cell per prime; it makes no higher-order tangent claim for small primes.
+\end{proof}
+\begin{proposition}[Four-rectangle certificate]
+Let \(k\) be even, \(r=k/2\), \(s=v_2(k)\). Partition the offsets into \(U,V\) according to odd and even binary digit parity of the residue modulo \(2^s\). Put \(A(t)=\prod_{i\in U}(t+i)\), \(B(t)=\prod_{i\in V}(t+i)\), \(D=A-B\). Then \(D(t)>0\) for \(t>0\), \(\deg D=r-s\), and every representation satisfies
+\[
+ \frac{F_k(n)}{(k-1)!}\le Q\le D(n)^4.
+\]
+For \(n\ge k^2\), with \(C=(k/2^s)(s-1)!\,2^{s(s-1)/2}\), this implies
+\[
+ n^{4s-k}\le16 C^4(k-1)!.
+\]
+\end{proposition}
+\begin{proof}
+The signed sum of any function over a block of \(2^s\) offsets is, up to sign, its iterated forward difference of steps \(1,2,\ldots,2^{s-1}\). For the odd-minus-even sum of \(\log t\), the sign is \((-1)^{s+1}\). The integral formula for an iterated difference and the \(s\)-th derivative of \(\log t\) show \(L(t)=\log(A(t)/B(t))>0\), \(L'(t)<0\), and \(L(t)\le C/t^s\) for \(t>0\). Applying the same difference formula to powers gives equal moments below order \(s\) and a nonzero difference at order \(s\), of magnitude \( (k/2^s)s!2^{s(s-1)/2}\). Newton identities then give \(\deg D=r-s\).
+
+Write \(a=A(m),c=B(m),b=A(n),d=B(n)\) (here \(d\) is a product, not a displacement). Since \(ac=4bd\) and \(0<L(m)<L(n)\), both \(a,c\) lie strictly between \(2d\) and \(2b\); for example \(a=2\sqrt{bd}\exp(L(m)/2)\). Each selected prime power in the four rectangles \(U\times U,U\times V,V\times U,V\times V\) divides the corresponding difference \(a-2b,a-2d,c-2b,c-2d\). These differences are nonzero. Thus \(Q\) divides their product. For \(z=a,c\), the elementary inequality \((z-2d)(2b-z)\le(b-d)^2\) follows by completing a square. Hence \(Q\le D(n)^4\).
+Finally \(D(n)=A(n)(1-e^{-L(n)})\le A(n)L(n)\le(n+k-1)^r C/n^s\). If \(n\ge k^2\), the factor \((1+(k-1)/n)^r<2\), proving the last inequality.
+\end{proof}
+The bound excludes high heights only if \(4s>k\); for unbounded even lengths it is insufficient. In particular it does not dispose of uniformly distributed matching weights.
+
+\paragraph{Length eight.} Here \(A-B=16t+56\) by expansion. For \(n\ge139\), \(n^8>7!(16n+56)^4\): verify at \(139\) and use monotonicity of \(n^2/(16n+56)\). Thus \(1\le n\le138\). If the displacement is \(u=m-n\), bounding each factor in the ratio gives \(8\le u\le (4^{1/8}-1)(n+7)\le(n+7)/4\). The companion exact integer program checks all 1682 pairs and finds none. This is an alternative proof of the previously excluded length eight. At two the inequality is already impossible; at four \(D=2\), so \(F_4(n)\le96\) forces \(n=1\), which violates the displacement bound.
+
+\begin{proposition}[Odd-length infinity barrier and nonvanishing]
+For odd \(k\ge3\), let \(\alpha=4^{1/k}\). In the quotient by \(F_k(X)-4F_k(Y)\) every polynomial has a unique representative of \(X\)-degree less than \(k\), via monic division. If a nonzero integral representative \(P\) has total degree \(D\) and coefficient sum \(H=\|P\|_1\), then at a hypothetical representation with \(n\ge k\),
+\[
+ |P(m,n)|\le55 H n^D.
+\]
+Moreover if \(n\ge110(2k+1)H(4H)^{k-1}\), then
+\[
+ |P(m,n)|\ge \frac{n^D}{2(4H)^{k-1}}>0.
+\]
+\end{proposition}
+\begin{proof}
+Since \(\alpha^{(k+1)/2}/2=2^{1/k}\), Eisenstein implies \([\mathbb Q(\alpha):\mathbb Q]=k\). Thus the leading homogeneous part \(P_D(\alpha,1)\ne0\), and its algebraic norm is a nonzero integer. Each other conjugate evaluation has absolute value at most \(4H\), since the \(X\)-degree is below \(k\) and all conjugates have modulus \(\alpha\). Therefore \(|P_D(\alpha,1)|\ge(4H)^{-(k-1)}\).
+The ratio gives \(0\le m-\alpha n\le(\alpha-1)(k-1)<2\), using \(\alpha-1\le2/k\) by convexity. For \(n\ge k\), \(m/n\le1+4/k\), so all powers through \(k-1\) are below \(e^4<55\). Evaluating each monomial gives the upper bound. The mean value theorem on the leading part and the lower-degree terms give
+\[
+ |n^{-D}P(m,n)-P_D(\alpha,1)|\le55(2k+1)H/n.
+\]
+The asserted threshold proves nonvanishing.
+\end{proof}
+In particular a rational polynomial cannot have exact leading cancellation at the positive infinity branch at odd length unless its leading form is divisible by \(X^k-4Y^k\); subtracting a multiple of the defining equation then lowers its degree. At even length \(k=2r\), the positive slope instead has minimal polynomial \(X^r-2\), Eisenstein at two. That distinction permits the Prouhet certificates above but does not settle odd lengths.
+
+\begin{proposition}[An elementary sparse-support consequence]
+At odd \(k\ge3\), let \(S\) be the occupied cells of the full-prime matching construction, \(s_0=|S|\), \(N=k(k+1)/2\). Suppose \(s_0<N\). Put
+\[
+ M=(3Nk^{k-1})^{\lceil s_0/(N-s_0)\rceil}+1,\qquad H_0=NM.
+\]
+Then every representation with this support has
+\[
+ n<\max\{k,\,110(2k+1)H_0(4H_0)^{k-1},\,55H_0(k-1)!+1\}.
+\]
+In particular, for fixed \(\epsilon>0\), supports of size at most \((1/2-\epsilon)k^2\) are excluded when \(\log n\ge C_\epsilon k^2\log k\) for a sufficiently large constant \(C_\epsilon\).
+\end{proposition}
+\begin{proof}
+Evaluate the \(N\) monomials of total degree at most \(k-1\) on \(S\). There are \((M+1)^N\) coefficient vectors in \(\{0,\ldots,M\}^N\) but at most \((3MNk^{k-1})^{s_0}\) possible evaluation vectors. The former is strictly larger by the choice of \(M\). Subtract two vectors with equal evaluations to get a nonzero integral \(P\) vanishing on \(S\), with \(\|P\|_1\le H_0\). Each matched prime power divides \(P(m,n)\), so \(Q\mid P(m,n)\). Above the claimed bound the previous proposition gives \(0<|P(m,n)|\le55H_0n^{k-1}<n^k/(k-1)!\le Q\), a contradiction. The asymptotic estimate follows by bounding the ceiling in the definition of \(M\) in terms of \(\epsilon\).
+\end{proof}
+This does not cover dense supports and is not claimed stronger than the existing Part LXVIII interpolation results. It gives a short independent explicit sufficient condition combining full-prime divisibility with algebraic norm nonvanishing, without analytic Diophantine approximation.
+
+\paragraph{Verification scope.} The companion Python script was run locally, giving 3858 exact checks (191 moment checks, 384 ratio checks, 1500 maximal-valuation checks, 101 length-eight identity/cutoff checks, and 1682 exact candidate pairs). These checks do not formally verify the general proofs. The Lean companion is an uncompiled candidate; no Lean or Lake executable was found. No general tensor comparison theorem is invoked.
+\end{document}
