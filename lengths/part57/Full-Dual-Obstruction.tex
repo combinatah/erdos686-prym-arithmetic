@@ -124,6 +124,9 @@ If a common line has positive slope, take three distinct positive real points on
 \end{proof}
 The count is not stronger than all previous archimedean bounds; the new point is algebraic classification of the nonlinear components and bounded recovery independent of the high-order Taylor determinant.
 
+\section{A direct quartic-slope extraction}
+There is an even shorter route to the candidate list. Let $r_4$ be the dimension of the rational projection of the augmented witness span onto its five homogeneous quartic coordinates. In the thin regime $r_4\le4$. The projection annihilator therefore supplies $5-r_4$ independent integral homogeneous quartics. On writing $t=X/Y$ and dividing each by $Y^4$, they are independent polynomials in $t$ of degree at most four. Their common univariate gcd has degree at most $r_4$: a gcd of degree $h$ would allow at most $5-h$ independent multiples of degree at most four. If the gcd is constant, no genuine solution is possible. Otherwise every genuine solution has rational slope among at most $r_4$ rational roots of that gcd. Recover those roots exactly and use the monotonic product-ratio test of the preceding section on each line to recover any integer centre $Y$. This uses only rational polynomial operations of degree at most four after the witness span is found, followed by binary search with exact degree-$k$ products. The nonlinear-component theorem gives a separate geometric description; it is not needed for this shorter extraction.
+
 \section{Exact construction of the span}
 The 16 generators of the zonotope include eight nonzero coordinate directions, so it has full dimension. For each seven independent generators use maximal minors to find a normal $\nu$. The two inequalities
 $|\langle\nu,p-B_0\rangle|\le\sum_\ell|\langle\nu,g_\ell\rangle|$
