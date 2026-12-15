@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Heavy matching cells and adelic secant separation}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+This is a supporting research note, not a new length exclusion or a proof of ratio-four impossibility. Novelty relative to Parts LXIV--LXVIII and the literature has not been established. We use zero-based indices and positive starts.
+Put \(F(t)=\prod_{i=0}^{k-1}(t+i)\), \(k\ge3\), \(m=n+d\ge n+k\), \(F(m)=4F(n)\).
+Write \(\alpha=4^{1/k}\), \(\beta=\alpha-1\), \(A_0=(k-1)/2\).
+From the centered-window argument in Congruence-Lattice.tex, if \(n\ge k\),
+\[
+ -3k/(8n)<e:=d-\beta(n+A_0)<0.
+\]
+Also \(d\le\beta(n+k-1)\). Convexity of \(x\mapsto4^x\) gives \(\beta\le3(4^{1/3}-1)/k<9/(5k)\) for \(k\ge3\) (cube \(8/5\)). For \(n\ge10k^2\) these bounds imply \(m<2n\) and \(1<(m+i)/(n+j)<1+2/k\) for all grid cells. Indeed the excess over one is at most \(9/(5k)+(k+4/5)/n<2/k\).
+Let \(q_{ij}\) be the part of \(\gcd(m+i,n+j)\) supported on primes \(p>k\), with full exponents. These cell weights are pairwise coprime. The tangent congruence, after clearing factorials coprime to \(q_{ij}\), reads
+\[
+ q_{ij}^2\mid C_{ij}(m+i)-4D_{ij}(n+j),\quad
+ C_{ij}=(-1)^i\binom{k-1}{j},\quad
+ D_{ij}=(-1)^j\binom{k-1}{i}.
+\]
+\begin{proposition}[Heavy-cell pair bound]
+If \(n\ge10k^2\) and two distinct cells have \(q_{ij},q_{i'j'}>5(k-1)2^{k-1}\), then \(q_{ij}q_{i'j'}<4kn\).
+\end{proposition}
+\begin{proof}
+The product divides the determinant of \((n+j,m+i),(n+j',m+i')\), whose absolute value is at most \((n+m)(k-1)+(k-1)^2<4kn\). If the determinant is nonzero, we are done. Otherwise order the cells by \(j'>j\) (equality would imply identical cells). Their common slope is \(a/b=(i'-i)/(j'-j)\), with \(1\le b<a\le k-1\). The real bound on the slope gives \(0<a-b<2b/k<2\), so \(a=b+1\). Thus one cell has odd \(i-j\). At that cell write \((n+j,m+i)=\ell(b,a)\), where \(\ell\) is integral since \(a,b\) are coprime. For every prime dividing the cell weight, \(a,b\) are units, and the exponent in \(\ell\) equals the exponent in the full cell weight. The tangent congruence thus implies \(q_{ij}\mid C_{ij}a-4D_{ij}b\). The latter integer is nonzero by opposite signs and its absolute value is at most \(5(k-1)2^{k-1}\), a contradiction.
+\end{proof}
+In particular at most one cell exceeds both \(5(k-1)2^{k-1}\) and \(2\sqrt{kn}\).
+\begin{proposition}[Large-height version]
+If \(n\ge8k(k+1)(k-1)^k\), every pair of distinct cells satisfies \(q_{ij}q_{i'j'}<4kn\).
+\end{proposition}
+\begin{proof}
+In the zero determinant case the slope \(s=1+1/b\) satisfies
+\[
+ |s-\alpha|=\frac{|i-j+\beta(A_0-j)+e|}{n+j}<\frac{k+1}{n}.
+\]
+The rational root theorem (or unique factorization) gives \(|s^k-4|\ge b^{-k}\), since \(\alpha\) is irrational for \(k\ge3\). The mean value theorem, with \(s,\alpha<1+2/k\), yields \(|s^k-4|<8k(k+1)/n\). Hence \(n<8k(k+1)b^k\), a contradiction.
+\end{proof}
+The same approximation at a single cell, with \(r=k/\gcd(k,2)\), gives
+\[
+ q_{ij}^r<8r(k+1)(n+k-1)^r/n
+\]
+for \(n\ge10k^2\): the reduced denominator of \(s=(m+i)/(n+j)\) is at most \((n+k-1)/q_{ij}\), and \(\alpha^r=2\) or \(4\) has no rational root for the corresponding \(r\). This is another necessary condition, not a contradiction.
+
+\section*{Multiple representations with a common local signature}
+Fix a nonempty finite family of prime powers \(p^a\), \(p>k\), at specified cells, with distinct underlying primes. Put \(Q=\prod p^a\). A common signature means each representation satisfies the specified divisibilities, not necessarily exact exponents. The tangent congruences and CRT give fixed \(J,D,R\) such that
+\[
+ Q\mid n+J,\qquad Q^2\mid d+D-R(n+J).
+\]
+\begin{proposition}[Triple separation]
+For three distinct representations with this common signature and \(k\le n_1<n_2<n_3\),
+\[
+ \frac{n_3}{n_1}>1+\frac{8Q^3}{3k}.
+\]
+\end{proposition}
+\begin{proof}
+The determinant \(\Delta\) of the three rows \((n_i,d_i,1)\) is divisible by \(Q^3\): subtract the first row from the other two, and subtract \(R\) times the first column from the second. The determinant is nonzero because the real branch \(m=f(n)\) is strictly concave. To see this, set \(S_j(t)=\sum_{i=0}^{k-1}(t+i)^{-j}\), \(B(t)=S_2(t)/S_1(t)^2\). Strict Cauchy--Schwarz gives \(B'(t)=2(S_2^2-S_1S_3)/S_1^3<0\). Implicit differentiation gives \(f''(n)=S_1(n)^2(B(f(n))-B(n))/S_1(f(n))<0\), since \(f(n)>n\). Hence \(d=f(n)-n\) is strictly concave as well.
+Subtracting the linear function \(\beta(n+A_0)\) does not change the determinant. The three errors lie in an interval of width \(3k/(8n_1)\). The difference between the middle error and the linear interpolation of the two endpoint errors has absolute value strictly less than that width. Multiplication by \(n_3-n_1\) gives \(Q^3\le|\Delta|<3k(n_3-n_1)/(8n_1)\).
+\end{proof}
+\begin{proposition}[Secant congruence and continued fractions]
+For two distinct representations with a common signature in \(N\le n_1<n_2\le2N\), \(N\ge10k^2\), write
+\[
+ n_2-n_1=QgA,\quad d_2-d_1=QgB,\quad
+ A>0,\quad g\ge1,\quad \gcd(A,B)=1.
+\]
+Then \(B/A\) is a continued-fraction convergent of \(\beta\) and
+\[
+ Q\mid g(B-RA),\qquad
+ n_2-n_1\ge \frac{Q^2 A}{\gcd(Q,B-RA)},\qquad
+ (Qg)^r<3kr N^{r-2},\quad r=k/\gcd(k,2).
+\]
+\end{proposition}
+\begin{proof}
+Subtracting the congruences gives the first divisibility and hence the lower bound on the difference. The error interval gives
+\[
+ |\beta-B/A|<3k/(8NQgA),\qquad
+ A^2|\beta-B/A|<3k/(8Q^2)<1/2.
+\]
+Here \(A\le N/(Qg)\). Legendre's classical criterion establishes the convergent assertion. Also \(1+B/A\) and \(\alpha\) lie below \(1+2/k\) and above \(1\) (the error bound and \(\beta<9/(5k)\), or strict increase of \(d\), give this). As \(\alpha^r\) is the integer 2 or 4 and \(\alpha\) is irrational, the mean value theorem gives \( |\beta-B/A|>1/(8rA^r)\). Combine with the upper bound and \(A\le N/(Qg)\) to obtain the last inequality.
+\end{proof}
+These determinant arguments exclude triples and some pairs for a shared signature. They do not exclude a single representation with that signature. In particular the product of successive minima still does not control the first minimum on its own. The heavy-cell bound applies to one point but does not force any cell to be heavy. The general arithmetic tensor comparison theorem is not invoked.
+
+\paragraph{Verification scope.} The companion Lean file contains eight candidate supporting declarations, not kernel checked. The exact integer test script exercises six constituent identities and inequalities, not the analytic proofs or a new length exclusion.
+\end{document}
