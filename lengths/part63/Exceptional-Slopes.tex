@@ -1,0 +1,533 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\poly}{(2+A)^{O(1)}}
+\title{Part LXIII. Separation of exceptional slopes\\
+at unrelated block lengths}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the disjoint ratio-four representations whose two starts
+satisfy an additional equation of small degree and height.
+For each $0<\eta<1/4$, such a representation at a sufficiently
+large length $k$ is unique even among such representations at
+all lengths from $k$ through $\exp((\log k)^{5/4-\eta})$.
+The permitted degree grows as a small power of $\log k$.
+In particular, among the lengths up to $X$ only
+$O(1+\log\log\log(20X))$ can support a representation with
+a prime-power term. This bound also applies if at least $100t$
+individual terms have at most $t$ distinct prime divisors for
+some $1\le t\le(\log k)^c$, for a small absolute $c>0$.
+The argument compares two near-unit algebraic numbers by
+Gouillon's two-logarithm estimate. When the logarithms are
+dependent, a finite Taylor determinant controls the actual
+heights, allowing the proportional-length theorem of Part LX.
+This proof draft leaves open both isolated exceptions and
+representations without the additional equation.
+\end{abstract}
+
+\section{Statement}
+A representation $(j,m,n)$ consists of integers satisfying
+\[
+ j\ge2,\quad n\ge0,\quad m\ge n+j,\qquad
+ \prod_{i=1}^j(m+i)=4\prod_{i=1}^j(n+i).
+\]
+For $F\in\Z[M,N]$ put $h(F)=\log(2+\|F\|_1)$, where
+$\|\cdot\|_1$ denotes the coefficient sum in absolute value.
+Call a representation exceptional at exponent $\delta>0$ if
+some nonconstant $F$ satisfies
+\begin{equation}\label{small}
+ F(m,n)=0,\qquad \deg F\le(\log j)^\delta,\qquad
+ h(F)\le(\log j)^{1+\delta}.
+\end{equation}
+There is no restriction relating the coefficients of the
+equations at different points.
+
+\begin{theorem}\label{main}
+For each fixed $0<\eta<1/4$ there is a $\delta>0$ such that
+whenever $T$ is sufficiently large, there is at most one
+exceptional representation at exponent $\delta$ with
+\[
+          T\le j\le\exp\bigl((\log T)^{5/4-\eta}\bigr).
+\]
+The count includes multiplicity, both parities and all heights.
+\end{theorem}
+
+\begin{corollary}\label{count}
+For some absolute $c>0$, the same conclusion with $\eta=1/8$
+holds for the union of the following classes.
+\begin{enumerate}
+\item A term in either block is a prime power.
+\item At least $100t$ terms among the two blocks have at most $t$
+distinct prime divisors, for some integer $1\le t\le(\log j)^c$.
+\item For some $1\le i,h\le j$ one has
+$\gcd(m+i,n+h)\ge(n+j)\exp(-(\log j)^{1+c})$.
+\end{enumerate}
+In particular the number of lengths up to $X$ supporting any
+of these classes is $O(1+\log\log\log(20X))$.
+The same bound counts the representations themselves above
+a fixed absolute length threshold.
+\end{corollary}
+
+\begin{proof}
+Choose $c<\min(\delta,1/12)$ with $\delta$ from
+Theorem~\ref{main} at $\eta=1/8$.
+In case 3, the reduced ratio $a/b=(m+i)/(n+h)$ has
+$\max(a,b)\le 3\exp((\log j)^{1+c})$ at large lengths, by
+the extreme block ratios. Use the line $b(M+i)-a(N+h)=0$.
+Case 1 implies case 3 by the matching argument of \cite{LXII}:
+a prime-power term $u$ shares a power at least $u/(4j)$
+with an opposite term, since the valuations contributed by
+the levels $p^r\le j$ differ by at most $\lfloor\log_p j\rfloor$
+and the products differ by a factor of four.
+Here $u\asymp n+j$ and $n$ exceeds every fixed power of $j$.
+For case 2 the lower bound $\log(n+j)\ge
+\tfrac12(\log j)^{3/2-\epsilon}$ of \cite{LXII} implies
+$\log(n+j)\ge C t^5\log(2j)$ when $\epsilon>0$ is chosen small.
+The complete-fibre theorem there gives an equation of degree
+$\le30t$ and height $\ll t\log(2j)$, as required in \eqref{small}.
+For the count, start at a sufficiently large fixed $T_0$ and
+take $\log T_{r+1}=(\log T_r)^{9/8}$. Each interval contributes
+at most one, and $\log\log T_r=(9/8)^r\log\log T_0$.
+The finitely many smaller lengths contribute $O(1)$ to the
+length count.
+\end{proof}
+
+\section{Numerical slope and the size of its error}
+We use the doubled centres $X=2m+j+1$, $Y=2n+j+1$, and set
+\[
+       H=\log Y,\qquad K=\log j,\qquad \lambda_j=4^{1/j}.
+\]
+We recall three inputs from the project.
+\begin{itemize}
+\item For fixed $0<\epsilon<1/2$ at all sufficiently large
+lengths, $H\ge \tfrac12 K^{3/2-\epsilon}$ by the reciprocal
+prime sum argument in \cite{LXII}.
+\item For some absolute $\sigma>0$, two distinct representations
+at lengths $aq,bq$ with coprime $a,b\le(\log q)^\sigma$ and
+sufficiently large $q$ satisfy
+\begin{equation}\label{oldgap}
+ \frac{\max(H_1,H_2)}{\min(H_1,H_2)}>(\log q)^\sigma .
+\end{equation}
+This is the power separation corollary of \cite{LX}.
+\item We use the series lemma and the first numerical slope
+bound from \cite{LX}. For a formal parameter $J$ define
+\[
+ B_J(z)=\exp\left(-\sum_{r\ge1}\frac{M_r(J)}r z^r\right),
+ \qquad M_r(j)=j^{-1}\sum_{h=1}^j(2h-j-1)^r .
+\]
+The moments are extended polynomially in $J$. Define $R=R_J(w,z)$
+by $R B_J(z/R)=wB_J(z)$ and $R_J(w,0)=w$.
+Its coefficients are in $\Q[J,w,w^{-1}]$, with largest
+$w$-exponent at most one. Through order $M$ the degrees,
+absolute exponents, logarithmic heights and log common
+denominator are polynomial in $2+M$. The coefficient of $w$
+in $R$ is $B_J(z)$, also seen by comparing highest powers
+in its equation. For integers $j\ge2$ and $1\le w\le2$,
+$R_j(w,z)$ is analytic and bounded by four for
+$|z|\le1/(100j)$, and $X/Y=R_j(\lambda_j,1/Y)$ at our points.
+\end{itemize}
+In the rest of the proof the notation $\poly$ denotes bounds
+by absolute powers with absolute constants. For a nonzero
+integer polynomial $D(J,w)$ of degrees and logarithmic height
+$\le\poly$, the first numerical slope bound gives
+\begin{equation}\label{numerical}
+ |D(j,\lambda_j)|\ge\exp(-\poly K)
+ \qquad (K\text{ larger than a suitable }\poly).
+\end{equation}
+This also applies after clearing a Laurent monomial and
+a positive denominator of logarithm $\le\poly$.
+Crucially the coefficient height bound here has no $K$ factor.
+The proof in \cite{LX} expands in $1/j$ and uses a transcendence
+measure for $\log4$.
+
+\begin{lemma}\label{jets}
+Let $d\ge1$ be integral, $M=d(d+1)$, and take the columns
+of coefficients through order $M$ in $z$ of
+\[
+       z^{d-i-h} R_J(w,z)^i,\qquad i,h\ge0,\quad i+h\le d.
+\]
+A maximal square minor is nonzero in $\Q[J,w,w^{-1}]$.
+Its degrees, absolute exponents, logarithmic height and
+log denominator are polynomial in $2+d$.
+\end{lemma}
+\begin{proof}
+In each column take the coefficient of $w^i$, which is the
+column for $z^{d-i-h}B_J(z)^i$. At $J=d+1$ these columns
+are independent. Indeed $B_{d+1}$ satisfies
+\[
+ W^{d+1}=\prod_{h=1}^{d+1}(1+(2h-d-2)z).
+\]
+This equation is irreducible over $\C(z)$ by Eisenstein at a
+simple finite root on the right. Its total degree is $d+1$.
+Any nonzero linear combination of the displayed leading
+columns is the truncated expansion of a nonzero polynomial
+of degree $\le d$ in $z,W$ at $W=B_{d+1}(z)$. Vanishing
+through order $M$ would give local intersection multiplicity
+at least $M+1$ at the smooth point $(0,1)$, contrary to
+B\'ezout. Thus a choice of rows gives a square minor whose
+coefficient of $w^{\sum i}$ is nonzero at $J=d+1$.
+The series estimates above and the determinant expansion give
+the size bounds.
+\end{proof}
+
+\begin{lemma}\label{error}
+Let $A\ge2$. Suppose $F(m,n)=0$, with $F$ nonconstant integral,
+$\deg F\le A$ and $h(F)\le AK$. Assume $K$ and $H/K$ each
+exceed sufficiently large absolute powers of $2+A$. Then there
+exists a real algebraic number $\alpha>1$ of degree $\le A$
+and absolute logarithmic height $h_{\rm abs}(\alpha)\ll AK$
+such that
+\begin{equation}\label{pin}
+       \frac{H}{4A}\le
+       -\log |j\log\alpha-\log4|\le \poly H .
+\end{equation}
+In particular the middle quantity is finite.
+\end{lemma}
+
+\begin{proof}
+Convert $F$ to an integral polynomial $P(X,Y)$ in the doubled
+centres by substituting $(X-j-1)/2,(Y-j-1)/2$ and multiplying
+by $2^d$, $d=\deg F$. Then $\deg P=d$ and $h(P)\ll AK$.
+Write its leading form as $P_d$, and $G(W)=P_d(W,1)\ne0$.
+By the extreme product ratios $|X/Y-\lambda_j|\ll j/Y$.
+Dividing $P(X,Y)=0$ by $Y^d$ and bounding $G'$ on $[1,3]$
+gives $|G(\lambda_j)|\le\exp(-H+O(AK))\le e^{-H/2}$.
+Thus $G$ is nonconstant and has a root $\alpha$ with
+\[
+             |\alpha-\lambda_j|\le e^{-H/(2A)} .
+\]
+Its height satisfies $h_{\rm abs}(\alpha)\le\log\|G\|_1$
+by the Mahler measure bound. It is real, since otherwise
+$0<|\alpha-\bar\alpha|\le 2e^{-H/(2A)}$ contradicts
+Liouville's inequality in a field of degree at most $A^2$
+and the bound $h_{\rm abs}(\alpha-\bar\alpha)\ll AK$.
+Hence $1<\alpha<2$ and the mean value theorem gives
+$|j\log\alpha-\log4|\le e^{-H/(4A)}$.
+
+For the other direction put
+\[
+ E(w,z)=z^dP(R_j(w,z)/z,1/z).
+\]
+This is analytic at $z=0$ with $E(\lambda_j,1/Y)=0$.
+Take the minor in Lemma~\ref{jets}.
+By \eqref{numerical} its absolute value at $(j,\lambda_j)$
+is at least $\exp(-\poly K)$. Its derivative in $w$ on
+$[1,2]$ is at most $\exp(\poly K)$ by its size bounds.
+Hence it remains nonzero at $(j,\alpha)$.
+Consequently the first nonzero coefficient $c_r$ of
+$E(\alpha,z)$ occurs at $r\le d(d+1)$, because the
+coefficients of $P$ give a nonzero vector in the column space
+coordinates. The coefficient $c_r$ lies in $\Q(\alpha)$
+and has absolute logarithmic height$\ \le\poly K$ by the
+series bounds and evaluation at $j,\alpha$. Thus
+$|c_r|\ge\exp(-\poly K)$ by Liouville's inequality.
+On $|z|=1/(100j)$ we have $|E(\alpha,z)|\le\exp(O(AK))$.
+Cauchy's estimates bound the tail at $1/Y$ after division by
+$Y^{-r}$ by
+\[
+          2\exp(O(AK))(100j)^{r+1}/Y<|c_r|/2 .
+\]
+It follows that $|E(\alpha,1/Y)|\ge\exp(-\poly H)$.
+For $1\le w\le2$ the derivative $\partial_w R_j(w,1/Y)$
+is bounded by an absolute constant. Indeed implicit
+differentiation gives the quotient of $B_j(1/Y)$ by
+$B_j(v)-vB'_j(v)$ with $v=1/(Y R_j(w,1/Y))$.
+The branch stays within $1/2$ of $w$ by the series lemma,
+and the defining product gives
+$|B_j(v)-1|+|vB'_j(v)|=O(j/Y)$.
+Thus $|\partial_w E(w,1/Y)|\le\exp(O(AK))$.
+Comparison with $E(\lambda_j,1/Y)=0$ gives
+$|\alpha-\lambda_j|\ge\exp(-\poly H)$, proving \eqref{pin}.
+\end{proof}
+
+\section{Two near-unit algebraic numbers}
+We give the dependence on the two lengths in the logarithm
+estimate. It is important here that \emph{both} logarithms
+are small. Write $k\le l$, $K=\log k$, $W=\log l$.
+Suppose $2\le A\le K$, and $\alpha,\beta$ are real algebraic
+numbers with degrees $\le A$ satisfying
+\begin{align}
+  1/k\le\log\alpha\le2/k,&\qquad 1/l\le\log\beta\le2/l,
+        \label{near}\\
+ h_{\rm abs}(\alpha)\ll AK,&\qquad h_{\rm abs}(\beta)\ll AW
+        \label{heights}
+\end{align}
+with fixed implied constants. Write $D=[\Q(\alpha,\beta):\Q]$ and put
+$\Lambda=k\log\alpha-l\log\beta$.
+
+\begin{lemma}\label{two}
+If the logarithms are linearly independent over $\Q$ then,
+for sufficiently large $k$,
+\[
+                \log|\Lambda|\ge -C A^{10} W^2/K ,
+\]
+for a fixed $C$ depending only on the constants in \eqref{heights}.
+\end{lemma}
+\begin{proof}
+Use Gouillon \cite[Corollary 2.4]{G} with positive real
+logarithms. The degree parameter $D=[\Q(\alpha,\beta):\Q]$
+is at most $A^2$. Take
+$\log A_1=C_0 AK,\ \log A_2=C_0 AW$
+with a sufficiently large fixed $C_0\ge10$.
+These dominate the absolute logarithmic heights, the absolute
+logarithms divided by $D$, and $1/D$. Then
+\[
+ E=1+\min\{D\log A_1/\log\alpha,\ D\log A_2/\log\beta\}
+       \asymp D A k K .
+\]
+In particular $15\le E\le\min(A_1^{D/2},A_2^{D/3})$
+for large $k$ and $\log E\asymp K$.
+The quantity $b=k/(D\log A_2)+l/(D\log A_1)$ satisfies
+$\log b\le W+O(1)$. The parameters in that corollary obey
+\[
+ \log E^*\ll K,\qquad
+ h\ll W.
+\]
+Indeed $\log E^*$ is bounded by
+$\log E/D+O(1+\log D+|\log\log\log E|)$ and $h$ is the
+maximum of $\log b+\log E-\log\log E-2.27$,
+$265\log E/D$, and $150\log E^*$.
+The stated lower bound follows from
+\[
+ -\log|\Lambda|\le
+ 8550D^4 h(\log A_1)(\log A_2)\log(E^*)(\log E)^{-3}
+ \ll A^{10} W^2/K .
+\]
+\end{proof}
+
+\begin{lemma}\label{dep}
+If $A^2\le K/4$ and the logarithms are dependent, there are coprime positive
+integers $u,v\ll A^3$ and $\gamma>1$ in $\Q(\alpha,\beta)$ with
+$\alpha=\gamma^u,\ \beta=\gamma^v$.
+Either $ku=lv$ or $|\Lambda|\gg1/(kA^3)$.
+\end{lemma}
+\begin{proof}
+Take $u/v=\log\alpha/\log\beta$ in lowest terms. If
+$au+bv=1$ with integers $a,b$, then $\gamma=\alpha^a\beta^b$
+has $\log\gamma=(\log\alpha)/u=(\log\beta)/v$.
+Since $0<\gamma-1\le4/l$, Liouville's inequality gives
+\[
+ W-\log4\le D h_{\rm abs}(\gamma-1)
+      \le D(h_{\rm abs}(\gamma)+\log2).
+\]
+Since $D\le A^2\le K/4$, this gives
+$h_{\rm abs}(\gamma)\gg W/D$ at large lengths. Hence
+$u=h_{\rm abs}(\alpha)/h_{\rm abs}(\gamma)\ll A^3$ and
+likewise $v\ll A^3$. The assertion follows from
+$\Lambda=(ku-lv)\log\gamma$ and $\log\gamma\ge1/(ku)$.
+\end{proof}
+
+\section{Proof of the separation theorem}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose two distinct representations meet \eqref{small} in
+the indicated interval, with lengths $k\le l$ and logarithms
+$K,W$. Thus $K\le W\le K^{5/4-\eta}$. Set
+$A=\lceil K^{2\delta}\rceil$, which bounds both degree budgets
+and both coefficient heights divided by their corresponding
+log lengths. We choose $\delta>0$ sufficiently small in
+terms of $\eta$ and the fixed powers in the lemmas.
+In particular $A^2\le K/4$. The lower height input with
+$\epsilon=\eta/2$ ensures
+\[
+ H_1\ge\tfrac12 K^{3/2-\eta/2},\qquad
+ H_2\ge\tfrac12 W^{3/2-\eta/2},
+\]
+so Lemma~\ref{error} applies at both lengths. Its algebraic
+numbers $\alpha,\beta$ satisfy \eqref{near} and \eqref{heights}
+since $1<\log4<2$. In particular
+\[
+          |\Lambda|\le 2\exp(-K^{3/2-\eta/2}/(8A)).
+\]
+For independent logarithms, Lemma~\ref{two} contradicts this,
+since $A^{11} W^2/K\ll K^{3/2-2\eta+22\delta}
+=o(K^{3/2-\eta/2})$ if $\delta<\eta/40$.
+
+For dependent logarithms, Lemma~\ref{dep} forces $ku=lv$.
+Hence $k=vq,\ l=uq$ with $u,v$ coprime and $\ll A^3$,
+so $\log q\sim K$. The common error
+\[
+      |k\log\alpha-\log4|=|l\log\beta-\log4|>0
+\]
+has negative logarithm between $H_i/(4A)$ and $\poly H_i$
+for both $i=1,2$. In particular $\max(H_1,H_2)/\min(H_1,H_2)
+\le\poly$. Taking $\delta$ small enough gives
+\[
+        \max\{u,v,H_1/H_2,H_2/H_1\}\le(\log q)^\sigma .
+\]
+This contradicts \eqref{oldgap}. All requirements on $\delta$
+involve finitely many absolute powers and positive exponents,
+so they are simultaneous. This completes the proof.
+\end{proof}
+
+\section{A direct check for the prime-power case}
+For the subclass containing a prime-power term, one can obtain the
+one-representation conclusion without using the proportional-length
+theorem, the transcendence measure for $\log4$, or the general jet
+determinant. We give this argument separately. It uses the lower
+height bound, elementary matching, and Lemma~\ref{two} at degree one.
+
+Suppose a term is a prime power at length $k$. By matching it
+to the opposite block, obtain
+\[
+ r=\frac{m+i}{n+j}=\frac ab,\qquad
+ \gcd(a,b)=1,\quad 1<r<1+2/k,\qquad a,b\le12k.
+\]
+Here $i,j$ denote positions, and $\lambda=4^{1/k}$ satisfies
+$|r-\lambda|\ll k/Y$. For two lengths $k\le l$ in the
+interval in Theorem~\ref{main}, use these rational numbers
+as $\alpha,\beta$. The independent case is impossible by
+Lemma~\ref{two} with a fixed $A$ and the lower height bound,
+exactly as in the proof of that theorem. In the dependent case,
+$\gamma$ of Lemma~\ref{dep} is rational and
+$0<\gamma-1\le4/l$, so its reduced denominator is $\ge l/4$.
+The reduced denominators of $\gamma^u,\gamma^v$ are the
+corresponding powers of this denominator, and both are $\le12l$.
+Hence $u=v=1$ and the lemma gives $k=l$. Both points therefore
+have the same rational $r$.
+
+\paragraph{A nonzero displacement.}
+For doubled centres $X,Y$ put
+\[
+ h=X-rY=(k+1-2i)-r(k+1-2j).
+\]
+If $h=0$, the two parenthesized integers must be a common
+integer multiple of $a,b$. A nonzero multiple would imply
+$a,b\le k-1$, whence $a=b+1$ and $b>k/2$. The two integers
+have the same parity, so the multiple would have to be even,
+which is too large. Thus $i=j=(k+1)/2$. For the prime $p$
+of the prime-power term, both middle terms are divisible by
+a common power $>k$ by the matching bound. At equal positions
+all other terms have identical $p$-valuations in the two blocks,
+since their nonzero offsets have magnitude $<k$. The difference
+of the two central valuations is therefore $v_p(4)$. If the
+later term is the prime power this gives $a\le4$, and if the
+earlier term is the prime power it gives $b=1$. Either contradicts
+$1<r<1+2/k$ for large $k$. Thus $1/(12k)\le |h|\le3k$.
+
+\paragraph{Two possible points at one length.}
+Write $c=\log4$, $\Delta=\lambda-r$ and
+\[
+ A_2=(k^2-1)/3,\qquad A_4=(k^2-1)(3k^2-7)/15 .
+\]
+These are the second and fourth moments of the offsets
+$2i-k-1$. Define rational functions
+\[
+ C(w)=\frac{A_2}{2}(w^{-1}-w),\qquad
+ B(w)=\frac{C(w)^2}{2w}-\frac{A_2 C(w)}{w^2}
+                +\frac{A_4}{4}(w^{-3}-w).
+\]
+By taking logarithms of the centred product identity,
+\[
+ h=\Delta Y+\frac{C(\lambda)}Y+
+                 \frac{B(\lambda)}{Y^3}+O(k^6/Y^5).
+\]
+Indeed at $z=X/Y$ the identity reads
+\[
+ \log(z/\lambda)=\frac{A_2}2(z^{-2}-1)Y^{-2}
+       +\frac{A_4}4(z^{-4}-1)Y^{-4}+O(k^6/Y^6).
+\]
+Substitution of $z=\lambda+C(\lambda)Y^{-2}+B(\lambda)Y^{-4}$
+matches the displayed orders. The derivative of the difference
+of the two sides without the remainder is bounded away from
+zero near $\lambda$, giving the claimed error.
+
+Since $\Delta Y=h+O(k^2/Y)$, the number $\Delta$ is nonzero,
+has the sign of $h$ and is smaller in modulus than every fixed
+negative power of $k$ eventually. Put $x=h^{-2}$ and abbreviate
+$C=C(\lambda),B=B(\lambda)$ temporarily. Series inversion gives
+\begin{equation}\label{inverse}
+ \frac Yh=\frac1\Delta-Cx-C^2x^2\Delta
+       -(2C^3x^3+B x^2)\Delta^2+O(k^{O(1)}|\Delta|^3).
+\end{equation}
+To check the error, $Z=\Delta Y/h$ tends to one and satisfies
+\[
+ 1= Z+Cx\Delta/Z+Bx^2\Delta^3/Z^3+O(k^{O(1)}|\Delta|^5).
+\]
+The polynomial in $\Delta$ obtained by multiplying the main
+terms of \eqref{inverse} by $\Delta$ solves this through degree
+three. The derivative with respect to $Z$ tends to one uniformly
+near $Z=1$, giving the required precision.
+
+For two representations use $x=h_1^{-2}$ and $y=h_2^{-2}$.
+If $x=y$, the signs agree and \eqref{inverse} gives
+$|Y_1-Y_2|<1$, hence the same representation by monotonicity.
+Otherwise set $S=x+y,\ P=xy$. Subtract \eqref{inverse} at
+the two points, divide by $-(x-y)$, and expand at $w=r$.
+The rational number on the left equals
+\begin{align*}
+ C(r)&+\bigl(C'(r)+C(r)^2 S\bigr)\Delta\\
+ &+\left(\tfrac12 C''(r)+2C(r)C'(r)S+
+               2C(r)^3(S^2-P)+B(r)S\right)\Delta^2
+   +O(k^{O(1)}|\Delta|^3).
+\end{align*}
+The denominator of the left hand side and the numerators and
+denominators of all three displayed coefficients are bounded by
+fixed powers of $k$, since $a,b$ and the numerators and denominators
+of $h_i$ have that property. This also controls $1/|x-y|$.
+Consequently the left hand side equals $C(r)$ exactly.
+Divide by $\Delta$ twice in succession, each time using the same
+rational separation, to see that the linear and quadratic
+coefficients vanish. Substituting the first identity into
+the second gives
+\[
+ S=-C'(r)/C(r)^2,\qquad
+ 0=C''(r)/2-2C(r)^3P+B(r)S .
+\]
+But $k(r-1)\to c$, so
+\[
+ C(r)/k\to-c/3,\qquad C'(r)/k^2\to-1/3,\qquad
+ C''(r)=O(k^2),\qquad B(r)/k^3\to-4c/45 .
+\]
+Thus $S\to3/c^2$, and $P\le S^2/4$ gives an upper limit for
+the last right hand side divided by $k^3$ of at most
+\[
+                 \frac1{6c}-\frac4{15c}=-\frac1{10c}<0 .
+\]
+This contradiction establishes the prime-power case directly.
+In particular for every fixed $0<\eta<1/4$, two different
+large lengths $k<l$ each supporting such a representation must
+satisfy $\log l>(\log k)^{5/4-\eta}$.
+
+\section{Limits and verification}
+The argument uses the additional equation at each point to
+reduce its true slope to a nearby algebraic number of controlled
+height. Without the equation, applying the same logarithm
+estimate to the ratios of the centres would charge their full
+heights. The proof gives no contradiction from a single exceptional
+point and no new specified length exclusion. In particular the
+upper bound for the number of exceptional representations is
+consistent with infinitely many of them.
+
+The new external logarithmic input is \cite{G}. The project
+results \cite{LX,LXII} used above are unrefereed proof drafts.
+The file \texttt{check.py} tests truncated ranks, the dependence
+identities and the direct expansion in exact arithmetic. The file \texttt{ExceptionalSlopes.lean}
+verifies selected arithmetic implications. Neither verifies the
+analytic estimates or the main theorem. No numerical threshold
+has been calculated.
+
+\begin{thebibliography}{9}
+\bibitem{G} N. Gouillon, \emph{Explicit lower bounds for linear
+forms in two logarithms}, J. Th\'eor. Nombres Bordeaux
+18 (2006), 125--146, Corollary 2.4, p.~128,
+\href{https://doi.org/10.5802/jtnb.537}{doi:10.5802/jtnb.537}.
+\bibitem{LX} Project, \emph{A density-one exclusion for ratio four
+and separation at proportional block lengths}, Part LX,
+\texttt{lengths/part60/Power-Gaps.tex}.
+\bibitem{LXII} Project, \emph{A single representation forces
+restrictions on the prime factors in its two blocks}, Part LXII,
+\texttt{lengths/part62/Sparse-Fibres.tex}.
+\end{thebibliography}
+\end{document}
