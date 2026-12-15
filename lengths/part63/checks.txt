@@ -1,0 +1,33 @@
+Part LXIII checks
+
+Python 3.9.6, standard library, assertions enabled
+$ python3 lengths/part63/check.py
+Leading coefficient ranks through degree 9: 9
+Rank-deficient controls at J=d: 8
+Specialized jet ranks including slope-one controls: 45
+Dependent powers including unequal exponents: 2730
+Direct expansion and inversion checks: 432
+All constituent checks passed
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+$ lean lengths/part63/ExceptionalSlopes.lean
+The run used LEAN_PATH pointing at the built packages of the above mathlib environment.
+This standalone file was not tested with the repository's older Lean project.
+'Erdos686.ExceptionalSlopes.jet_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.distinct_columns' depends on axioms: [propext, Quot.sound]
+'Erdos686.ExceptionalSlopes.reduced_lengths' depends on axioms: [propext, Quot.sound]
+'Erdos686.ExceptionalSlopes.leading_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.near_unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.lower_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.exponent_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.common_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.power_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.independent_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.eliminate_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ExceptionalSlopes.sign_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The constituent checks do not verify the analytic estimates or the global proof.
+They do not test for solutions to quotient four. The numerical thresholds in the
+asymptotic statements are not evaluated.
