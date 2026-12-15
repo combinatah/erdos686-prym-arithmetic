@@ -1,0 +1,26 @@
+Part LXI checks
+
+Python 3.9.6, standard library
+$ python3 lengths/part61/check.py
+Modular branch comparisons through p-2: 114
+Diagonal chart and shift specializations: 8820
+Vaughan convolution identities: 2000
+Centred grid affine stabilizers: 122
+Constituent checks passed
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+$ lean lengths/part61/ModularGaps.lean
+The run used LEAN_PATH pointing at the built packages of the above mathlib environment.
+This standalone file was not tested with the repository's older Lean project.
+'Erdos686.ModularGaps.plus_normal' depends on axioms: [propext, Quot.sound]
+'Erdos686.ModularGaps.minus_normal' depends on axioms: [propext, Quot.sound]
+'Erdos686.ModularGaps.both_normal' depends on axioms: [propext, Quot.sound]
+'Erdos686.ModularGaps.on_plus' depends on axioms: [propext]
+'Erdos686.ModularGaps.on_minus' depends on axioms: [propext, Quot.sound]
+'Erdos686.ModularGaps.nonzero_lift' does not depend on any axioms
+'Erdos686.ModularGaps.affine_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ModularGaps.short_truncation' depends on axioms: [propext, Quot.sound]
+
+These tests do not establish the theorems or decide any length.
+The formal statements are elementary constituents of the argument.
