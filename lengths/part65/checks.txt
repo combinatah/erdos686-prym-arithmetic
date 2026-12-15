@@ -1,0 +1,49 @@
+Part LXV. Local checks, 14 December 2026
+========================================
+
+The Python programs use only the standard library. Run without -O.
+These are finite checks of identities, interpolation and divisibility.
+No existence or impossibility claim is derived from the sample sizes.
+Many test inputs deliberately do not satisfy the block equation.
+
+Python 3.9.6
+python3 lengths/part65/check.py
+Same-side, opposite-side and mutual divisibility cases each 20000
+One common multiplier can fail on opposite sides (A,B,b,f,e,w,C) (88448, 13550, 13555, 13561, 88449, 88451, 599235200)
+Integral interpolation systems 32
+Prescribed denominator evaluations 2592
+Compatible pairs of valuation profiles 3719
+Dimension identities through t = 10000
+python3 lengths/part65/incidence_checks.py
+Mixed multiplicity dimension tests 343300
+Four-cell valuation tests 20736
+Complete rectangle divisibility tests 5000
+Explicit real bound prefactor and polynomial controls passed
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Local mathlib checkout, Lean 4.36.0, separate from the pinned repository project.
+lean lengths/part65/TwoCovers.lean
+'Erdos686.TwoCovers.same_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TwoCovers.opposite_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TwoCovers.second_difference' depends on axioms: [propext, Quot.sound]
+'Erdos686.TwoCovers.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TwoCovers.jet_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TwoCovers.rank_two_slack' does not depend on any axioms
+'Erdos686.TwoCovers.pairs' depends on axioms: [propext]
+lean lengths/part65/Incidence.lean
+'Erdos686.Incidence.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Incidence.slack' depends on axioms: [propext, Quot.sound]
+'Erdos686.Incidence.strict_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Incidence.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.Incidence.final_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Both Lean runs exited zero. These are twelve supporting lemmas only.
+The Matveev estimate, general interpolation argument, arithmetic application,
+Part LXIII separation, and the geometric supplement have no Lean proof here.
+
+All three LaTeX sources passed structural checks for balanced environments,
+braces, labels, references and citations. No TeX engine was available.
+The geometry supplement explicitly assumes the rational-point special case
+of Theorem A of the cited preprint. The main pointwise results in Two-Covers
+and Incidence do not use that hypothesis. The all-height consequences
+invoke the proof draft in Part LXIII.
