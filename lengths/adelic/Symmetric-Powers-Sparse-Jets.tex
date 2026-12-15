@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Symmetric-power saturation, sparse jet certificates, and fixed-signature approximation}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+This note contains supporting results for multiplier four in Erd\H{o}s 686. It does not exclude a new length or establish novelty over Parts LXIV--LXVIII. No general arithmetic tensor comparison theorem is used. We use zero-based indices and positive starts.
+Write \(F_k(t)=\prod_{i=0}^{k-1}(t+i)\), \(m=n+d\), \(A=(k-1)/2\), \(Y=n+A\), \(X=m+A\), \(\alpha=4^{1/k}\), \(\beta=\alpha-1\), and \(e=d-\beta Y\).
+\begin{proposition}[Symmetric-power Smith factors]
+For a full-rank integral lattice \(\Lambda\subseteq\mathbb Z^3\) of Smith type \((1,Q,Q^2)\), the induced inclusion of symmetric powers of degree \(t\) has Smith factors \(Q^{b+2c}\) for \(a+b+c=t\), ordered by exponent. Its index is \(Q^{t\binom{t+2}{2}}\).
+\end{proposition}
+\begin{proof}
+Unimodular basis changes induce unimodular changes of monomial bases, so reduce to the diagonal inclusion. By permutation symmetry the sum of \(b+2c\) over the triples is \(t\binom{t+2}{2}\).
+\end{proof}
+There is always a unit Smith factor. If \(v=(n,d,1)\in\Lambda\), then \(v^t\) is primitive in the ambient symmetric power (the coefficient of the last basis vector to power \(t\) is one). Thus amplification of index alone cannot contradict a single primitive direction. This does not rule out metric comparisons sensitive to orientation.
+\begin{proposition}[Sparse jet certificate]
+Suppose \(k\ge2\), \(n\ge k^2\), \(d\ge k\) and \(-3k/(8n)<e<0\). Then
+\[
+ |F_k(m)-4F_k(n)|<4k^2 n^{k-2}.
+\]
+Let \(q_{ij}\) be pairwise coprime positive integers assigned to a subset \(S\) of grid cells, dividing both \(m+i,n+j\). For \(h\ge2\), let \(T_{i,h}(z)\) be the terms of degree strictly below \(h\) in \(F_k(z-i)\). If at each cell
+\[
+ q_{ij}^h\mid T_{i,h}(m+i)-4T_{j,h}(n+j),
+\]
+and \(Q_S=\prod_{(i,j)\in S}q_{ij}\) satisfies \(Q_S^h\ge4k^2 n^{k-2}\), then \(F_k(m)=4F_k(n)\).
+\end{proposition}
+\begin{proof}
+Put \(L(t)=\log F_k(t-A)-k\log t\) for \(t>A\). Pairing centered factors gives
+\[
+0<L'(t)\le\frac{k(k^2-1)}{12t(t^2-A^2)}.
+\]
+As \(X=\alpha Y+e>Y\) and \(d<\beta Y\le2Y/k\),
+\[
+0<L(X)-L(Y)\le \frac{k^2-1}{6(Y^2-A^2)}\le\frac{k^2}{6n^2}.
+\]
+Also \(0<-k\log(X/(\alpha Y))\le k|e|/X<3k^2/(8n^2)\). These terms have opposite signs in \(\log(F_k(m)/(4F_k(n)))\), so its absolute value is at most \(3k^2/(8n^2)\). Since \(F_k(n)\le n^k e^{k(k-1)/(2n)}\), and \(|e^u-1|\le |u|e^{|u|}\), the desired residual bound follows (indeed the constant 3 suffices). The Taylor remainder is divisible by \(q_{ij}^h\). Thus the congruences imply \(Q_S^h\mid F_k(m)-4F_k(n)\); the strict size bound forces zero.
+\end{proof}
+For an actual representation let the full cell weights be the parts of \(\gcd(m+i,n+j)\) supported on primes above \(k\). Let \(s\) be the number of nontrivial weights. For fixed \(c>0\) and \(n\ge ck^3\), uniformly as \(k\to\infty\),
+\[
+ \log Q_{\rm all}\ge k\log n-\log((k-1)!)-\pi(k)\log(n+k-1)
+ \ge(2/3-o(1))k\log n .
+\]
+The first inequality removes a maximal-valuation term for each prime at most \(k\), leaving valuations bounded by those of \((k-1)!\). The second uses \(\pi(k)=o(k)\). For every fixed \(\epsilon>0\), the largest
+\[
+ \min\{s,\lceil(3/2+\epsilon)s/h\rceil\}
+\]
+weights suffice for the certificate, for all sufficiently large \(k\), uniformly in integer \(h\ge2\). Their combined log mass is at least their fraction of the total. If all cells are selected, \(h\ge2\) gives slack directly. Otherwise multiplying by \(h\) gives at least \((1+2\epsilon/3-o(1))k\log n\), exceeding the log residual bound. This is a certificate reduction, not a count of possible signatures. At order comparable to \(\sqrt{k}\) only \(O(k^{3/2})\) cells are needed; order \(k\) gives \(O(k)\) but uses almost the entire Taylor polynomial. Part LXVIII's support-specific interpolation is a distinct and stronger method for bounding roots without knowing the cell moduli.
+\begin{proposition}[Fixed affine signature at inverse-height scale]
+Let \(k\ge3\), \(Q>k\) be an integer, and fix arbitrary integers \(n_0,d_0,R\). There are arbitrarily large positive integer pairs \(n,d\), with \(d\ge k\), satisfying
+\[
+ n\equiv n_0\pmod Q,\qquad d-d_0-R(n-n_0)\equiv0\pmod {Q^2}
+\]
+and
+\[
+ Q^3<n(-e)<10Q^3,\qquad
+ 0<4-F_k(n+d)/F_k(n)\le40kQ^3/n^2.
+\]
+\end{proposition}
+\begin{proof}
+Normalize \(0\le n_0<Q\) by adjusting \(d_0\) accordingly. Parametrize \(n=n_0+Qu,d=d_0+QRu+Q^2v\). Put
+\[
+ \theta=(\beta-R)/Q,\qquad \gamma=(\beta(n_0+A)-d_0)/Q^2.
+\]
+Then \(e=Q^2(v-\theta u-\gamma)\). The number \(\theta\) is irrational by unique factorization since \(k\ge3\). Let \(a/b\) be a continued-fraction convergent, \(b\to\infty\), so \(|\theta-a/b|<1/b^2\). As \(ja\bmod b\), \(0\le j<b\), ranges over all residues, some \(j\) and integer \(v\) satisfy
+\[
+ |\gamma+b\theta+ja/b-v-3/b|\le1/(2b).
+\]
+For \(u=b+j\), it follows that \(3/(2b)<\theta u+\gamma-v<9/(2b)\). Since \(Qb\le n<2Qb\), this gives the stated bounds on \(n(-e)\). For sufficiently large \(b\), \(d\ge k\), \(X>Y\), \(d<\beta Y\), and \(n\ge k^2\). The previous logarithmic derivative bound gives \(0<L(X)-L(Y)\le k^2/(6n^2)\). On the other hand
+\[
+ k\log(X/(\alpha Y))\le ke/(\alpha Y)<-kQ^3/(3n^2)
+\]
+as \(\alpha Y\le3n\). Hence \(\ell=\log(F_k(n+d)/(4F_k(n)))<0\). Also \(\ell\ge -k|e|/X>-10kQ^3/n^2\). Use \(1-e^\ell\le-\ell\) to prove the ratio bound.
+\end{proof}
+The actual real window requires \(n(-e)<3k/8\), so these pairs are deliberately inexact. The construction establishes the correct approximation exponent for every fixed affine signature but not the constant required for an exact solution, nor growing support with \(Q\) comparable to a power of the height.
+The same proof with \(n=n_0+Mu,d=d_0+Mv\) for \(M>k\) gives \(M^2<n(-e)<10M^2\) and ratio error at most \(40kM^2/n^2\). In particular, any fixed finite set of primes \(p>k\) assigned to arbitrary cells and positive exponents \(a\) can be realized to exact valuations and arbitrary fixed congruence precision \(p^B\) by inexact pairs with ratio error \(O_{k,M}(n^{-2})\). Indeed take \(n=-j+p^a\) locally; Hensel at the simple root \(-i\bmod p\) solves \(F_k(m)=4F_k(n)\) over \(\mathbb Z_p\), and \(v_p(m+i)=a\). Choose residues modulo \(p^{\max(B,a+1)}\), combine by CRT, and apply the square-lattice version. This permits additional unmatched primes and cannot be substituted for a full-support argument. Compare the existing Part LXIII inexact-ratios construction, which addresses other uniformity regimes.
+\paragraph{Verification.} Six candidate Lean supporting declarations are supplied without explicit proof placeholders. The local environment has neither Lean nor Lake, and DNS resolution for github.com failed; no kernel verification is claimed. The exact Python checks reported 151 symmetric-power counts, 5000 jet tests, 301 residual-bound checks, and 150 fixed-signature checks (5602 total). Decimal approximations are used only to select the latter pairs; the claimed inequalities are checked using exact integer powers. These finite checks do not prove the asymptotic arguments.
+\end{document}
