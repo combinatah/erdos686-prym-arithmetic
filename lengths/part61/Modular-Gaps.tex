@@ -1,0 +1,632 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\m}{\mathfrak m}
+\DeclareMathOperator{\ord}{ord}
+\title{Part LXI. Removing exceptional lengths from a high-point gap bound}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We obtain
+$O((\log k/\log\log k)^{2/3})$ disjoint ratio-four representations
+at every sufficiently large even length $k$, without an exceptional
+set. At either parity, two distinct points with earlier doubled
+centres $Y\le V$ and $\log Y\ge k^\eta$ satisfy
+$\log V> k^{c_\eta}\log Y$ for each fixed $\eta>0$ and all
+sufficiently large $k$. The result also holds for small proportional
+multipliers of the length. The argument uses a shift of the geometric
+mean of a consecutive block, prime reciprocal sums, and an intersection
+bound linear in the length after reduction modulo an auxiliary prime.
+This is a proof draft. All conclusions concerning two points allow
+an isolated point.
+\end{abstract}
+
+\section{Statement}
+Use the notation of Part LX \cite{LX}. A representation of length
+$j\ge2$ has
+\[
+ 0\le n,\quad n+j\le m,\quad
+ \prod_{i=1}^j(m+i)=4\prod_{i=1}^j(n+i),\qquad m,n\in\Z.
+\]
+Write $X=2m+j+1,\ Y=2n+j+1$. Thus $G_j(X)=4G_j(Y)$ where
+$G_j(x)=\prod_{i=1}^j(x+2i-j-1)$.
+All logarithms are natural. We use the following quantitative form.
+
+\begin{theorem}\label{gap}
+There exist absolute constants $c>0$, $C>1$ such that for
+sufficiently large $k$, writing $K=\log k$, if
+\[
+ C(K^2\log K)^{1/3}\le u\le K,\quad
+ 1\le a,b\le\exp(cu^3/K^2),\quad \gcd(a,b)=1,
+\]
+any two distinct representations $(ak,X,Y),(bk,U,V)$ with
+$Y\le V$, $\log Y\ge e^u$ satisfy
+\[
+ \boxed{\log V>\exp(cu^3/K^2)\log Y.}
+\]
+Here $k,a,b$ are positive integers. In particular when
+$\log Y\ge k^\eta$ we can take $u=\min(\eta,1)K$.
+\end{theorem}
+
+\begin{corollary}\label{count}
+At even lengths the number of representations satisfies
+\[
+ r(k)\ll\left(\frac{\log k}{\log\log k}\right)^{2/3}.
+\]
+\end{corollary}
+\begin{proof}
+Order the points by $v=\log\log Y$. They are distinct since
+$G_k$ is strictly increasing above $k-1$. Below
+$u_0=C(K^2\log K)^{1/3}$ there are $O(1+u_0/\log K)$
+points by the power separation corollary of \cite{LX}.
+In each dyadic interval $[w,2w)$ from $w=u_0$ up to $K$,
+use Theorem~\ref{gap} with $u=w$, $a=b=1$. Each gap in $v$
+is greater than $c w^3/K^2$, allowing $O(1+K^2/w^2)$ points.
+For $v\ge K$, use $u=K$ and the elementary even-length
+Runge bound $\log Y\ll k\log k$ proved in the counting section
+of \cite{LX}. This allows $O(1)$ more. The sum is
+$O(u_0/\log K+\log K+K^2/u_0^2)$, as required.
+\end{proof}
+
+We use $A\ge2$ as a common upper bound on $a,b,\log V/\log Y$.
+A polynomial bound in one or more parameters means an absolute
+power of their sum, with an absolute constant. We measure a rational
+polynomial's size by the degrees, the logarithm of a positive
+common denominator, and the logarithm of two plus the sum of the
+absolute values of the cleared coefficients. Laurent exponents are
+bounded in absolute value. A fixed finite sequence of polynomial
+bounds is still polynomial.
+
+\section{A zero estimate uniform in the integer length}
+For $j\ge2$ use
+\[
+ B_j(t)=\prod_{i=1}^j(1+(2i-j-1)t)^{1/j},\qquad
+ R_j(w,t) B_j(t/R_j(w,t))=w B_j(t)
+\]
+with constant coefficients $1,w$, respectively. Thus $R_j$ is
+the even power series from \cite{LX}. We first prove a zero
+estimate in characteristic zero at the \emph{actual} length.
+No specialization of that length is needed in this step.
+
+\begin{lemma}\label{shift}
+There is an absolute $c_0$ such that if $P(t,W)\ne0$ has
+complex coefficients and degree $\le D$ in each variable, and
+$j>(2+D)^{c_0}$, then
+\[
+ \ord_{t=0} P(t,B_j(t))\le(2+D)^{c_0}.
+\]
+\end{lemma}
+\begin{proof}
+The case $D=0$ is immediate. The degree of $B_j$ over
+$\mathbb C(t)$ is $j$, by the simple zero of its $j$th power
+at any finite root. Use Puiseux series at zero with
+valuation $\ord t=1$.
+If the displayed order is $M>D$, some root $\alpha(t)$ of
+$P(t,W)$ satisfies $\ord(B_j-\alpha)\ge (M-D)/D$ by
+factorization and the order bound on the leading coefficient.
+We may assume this number is greater than two.
+With $x=1/t$ put
+\[
+ Z(x)=x B_j(1/x),\qquad A_0(x)=x\alpha(1/x).
+\]
+Take expansions at infinity in $1/x$. In this valuation,
+$A_0/Z=1+O(x^{-(M-D)/D})$.
+Translation by two preserves this order using the Puiseux
+expansion with $(x+2)^{1/e}=x^{1/e}(1+2/x)^{1/e}$.
+The identity
+\[
+ \left(\frac{Z(x+2)}{Z(x)}\right)^j=\frac{x+j+1}{x-j+1}
+\]
+implies that the algebraic function
+\begin{equation}\label{derivative}
+ H=\frac{A_0'(x+2)}{A_0(x+2)}-\frac{A_0'(x)}{A_0(x)}
+       -\frac1j\left(\frac1{x+j+1}-\frac1{x-j+1}\right)
+\end{equation}
+has order at least $(M-D)/D+1$ at infinity.
+
+If $H$ is nonzero this order is polynomially bounded in $D$.
+Here are details to ensure independence of $j$. An irreducible
+equation $P_0(x,Z_0)$ for $A_0$ has total degree $O(D)$
+by the substitution into $P$. The two logarithmic derivatives
+are given by the rational expression
+$-(P_0)_x/(Z_0(P_0)_{Z_0})$ at the two corresponding arguments.
+The denominator is nonzero by separability and $A_0\ne0$.
+The locus of $(x,A_0(x),A_0(x+2),H)$ is a curve component of
+the two equations for $A_0$ and its translate and the cleared
+equation \eqref{derivative}. Indeed, on the open set of nonzero
+denominators and leading coefficients the projection to $x$
+has finite fibres. Its degree is $O((D+1)^3)$ by B\'ezout.
+Project to $(x,H)$ and take an irreducible polynomial of at
+most this degree vanishing on the image. Its constant term in
+the second variable is nonzero if $H\ne0$. Such a term cannot
+be cancelled by the others when the order of $H$ exceeds the
+degree, as their coefficients have at worst that degree of pole.
+
+If $H=0$, taking logarithmic derivatives shows
+$(A_0(x+2)/A_0(x))^j$ is a constant times $(x+j+1)/(x-j+1)$.
+The constant is one by the expansion at infinity.
+The quotient then has degree $j$ over $\mathbb C(x)$ by a
+simple zero. Yet it belongs to an extension of degree at most
+$D^2$ since each of $A_0(x), A_0(x+2)$ has degree at most $D$
+over $\mathbb C(x)$. This contradiction proves the lemma.
+\end{proof}
+
+
+\begin{lemma}\label{eqs}
+For $k$ larger than a sufficiently large polynomial in $A$, and
+$\log Y$ larger than a sufficiently large polynomial in $A+\log k$,
+a pair as in Theorem~\ref{gap} with
+$a,b,\log V/\log Y\le A$ satisfies two nonconstant coprime
+integer equations $h(X,Y,U,V)=J(X,Y,U,V)=0$ of degrees
+$A^{O(1)}$ and logarithmic heights $A^{O(1)}\log(2k)$.
+There is no exceptional set of $k$ here.
+\end{lemma}
+\begin{proof}
+Use the two-equation construction of \cite{LX} over $\Q$ with
+$k$ fixed from the beginning. We detail the changes and size
+bounds. Put $R=R_{ak}(z^b,s)$, $S=R_{bk}(z^a,t)$ for a free
+indeterminate $z$, and
+\[
+ [P]_d=s^d t^d P(R/s,1/s,S/t,1/t).
+\]
+By the series formula of \cite{LX} the brackets for monomials
+of total degree $\le d$, through order $M$, have $z$-exponents
+bounded by $2A(2d+M)$ and logarithmic heights including a common
+denominator bounded by $(A+d+M)^{O(1)}\log(2k)$.
+For $M=2Ad+3$, vanishing through all orders below $M$ costs
+$O(A^4d^3)$ rational linear conditions in $\binom{d+4}4$
+unknowns, by comparing each $z$-power. Take $d=A^{O(1)}$
+large enough. Minors then give a first equation of the indicated
+size. The substitution $z=4^{1/(abk)}$ followed by $s=1/Y$,
+$t=1/V$ gives an integer value of modulus less than one after
+multiplication by $Y^d V^d$, by the radial Schwarz argument of
+\cite{LX}. Take a vanishing irreducible factor $h$, of point
+degree $d_0$ and the same type of height by the factor estimate
+there.
+
+The crucial point is a bound $e=A^{O(1)}$ on the order of
+$f=[h]_{d_0}$. Use the coefficient of $s^{d_0-d_1}$ with
+$d_1$ the first-pair degree. It is
+$t^{d_0}h_{\rm top}(z^b,1,S/t,1/t)$ for the part homogeneous
+of degree $d_1$ in the first pair. In the Laurent expansion in
+$z$ at infinity, $S$ has leading term $z^a B_{bk}(t)$
+coefficientwise in $t$, by the defining equation or Lagrange
+inversion. Among monomials
+$X^iY^{d_1-i}U^jV^l$ of this top part take the maximum of
+$bi+aj$. The coefficient at that $z$-exponent is
+$P(t,B_{bk}(t))$ with $P$ nonzero and both degrees $\le d_0$.
+Indeed the terms with that exponent give distinct pairs
+$(d_0-j-l,j)$, since these determine $l,j$ and then $i$.
+Lemma~\ref{shift} proves the required order bound.
+
+To recall the remainder of the construction, omit a variable
+occurring in $h$ and use all monomials through a new degree $d$
+in the other three. Give $s,t$ weights $e+2,e+3$ to pick a
+unique leading monomial of $f$. Divide bracket expansions by
+this leading term, subtracting multiples of $f$ up to weight
+$(e+3)(2Ad+3)$, as in the two-equation lemma of \cite{LX}.
+There are only $A^{O(1)}(d+1)$ possible remainder positions.
+After clearing a common power of the leading coefficient,
+the $z$-exponent bound is also $A^{O(1)}(d+1)$. Indeed each
+cancellation path has length at most the weight cutoff and
+the sum of its increases in total order is at most that cutoff.
+Thus the cost is $A^{O(1)}(d+1)^2$ equations against
+$\binom{d+3}3$ unknowns. Choosing $d=A^{O(1)}$ sufficiently
+large, all denominators and coefficient norms have logarithms
+$A^{O(1)}\log(2k)$ after the path products and minors.
+The resulting $J$ is coprime to $h$ by the omitted variable.
+For specialization, all nonzero denominator polynomials are
+in $z$ alone, and the root estimate of \cite{LX}, Lemma on
+size at the numerical slope, part 2, gives lower bounds
+$\exp(-A^{O(1)}\log^2(2k))$. This uses only fixed integer
+polynomials after clearing denominators, of degree below
+$[\Q(4^{1/(abk)}):\Q]$. Thus the same analytic argument forces
+$J=0$ at the point, excluding a nonzero constant as well.
+\end{proof}
+
+\section{Short residues of a fixed length}
+Write $e(x)=\exp(2\pi i x)$ in this section.
+\begin{lemma}\label{primes}
+Let $K=\log k$ and $P=\exp W$ for sufficiently large $k$, where
+\[
+ C_2(K^2\log K)^{1/3}\le W\le K/20.
+\]
+For a sufficiently large absolute $C_2$ there is an absolute
+$c_2>0$ such that with $B=\exp(c_2 W^3/K^2)$ at least
+$\gg P/(B\log P)$ primes $p\in[P,2P]$ satisfy
+\[
+ \frac{1}{B}\le \{k/p\}\le\frac{2}{B}.
+\]
+The constant $c_2$ can be decreased, increasing $C_2$ as needed.
+\end{lemma}
+\begin{proof}
+We give the needed quantitative saving, using the Vinogradov
+estimate of \cite[Lemma 4.1]{MRTST}. Set $E=W^3/K^2$.
+For $1\le h\le P$ we claim
+\begin{equation}\label{expsum}
+ \left|\sum_{P<p\le2P}e(hk/p)\right|
+   \ll P(\log P)^{C_3}\exp(-c_3 E)
+\end{equation}
+with absolute constants. For an interval $I\subset [X,2X]$,
+$P^{1/5}\le X\le 2P$ and $P^4\le F=|N|/X\le k^2$
+with $F\ge X^4$, the integer sum of $e(N/n)$ on $I$ is
+$\ll X\exp(-c_4 E)$ by that lemma. In fact
+$x^r|(N/x)^{(r)}|/r!=|N|/x$ lies between $F/2$ and $F$.
+Take a fixed admissible derivative constant, for example $8$.
+Condition (4.3) there holds since $E$ tends to infinity,
+and $(\log X)^3/(\log F)^2\gg E$.
+
+For completeness, write $1$ for the constant arithmetic function,
+$*$ for Dirichlet convolution and use subscripts for truncation.
+With $U=P^{1/4}$, Vaughan's identity here reads
+\[
+ \Lambda=\mu_{\le U}*\log-\mu_{\le U}*\Lambda_{\le U}*1
+          +\Lambda_{\le U}+\mu_{>U}*\Lambda_{>U}*1.
+\]
+This follows by $\log=1*\Lambda$ and $\mu*1$ the identity
+for convolution. Consider any subinterval of $(P,2P]$.
+For the first two terms fix the first variable or the product of
+the first two, respectively, calling it $d\le P^{1/2}$.
+The inner sum has phase $hk/(dn)$, $X=P/d$, $F=hk/P$,
+so the preceding estimate applies with a factor $O(\log P)$
+by partial summation if a logarithmic weight occurs. The outer
+coefficients have modulus at most $1$ or $\log d$ by
+$\sum_{v\mid d}\Lambda(v)=\log d$. Summing costs only
+logarithmic factors. The third term is absent.
+
+
+In the last term combine $\Lambda_{>U}*1$ into a coefficient
+bounded by $\log(2P)$. Use dyadic rectangles with $d\asymp D$,
+$n\asymp X$, $DX\asymp P$, $D,X\ge P^{1/4}/2$, and retain the
+interval condition on $dn$. Cauchy--Schwarz in $n$ and expansion
+in $d_1,d_2$ bound the squared modulus of each sum by
+\[
+ \ll X\log^2(2P)\left(DX+
+             D^2X\exp(-c_4 E)\right).
+\]
+Indeed the diagonal costs $O(DX)$ inside the parentheses.
+For $d_1\ne d_2$ the inner interval is an intersection of intervals,
+and $N=hk(1/d_1-1/d_2)$ gives $F\gg k/P^2$ and $F\ll hk/P$.
+These are within the required range for large $P$ since $k\ge P^{20}$.
+The diagonal saving suffices as $E\le W/400$.
+Deleting prime powers with exponent at least two and removing
+the logarithmic weight by partial summation proves \eqref{expsum}.
+
+Apply the Erd\H{o}s--Tur\'an discrepancy inequality up to
+$\lceil B^2\rceil\le P$, choosing $0<c_2<c_3/4$ small enough and
+$C_2$ large enough to absorb the logarithmic powers since
+$E\ge C_2^3\log K$. The discrepancy is $o(P/(B\log P))$
+in unnormalized counts. The prime number theorem gives the assertion.
+\end{proof}
+
+\section{A linear intersection estimate in finite characteristic}
+In the remainder let $p$ be an odd prime, $l$ a positive integer,
+$j_1=al$, $j_2=bl$, and $D$ a degree bound at least two.
+We use the conditions
+\begin{equation}\label{sizes}
+ p^{9/10}\le l,\qquad (2+A+D)^{C_4}l\le p
+\end{equation}
+for a sufficiently large absolute $C_4$. In particular $j_i<p$.
+All equations in this section are over $\overline{\F}_p$ unless
+a smaller field is specified.
+
+\begin{lemma}\label{rigid}
+On an irreducible surface of degree $\le D^2$ with dominant
+projections to $(x,y)$ and $(u,v)$, the identity
+\[
+ G_{j_1}(x)G_{j_2}(v)=G_{j_1}(y)G_{j_2}(u)
+\]
+forces $j_1=j_2$, $u=\pm x$, $v=\pm y$.
+\end{lemma}
+\begin{proof}
+The valuation argument in \cite{LX} works without a separability
+assumption on the projection. For clarity take the irreducible
+equation $P_0(x,y,u)$ of the projected surface and likewise for
+$v$, both of degrees $\le D^2$. For all but at most $2D^2$ roots
+$\xi$ of $G_{j_1}$ their leading coefficients in $u,v$ remain
+nonzero at $x=\xi$ with $y$ generic. Extend the valuation at
+$x-\xi$ to the function field of the surface. Both $u,v$
+are integral, and reduction forces the residue of $u$ to be a
+root $\eta$ of $G_{j_2}$. Thus $P_0(\xi,y,\eta)=0$ identically.
+There are $>D^4$ such pairs, so the coefficients in $y$ have
+a nonconstant common divisor by plane B\'ezout. Irreducibility
+forces $P_0=P_0(x,u)$. Exchanging the pairs of variables
+$x,y$ and $u,v$ simultaneously gives the corresponding result
+for $y,v$. Independence of $x,y$ now implies
+$G_{j_1}(x)/G_{j_2}(u)=G_{j_1}(y)/G_{j_2}(v)$ is constant.
+
+We justify the grid step in finite characteristic. A nonlinear
+irreducible plane curve of degree $d\le D^2$ with more than $d^2$
+rational points is defined over $\F_p$, by intersection with
+its Frobenius conjugate and normalization of one coefficient.
+On this curve every nonzero linear combination of the two
+coordinates is nonconstant. By the affine form of Bombieri's
+estimate \cite[Theorem A.37]{DGW}, the complete additive
+character sum for each such frequency has modulus $\le4d^2\sqrt p$
+as $d<p$. For two arithmetic progressions of lengths $j_1,j_2$
+and nonzero steps in $\F_p$, Fourier inversion bounds the number
+of curve points in their product by
+\[
+ d\,j_1 j_2/p+O(d^2\sqrt p\log^2 p).
+\]
+Indeed the zero frequency uses at most $dp$ points by vertical
+fibres, and the normalized Fourier coefficient sum in absolute
+value for an interval is $O(\log p)$ by the geometric sum,
+unchanged by nonzero scaling and translation. For the two centred
+root sets this bound is strictly below $j_1-2D^2$ by
+\eqref{sizes}. Hence $P_0$ is a line.
+
+Write $u=cx+d_0$ with $c\ne0$. Comparing degrees in the
+constant-ratio equation gives $j_1=j_2=j$. The map permutes
+the centred root set, so $jd_0=0$. The sum of squares of
+the roots is $j(j^2-1)/3\ne0$ under \eqref{sizes}.
+Thus $d_0=0$ and $c^2=1$. The same proof applies to $v$.
+\end{proof}
+
+For a polynomial $P$ of degree at most $D$ in four variables with
+pair degrees $d_1,d_2$ define
+\[
+ P^\flat(R,s,S,t)=s^{d_1}t^{d_2}P(R/s,1/s,S/t,1/t).
+\]
+Use $R=R_{j_1}(z^b,s)$ and $S=R_{j_2}(z^a,t)$ in characteristic
+$p$, defined by the monic product equations with the given constant
+terms. These roots are unique and even, as $p\nmid j_1j_2$.
+For $a=b=1$ let $m_\sigma(P)$ be the order in
+$(U-\sigma X,V-\sigma Y)$ for $\sigma=\pm1$, and otherwise set
+both orders to zero. As in \cite{LX} put
+\[
+ f_P^*=\frac{P^\flat(R,s,S,t)}
+ {(t-s)^{m_+(P)}(t+s)^{m_-(P)}}.
+\]
+
+\begin{lemma}\label{length}
+Suppose $h,J$ are coprime of degrees $\le D$ and nonconstant.
+Under \eqref{sizes} the quotient of $\F_p(z)[[s,t]]$ by
+$(f_h^*,f_J^*)$ for equations over $\F_p$ has length at most
+$C_5 (A+D+2)^{C_5}l$ with an absolute constant $C_5$.
+\end{lemma}
+\begin{proof}
+First extend the coefficients to an algebraic closure of
+$\F_p(z)$. The argument of the formal intersection proposition
+in \cite{LX} gives coprimality of the stripped series as follows.
+Each plane curve $G_{j_i}(x)-z^{abl}G_{j_i}(y)=0$ is smooth
+and irreducible by the critical-value argument and simple points
+at infinity, as $j_i<p$ and $G_{j_i}$ has simple roots.
+Neither axis divides either bracket, since the top pair part
+at $(z^b,1)$ or $(z^a,1)$ is nonzero and the other pair has
+degree smaller than the corresponding plane curve.
+
+
+For $a=b=1$ the exact multiplicities on $t=\sigma s$ are the
+stated $m_\sigma(P)$. In fact, putting $x=R/s,\ y=1/s$ makes
+$x,y$ algebraically independent over $\overline{\F}_p$ because
+$z^l=G_l(x)/G_l(y)$ and $s,z$ are independent.
+The first normal layer would have to vanish at the tangent
+direction
+\[
+ \left(\frac{G_l(x)G_l'(y)}{G_l'(x)G_l(y)},1\right)
+\]
+for the order to increase. The numerator and denominator are
+coprime by simplicity of the roots, and the rational root test
+precludes this vanishing since the denominator has degree
+greater than $D$. The other tangent coordinate comes from
+$d(1/t)/dt=-1/t^2\ne0$. This uses the first homogeneous
+normal layer, so no factorial division in high characteristic
+is required.
+A remaining common formal prime would give two pairs with both
+projections dominant over $\overline{\F}_p$. Indeed $s,t$ would
+be nonzero nonunits, each transcendental over the algebraically
+closed coefficient field, and the ratios both equal $z^{abl}$.
+Their locus has dimension two and degree $\le D^2$ by
+coprimality of the two equations and B\'ezout. Lemma~\ref{rigid}
+forces one of the removed diagonals. This proves finite colength,
+which descends to $\F_p(z)$ by ranks on truncations.
+
+We need a bound linear in $l$, since the available number of
+coefficients will be less than $p$. Write
+\[
+ C_j(R,s)=\prod_{i=1}^j (R+(2i-j-1)s),\quad
+ F=C_{j_1}(R,s) C_{j_2}(1,t)-C_{j_1}(1,s)C_{j_2}(S,t).
+\]
+We can use the first slope as a free coordinate in place of the
+common parameter. More explicitly there is a unique
+$z'=z+O(s)$ in $\F_p(z)[[s]]$ with
+$R_{j_1}((z')^b,s)=z^b$ by the invertible derivative $bz^{b-1}$.
+The substitution $z\mapsto z'$, fixing $s,t$, is a ring
+automorphism of $\F_p(z)[[s,t]]$, obtained by successive
+inversion modulo powers of the maximal ideal. It preserves lengths.
+The transformed second slope is the unique solution near $S=z^a$
+of $F(z^b,s,S,t)=0$, since the $S$ derivative is a unit at the
+origin. Hence we can keep $R=z^b$ fixed.
+
+If $a\ne b$, the length equals the local intersection multiplicity
+of
+\[
+ F(z^b,s,S,t),\quad h^\flat(z^b,s,S,t),\quad J^\flat(z^b,s,S,t)
+\]
+in the three coordinates $s,t,S$ at $(0,0,z^a)$, by eliminating
+$S$ in the completion. These degrees are $O(Al),O(D),O(D)$.
+The isolated intersection bound gives the claim. For clarity,
+if three polynomials $q_i$ of positive degrees $d_i$ have a
+finite local quotient at the point with dimension $r>0$, they
+form a regular sequence in the completed regular local ring.
+Take monomials in translated variables lifting a vector space
+basis $b_1,\ldots,b_r$ of that quotient. All products
+$b_j q_1^{a_1}q_2^{a_2}q_3^{a_3}$ for nonnegative exponents
+are linearly independent over the coefficient field.
+Indeed in any nontrivial finite linear dependence cancel the
+lowest power of $q_1$ and reduce modulo $q_1$. Do the same
+with $q_2$ and then $q_3$, each time cancelling a nonzerodivisor
+in the corresponding quotient. This yields a nontrivial
+dependence of the basis modulo all three. Counting products of
+degree $\le M$ using $\deg b_j+\sum_i d_i a_i\le M$ gives
+$rM^3/(6d_1d_2d_3)+O(M^2)$ independent polynomials in a space
+of dimension $M^3/6+O(M^2)$, so $r\le d_1d_2d_3$.
+The case of a unit gives zero length directly.
+
+If $a=b=1$ we use instead
+\[
+ S=R+(t^2-s^2)Z,\qquad
+ F^\#=\frac{F(R,s,R+(t^2-s^2)Z,t)}{t^2-s^2}.
+\]
+This is polynomial since $C_l$ is even in its second argument.
+For $P=h,J$, make the same substitution in $P^\flat$ and divide
+by $(t-s)^{m_+(P)}(t+s)^{m_-(P)}$ to get a polynomial $P^\#$.
+Indeed each normal ideal becomes divisible by the corresponding
+linear factor after inverting $s,t$, and neither factor divides
+$st$. The two linear factors are coprime as elements of the
+polynomial ring. After fixing $R=z$, the derivative of $F^\#$
+in $Z$ at $s=t=0$ is $-l z^{l-1}\ne0$, and $F^\#$ there is
+linear in $Z$. The unique local root for $Z$ therefore recovers
+the transformed second slope. Equivalently the difference
+$R_l(z',t)-R_l(z',s)$ is divisible by $t^2-s^2$ before or
+after substituting for $z'$. The stripped series are exactly the
+restrictions of $h^\#,J^\#$ to this root. Now
+$F^\#,h^\#,J^\#$ again have degrees $O(l),O(D),O(D)$
+in three variables, and their local quotient has finite length
+as proved above. The same isolated intersection bound applies.
+\end{proof}
+
+\section{Lifting a short calculation back to the original length}
+\begin{proof}[Proof of Theorem~\ref{gap}]
+We describe the quantitative choices last. Suppose a pair exists
+with multipliers and ratio of logarithms bounded by $A$.
+Use the two integer equations of Lemma~\ref{eqs} at this $k$
+and take $D=A^{O(1)}$ bounding their degrees.
+For all but $O(A^{O(1)}\log(2k))$ primes their reductions keep
+their separate degrees, pair degrees, coprimality and the two
+normal orders. To see this preserve a nonzero coefficient for
+each degree and first normal layer, and one nonzero coefficient of
+the resultant in each variable occurring in both polynomials.
+Gauss's lemma guarantees these resultants are nonzero, and any
+common factor would depend on some variable. For variables absent
+from one polynomial just keep that polynomial nonzero.
+The tested nonzero integers have logarithms $O(A^{O(1)}\log(2k))$
+by the determinant bound, proving the assertion.
+
+Use Lemma~\ref{primes} to choose a prime outside these exclusions
+with $l=k\bmod p$ satisfying \eqref{sizes}. We require
+\[
+ B_0=\left\lceil C_5(A+D+2)^{C_5}l\right\rceil,\qquad
+ B_0+4D+5<p.
+\]
+The choices below ensure this. Form the two stripped series at
+the original lengths $ak,bk$ in characteristic zero with free
+parameter $z$. Through order $B_0$ they have $p$-integral
+coefficients in the Laurent polynomial ring in $z$, and reduce
+to the two stripped series of Lemma~\ref{length}.
+In fact $ak\equiv al$, $bk\equiv bl\bmod p$, and adding
+$p$ to a length adds one full residue system of offsets modulo
+$p$ without changing the other offsets modulo $p$.
+Thus for $0<i<p-1$ the normalized moments agree modulo $p$
+by $\sum_{x\in\F_p}x^i=0$ in $\F_p$ and $p\nmid ablk$.
+The formal exponential, inversion and implicit series operations
+through these orders commute with reduction, since the indices
+and factorials used as denominators are units and the implicit
+derivative is one. The normal divisions are monic in $t$ and
+lose at most $2D$ orders. This proves the assertion.
+
+
+Use all monomial multiples of the two stripped series through
+degree $B_0$, modulo $\m^{B_0+1}$, $\m=(s,t)$.
+A minor nonzero in $\F_p(z)$ remains nonzero in $\Q(z)$,
+so the dimension of the truncated quotient in characteristic
+zero is at most $B_0$. Its $B_0$th maximal-ideal power vanishes
+by nilpotence and dimension, as in \cite{LX}.
+Solving by a maximal minor gives
+\[
+ d(z)s^{B_0}=E_1 f_h^*+E_2 f_J^*\pmod{\m^{B_0+1}},
+ \qquad d(z)\ne0
+\]
+over $\Q[z,z^{-1}]$ with $E_i$ polynomials in $s,t$.
+Put $P=e^W$ as in Lemma~\ref{primes}. The total degrees,
+absolute Laurent exponents and logarithmic heights including
+common denominators are bounded by $(P+A+K)^{O(1)}$.
+Indeed the series estimates of \cite{LX} now use orders at most
+$B_0+2D$, and the minors have order $O((B_0+1)^2)$.
+These estimates involve $\log k$ rather than $k$ because the
+moments of any given order are polynomials in the length with
+degrees and logarithmic heights polynomial in that order.
+
+If $k$ is larger than a sufficiently large polynomial in $P+A+K$,
+the root estimate from \cite{LX} at $z_0=4^{1/(abk)}$ gives
+\[
+ |d(z_0)|\ge \exp(-(P+A+K)^{O(1)}).
+\]
+Here the exponents and coefficient heights of $d$ enter the
+Matveev argument polynomially, the degree of $z_0$ is at least
+$k/2$, and the exponent $abk$ enters logarithmically.
+For $s=1/Y,t=1/V$ both stripped series vanish at $z=z_0$,
+since these are exact representations and $V>Y$ if $a=b$.
+As in the proof of \cite{LX}, the difference in the last
+formal identity is analytic on the polydisk of radius
+$(400Ak)^{-1}$ with modulus $\le\exp((P+A+K)^{O(1)})$.
+For the divisions one bounds the layer of order $n$ before
+division by a factor $(n+1)^{2D}$ times its original coefficient
+bound, then sums on the smaller disk. The radial Schwarz bound
+therefore gives
+\[
+ |d(z_0)|Y^{-B_0}\le
+  \exp((P+A+K)^{O(1)})Y^{-(B_0+1)},
+\]
+absorbing $(400Ak)^{B_0+1}$. In particular
+$\log Y\le(P+A+K)^{O(1)}$.
+
+To check all choices, first take an absolute exponent $M$ large
+enough for the polynomial bounds and required thresholds in this
+proof, including Lemma~\ref{eqs} and the last estimate. Put
+$W=\nu u$ with a fixed $0<\nu<1/(100M)$ and $P=e^W$.
+Let $B=\exp(c_2 W^3/K^2)$ as in Lemma~\ref{primes} with
+$c_2$ small enough that $B\le P^{1/100}$.
+Set $A=\lceil\exp(cu^3/K^2)\rceil$ with $c>0$ so small
+relative to $c_2\nu^3$ and the previous polynomial exponents
+that $B$ dominates all required fixed powers of $A$,
+in particular $4(2+A+D)^{C_4}$ and $8C_5(A+D+2)^{C_5}$.
+Increase $C$ in the lower bound on $u$ so that
+$W\ge C_2(K^2\log K)^{1/3}$. Thus $P\gg K^M$ eventually,
+$P/(B\log P)$ exceeds the number of excluded primes, and
+$p/B\le l\le2p/B$ gives both \eqref{sizes} and $B_0+4D+5<p$.
+Finally $k\ge e^u$ and $\log Y\ge e^u$ both exceed
+$(P+A+K)^M$ for all sufficiently large $k$.
+This justifies the uses of the lemmas and contradicts the last
+estimate. There was no removal of any exceptional $k$.
+\end{proof}
+
+\paragraph{Scope.}
+The bound only concerns pairs. Even the stronger spacing permits
+one point at each of an unbounded sequence of exceptional lengths
+for existence. The auxiliary primes are used to prove rank of a
+finite matrix over $\Q(z)$ at a fixed length. They do not impose
+an obstruction to a single solution modulo those primes.
+The companion \texttt{check.py} covers finite identities.
+The eight lemmas in \texttt{ModularGaps.lean} cover the elementary
+change of coordinates, nonzero reduction implication, affine signs
+and truncation inequality. See \texttt{checks.txt} for the versions
+and outputs. The main estimates and geometric argument have not
+been formalized.
+
+\begin{thebibliography}{9}
+\bibitem{LX} Project, \emph{A density-one exclusion for ratio four
+and separation at proportional block lengths}, Part LX,
+\texttt{lengths/part60/Power-Gaps.tex}.
+\bibitem{MRTST} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao
+and J. Ter\"av\"ainen, \emph{Singmaster's conjecture in the interior
+of Pascal's triangle}, Quart. J. Math. 73 (2022), 1137--1177,
+\href{https://arxiv.org/abs/2106.03335}{arXiv:2106.03335},
+Lemma 4.1.
+\bibitem{DGW} Z. Dvir, A. Gabizon and A. Wigderson,
+\emph{Extractors and rank extractors for polynomial sources},
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/DGW07/DGW09.pdf}{author PDF},
+Theorem A.37 (affine Bombieri estimate).
+\end{thebibliography}
+\end{document}
