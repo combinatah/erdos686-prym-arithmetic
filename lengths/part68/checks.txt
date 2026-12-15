@@ -1,0 +1,101 @@
+Part LXVIII and addendum. Verification record, 15 December 2026
+==============================================================
+
+Both manuscripts are research drafts. They use geometric integrality
+from the Part V addendum and the vanishing criterion in Stacks 0E3A.
+The short-list statement is per prescribed support, for sufficiently
+large k. Neither the full last-minimum bound nor exclusion of an
+arbitrary residual integer point is proved. No new length is claimed.
+
+Python 3.9.6, standard library. Run from the repository root.
+Keep assertions enabled. Each output was reproduced in a second run.
+
+python3 -B lengths/part68/grid.py
+all supports k, count, max bits 2 5 5
+all supports k, count, max bits 3 130 18
+all supports k, count, max bits 4 6885 35
+sample supports k, (size, certificate bits) 5 [(8, 22), (8, 32), (5, 34), (3, 15), (6, 19), (8, 33)]
+sample supports k, (size, certificate bits) 6 [(12, 16), (12, 64), (6, 15), (4, 16), (9, 59), (12, 53)]
+sample supports k, (size, certificate bits) 7 [(16, 28), (16, 76), (7, 38), (6, 61), (12, 45), (16, 79)]
+sample supports k, (size, certificate bits) 8 [(21, 35), (21, 113), (8, 54), (8, 33), (16, 71), (21, 101)]
+sample supports k, (size, certificate bits) 9 [(27, 26), (27, 173), (9, 45), (10, 48), (20, 103), (27, 145)]
+sample supports k, (size, certificate bits) 10 [(33, 43), (33, 202), (10, 67), (12, 64), (25, 98), (33, 238)]
+sample supports k, (size, certificate bits) 11 [(40, 51), (40, 240), (11, 95), (15, 84), (30, 188), (40, 292)]
+
+Every subset of at most floor(k^2/3) cells at k = 2, 3, 4 is
+covered. The 42 larger tests are selected examples, with a fixed seed.
+Each integer vector is checked against every contact row and the
+independent free columns give the dimension of the rational space.
+Bit lengths bound the last minimum from above. No assertion of
+optimality or generation over the integers is made.
+
+python3 -B lengths/part68/scheme.py
+Rational coordinate reductions 525
+Product spans with a geometric condition and a removed direction 120
+
+Ordinary Newton polynomials were reduced and verified by exact
+monic polynomial division. The synthetic product spaces are checked
+modulo 1000003, including extra order at an already prescribed point.
+They are constructed examples, not base schemes computed from all short
+lattice vectors. For each, one independent direction is also deleted
+before rechecking multiplication.
+
+python3 -B lengths/part68/metric.py
+Singleton determinant identities 97
+Local evaluations on lifted congruences 252
+Individual line covers on the dense supports 21560
+
+The one-dimensional formula is compared to orthogonal projection
+and to covolumes using saturated integer kernels. The second group
+uses congruences lifted to precision 2e+1 at e = 1, 2, 4. It checks
+the image ideal by unit-pivot elimination, not by assuming smooth
+reduction of the entire curve. The last group counts individual
+cells in the dense line-cover examples at multiples of 20 through 220.
+
+python3 -B lengths/part68/taylor.py
+k, inverse blocks, ranks, local specializations 2 16 21 8
+k, inverse blocks, ranks, local specializations 3 16 21 36
+k, inverse blocks, ranks, local specializations 4 16 21 64
+k, inverse blocks, ranks, local specializations 5 16 21 150
+k, inverse blocks, ranks, local specializations 6 16 21 216
+k, inverse blocks, ranks, local specializations 7 16 21 392
+totals 96 126 866
+Unique prime-power positions 42350
+
+For k = 2 through 7 the formal branches are computed by substitution
+over Q through degree seven. The inverse is tested in both orders.
+The truncated degree constraints have full row rank modulo 1000003
+in 126 configurations at orders 2 through 8. The specializations use
+small primes and integral approximations of the formal branches.
+The last count checks individual prime-power assignments to just one
+block over 2 <= k <= 32 and 0 <= n <= 299 at the first 14 primes.
+These are local examples, with no claim of global representations.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Local mathlib checkout, independent of the repository's pinned environment.
+lean lengths/part68/LastMinimum.lean
+'Erdos686.LastMinimum.degree_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.LastMinimum.many_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.LastMinimum.growth_steps' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.degree_after_product' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.no_infinity' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.growth_once' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.growth_iterated' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.quotient_exact' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.span_steps' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.strict_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.LastMinimum.omitted_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.LastMinimum.two_top_layers' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.truncation_defect' depends on axioms: [propext, Quot.sound]
+'Erdos686.LastMinimum.higher_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.LastMinimum.two_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.LastMinimum.rank_one_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exited zero. The sixteen lemmas cover selected numerical,
+dimension, iteration and linear algebra steps. The common-zero scheme
+argument, the lattice theorem, Taylor interpolation and the final
+number-theoretic consequences have not been formalized.
+
+Both LaTeX sources passed structural checks for matched braces and
+environments, labels, references and citations. No TeX engine was
+available locally. The manuscripts were not compiled to PDF.
