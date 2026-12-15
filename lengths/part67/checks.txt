@@ -1,0 +1,61 @@
+Part LXVII and addendum. Local verification, December 2026
+==========================================================
+
+Python 3.9.6, standard library only. check.py also reads the Part LXVI
+determinant and interpolation routines. Run from the project root.
+
+python3 -B lengths/part67/check.py
+Divided binomial derivative denominators: 10881
+Scaled resultants and local multiplicities: 108
+Convolution, pair sums and large-point charges: 120 cases
+k, slope, mass share in the fixed selection: 4096 34 1
+k, slope, mass share in the fixed selection: 4096 66 149/2048
+k, slope, mass share in the fixed selection: 16384 34 1
+k, slope, mass share in the fixed selection: 16384 130 4259/65536
+k, slope, mass share in the fixed selection: 65536 34 1
+k, slope, mass share in the fixed selection: 65536 258 131721/2097152
+k, slope, mass share in the fixed selection: 262144 34 1
+k, slope, mass share in the fixed selection: 262144 514 2099537/33554432
+Finite controls only. No block-equation solution is inferred.
+
+python3 -B lengths/part67/lattice.py
+HNF lattices through index 30: 762
+Ranks in the finite shift square: [(0, 210), (1, 480), (2, 72)]
+Slope fibres at all residues through modulus 44: 989
+Finite controls for lattice averaging and boundary estimates only.
+
+The mass shares are conditional on the support of the synthetic
+array. The selection uses slope 34 for every row in the table.
+The exact selection matching the changed slope always contains
+the entire support, which is the obstruction in the addendum.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Local mathlib checkout, separate from the pinned repository project.
+lean lengths/part67/ParallelLines.lean
+'Erdos686.ParallelLines.boundary_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ParallelLines.short_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ParallelLines.truncation_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ParallelLines.diagonal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ParallelLines.threshold_formula' depends on axioms: [propext]
+'Erdos686.ParallelLines.res_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ParallelLines.difference_charge' depends on axioms: [propext, Quot.sound]
+'Erdos686.ParallelLines.all_shifted_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ParallelLines.high_interval_size' depends on axioms: [propext, Quot.sound]
+'Erdos686.ParallelLines.line_factor' depends on axioms: [propext]
+'Erdos686.ParallelLines.gap_index' depends on axioms: [propext]
+'Erdos686.ParallelLines.sum_index' depends on axioms: [propext, Quot.sound]
+'Erdos686.ParallelLines.interpolation_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ParallelLines.positive_consumption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.ParallelLines.energy_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exited zero. The fifteen statements are supporting steps.
+The finite Python examples check identities and bounds on synthetic
+inputs. Neither constitutes a verification of the complete arguments.
+Both LaTeX sources passed structural checks for braces, environments,
+labels, references and citations. No TeX engine was available.
+
+The main proof uses L >= c k log(2k). The lattice addendum instead
+uses H = L/log(2k) tending to infinity, with index at most C H.
+The addendum uses the translated-zero lemma of Part LXVI, the
+height growth in Part LXIV, and Part XLVII in the very high range.
+Both manuscripts are proof drafts. There is no complete exclusion.
