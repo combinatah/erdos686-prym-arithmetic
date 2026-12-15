@@ -1,0 +1,51 @@
+Part LXVI. Verification record, December 2026
+==============================================
+
+Finite checks, Python 3.9.6, standard library only
+python3 lengths/part66/check.py
+Block pairs and both diagonal divisibilities: 612
+Translated CRT evaluations: 63
+Resultant multiplicities: 96
+Rounding, progression expansion and strip cardinalities: passed
+Linear forms, lattice counts and clipped excess: 720
+Paired model: axes and diagonals k = 64, 128, 256, 512, 2048; all lines k = 2048
+Finite tests only. No ratio-four solution is assumed or generated.
+
+The first checks use block pairs with different ratios and synthetic
+labels. The CRT cases create high prime powers at prescribed positions.
+The Sylvester test uses exact integer determinants and rational Newton
+interpolation. The all-lines test counts every primitive direction
+with maximum step below 16. The remaining directions contain at most
+ceil(k/16) points on the square. The example is an abstract mass array.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Local mathlib checkout, separate from the pinned repository project.
+lean lengths/part66/TranslatedGrid.lean
+'Erdos686.TranslatedGrid.determinant_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.recover_intersection' depends on axioms: [propext, Quot.sound]
+'Erdos686.TranslatedGrid.intersection_back' depends on axioms: [propext, Quot.sound]
+'Erdos686.TranslatedGrid.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.clipped_pair' depends on axioms: [propext, Quot.sound]
+'Erdos686.TranslatedGrid.subproduct_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.translated_difference' depends on axioms: [propext]
+'Erdos686.TranslatedGrid.paired_translation' depends on axioms: [propext]
+'Erdos686.TranslatedGrid.pair_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.mass_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.weighted_cauchy_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.round_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.box_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.fourier_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.dimension_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.mass_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos686.TranslatedGrid.fifth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exited zero for seventeen supporting lemmas. No full formalization
+of the translated-zero lemma, interpolation, distribution estimates or
+numerical obstruction is claimed.
+
+The LaTeX source passed structural checks for matched environments, braces,
+labels, references and citations. No TeX engine was available.
+The height growth used for the limiting interpretation comes from Part
+LXIV (Separating-Primes.tex), invoking Matomaki et al., Proposition 1.12(i).
+The estimates in terms of W themselves do not require this external input.
+The manuscript is a research draft. It gives no complete exclusion.
