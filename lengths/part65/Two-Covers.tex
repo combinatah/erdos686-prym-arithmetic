@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Part LXV. Few prime divisors in a single pair of blocks\\
+\large Interpolation at the degree of the denominator}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a disjoint representation of four at sufficiently large length
+\(k\), put \(K=\log(2k)\) and \(L=\log(n+k)\). If \(L>10^{12} K^2\),
+neither block can contain two terms each having at most two distinct
+prime divisors. More generally, for each \(t\ge3\) each block
+contains at most \(t\) terms with at most \(t\) distinct prime divisors if
+\(L>C_t K^2\) and \(k\) is sufficiently large in terms of \(t\).
+We also give a bound for partial coverage by arbitrary opposite
+terms and an all-height consequence of the separation theorem of
+Part LXIII. These are necessary conditions. The proof uses
+Matveev's bound and does not use an abc or Vojta conjecture.
+\end{abstract}
+
+\section{One point}
+Our variables are integers
+\begin{equation}\label{eq}
+ k\ge2,\quad n\ge0,\quad m\ge n+k,\qquad
+ \prod_{i=1}^k (m+i)=4\prod_{j=1}^k(n+j).
+\end{equation}
+All logarithms are natural. Use \(K,L\) as in the abstract and set
+\(\lambda=4^{1/k}\). Let \((x,y)\) be either \((m,n)\) or
+\((n,m)\), \(A_i=x+i,\ B_j=y+j\), and
+\[
+ c_i(J)=\frac{A_i}{\gcd(A_i,\prod_{j\in J} B_j)},\qquad
+ c_i(t)=\min_{\substack{J\subseteq\{1,\dots,k\}\\ |J|\le t}} c_i(J).
+\]
+These are positive integers. Write \(\omega(a)\) for the number
+of distinct prime divisors of \(a\). The word cover refers to
+\(A_i\mid c_i(J)\prod_{j\in J}B_j\).
+
+\begin{theorem}\label{main}
+There is an effective absolute \(C\) with the following properties.
+\begin{enumerate}
+\item For \(k\ge5\) and any two distinct indices \(i,h\) in
+one block,
+\[
+      L\le C K\big(K+\log\lcm(c_i(2),c_h(2))\big).
+\]
+In particular if \(\omega(A_i),\omega(A_h)\le2\) then
+\(L\le 10^{12} K^2\).
+\item For \(t\ge3\), put \(s=t+1,\ u=t-2,\ D=su\).
+If \(k>2D\) and \(s\) indices \(i\) in one block all satisfy
+\(\omega(A_i)\le t\), then
+\[
+                  L\le C D^7\log(2D)K^2 .
+\]
+\end{enumerate}
+The same conclusions apply after interchanging the two blocks.
+\end{theorem}
+
+For example the theorem excludes a single high candidate with
+two such terms at \(t=2\), even if the other \(2k-2\) terms are
+unrestricted. In Part LXII \cite{LXII} the number for \(t=2\)
+was bounded by \(O_\epsilon(k^\epsilon)\) over both blocks
+without this height assumption. The explicit constant for two terms is large. No numerical
+constant is extracted for the general case.
+
+\begin{lemma}\label{matching}
+If \(\omega(A_i)\le t\), then \(c_i(t)\le4k^t\).
+\end{lemma}
+\begin{proof}
+For a prime \(p\mid A_i\) let \(a=v_p(A_i)\) and
+\(h=\lfloor\log k/\log p\rfloor\). The contribution from
+the levels \(p^e\le k\) to the two product valuations differs
+by at most \(h\), by counting multiples at each level.
+The remaining levels in each block contribute exactly
+\(\max(0,\max v_p-h)\), since \(p^{h+1}>k\).
+By \eqref{eq} these latter contributions differ by at most
+\(h+v_p(4)\). The opposite maximum is at least \(h\) since
+\(p^h\le k\). It is therefore at least \(a-h-v_p(4)\).
+Take a maximizing index for each prime divisor and keep each
+chosen index just once. The missing part divides
+\(\prod_{p\mid A_i}p^{h+v_p(4)}\le4k^t\).
+\end{proof}
+
+\begin{lemma}[Separation, cf.\ Parts VII and LX]\label{sep}
+Let \(0\ne P\in\Z[X,Y]\) have total degree \(1\le d<k/2\) and
+\(h=\log(2+\|P\|_1)\), with the coefficient sum norm.
+If \(P(m,n)=0\), then
+\[
+               L\ll d^4\log(2d)\,hK .
+\]
+All implied constants in this note are effective and absolute
+unless otherwise specified. The all-height application uses
+the thresholds of Part LXIII separately.
+\end{lemma}
+\begin{proof}
+If \(n<k\) the estimate holds. Otherwise the extreme ratios of
+the terms in \eqref{eq} give
+\((m+k)/(n+k)\le\lambda\le(m+1)/(n+1)\), whence
+\(m/n=\lambda+O(k/n)\) and \(m/n\le3\).
+Let \(Q(T)=P_d(T,1)\), with \(P_d\) the highest homogeneous
+part. Dividing by \(n^d\) and bounding the derivative gives
+\[
+          |Q(\lambda)|\le \exp(h+O(d+K)-L).
+\]
+The polynomial \(Q\) is nonzero. The degree of \(\lambda\)
+is \(k/\gcd(k,2)\), by Eisenstein for the corresponding root
+of 2 and coprimality of the reduced exponent. In particular
+\(Q(\lambda)\ne0\).
+
+For a root \(\beta\) of \(Q\) within \(1/(2k)\) of \(\lambda\),
+write \(b=[\Q(\beta):\Q]\). Only \(\lambda\) in this disk
+can satisfy \(z^k=4\), by the separation of the \(k\)-th roots
+of unity. Thus \(\beta^k/4-1\ne0\). The Mahler measure of
+the primitive minimal polynomial of \(\beta\) is at most
+\(\|Q\|_1\), by factorization and the unit-circle bound.
+Consequently \(b h_{\rm abs}(\beta)\le h\), for the absolute
+logarithmic Weil height. Apply the complex form of Matveev's
+theorem \cite[Theorem 9.4]{BMS} to the two numbers \(\beta,4\)
+with exponents \(k,-1\). The principal logarithms are bounded
+and the modified heights may be taken as \(O(h),O(b)\).
+We obtain
+\[
+         \log|\beta^k/4-1|\ge -C_0\cdot
+            b^3\log(2b)\,hK .
+\]
+The derivative of \(z^k/4\) is \(O(k)\)
+on the joining segment. Hence
+\(\log|\lambda-\beta|\ge-C_1 d^3\log(2d)\,hK\).
+The same holds for roots outside the disk. Multiply the bounds
+for at most \(d\) roots with multiplicity and use the nonzero
+integer leading coefficient. A constant \(Q\) has modulus at
+least one. Comparing with the upper bound proves the lemma.
+\end{proof}
+
+\section{Two exact identities}
+Take distinct \(A=x+i,\ A'=x+h\) with
+\(A\mid cB_1B_2\) and \(A'\mid cD_1D_2\), where
+\(B_\ell=y+b_\ell,\ D_\ell=y+d_\ell\) are opposite terms.
+Here \(c=\lcm(c_i(2),c_h(2))\) suffices by padding the
+minimizing sets if necessary. The two sets may intersect. Then
+\begin{equation}\label{two}
+ z=c\frac{(A'B_1-AD_1)(A'B_2-AD_2)}{AA'}
+   = A'\frac{cB_1B_2}A+A\frac{cD_1D_2}{A'}
+      -c(B_1D_2+B_2D_1)\in\Z .
+\end{equation}
+For \(n\ge k\), the terms have size \(\asymp n\) and each
+difference is \(O(kn)\), giving \(|z|\ll ck^2\).
+After clearing, \eqref{two} is a polynomial relation in
+\(x,y\) of degree two and logarithmic height \(O(K+\log c)\).
+Indeed the coefficient of \(y^2\) is \(c(h-i)^2\).
+Lemma~\ref{sep} and Lemma~\ref{matching} give part 1 of
+Theorem~\ref{main}. Cases \(n<k\) are immediate.
+
+\paragraph{Numerical constant.}
+Suppose \(k\ge5,\ n\ge k\) and \(\omega(A),\omega(A')\le2\).
+Then \(\lambda<4/3,\ m+k\le3n\). Each difference in
+\eqref{two} has absolute value at most \(6kn\), by writing it
+as \((h-i)B_\ell+A(b_\ell-d_\ell)\).
+Thus \(|z|\le36ck^2\), and each difference polynomial has norm
+at most \(3k^2\). Write \(H\) for the logarithmic height of the resulting relation. Then
+\[
+ H\le\log(2+9ck^4+36ck^2(k+1)^2)
+ \le\log c+6K\le10K,
+\]
+since \(c\le16k^4\). Use the variables in the order \(m,n\).
+In Lemma~\ref{sep} the upper bound for the quadratic is explicitly
+\[
+ |Q(\lambda)|\le e^H(6k+3)/n\le e^{H+4K-L}
+\]
+by \(|m/n-\lambda|\le k/n\) and \(\log(n+k)\le\log(2n)\).
+For a nonreal quadratic root the nonzero integer discriminant
+gives \(|\Im\beta|\ge e^{-H}/2\).
+For a real root within \(1/(2k)\) of \(\lambda\) use the real
+case of \cite[Theorem 9.4]{BMS}. Here \(b\le2\), the modified
+heights are bounded by \(H,3\), and
+\(1.4\cdot30^5\cdot2^{4.5}<8\cdot10^8\).
+It follows that
+\[
+ \log|\beta^k/4-1|>
+ -8\cdot10^8\cdot4\cdot2\cdot 2K\cdot3H
+ \ge -4\cdot10^{10}HK .
+\]
+The derivative on this segment has modulus below \(2k\) by
+\((1+1/(2k))^k<2\) and \(\lambda^k=4\).
+Thus every root contributes logarithmic distance at least
+\(-4\cdot10^{10}HK-K\). Combining with the upper bound gives
+\(L\le 8\cdot10^{10}HK+H+6K\le10^{12}K^2\).
+For \(n<k\), \(L<K\) already suffices.
+
+\paragraph{Opposite blocks.}
+There is a useful qualification for opposite terms. Let
+\(A=x+i,\ B=y+j,\ A_\ell=x+a_\ell,\ B_\ell=y+b_\ell\),
+with \(A\mid cB_1B_2,\ B\mid cA_1A_2\). The identity is now
+\[
+ c\frac{(A_1B_1-AB)(A_2B_2-AB)}{AB}
+   =\frac{cA_1A_2B_1B_2}{AB}-c(A_1B_1+A_2B_2)+cAB .
+\]
+The first term on the right need not be an integer for a
+common \(c\), but multiplication by one more \(c\) suffices.
+The same height bound follows if either list omits the
+distinguished opposite term, by the coefficient of \(x^2\)
+or \(y^2\). If both lists include it, write the other entries
+as \(A^*,B^*\), and \(G=\gcd(A,B)\).
+Then \(A/G\mid c B^*, B/G\mid c A^*\). Hence
+\[
+          \frac{AB}{G^2}\mid c^2(A^*B^*-AB).
+\]
+The difference is \(O(kn)\) and cannot vanish for \(L>C_2 K^2\)
+by Lemma~\ref{sep} applied to the nonzero linear difference
+of the products (lists have distinct entries). In this last
+case \(G\gg\sqrt{n/k}/c\). This explains why the same-side
+conclusion alone does not exclude two terms in opposite blocks.
+
+\section{Interpolation with a prescribed denominator}
+We give the general argument, including the case where different
+terms have different numbers of covering positions.
+
+\begin{theorem}\label{jet}
+Select distinct indices \(i\) in one block and nonempty sets
+\(J_i\) in the opposite block. Write \(t_i=|J_i|\) and let
+\(u_i\ge1\) be integers. Put \(D=\sum_i u_i\) and
+\(c=\lcm_i c_i(J_i)\). If
+\begin{equation}\label{budget}
+                 \sum_i t_i u_i(u_i+1)<D(D+3),
+\end{equation}
+there exists a nonconstant \(R\in\Z[X,Y]\) with
+\[
+ R(x,y)=0,\quad\deg R\le D,\qquad
+ h(R)\ll D^3 K+D\log c .
+\]
+In particular, if \(2D<k\) then
+\begin{equation}\label{forced}
+ L\ll D^4\log(2D)K\big(D^3 K+D\log c\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take the monomials of degree at most \(D\) except \(X^D\).
+Their number is \(D(D+3)/2\). Require an integer linear
+combination \(P\) to vanish to order at least \(u_i\) at every
+\((-i,-j)\) for \(j\in J_i\). These are at most
+\(\sum_i t_i u_i(u_i+1)/2\) homogeneous linear constraints
+on the coefficients, using the coefficients of the translated
+polynomial in total degrees less than \(u_i\).
+The entries are bounded by \((2k)^D\), from the binomial formula.
+By \eqref{budget} there is a nonzero solution with
+\(h(P)\ll D^3 K\). Indeed use maximal independent rows, as
+many independent columns and one extra column, and the signed
+maximal minors. For rank zero take a single monomial.
+The determinant bound follows from \(r!(2k)^{Dr}\) for
+rank \(r=O(D^2)\), using \(\log(2D)\ll D\).
+
+For each selected \(i\), write \(P=\sum_a (X+i)^a P_{ia}(Y)\).
+For \(a<u_i\), the polynomial \(P_{ia}\) is divisible in
+\(\Z[Y]\) by \(\prod_{j\in J_i}(Y+j)^{u_i-a}\), since
+the distinct monic linear factors have the required orders.
+Thus \(A_i^{u_i}\mid c^{u_i}P(x,y)\), term by term, also
+for \(a\ge u_i\). This avoids a coprimality assumption on the
+opposite terms. Set
+\[
+ T(X)=\prod_i(X+i)^{u_i},\qquad
+ M=c^D\prod_{i<h}|i-h|^{\max(u_i,u_h)}
+\]
+where the pairs run over the selected indices. We have
+\(T(x)\mid M P(x,y)\). To verify this at a prime \(p\),
+choose \(h\) maximizing \(u_hv_p(A_h)\). For \(i\ne h\), use
+\[
+ \min(u_i v_p(A_i),u_h v_p(A_h))
+ \le \max(u_i,u_h)\min(v_p(A_i),v_p(A_h)).
+\]
+The minimum of the two valuations on the right is at most
+\(v_p(i-h)\). The selected maximum is
+accounted for by \(c^D P(x,y)\) and all remaining valuations
+by these pair factors. In particular
+\(\log M\le D\log c+O(D^2K)\).
+
+Now \(z=M P(x,y)/T(x)\) is an integer. If \(n\ge k\) the
+variables are at most \(3n\) and \(T(x)\ge n^D\). If \(n<k\)
+they are \(O(k)\) by the extreme ratios and \(T(x)\ge1\).
+In either case \(\log(2+|z|)\ll D^3K+D\log c\). Then
+\[
+                       R(X,Y)=M P(X,Y)-z T(X)
+\]
+has the required height, since \(\|T\|_1\le(1+k)^D\).
+If \(z\ne0\), its coefficient of \(X^D\) is \(-z\).
+Otherwise \(R=MP\ne0\). It vanishes at \((x,y)\), hence
+is nonconstant. Apply Lemma~\ref{sep}, swapping the variables
+if necessary, to obtain \eqref{forced}.
+\end{proof}
+
+The use of the integer \(z\) allows degree exactly \(D\).
+A direct smallness argument forcing \(P(x,y)=0\) would
+generally require a strict degree saving.
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 2]
+Choose minimizing \(J_i\) of size at most \(t\), padding to
+size \(t\). By Lemma~\ref{matching} their residuals are at
+most \(4k^t\), so \(\log c\ll stK\).
+For \(s=t+1,\ u_i=u=t-2\) the difference between the
+right and left sides of \eqref{budget} is
+\[
+                  su\big((s-t)u+3-t\big)=su>0.
+\]
+Since \(st\le 3D\) for \(t\ge3\), \eqref{forced} proves the claim.
+\end{proof}
+
+\begin{corollary}\label{harmonic}
+For a fixed list of positive integers \(t_i\), if
+\(\sum_i 1/t_i>1\), there are constants \(C_3,k_0\) depending
+only on the list such that, for \(k\ge k_0\) and \(L>C_3K^2\),
+distinct indices in one block cannot all satisfy
+\(\omega(A_i)\le t_i\). The same holds if \(\omega(A_i)\le t_i\)
+is replaced by \(c_i(t_i)\le k^b\) for any fixed \(b\), allowing
+the constants to depend on \(b\).
+\end{corollary}
+\begin{proof}
+Set \(U=\sum 1/t_i\), let \(a\) be a large common multiple
+of the \(t_i\), and take \(u_i=a/t_i\). The right side of
+\eqref{budget} minus its left side is
+\(a^2 U(U-1)+a(3U-\#\{i\})>0\).
+The claim follows from Theorem~\ref{jet} and
+Lemma~\ref{matching}. At \(U=1\) this proof also works
+for two indices, which is the case \(t_1=t_2=2\).
+\end{proof}
+
+\section{An all-height application}
+This section uses the exceptional-representation theorem of the
+project proof draft \cite[Theorem 1]{LXIII}.
+Fix \(0<\eta<1/4\). There is a \(\gamma>0\) such that for
+all sufficiently large \(T\), at most one representation with
+\[
+                 T\le k\le\exp((\log T)^{5/4-\eta})
+\]
+can have any of the following properties in either block.
+\begin{enumerate}
+\item One term is a prime power.
+\item Two distinct terms each have at most two distinct prime divisors.
+\item For some \(3\le t\le(\log k)^\gamma\) there are at least
+\(t+1\) terms each having at most \(t\) distinct prime divisors.
+\end{enumerate}
+The bound is for the union, over all heights and both parities.
+Indeed for the first property take \(D=t_1=u_1=1\);
+for the second take \(u_1=u_2=1,\ t_1=t_2=2\).
+For the last use the weights of Theorem~\ref{main}.
+The resulting degrees and heights are \(O(t^2)\) and
+\(O(t^6 K)\), respectively. Take \(6\gamma<\delta\)
+with \(\delta\) from \cite[Theorem 1]{LXIII}.
+All three properties fall under that theorem. As there,
+iteration gives \(O_\eta(1+\log\log\log(20X))\) possible
+lengths through \(X\). A single exceptional length is still possible.
+
+\section{Scope}
+The main theorem is pointwise and independent of Part LXIII.
+It does not show that sufficiently many terms have a small cover.
+For instance the numerical array with every entry \(1/k\) has
+unit row and column sums and gives vanishing mass on any fixed
+number of cells as \(k\) grows. This is a test of the limitation of
+a mass argument and supplies no example of integer blocks.
+The adjacent case \(m=n+k\) is included throughout.
+
+\begin{thebibliography}{9}
+\bibitem{BMS} Y. Bugeaud, M. Mignotte and S. Siksek,
+\emph{Classical and modular approaches to exponential Diophantine
+equations I. Fibonacci and Lucas perfect powers}, Ann. of Math.
+163 (2006), 969--1018,
+\href{https://arxiv.org/abs/math/0403046}{arXiv:math/0403046}.
+\bibitem{LXII} Project, Part LXII, \emph{A single representation
+forces restrictions on the prime factors in its two blocks},
+\texttt{lengths/part62/Sparse-Fibres.tex}.
+\bibitem{LXIII} Project, Part LXIII, \emph{Separation of exceptional
+slopes at unrelated block lengths}, proof draft,
+\texttt{lengths/part63/Exceptional-Slopes.tex}.
+\end{thebibliography}
+\end{document}
