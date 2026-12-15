@@ -4,6 +4,14 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**Part LXVII.** The [parallel-line argument](lengths/part67/Parallel-Lines.tex) and [lattice addendum](lengths/part67/Lattice-Projections.tex) give stronger distribution restrictions on a single hypothetical ratio-four solution. Write \(L=\log(n+k)\), \(K=\log(2k)\), \(H=L/K\). Let \(w_{ij}\) be the logarithm of the part of \(\gcd(m+i,n+j)\) supported on primes greater than \(k\). On the grid \(1\le i,j\le k\), give cell \((i,j)\) mass \(w_{ij}/(kL)\) under \(\mu\) and \(1/k^2\) under \(u\).
+
+* For every fixed \(C>0\), as \(k\to\infty\) through representations, the addendum gives \(\sum_{\ell\in\mathbb Z^2/\Lambda}|\mu(\ell)-u(\ell)|=o(1)\) uniformly over sublattices of index at most \(CH\). Each coset can be cut separately by a bounded number of half-planes. This uses Part LXVI for small sets, [Part LXIV](lengths/part64/Separating-Primes.tex) for \(H\to\infty\), and [Part XLVII](lengths/part47/Newton-Moments.tex) when \(H\gg k^2\).
+* In particular, if \(L\ge c kK\) for fixed \(c>0\), then **for every integer \(a\) and every subset \(D\) of residues modulo \(k\)** the mass where \(j-ai\bmod k\in D\) is \(|D|/k+o(1)\), even when the choices depend on the candidate. This excludes both the fixed and changing slope examples in the notes. At the same heights, for all but \(o(k)\) shifts \(|t|<k\), the log gcd of \(m-n+t\) with \(F_k(n)\) is \((1-|t|/k+o(1))L\). The sum \(m+n+k+1+t\) obeys the same law.
+* The key estimate counts the multiplicities of known grid intersections and large translated points in one scaled resultant. **Unrestricted impossibility remains open.** When \(H=O(k)\), a sparse random numerical array still satisfies the projected tests with normalized energy \(16+o(1)\). It has no claimed arithmetic realization.
+
+[Exact tests](lengths/part67/check.py) · [Lattice checks](lengths/part67/lattice.py) · [Fifteen supporting Lean lemmas](lengths/part67/ParallelLines.lean) · [Verification record](lengths/part67/checks.txt). Both manuscripts are research drafts.
+
 **Part LXVI.** [Distribution of common prime powers](lengths/part66/Translated-Grid.tex) gives necessary conditions on one hypothetical solution at either parity. Write \(F_k(x)=\prod_{i=1}^k(x+i)\), \(L=\log(n+k)\), \(K=\log(2k)\), \(W=\min(k^2,L/K)\). For any \(a,b=O(k)\) the draft proves
 
 \[
