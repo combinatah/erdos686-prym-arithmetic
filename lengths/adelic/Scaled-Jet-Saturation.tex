@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{All-prime effective jet saturation in scaled binomial coordinates}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+This note sharpens Jet-Ideal-Spectra.tex in the singleton case using the integral local parametrization of Part LXVIII, Taylor-Data.tex. We obtain exact Smith factors at all primes in an enlarged coefficient lattice, and a uniform denominator comparison with the unscaled ring. The degree is explicit, but is above the short-section forcing range. The generators depend on the residual point and no uniform coefficient-height bound, new length exclusion, or application of the general arithmetic tensor comparison theorem is claimed.
+
+Put \(F(T)=\prod_{r=0}^{k-1}(T+r)\), \(k\ge2\), \(B(T)=F(T)/k!\), \(M=\operatorname{lcm}(1,\ldots,k)\), \(w=B(Y)/M\). Work on \(F(X)=4F(Y)\), and suppose \(P=(m,n)\) is an integral representation with \(n\ge1,m\ge n+k\). Fix selected grid cells \(S\subseteq\{(-i,-j):0\le i,j<k\}\), contact order \(a\ge0\), and jet depth \(t\ge1\). Set \(L=a+t\).
+Define two filtered rings of rational polynomials
+\[
+ {\cal A}=\mathbb Z\left[\binom{-X}{r},\binom{-Y}{r}\ (0\le r<k), B(Y)\right],
+ \qquad {\cal A}'={\cal A}[w].
+\]
+The degree filtration here is the integral span of generator products of weighted degree at most \(D\), with the ordinary degrees of generators as weights. This convention avoids assuming that arbitrary rational expressions of total degree at most \(D\) have integral local expansions. In each ring take the lattice \(W_D\), respectively \(W_D'\), of these polynomials whose restrictions have contact order at least \(a\) at \(S\) and vanish at \(P\). Use the coefficients of \(w^a,\ldots,w^{a+t-1}\) at selected grid cells as the map \(J\). These are integers by the following lemma.
+
+\begin{lemma}[Unimodular rectangular interpolation]
+At each cell \(z=(-i,-j)\) there are formal integral branches
+\[
+ X=-i+M U_i(w),\quad Y=-j+M V_j(w),\qquad U_i,V_j\in w\mathbb Z[[w]].
+\]
+The \(Lk^2\) polynomials
+\[
+ \binom{-X}{r}\binom{-Y}{s}w^v,\qquad 0\le r,s<k,\quad 0\le v<L,
+\]
+map by their first \(L\) Taylor coefficients at the entire grid to a unimodular integral square matrix. In particular for each cell and order \(0\le h<L\) there is an integral combination \(H_{z,h}\) with Taylor series \(w^h\) at that cell and zero at every other cell, modulo \(w^L\). It has filtered degree at most \(2(k-1)+(L-1)k\), and \(M^{L-1}H_{z,h}\in{\cal A}\) with the same degree bound.
+\end{lemma}
+\begin{proof}
+With \(c_i=F'(-i)=(-1)^ii!(k-1-i)!\), the branch equation is
+\[
+ U_i\prod_{r\ne i}(1+MU_i/(r-i))=(4k!/c_i)w
+\]
+and likewise for \(V_j\) with \(k!/c_j\). The left polynomials have integer coefficients and linear coefficient one, so recursion gives the integral series. For \(r<k\), the binomial polynomials in the coordinates have integral expansions by binomial addition and
+\(\binom{M U}{r}=(M/r)U\prod_{h=1}^{r-1}((M/h)U-1)\) for \(r\ge1\). All ring generators therefore have integral series. In layer order, the matrix is block lower triangular. Its diagonal is the tensor square of the integral lower triangular Pascal matrix \((\binom{i}{r})_{0\le i,r<k}\), with determinant one. The inverse is integral. The degree and denominator assertions follow from the displayed basis.
+\end{proof}
+
+For each prime \(p\) put \(e=v_p(B(n)),c=v_p(M)\). If \(e>c\), there is a unique term in each block divisible by \(p^e>k\); the maximal valuation is at least the excess of the product valuation over that of \(k!\), as follows by counting multiples of each prime power. The upper block's excess is \(e+v_p(4)\). Assign \(p^{e-c}\) to that grid cell. Let \(q_z\) be the product assigned to \(z\), and \(R_S=\prod_{z\in S}q_z\). Then \(R_{\rm all}=B(n)/\gcd(B(n),M)\).
+
+\begin{theorem}[Exact all-prime saturation and denominator comparison]
+If \(D\ge (a+t+2)k-2\), then \(J(W_D')\subseteq\mathbb Z^{t|S|}\) has Smith factors \(1,\ldots,1,R_S^t\) (the empty matrix convention is used if \(S\) is empty). Moreover
+\[
+ M^{a+t}J(W_D')\ \subseteq\ J(W_D)\ \subseteq\ J(W_D').
+\]
+In particular for nonempty \(S\) the largest Smith factor \(\sigma_t\) of \(J(W_D)\) satisfies
+\[
+ \boxed{R_S^t\mid\sigma_t\mid M^{a+t}R_S^t}.
+\]
+At every prime above \(k\) the two jet images agree exactly.
+\end{theorem}
+\begin{proof}
+Work over \(\mathbb Z_p\), and let \(w_0=B(n)/M\). When \(e>c\), the point is on the scaled local branch of its assigned cell, at \(w=w_0\in p\mathbb Z_p\). Indeed the coordinate increments divided by \(M\) belong to \(p\mathbb Z_p\); the integral branch equations have unique solutions there, by factoring the difference of two evaluations as their difference times a unit. For a polynomial vanishing at \(P\), divide its contact series by \(w^a\); the resulting series vanishes at \(w_0\ne0\) and is divisible by \(w-w_0\) over \(\mathbb Z_p[[w]]\) (expand its coefficients about \(w_0\), or use the convergent difference-of-powers formula).
+Thus the image of \(W_D'\) lies in the direct sum \(I_p\) of the full truncated rings \(\mathbb Z_p[w]/(w^t)\), except that the block of the assigned cell, if selected, is replaced by the ideal \((w-w_0)\).
+
+To prove equality use the preceding interpolation polynomials \(H_{z,a+h}\), \(0\le h<t\), multiplied by a factor vanishing at \(P\) and chosen as follows. Put \(g=\gcd(B(n),M)\), and let
+\[
+ C=(M/g)w-B(n)/g \in{\cal A}'.
+\]
+If \(e\le c\), this factor has unit constant coefficient at every cell. If \(e>c\), use it at the assigned cell, where it is a unit multiple of \(w-w_0\). At each other cell choose a single binomial generator \(f=\binom{-X}{r}\) or \(\binom{-Y}{r}\) taking a different value modulo \(p\) at the two grid cells, and use \(f-f(P)\). Such a generator exists since distinct rows of a Pascal matrix modulo \(p\) are distinct. At \(P\), \(f(P)\) reduces to the value at the assigned cell by its integral formal expansion. Consequently this factor is a unit in the target truncated series ring. The products vanish at \(P\), retain all prescribed contacts, and have jets supported in their target block where they generate precisely the required ideal or full ring. Their degrees are at most \(2(k-1)+(L-1)k+k=D_0\). This proves local equality for all primes.
+
+For the unscaled ring, multiply each interpolation polynomial by \(M^{L-1}\); when \(C\) is used multiply it by \(g\), obtaining \(B(Y)-B(n)\). Other factors already lie in \({\cal A}\). Since \(g\mid M\), the resulting images contain \(M^L I_p\) in every prime completion. The upper inclusion is immediate. Integral lattices are determined by their prime completions, proving the comparison.
+
+At the assigned block the quotient by \((w-w_0)\) in \(\mathbb Z_p[w]/(w^t)\) is cyclic of order \(p^{t(e-c)}\), by setting \(w=w_0\). All other blocks contribute zero. Hence all but the last Smith factor of \(J(W_D')\) are one, and the last is \(R_S^t\). The containments give the largest-factor divisibilities by taking exponents of the finite cokernels.
+\end{proof}
+
+\paragraph{An explicit global congruence description.}
+Write \(w_0=U/V\) in lowest terms, \(U,V>0\). Then \(U=R_{\rm all}\) and \(V\) is coprime to \(U\). For the enlarged image a jet vector \((b_{z,h})\) belongs to \(J(W_D')\) if and only if at every selected cell
+\[
+ \sum_{h=0}^{t-1}b_{z,h} U^h V^{t-1-h}\equiv0\pmod{q_z^t}.
+\]
+This follows from the local quotient just computed and CRT. It is a description of the exact full lattice, not merely a necessary congruence. No geometric-integrality hypothesis on special fibres is used.
+
+\paragraph{Quantitative limitation.}
+Since \(\log M=O(k)\), the logarithmic cost of returning from the enlarged to the unscaled lattice is at most \(O((a+t)k)\) in the largest Smith factor, uniformly in the height of \(P\). This controls denominator inflation, not the height of short generators. Indeed when \(S\) contains all occupied cells the exact enlarged factor is \(R_{\rm all}^t\ge ((n+k-1)/k)^{kt}/M^t\). Our explicit generators use \(B(n)/g\) or binomial values at \(m,n\); these depend on the candidate's height. The interpolation degree \(D_0\) is also above the forcing budget of Part LXVIII. A contradiction still requires a new coefficient-height or degree-sensitive argument for the actual short-section spaces. The theorem makes precise that loss from small-prime denominators is not the central remaining obstacle.
+
+\paragraph{Verification.}
+The companion exact arithmetic program was executed in Python/SymPy 1.14.0: 24 full-grid interpolation matrices (1946 inverse-block columns checked), 120 matched local blocks, 460 other-cell blocks and 120 nonmatching valuation blocks, including primes at most \(k\). These are formal-series and local matrix tests, not global ratio-four solutions or formal proof verification. No Lean or Lake executable was found in the environment. No literature novelty is asserted.
+\end{document}
