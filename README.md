@@ -4,6 +4,19 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**Part LXIV.** [Quadratic recovery and explicit exclusions](lengths/part64/Quadratic-Recovery.tex) treats \(F_k(m)=4F_k(n)\), \(F_k(n)=\prod_{i=1}^k(n+i)\), \(n\ge0\), \(m\ge n+k\). Write \(Y=2n+k+1\). This is a computer-assisted proof draft. **The unrestricted problem remains open.**
+
+| Block lengths | Excluded range |
+| --- | --- |
+| Every even \(2\le k\le16384\) | All starts |
+| \(k=2^j\) for \(15\le j\le20\) | All starts |
+| \(k=3\) | All starts, by a [unit calculation at 31](lengths/part64/Cubic-Units.tex) giving a separate proof of the known result |
+| Every odd \(5\le k\le16383\) | \(Y\le2^{65536}\) |
+
+The [replay](lengths/part64/run.sh) checks 255,545 intervals at 16,386 lengths. The even cutoff uses [Part IX](lengths/part9/Positive-Runge-Tails.tex). The [verification record](lengths/part64/checks.txt) includes the two separate replay methods, counts, digests and scope. The [Lean 4.36.0 file](lengths/part64/QuadraticRecovery.lean) proves eight supporting lemmas. The full argument has not been formalized. The external [Julsgaard height bound](https://aixiv.online/pdf/2612.03214) at five and [Part XLV](lengths/part45/Height-Separation.tex) at seven give stronger individual ranges.
+
+For either parity, \(k\ge1024\), \(N\ge k^2\), a rank-three lattice gives at most three explicit candidate pairs on \(N\le Y\le N^3/k^{7/2}\) in time polynomial in \(\log N\), before the final product tests. The [separating-primes addendum](lengths/part64/Separating-Primes.tex) gives a single set of \(O_\eta(\log H)\) primes distinguishing every disjoint pair simultaneously for \(T\le k\le2T\) and starts through \(T^2\le H\le\exp((\log T)^{3/2-\eta})\), for fixed \(0<\eta<1/2\) and sufficiently large \(T\). This uses [Matomäki et al., Proposition 1.12(i)](https://arxiv.org/abs/2106.03335). Combining it with the project's Part LX near-point theorem gives a randomized reduction to one possible pair per such power interval for sufficiently large \(k\). That pair can survive the reduction. The asymptotic arguments are separate from the numerical exclusion.
+
 **Part LXIII.** [Separation of exceptional slopes at unrelated block lengths](lengths/part63/Exceptional-Slopes.tex) is a proof draft. For fixed \(0<\eta<1/4\) and some \(\delta>0\), the entire length interval \([T,\exp((\log T)^{5/4-\eta})]\) has at most one disjoint ratio-four representation whose starts satisfy a nonconstant integer equation of degree \(\le(\log k)^\delta\) and logarithmic coefficient height \(\le(\log k)^{1+\delta}\), for all sufficiently large \(T\). Thus only \(O(1+\log\log\log(20X))\) lengths up to \(X\) can admit a representation containing a prime power, or at least \(100t\) terms having at most \(t\) distinct prime divisors for some \(1\le t\le(\log k)^c\) with an absolute \(c>0\). Both parities and all heights are included. The proof uses [Gouillon's Corollary 2.4](https://doi.org/10.5802/jtnb.537) and Parts LX and LXII. A separate prime-power proof avoids the proportional-length result. The general case with no additional small equation and even one isolated exception remain open. [Lean 4.36.0 lemmas](lengths/part63/ExceptionalSlopes.lean) and [exact tests](lengths/part63/check.py) cover selected steps. [Checks and scope](lengths/part63/checks.txt).
 
 The [Part LXIII addendum](lengths/part63/Inexact-Ratios.tex) constructs deliberately **inexact** positive pairs at every fixed \(k\ge3\). For \(0<\epsilon<1\) and arbitrarily large doubled earlier centre \(Y\), they have \(0<4-R<Y^{-2+\epsilon}\), pass the quotient congruences at every prime power up to \(\epsilon(\log Y)/1024\), and allow arbitrarily many assigned matching primes in each cell. The construction leaves the second-order term, the unrestricted prime support and the even-length height window uncontrolled. [Integer arithmetic controls](lengths/part63/local_checks.py) cover lengths 3 through 9 with fixed prime lists.
@@ -31,6 +44,8 @@ The [Part LXIII addendum](lengths/part63/Inexact-Ratios.tex) constructs delibera
 **The general problem remains open in this project.** [Part XLV](lengths/part45/Height-Separation.tex) excludes ratio four at length seven for \(0\le n\le2^{134217728}\), \(m\ge n+7\), directly for the product equation. [Part XLVI](lengths/part46/Grid-Variance.tex) bounds the mean-square deviation of all cross-block log gcds for every length and height. [Part XLVII](lengths/part47/Newton-Moments.tex) removes a logarithmic loss at large heights. Its error is too large to imply nonexistence in the even-length Runge range.
 
 ## Variable block lengths
+
+For the current consecutive ranges see [Part LXIV](lengths/part64/Quadratic-Recovery.tex) and its [checks](lengths/part64/checks.txt). The earlier notes below retain their original bounds.
 
 The [ratio-four note](lengths/EvenLengths.pdf) ([LaTeX](lengths/EvenLengths.tex), [verifier and counts](lengths/)) treats the product equation with disjoint blocks. It excludes all even lengths from 2 through 1024 for arbitrary starting points. At odd lengths from 3 through 1023 it excludes doubled earlier centers below \(2^{1024}\) and higher length-dependent bounds, and excludes all heights when the product of the doubled centers is a square. The general ratio-four problem remains unresolved by this work.
 
@@ -75,6 +90,8 @@ No unverified higher rank bound, complete rational-point classification is asser
 [Exact bounded exclusion (LaTeX)](lengths/exact-lift/Exact-Lift.tex) and [standalone Python verifier](lengths/exact-lift/verify.py): no disjoint length-five blocks with ratio four for earlier starting index \(n\le 10^{2000}\). This extends the bounded search using exact quadratic lifting, not a global height bound. See the [addendum review](lengths/exact-lift/REVIEW.md) for scope and provenance.
 
 ## Structural restrictions and length three
+
+The [length-three supplement](lengths/part64/Cubic-Units.tex) now proves completeness of the cubic table by lifting modulo 31. Its [finite checks](lengths/part64/cubic.py) use only the Python standard library.
 
 [LaTeX review](lengths/structure/Structure.tex) proves carry and gcd constraints, including the strengthened even-length divisibility, and an unconditional asymptotic lower bound on the earlier starting index via the prime number theorem. It records the externally reported length-three exclusion and a separate Thue reduction, with a [PARI/GP reproduction script](lengths/structure/check_thue.gp) that has not been executed in our environment. The supplied Part II's explicit all-length lower bound is not certified here. No new claim of an unrestricted impossibility proof or priority is made.
 
