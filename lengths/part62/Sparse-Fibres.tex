@@ -753,6 +753,24 @@ $t=\lfloor c'\sqrt k\rfloor$ with $c'>0$ sufficiently small
 in terms of $c$.
 \end{proof}
 
+\begin{corollary}\label{both}
+For each fixed $0<\eta<1/4$, every representation of sufficiently
+large length, at either parity and without a height restriction,
+satisfies
+\[
+       N_{\lfloor(\log k)^{1/4-\eta}\rfloor}
+          \ll k^{1/3}(\log k)^\kappa .
+\]
+In particular, at most this many of the $2k$ individual terms
+can have at most $(\log k)^{1/4-\eta}$ distinct prime divisors.
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{all}'s lower height estimate with
+$\epsilon=\eta$. For $t=\lfloor(\log k)^{1/4-\eta}\rfloor$
+we have $t^2 K/L\ll (\log k)^{-\eta}$ and $t\le k^{1/3}$.
+The claim follows from Theorem~\ref{growing}.
+\end{proof}
+
 The argument above counts original terms using $\omega$.
 A related estimate counts the positions needed to transport
 their prime powers. We record it since it covers the low-height
