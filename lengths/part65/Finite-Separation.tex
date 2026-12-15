@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Part LXV. Quadratic separation at 8190 odd lengths\\
+\large An all-height application of the two-cover identity}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\section{What is excluded}
+Set \(F_k(N)=\prod_{i=1}^k(N+i)\) and take integers
+\(n\ge0,\ m\ge n+k,\ k\ge2\). Write \(Y=2n+k+1\),
+\(\lambda=4^{1/k}\), and \(\|P\|_1\) for the sum of the
+absolute values of the coefficients.
+\begin{theorem}[Computer-assisted]\label{main}
+If \(5\le k\le16383\) is odd and \(F_k(m)=4F_k(n)\), then
+\begin{enumerate}
+\item No nonzero integer polynomial in two variables of total
+degree at most two and coefficient norm at most \(2^{21800}\)
+vanishes at \((m,n)\).
+\item For either ordering \((x,y)\) of \((m,n)\), put
+\[
+ c_i=\min_{\substack{J\subseteq\{1,\ldots,k\}\\ |J|\le2}}
+        \frac{x+i}{\gcd(x+i,\prod_{j\in J}(y+j))}.
+\]
+Then \(\lcm(c_i,c_h)>2^{21700}\) for every \(i\ne h\).
+In particular at most one term per block has \(c_i\le2^{10850}\),
+and at most one per block has at most two distinct prime divisors.
+\item Every \(\gcd(m+i,n+j)\) is less than \(2^{-21780}(n+k)\).
+Every prime power dividing a term is less than
+\(4k\cdot2^{-21780}(n+k)\).
+\end{enumerate}
+These assertions hold at every height. They leave open the case
+of sufficiently dispersed prime factors.
+\end{theorem}
+We use the conclusion \(Y>2^{65536}\) for these odd lengths from
+the computer-assisted Theorem 1 of Part LXIV \cite{prev}.
+For \(Y>2^{65536}\) the following calculation is independent
+of the previous search. It uses neither Vojta nor logarithmic forms.
+
+\section{Three integer rows}
+Put \(s=21840\). For each indicated \(k\) the computation
+verifies three linearly independent integer rows \((a,b,c)\)
+satisfying
+\begin{equation}\label{witness}
+     \max(|a|,|b|,|c|)<2^{s+12},\qquad
+     |a\lambda^2+b\lambda+c|<2^{-2s+12}.
+\end{equation}
+
+\begin{lemma}\label{det}
+Given these rows, there is no nonzero integer triple \((u,v,w)\)
+with
+\[
+ \max(|u|,|v|,|w|)\le2^{s-40},\qquad
+           |u\lambda^2+v\lambda+w|\le2^{-2s-30}.
+\]
+\end{lemma}
+\begin{proof}
+Replace any one of the rows by the proposed triple.
+Add \(\lambda^2\) times the first column and \(\lambda\)
+times the second to the last. The determinant is unchanged.
+Expansion along the last column bounds its modulus by
+\[
+ 2\cdot2^{2(s+12)-2s-30}
+       +4\cdot 2^{s-40+s+12-2s+12}
+             =2\cdot2^{-6}+4\cdot2^{-16}<1 .
+\]
+Each of the three replacement determinants is an integer,
+so each is zero. Independence forces the triple to be zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We have \(n>2^{65534}\) by the height conclusion. The extreme
+ratios give \(m/n\le3,\ |m/n-\lambda|\le k/n\).
+Suppose \(P(m,n)=0\) as in part 1, with actual degree
+\(d=1\) or \(2\), and let \(Q(T)=P_d(T,1)\) from the top
+homogeneous part. Divide by \(n^d\). The lower monomials
+together contribute at most \(3\|P\|_1/n\), and
+\(\max_{1\le z\le3}|Q'(z)|\le6\|P\|_1\). Therefore
+\[
+ |Q(\lambda)|\le (6k+3)2^{21800}/n
+       <2^{17+21800-65534}<2^{-2s-30}.
+\]
+The nonzero coefficient triple of \(Q\), padded with a leading zero
+if needed, violates Lemma~\ref{det}. Degree zero is immediate.
+
+For the second assertion use the two-cover identity in \cite{TC}
+with \(c=\lcm(c_i,c_h)\). It produces a nonzero quadratic
+of norm at most \(c(2k)^6\) by the estimate in the paragraph on
+the numerical constant. If \(c\le2^{21700}\), this is at most
+\(2^{21790}\), contrary to part 1. Two residuals at most
+\(2^{10850}\) would have least common multiple at most
+\(2^{21700}\). A term with at most two distinct prime
+factors has residual at most \(4k^2\) by the matching lemma
+in \cite{TC}.
+
+Finally put \(g=\gcd(m+i,n+j)\). The polynomial
+\[
+       \frac{n+j}{g}(X+i)-\frac{m+i}{g}(Z+j)
+\]
+in \(X,Z\) vanishes at \(m,n\). Its norm is at most
+\(4(k+1)(n+k)/g\), so part 1 gives the claim for gcds.
+Each prime power \(p^e\) in either block shares a divisor at least
+\(p^e/(4k)\) with some opposite term by the valuation proof
+of the matching lemma.
+\end{proof}
+
+\section{Replay}
+The proposer in \texttt{separate.cpp} reuses the lattice routines
+of Part LXIV. It prints an integer \(B\) and the nine entries of
+three rows per length. The separate checker \texttt{replay.cpp}
+uses the integer reader and independent power bracket from
+\texttt{replay\_upper.cpp} of Part LXIV. It uses no lattice
+search. Put \(N=65616=3s+96,\ S=2^N\). Its tests are as follows.
+\begin{enumerate}
+\item Verify \(1<B/S<2\) and
+\((B-2)^k<4S^k<(B+2)^k\). Powers are enclosed by repeated
+squaring and multiplication with \(N+48\) fractional bits,
+rounding up for the left endpoint and down for the right.
+Thus \(|\lambda-B/S|<2/S\).
+\item Check all coefficient sizes in \eqref{witness} and
+check the determinant is odd by reduction modulo two.
+\item For each row check the exact integer inequality
+\[
+    |(aB+bS)B+cS^2|+2S(4|a|+|b|)<2^{2N-2s+12}.
+\]
+The derivative bound \(4|a|+|b|\) on \([1,2]\) proves
+the second part of \eqref{witness}.
+\item Require all odd lengths in order and end of stream.
+\end{enumerate}
+For complete regeneration use \texttt{bash run-separation.sh}
+in this directory. The local run and controls are recorded in
+\texttt{separation-checks.txt}. The three lemmas in
+\texttt{Separation.lean} verify the column operation, the
+implication from the zero determinants and the numerical budget.
+They do not certify the computation.
+
+\begin{thebibliography}{9}
+\bibitem{prev} Project, Part LXIV, \emph{Quadratic recovery
+and explicit exclusions}, \texttt{lengths/part64/Quadratic-Recovery.tex}.
+\bibitem{TC} Project, Part LXV, \emph{Few prime divisors in a
+single pair of blocks}, \texttt{lengths/part65/Two-Covers.tex}.
+\end{thebibliography}
+\end{document}
