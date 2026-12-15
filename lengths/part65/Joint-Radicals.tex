@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Part LXV, supplement. Joint radicals at moving shifts\\
+\large A consequence of an external truncated height inequality}
+\author{AI-assisted research for Elijah Jasper}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming the rational-point case of Theorem A in the December 11
+OpenAI preprint \cite{O}, a disjoint representation of four
+satisfies a joint radical inequality for any fixed number of
+terms chosen from its two blocks, with arbitrary positions.
+In particular for every fixed \(t\), at sufficiently large length
+and \(\log(n+k)>C_t\log^2(2k)\) at most two terms in either block
+can have at most \(t\) distinct prime divisors. The radical argument
+uses one fixed family for each pair of cardinalities and induction
+on its parameter space. It gives no control uniform in those
+cardinalities. This supplement is separate from the unconditional
+interpolation proof in \cite{TC}.
+\end{abstract}
+
+\section{The input and the conclusion}
+Use integers \(k\ge2,\ n\ge0,\ m\ge n+k\) and write
+\begin{equation}\label{eq}
+ \prod_{i=1}^k(m+i)=4\prod_{j=1}^k(n+j),\qquad
+ L=\log(n+k),\quad K=\log(2k).
+\end{equation}
+We use \(\rad(a)=\prod_{p\mid a}p\) for \(a>0\).
+
+\paragraph{External hypothesis (V).}
+For fixed smooth projective integral \(X/\Q\), reduced geometric
+normal crossings boundary \(D\), big line bundle \(A\), and
+\(\delta>0\), there is a proper closed subset of \(X\) off
+which rational points satisfy
+\[
+ h_{K_X+D}(P)\le N^{(1)}(D,P)+\delta h_A(P)+O(1).
+\]
+The count sums \(\log p\) once per prime at which the reduction
+meets the boundary in a fixed proper model outside a fixed finite
+set. This is the degree-one instance of \cite[Theorem A]{O}.
+We treat it as an external input and make no independent claim to
+verify that preprint. The proof below uses no uniformity in the
+data of this theorem.
+
+\begin{theorem}[Assuming (V)]\label{joint}
+Fix \(s,r\ge1\) and \(\epsilon>0\). There are \(C,k_0\) depending
+only on \(s,r,\epsilon\) such that every solution of \eqref{eq}
+with \(k\ge k_0,\ L>C K^2\) satisfies, simultaneously for every
+\(I,J\subseteq\{1,\ldots,k\}\) with \(|I|=s, |J|=r\),
+\begin{equation}\label{rad}
+ \log\rad\left(\prod_{i\in I}(m+i)\prod_{j\in J}(n+j)\right)
+               \ge(s+r-2-\epsilon)L .
+\end{equation}
+\end{theorem}
+
+The common count on the right side of (V) matters. Applying
+separate one-variable estimates could count a matching prime
+twice. The arrangement approach in Parts XXXVI and XXXVII
+\cite{R,S} asks for growing numbers of marks. We address here
+the exceptional loci for fixed numbers of moving marks.
+
+\section{Putting all positions into a fixed family}
+For an integer polynomial \(P\) set
+\(h(P)=\log(2+\|P\|_1)\) with the coefficient sum norm.
+Use \(h(x)=\log\max(1,|x|)\) for integers.
+Let \(\mathbf a=(a_1,\ldots,a_s,b_1,\ldots,b_r)\)
+be integers of modulus at most \(k\), distinct within each of the
+two lists. Write
+\[
+            W_{\mathbf a}(x,y)=
+                \prod_{\ell=1}^s(x+a_\ell)
+                \prod_{\ell=1}^r(y+b_\ell).
+\]
+
+\begin{lemma}[Assuming (V)]\label{relative}
+For fixed \(s,r\ge1,\ \delta>0\), there is a constant \(B\)
+such that for every such \(\mathbf a\), \(k\ge2\) and integers
+\(x,y\) with \(W_{\mathbf a}(x,y)\ne0\), at least one of
+the following holds.
+\begin{enumerate}
+\item
+\[
+ \log\rad(|W_{\mathbf a}(x,y)|)
+ \ge (s-1-\delta)h(x)+(r-1-\delta)h(y)-B K .
+\]
+\item Some nonzero \(P\in\Z[X,Y]\) satisfies
+\(P(x,y)=0,\ \deg P\le B,\ h(P)\le B K\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Work over the open parameter space \(U\) of the affine
+\((s+r)\)-space where the two separate distinctness conditions
+hold. We prove the assertion over any irreducible closed
+subvariety \(T\subset U\) defined over \(\Q\), by Noetherian
+induction. The constant may depend on \(T\). Finitely many
+components of a proper closed subset are handled by taking
+the maximum of their constants. Shrink to a smooth nonempty
+open \(T^0\), passing excluded parameters to the induction.
+Take a smooth projective compactification \(V\) of this open
+after shrinking if necessary, with a morphism to the projective
+closure of \(T\) which is an isomorphism above the open.
+Use resolution of singularities in characteristic zero.
+An ample height \(h_V\) at the lifted parameter is \(O_T(K)\):
+the inverse rational map on the open is given on finitely many
+charts by fixed homogeneous polynomials. We may shrink to
+a single such chart.
+
+Start with \(Y=V\times\PP^1\times\PP^1\). Above \(T^0\), use
+the boundary of sections \(x=-a_\ell,\ x=\infty,\ y=-b_\ell,\
+y=\infty\). This has simple normal crossings there, since the
+sections in each direction are disjoint and sections in opposite
+directions meet transversely. Take a projective log resolution
+\(\pi:X\to Y\) of its closure together with the complement of
+the open base, preserving this good open, and let \(D\) be
+the reduced total boundary. Write \(f:X\to V\) for the
+base projection. The restriction of \(K_X+D\) above \(T^0\)
+is the restriction of
+\(\pi^*\mathcal O(s-1,r-1)\) from the two lines tensored by
+a bundle from the base. Indeed each finite section is cut out
+by a relative linear form on its line and the canonical degree
+on a line is \(-2\). After a further shrink the base bundle
+is trivial. Consequently
+\begin{equation}\label{vertical}
+ h_{K_X+D}(\mathbf a,x,y)
+       \ge(s-1)h(x)+(r-1)h(y)-O_T(K).
+\end{equation}
+For detail, the difference of the bundles has a rational
+trivialization with divisor supported over a proper closed
+subset of \(V\). Choose an effective hypersurface section on
+\(V\) containing the images of these finitely many components
+and shrink away from it. A sufficiently large multiple of its
+pullback added to the difference is effective, with support
+off our open. Its height there is bounded below, proving
+\eqref{vertical}. If the base is a point no correction is needed.
+
+Choose \(A\) to be the pullback by \(\pi\) of the exterior
+product of a fixed ample bundle on \(V\) and \(\mathcal O(1,1)\).
+This is big and its height is \(h(x)+h(y)+O_T(K)\).
+On the same open the truncated count satisfies
+\begin{equation}\label{count}
+        N^{(1)}(D,(\mathbf a,x,y))
+           \le\log\rad(|W_{\mathbf a}(x,y)|)+O_T(K).
+\end{equation}
+Indeed take a principal open in \(T\) inside the good base
+and spread out the isomorphism and the sections over \(\Z[1/N]\)
+for fixed \(N\). A nonzero value of the fixed polynomial
+defining the principal open has logarithmic size \(O_T(K)\),
+after clearing fixed denominators. Its prime divisors and
+the primes dividing \(N\) cost \(O_T(K)\). At every remaining
+prime the two integral coordinates avoid infinity and a boundary
+contact implies that \(p\mid W_{\mathbf a}(x,y)\).
+This also accounts for primes where two marks coalesce.
+
+Apply (V) on this fixed \(X\), combining \eqref{vertical} and
+\eqref{count}. This proves alternative 1 off a proper closed
+subset. On the affine parameter and coordinate chart the
+exceptional subset lies on a nonzero polynomial in \(X,Y\)
+with coefficients regular on the base. Clear denominators
+to represent these by fixed integer polynomials in \(\mathbf a\).
+Some coefficient is nonzero on a dense open. There the specialized
+polynomial gives alternative 2 with bounded degree and logarithmic
+height \(O_T(K)\). On the locus where all coefficients vanish,
+and on all the omitted base loci above, invoke the induction.
+Applying this argument to \(T=U\) proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Use Lemma~\ref{relative} with \(\delta=\epsilon/4\), \(x=m,\ y=n\)
+and the selected offsets. At \(L>C K^2\) with \(C\) large,
+\(h(m)=L+O(1),\ h(n)=L+O(1)\) by the extreme ratios.
+For \(k>2B\) the second alternative forces \(L\ll_B K^2\)
+by the separation lemma in \cite{TC}, using Matveev's theorem.
+Increasing \(C\) excludes it. In the first alternative the
+remaining \(O_{s,r,\epsilon}(K)\) loss is at most
+\(\epsilon L/2\) upon increasing \(C\) again.
+\end{proof}
+
+\section{Consequences for one representation}
+For a selected \(i\) put
+\[
+      c_i(J)=\frac{m+i}{\gcd(m+i,\prod_{j\in J}(n+j))}.
+\]
+The roles of the blocks may be reversed.
+
+\begin{corollary}[Assuming (V)]\label{mass}
+Under the same type of length and height conditions, enlarging
+the constants as necessary,
+\begin{equation}\label{res}
+              \sum_{i\in I}\log c_i(J)\ge(s-2-\epsilon)L .
+\end{equation}
+Consequently, for fixed \(t\) and \(0\le\theta<1/3\), at most
+two terms in either block have \(c_i(t)\le\exp(\theta L)\),
+where \(c_i(t)\) is the minimum over sets of at most \(t\)
+opposite positions. For any fixed \(t\) at most two terms in
+either block have at most \(t\) distinct prime factors.
+\end{corollary}
+\begin{proof}
+Every prime in the chosen terms divides a chosen opposite term
+or a residual. The radical therefore has logarithm at most
+\(rL+\sum_{i\in I}\log c_i(J)+O_r(1)\).
+Use \eqref{rad} with half the tolerance. If three terms had the
+stated small residuals, take the union of their covers and pad
+to \(3t\) distinct positions for large \(k\). Enlarging the set
+only decreases each residual. Equation \eqref{res} is impossible
+with \(0<\epsilon<1-3\theta\). For the last assertion use
+\(c_i(t)\le4k^t\) from \cite{TC}, taking for example \(\theta=1/4\)
+and increasing the height constant as needed.
+\end{proof}
+
+There is also an all-height alternative. For any fixed \(t\) and
+\(\eta\in(0,1/4)\), assume (V) and the large-length separation
+theorem of \cite{E}. At most one representation in
+\([T,\exp((\log T)^{5/4-\eta})]\) for sufficiently large \(T\)
+can have three terms in either block with at most \(t\) distinct
+prime divisors each. Indeed the first alternative of
+Lemma~\ref{relative} contradicts the cover upper bound just used
+as soon as \(L/K\to\infty\), which holds by the reciprocal-prime
+bound recalled in \cite{E}. The second alternative gives exactly
+an exceptional equation of bounded degree and height \(O_t(K)\)
+as required by that separation theorem. This argument cannot
+exclude one exceptional representation in the interval.
+
+\section{The case of two terms in each block}
+Here and in this section alone consider any sequence of solutions
+with \(k\to\infty,\ L/K^2\to\infty\), and continue to assume (V).
+Write \(g_{ij}=\gcd(m+i,n+j)\). For any set \(S\) of a bounded
+number of distinct cells, even if its positions vary,
+\begin{equation}\label{weight}
+               \sum_{(i,j)\in S}\log g_{ij}\le (2+o(1))L.
+\end{equation}
+To see this, take the incident rows and columns \(I,J\) and
+write \(U=\prod_{i\in I}(m+i),\ V=\prod_{j\in J}(n+j)\).
+The radical of \(UV\) divides \(\lcm(U,V)\), so
+\(\log\gcd(U,V)\le(2+o(1))L\) by Theorem~\ref{joint}
+for arbitrarily small fixed tolerances. At each prime the largest
+valuation among the selected gcds is bounded by that of
+\(\gcd(U,V)\). For any two distinct cells the gcd of their two
+labels divides a nonzero index difference of size at most \(k\).
+Thus the product of the selected labels divides \(\gcd(U,V)\)
+times the product of these pairwise gcds, of logarithmic size
+\(O_{|S|}(K)\). This proves \eqref{weight}.
+
+For two distinct cells one has the sharper bound
+\begin{equation}\label{pair}
+             \log g_{ij}+\log g_{h\ell}\le L+O(K).
+\end{equation}
+Indeed \(g_{ij}g_{h\ell}\) divides
+\((m+i)(n+\ell)-(m+h)(n+j)\), of size \(O(kn)\).
+This is the value of a nonzero linear polynomial of logarithmic
+height \(O(K)\) even when the cells share one index. The value
+is nonzero eventually by the separation lemma in \cite{TC}.
+The divisibility holds term by term in the difference.
+
+Suppose that two specified rows and two specified columns each
+admit a cover by a bounded number of positions with residual
+\(\exp(o(L))\). Collect all cells used by these four covers.
+For each of the four lines, the sum of the logarithmic gcds at
+its own covering cells is at least \(L-o(L)\), by prime
+valuations. Thus the total with repetitions is at least
+\(4L-o(L)\). By \eqref{weight} the sum counted once is at most
+\(2L+o(L)\). Each cell occurs at most twice, and only the four
+intersection cells can occur twice. Consequently these four
+intersection cells together have weight at least \(2L-o(L)\).
+Applying \eqref{pair} to the three cells other than any specified
+one bounds their sum by \(3L/2+O(K)\). It follows that each of
+the four has
+\[
+                       \log g_{ij}=(1/2+o(1))L.
+\]
+All other individual cells have \(\log g_{ij}=o(L)\) uniformly,
+by including a maximizing additional cell in \eqref{weight}.
+Even here the two-cover theorem in \cite{TC} requires that
+in each of the two pairs at least one term have
+\(\log c_i(2)\gg L/K\). This is compatible with \(o(L)\).
+
+\section{The obstruction to a full contradiction}
+The unrecovered step is growth of the number of selected marks.
+For example a numerical \(k\times k\) array of entries \(1/k\)
+has all line sums one. Every fixed set of cells has sum tending
+to zero, although a square of side \(\lceil2\sqrt{k}\rceil\)
+has sum at least four. Its entries are a model of the mass
+constraints alone. They need not arise from gcds of integers.
+The constants, the exception degrees and the position heights
+in Lemma~\ref{relative} depend on the cardinalities. Taking
+\(s,r\) of order \(\sqrt k\) in Theorem~\ref{joint} is unjustified.
+
+\begin{thebibliography}{9}
+\bibitem{O} OpenAI, \emph{Vojta's conjecture and strong
+Bombieri--Lang}, preprint, December 11, 2026,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{Theorem A and the preceding conventions}.
+\bibitem{TC} Project, Part LXV, \emph{Few prime divisors in a
+single pair of blocks}, \texttt{lengths/part65/Two-Covers.tex}.
+\bibitem{R} Project, Part XXXVI,
+\texttt{lengths/part36/Rectangular-Vojta-Target.tex}.
+\bibitem{S} Project, Part XXXVII,
+\texttt{lengths/part37/Square-Root-Rectangles.tex}.
+\bibitem{E} Project, Part LXIII,
+\texttt{lengths/part63/Exceptional-Slopes.tex}.
+\end{thebibliography}
+\end{document}
