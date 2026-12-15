@@ -584,7 +584,7 @@ $n+k$. This proves the count of primes.
 
 In particular a prime-power term is assigned to one such position
 because $n$ exceeds every fixed power of $k$ eventually.
-The two terms at the same position cannot both be prime powers,
+The two terms at the same such position cannot both be prime powers,
 since they would then be powers of the same prime and their ratio
 lies strictly between one and two. Suppose two distinct positions
 arise from prime-power terms. Write their common reduced ratio
@@ -869,10 +869,60 @@ parameter $>2B+2$ and the lower height input give $O_B(1)$
 lengths per interval. Cover by successive squaring.
 \end{proof}
 
+\section{A sufficient short-interval assertion for large even lengths}
+We isolate a missing input that concerns a single block and makes
+no mention of the ratio. It asks about the number of terms with
+few distinct prime factors, in the spirit of the long-run question
+of Erd\H{o}s \href{https://www.erdosproblems.com/452}{\#452}. Its threshold and its conclusion are different
+from that question.
+
+\begin{corollary}\label{interval}
+Put $h(x)=\lfloor\log x/(\log\log x)^2\rfloor$ for large $x$.
+Fix $0<\eta<1/6$ and $\epsilon>0$. An unbounded sequence
+of even lengths with representations would give arbitrarily
+large integers $x$ satisfying
+\[
+ \#\{1\le i\le h(x):
+      \omega(x+i)\le(\log x)^{1/6-\eta}\}
+       \ \le\ h(x)^{1/3+\epsilon}.
+\]
+Consequently a strict lower bound exceeding the right hand side
+for all sufficiently large $x$, even for one such choice of
+$\eta,\epsilon$, would exclude all sufficiently large even lengths.
+\end{corollary}
+\begin{proof}
+The elementary Runge estimate of \cite{LX} gives $L\ll kK$
+at even lengths. Hence $k\gg L/\log L$. The height lower bound
+from Corollary~\ref{all} gives $K\ll_\eta L^{2/3+\eta}$ by
+choosing its exponent close enough to $3/2$.
+Put $t=\lceil L^{1/6-\eta}\rceil$. Then $t^2K=o(L)$
+and $t\le k^{1/3}$ for all large $k$. Theorem~\ref{growing}
+bounds the number of sparse terms in the earlier block by
+$O(k^{1/3}K^\kappa)$.
+Divide the block into disjoint pieces of length
+$h_0=\lceil 2L/(\log L)^2\rceil$, ignoring a possible
+final incomplete piece. Since $k/h_0\to\infty$, some complete
+piece, starting at $x+1$, has at most
+\[
+ O(h_0 k^{-2/3}K^\kappa)
+       \ \le\ L^{1/3+o(1)}
+\]
+sparse terms. In the last inequality use the eventual decrease
+of $z^{-2/3}(\log(2z))^\kappa$ for $z\ge cL/\log L$.
+Now $\log x\le L$, $\log x=L+o(1)$ and $h(x)\sim h_0/2$.
+Restrict to the first $h(x)$ terms of this piece to obtain
+the assertion.
+\end{proof}
+This is a conditional route only. No such short-interval lower
+bound is assumed anywhere in the preceding results. It would
+still leave a finite-length problem and the unrestricted odd
+lengths to be addressed.
+
+
 \section{Scope and checks}
 The argument starts with one point $P$. Its main limitation is
-the absence of an upper bound forcing sufficiently many terms
-with few prime divisors. For instance the large-height lower
+that we cannot yet force sufficiently many terms to have few
+prime divisors. For instance the large-height lower
 bound of order $\sqrt k$ in Theorem~\ref{growing} is compatible
 with the elementary upper bound of order $k$ from the product
 of the smallest distinct primes at $L\asymp k\log k$.
