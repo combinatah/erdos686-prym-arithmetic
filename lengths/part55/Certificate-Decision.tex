@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Part LV. Deciding every quartic certificate and saturating the exceptional windows\\
+\large The ratio four in Erd\H{o}s problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact fixed-dimensional integer-programming reduction for the
+existence of any direct quartic distance certificate of Part LIV. Its bit
+complexity is polynomial in the logarithms of the length and the upper
+endpoint, using the effective low-degree separation of Part VII.
+The alternative norm-based proof is polynomial in the length itself.
+We also prove an integer-lattice saturation criterion: inconsistent rounded
+constants from sufficiently short rows yield a single direct certificate,
+independently of the index of the row lattice. Four independent such rows
+are guaranteed when $N\ge k^9$ in a window of exponent $4/3$.
+Finally, the Part LIV list has at most three entries in a larger-height
+range, and at most one beyond $N>Ck^{21}$, by stability of the Part XLIII
+two-point invariant. We do not prove the uniform existence of a direct
+certificate. These are theoretical deductions, not newly executed
+exclusions or an independently checked formal proof.
+\end{abstract}
+
+\section{Notation and scope}
+Consider $F_k(m)=4F_k(n)$, where
+$F_k(n)=\prod_{i=1}^k(n+i)$, $n\ge0$, $m\ge n+k$, and set
+$X=2m+k+1$, $Y=2n+k+1$, $\lambda=4^{1/k}$.
+Use the positive branch and notation of Part LIV \cite{quartic}.
+For integer $k\ge1024$ and $U\ge N\ge k^2$, let
+$M=N/k$, $z=k^2/Y^2$, $r(z)=X/Y$ on the branch, and $s=k(r-1)$.
+Write $J=\{(j,i):j=1,2,\ 0\le i\le2j\}$.
+For $c\in\Z^8$ the auxiliary polynomial and its expansion are
+\[
+ Q_c(X,Y)=\sum_{(j,i)\in J}c_{ji}(X-Y)^iY^{2j-i},
+ \qquad v_{ji}=k^{2j-i}c_{ji},
+\]
+\[
+ B_a(c)=\sum_{j\ge a,i}v_{ji}[z^{j-a}]s(z)^i,
+ \qquad Q_c=\sum_{a\le2}B_a(c)(Y/k)^{2a}.
+\]
+Put $\mathcal A=\{2,1,-1,-2,-3,-4,-5,-6\}$,
+$W_a=(U/k)^{2a}$ for $a>0$ and $W_a=M^{2a}$ for $a<0$, and set
+\[
+ T_M=2^{10}\frac{(2/M^2)^7}{1-2/M^2},
+ \qquad E(c)=\sum_{a\in\mathcal A}W_a|B_a(c)|+T_M\|v\|_1 .
+\]
+The notation $E$ here denotes the quartic error, not the earlier
+prime-edge energy. By Part LIV, a direct certificate is an integer vector
+satisfying
+\begin{equation}\label{direct}
+ \dist(B_0(c),\Z)>E(c).
+\end{equation}
+It excludes the entire window. In what follows failure means failure
+for \emph{every} integer vector, not failure of a particular LLL search.
+We use the analytic and list theorems of Part LIV as inputs, rather than
+claiming to reverify their finite Taylor determinant certificate.
+
+\section{A complete decision procedure for the direct inequality}
+\begin{theorem}\label{decision}
+For any integers $U\ge N\ge k^2$, $k\ge1024$, existence of a
+vector satisfying \eqref{direct} is deterministically decidable by
+rational integer linear programming in nine integer variables.
+With Part VII's effective separation estimate, the bit complexity is
+polynomial in $\log U$. If that estimate is replaced by an elementary
+field norm, the bit complexity is polynomial in $k$ and $\log U$.
+In the affirmative case the procedure returns a direct certificate.
+In the negative case it establishes failure of all quartic vectors.
+\end{theorem}
+\begin{proof}
+First $E(c)<1/2$ is necessary and
+$T_M>2^{17}M^{-14}$, so
+$\|v\|_1<M^{14}/2^{18}$ and every coordinate of $c$ has
+absolute value below $M^{14}$. Part LIV's Cauchy bound gives
+$|B_0(c)|\le2^{10}\|v\|_1$.
+For a sign choice $(\sigma,\tau)\in\{-1,1\}^{8+8}$ write
+\[
+ L_{\sigma,\tau}(c)=\sum_{a\in\mathcal A}\sigma_a W_aB_a(c)
+                    +T_M\sum_{(j,i)\in J}\tau_{ji}v_{ji}.
+\]
+Then $E(c)=\max_{\sigma,\tau} L_{\sigma,\tau}(c)$.
+Consequently \eqref{direct} is equivalent to the existence of
+$c\in\Z^8$, $d\in\Z$ satisfying the following fixed finite family:
+\begin{equation}\label{linear}
+ B_0(c)-d-L_{\sigma,\tau}(c)>0,\qquad
+ d+1-B_0(c)-L_{\sigma,\tau}(c)>0
+ \quad\text{for all }(\sigma,\tau).
+\end{equation}
+Indeed the interval $(d,d+1)$ must contain $B_0(c)$ at
+distance greater than $E(c)$ from both endpoints.
+Both $c$ and $d$ may be restricted coordinatewise to
+$[-K,K]$, $K=\lceil2^{11}M^{14}\rceil$.
+
+We next replace the algebraic coefficients by rational ones without
+changing a single feasible integer vector in this box.
+The moment expansion of Part LIV reads
+\[
+ \log(r/\lambda)=
+ \sum_{j\ge1}\frac{\mu_j z^j}{2j}(r^{-2j}-1),\qquad
+ \mu_j=\frac1k\sum_{i=1}^k((2i-k-1)/k)^{2j}.
+\]
+Write $r=\lambda R$, $R(0)=1$, and $q=\lambda^{-2}$.
+Induction on $h$ in this identity shows that $[z^h]R$ is a
+rational polynomial in $q$ of degree at most $h$:
+on the right, the coefficient of order $h$ from the term of
+index $j$ involves $q^j$ times products of earlier coefficients
+of total order $h-j$; on the left the new coefficient has
+coefficient one. It follows by expanding
+$s^i=k^i(\lambda R-1)^i$ that $[z^h]s^i$ is a Laurent
+polynomial in $\lambda$ whose powers lie between $-2h$ and $i$.
+We only need $h\le8$ and $i\le4$. Thus multiplying each left
+side of \eqref{linear} by $\lambda^{16}$ gives a rational
+polynomial in $\lambda$ of degree at most 20, with coefficients
+affine in the nine integer variables.
+
+All rational coefficient bit lengths are $O(\log U)$: the moment
+recurrence of Part LIV and the fixed-depth series operations
+involve only a fixed number of rational arithmetic operations,
+and the weights and $T_M$ are rational with this bit bound.
+Compute a positive common denominator $D$ of these polynomial
+coefficients. It too has bit length $O(\log U)$, as the number
+of forms and coefficients is absolute. For every integer
+vector in the box, each left side $f$ of \eqref{linear} therefore
+satisfies
+\[
+ D\lambda^{16} f=G(\lambda),\qquad G\in\Z[t],\quad
+ \deg G\le20,\quad \|G\|_\infty\le H_*,
+\]
+where an integer $H_*\ge1$ of bit length $O(\log U)$ is obtained
+by summing absolute values of the affine coefficient integers
+with the variable bound $K$.
+The degree of $\lambda$ is $k/\gcd(k,2)>20$, so $G$ is either
+the zero polynomial or $G(\lambda)\ne0$.
+
+For a fully explicit elementary sign gap, use that $\lambda$
+is an algebraic integer and all conjugates have modulus less
+than 2. Every nonzero $G(\lambda)$ has a nonzero integer norm,
+and each other conjugate is at most $2^{21}H_*$ in absolute
+value. Hence for every nonzero $f$,
+\[
+ |f|\ge \delta_{\rm norm}:=
+       \frac1{2^{16}D(2^{21}H_*)^{k-1}}.
+\]
+This rational bound has bit length $O(k\log U)$.
+For the sharper bit complexity, apply equation (3) of Part VII
+\cite{matveev} with degree at most 20 and coefficient bound
+$H_*$. It supplies an effective absolute constant $C_0$ for
+which the positive rational gap
+\[
+ \delta_{\rm log}=
+ \frac{2^{-\lceil C_0(1+\log_2 k)(1+\log_2 H_*)\rceil}}{2^{16}D}
+\]
+is valid; ceilings of the logarithms separately can be used to
+avoid any exact transcendental rounding. The constant can be
+chosen from the explicit Matveev bound and the fixed-degree root
+separation proof there. This gap has bit length polynomial in
+$\log U$. No such gap is claimed to be large enough to prove
+uniform distance separation; it is used solely to decide signs.
+
+For either gap $\delta$, approximate each affine coefficient of
+each $f$ by a rational with error at most
+$\delta/[4(9K+1)]$. The evaluations $\widehat f$ then satisfy
+$|\widehat f-f|\le\delta/4$ throughout the box. Exactly,
+\[
+               f>0\quad\Longleftrightarrow\quad
+               \widehat f\ge\delta/2.
+\]
+In particular an exact zero never passes. The coefficients can be
+computed from rational intervals for $\lambda$ and the finite series
+recurrence, with polynomial bit complexity in the required precision;
+equivalently evaluate the fixed-degree Laurent polynomials above.
+We now have a rational polytope in nine variables, with the box
+constraints and a fixed number of non-strict rational inequalities.
+Lenstra's fixed-dimensional integer-programming theorem
+\cite{lenstra} decides integer feasibility in polynomial bit time
+and recovers an integer vector if one exists. Every returned
+vector satisfies the original strict algebraic inequalities.
+\end{proof}
+
+\begin{corollary}\label{algorithm}
+For $N\le U\le\lfloor N^{4/3}\rfloor$, or exponent $3/2$ when
+$k\ge4096$, there is a deterministic procedure of polynomial bit
+complexity in $\log N$ which either returns a direct exclusion
+certificate or certifies that every such certificate fails and returns
+the Part LIV list of at most five candidate pairs.
+The list may be empty even in the latter branch.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{decision}. If negative, invoke Part LIV's
+list theorem on the enclosing power window and restrict to $[N,U]$.
+This does not require a search over all starts or a factorization
+of the products. The final product comparisons are separate.
+\end{proof}
+The fixed number of sign inequalities and the constants in Lenstra's
+algorithm and in the Matveev estimate can be very large. This is a
+complexity/existence theorem, not a claim of practical runtime or an
+implemented ILP benchmark.
+
+\section{Integer-lattice saturation without an index loss}
+\begin{theorem}\label{saturation}
+Let $c_1,\ldots,c_h\in\Z^8$ be any collection of rows with
+$\sum_i E(c_i)<1/3$. Suppose each row individually fails
+\eqref{direct}, and let $d_i$ be the nearest integer to $B_0(c_i)$.
+Write $A$ for the integer matrix with rows $c_i^{\mathsf T}$
+(viewing $c_i$ as columns), and $d=(d_i)_i$.
+If $d\notin A\Z^8$, a direct certificate exists and can be
+constructed using Smith normal form. In particular failure of
+every direct certificate implies $d\in A\Z^8$.
+\end{theorem}
+\begin{proof}
+Because $E(c_i)<1/2$, the nearest integer is unique and
+$|B_0(c_i)-d_i|\le E(c_i)$. If $d\notin A\Z^8$,
+Smith normal form, or the character group of the finitely
+generated abelian quotient $\Z^h/A\Z^8$, provides
+$\alpha\in\Q^h$ with $A^{\mathsf T}\alpha\in\Z^8$ and
+$\dist(\alpha^{\mathsf T}d,\Z)>0$. For a free nonzero quotient
+coordinate choose a rational character taking value $1/2$ on
+that coordinate; for a nonzero torsion coordinate choose a
+character nonzero on it. Multiplying a nonzero rational value
+of order $q\ge2$ by a suitable integer makes its distance
+$\lfloor q/2\rfloor/q\ge1/3$. Then subtract integers from
+individual coordinates of $\alpha$ so that $|\alpha_i|\le1/2$.
+This preserves both the integrality of $A^{\mathsf T}\alpha$ and
+the distance of its pairing with $d$.
+Let $c=A^{\mathsf T}\alpha$. Linearity of $B_0$ and the triangle
+inequality for the seminorm terms in $E$ give
+\[
+ E(c)\le \frac12\sum_i E(c_i)=:e<1/6,\qquad
+ |B_0(c)-\alpha^{\mathsf T}d|\le e.
+\]
+Consequently $\dist(B_0(c),\Z)\ge1/3-e>e\ge E(c)$.
+This also guarantees $c\ne0$. No lower bound on a nonzero
+Smith invariant and no estimate on the index of the row lattice
+is needed.
+\end{proof}
+
+The theorem is stronger than checking the rounded equation of each
+row separately. It does not say that an integer solution of the
+linear system is a genuine monomial vector. In particular it would
+be invalid to treat linear consistency as sufficiency for an actual
+ratio-four representation.
+
+\section{Four simultaneous short rows}
+\begin{theorem}\label{four}
+Let $k\ge1024$, $N\ge k^9$, and
+$N\le U\le\lfloor N^{4/3}\rfloor$. There exist four linearly
+independent integer rows $c_i$ with $E(c_i)<1/128$.
+They may instead be constructed in polynomial bit time in $\log N$
+with $E(c_i)<1/32$. Hence either a direct certificate exists,
+or there is a consistent rank-four integral affine system
+\[
+ A\,\Phi=d,\qquad
+ \Phi_{ji}=(X-Y)^iY^{2j-i}
+\]
+satisfied by every solution in the window.
+\end{theorem}
+\begin{proof}
+Use a modified version of the Part LIV lattice. Set $H=M^8$,
+retain the two positive rows and the four negative rows
+$a=-1,\ldots,-4$, and round the coefficients
+$H W_a k^{2j-i}[z^{j-a}]s^i$ to within one unit to form an
+integer matrix $C$ of size $6$ by $8$. The lattice consists of
+$(v,Cc)\in\Z^{14}$. Its rank is eight because the diagonal
+scaling $c\mapsto v$ is invertible.
+With $D_0=\operatorname{diag}(k^{2j-i})$, $\det D_0=k^{13}$.
+The same Gram and Hadamard bounds as in Part LIV, retaining
+the actual $k$ factor, yield
+\[
+ \det\Gamma\le
+ 2^{88} k^{13}H^6 M^{-20}(U/k)^6
+ \le 2^{88} k^{15}M^{36}.
+\]
+For the first inequality the two positive rows have factors
+$2^{13}H W_a$, and the four negative rows have factors
+$2^{13+l}H M^{-2l}$ for $l=1,\ldots,4$.
+The second uses $U/k\le k^{1/3}M^{4/3}$.
+
+Let $\rho_i$ be the Euclidean successive minima. Minkowski's
+second theorem in dimension eight, whose unit ball has volume
+greater than one, gives $\prod_i\rho_i\le2^8\det\Gamma$.
+Every nonzero lattice vector is integral, so $\rho_i\ge1$.
+It follows that
+\[
+ \rho_4^5\le2^{96}k^{15}M^{36},\qquad
+ \rho_4/H\le2^{20}k^3 M^{-4/5}\le2^{-12}.
+\]
+Indeed $N\ge k^9$ implies $M\ge k^8\ge2^{40}k^4$.
+For any one of the four independent short vectors, put
+$\varepsilon=2^{-12}$. Then $\|v\|_1\le3\varepsilon H$
+and $\|c\|_1\le3\varepsilon H$. More precisely
+$\|c\|_1\le\sqrt8\varepsilon H$, so the first six
+weighted row values are each less than $4\varepsilon$,
+including the rounding errors. The remaining two terms in
+$E$ and its tail are bounded together by
+\[
+ 3\varepsilon H\,2^{10}
+       \frac{(2/M^2)^5}{1-2/M^2}
+ =\frac{3\cdot2^{15}\varepsilon}{M^2-2}<\varepsilon.
+\]
+Thus $E(c)<25\varepsilon<1/128$.
+
+For a polynomial-time construction, search instead for independent
+vectors satisfying the coordinate box bounds
+$|(v,Cc)_j|\le\varepsilon H$. Four independent vectors exist
+by the Euclidean result. At each stage, require the next $c$
+to lie outside the span of the rows already obtained; compute an
+integer basis of its rational annihilator and try the finitely
+many inequalities $\ell(c)\ge1$ or $\ell(c)\le-1$.
+Each box search is fixed-dimensional rational integer programming.
+A vector in the box has Euclidean norm at most
+$\sqrt{14}\varepsilon H<4\varepsilon H$; the previous estimate
+then gives $E(c)<100\varepsilon<1/32$.
+In both constructions $\sum E(c_i)<1/3$.
+Apply Theorem~\ref{saturation}, or return an individual certificate
+if one passes. On failure of every certificate, the rank-four
+system is consistent in $\Z^8$. Every actual $\Phi$ lies in it
+since $|Q_{c_i}-B_0(c_i)|\le E(c_i)<1/2$.
+\end{proof}
+
+\section{The high-window list is smaller}
+The candidate pairs constructed in Part LIV satisfy, before exact
+product comparison, the parity and disjointness conditions and
+\[
+ |X/Y-r(k^2/Y^2)|\le2M^{-110}.
+\]
+They also satisfy the stable four-point determinant bound proved
+in that part. Four such pairs force $k^{7/2}Y_4>Y_1^2Y_2$.
+Therefore the list has at most three entries if
+$N\ge k^{21/10}$ for exponent $4/3$, or
+$N\ge k^{7/3}$ for exponent $3/2$:
+in either case $k^{7/2}N^\beta\le N^3$.
+
+We can also transfer the stronger two-point gap of Part XLIII
+\cite{chord} to these approximate pairs, rather than merely
+applying that theorem to exact solutions.
+\begin{theorem}\label{one}
+There is an effective absolute constant $C>0$ such that the
+Part LIV list has at most one entry for $N>Ck^{21}$ in
+a window of exponent $4/3$. For exponent $3/2$ and
+$k\ge4096$, it has at most two entries for $N>Ck^{35/3}$.
+The constant is not evaluated numerically here.
+\end{theorem}
+\begin{proof}
+For two retained pairs with $Y_2>Y_1$, set
+$X_i^*=Y_i r(k^2/Y_i^2)$, using the exact real branch.
+Use the two-point rational expression from Part XLIII:
+in terms of normalized coordinates
+$x_i=X_i/k$, $y_i=Y_i/k$ put
+\[
+ p_u=x_2y_1,\quad p_v=y_2x_1,\quad
+ s_u=x_2^2+y_1^2,\quad s_v=y_2^2+x_1^2,
+ \quad G_j=p_j^2-H_0s_j,
+\]
+where $H_0=(1-k^{-2})/3$. Let $Z=p_u-p_v$,
+$Q=G_u-G_v$, $p_+=p_u+p_v$, $s_+=s_u+s_v$.
+The expression of that part is
+\[
+ \mathcal E=Z(Qp_+-2D_1 Zs_+)-aZ^2-bZ^4-cQ^2,
+\]
+where $D_1,a,b,c$ are the explicit rational functions of $k^{-2}$
+in Part XLIII. They have uniformly bounded absolute values for
+$k\ge5$. This is a polynomial of total degree at most eight in
+the four normalized coordinates. At integer $X_i,Y_i$,
+Part XLIII proves
+\[
+ 1260(k^2-1)^2(k^2-4)k^8\mathcal E\in\Z.
+\]
+
+Let $\mathcal E^*$ denote its value at $X_i^*,Y_i$.
+The local inverse calculation and sign estimate of Part XLIII apply
+to any two positive real branch points. They give
+$|\mathcal E^*|\asymp M_g^2 P^3/T$, with absolute constants,
+once $Y_1/k$ is sufficiently large. Here
+\[
+ \tau(x)=\exp\left(k^{-1}\sum_i\log(x^2-s_i^2)\right),
+ \quad s_i=(2i-k-1)/k,\quad t_i=\tau(Y_i/k),
+\]
+\[
+ w=\sqrt{t_2/t_1},\quad T=\lambda\sqrt{t_1t_2},\quad
+ u=\lambda w+1/(\lambda w),\quad v=w/\lambda+\lambda/w,\quad
+ P=u+v,\quad M_g=u-v.
+\]
+In that calculation the relative remainder is $O(P/T)=O(M^{-2})$,
+uniformly even for close points. Also
+$|\mathcal E^*|\ll Y_2^4/Y_1^6$, as in the original proof.
+
+For stability we need a lower bound independent of the proximity of
+the two retained pairs. Since $x^2-1\le\tau(x)\le x^2$ for $x>1$,
+differentiating gives $\tau'(x)\ge x$ for $x\ge2$.
+Consequently
+\[
+ w-w^{-1}=\frac{t_2-t_1}{\sqrt{t_1t_2}}\gg 1/U
+\]
+using distinct integral $Y_i$ and the bounds on $\tau$.
+Since $\lambda-\lambda^{-1}\gg 1/k$, $P\ge4$ and
+$T\ll (U/k)^2$, we obtain
+$|\mathcal E^*|\gg U^{-4}\ge M^{-12}$ up to an absolute
+constant, using $U\le N^{3/2}\le M^3$.
+
+Each normalized coordinate has absolute value at most $3M^3$,
+and replacing $X_i^*/k$ by $X_i/k$ changes it by at most
+$2M^{-107}$. By the elementary monomial difference bound for a
+polynomial of degree at most eight with bounded coefficients,
+\[
+                 |\mathcal E-\mathcal E^*|\ll M^{-86}.
+\]
+For sufficiently large $M$, $\mathcal E$ is therefore nonzero
+and $|\mathcal E|\ll Y_2^4/Y_1^6$. The integer denominator
+above implies
+$k^{-14}\ll|\mathcal E|$, hence
+\[
+                       Y_2\gg Y_1^{3/2}/k^{7/2}.
+\]
+All constants are absolute and effective from the series
+bounds in Part XLIII. For exponent $4/3$ two retained points
+would imply $N^{1/6}\ll k^{7/2}$, giving $N\ll k^{21}$.
+For exponent $3/2$, three points imply by two applications
+$N^{3/4}\ll k^{35/4}$, giving $N\ll k^{35/3}$.
+Choose $C$ large enough for these contradictions and for the
+preceding uniform analytic estimates.
+\end{proof}
+
+\section{What remains}
+The exact decision reduction certifies failure of the entire direct
+quartic family, not merely failure of one lattice vector. The saturation
+theorem shows that sufficiently short rounded rows cannot exhibit any
+linear integer inconsistency on such a window. The rank-four result
+supplies such rows independently of the unknown prime matching. The
+smaller-list result gives a uniform single-candidate alternative at high
+centres, without testing the products.
+
+The missing statement is that every power window has a direct
+certificate, or that the candidates in its negative branch can all be
+excluded by a further uniform arithmetic argument. The consistency
+of the affine system does not give this statement. At odd lengths
+there is still no effective all-height cutoff from these results.
+The natural next target is the nonlinear monomial relations
+between the four quadratic and quartic coordinates in the
+integral affine system (there are three quadratic coordinates
+and five quartic coordinates). Checking linear congruences alone
+cannot prove their incompatibility. The paper imports the analytic
+estimates of Parts XLIII and LIV, the effective low-degree estimate
+of Part VII, and the standard lattice and integer-programming
+theorems. No new solver, finite length exclusion, or Lean build
+has been executed for Part LV. No claim of full impossibility
+or priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{quartic} Project, Part LIV,
+\texttt{lengths/part54/Quartic-Windows.tex}.
+\bibitem{matveev} Project, Part VII, equation (3),
+\texttt{lengths/part7/Matveev-Energy.tex};
+E. M. Matveev, \emph{An explicit lower bound for a homogeneous
+rational linear form in the logarithms of algebraic numbers. II},
+Izv. Math. 64 (2000), 1217--1269,
+\url{https://doi.org/10.1070/IM2000v064n06ABEH000314}.
+\bibitem{chord} Project, Part XLIII,
+\texttt{lengths/part43/Quadratic-Separation.tex}.
+\bibitem{lenstra} H. W. Lenstra Jr.,
+\emph{Integer programming with a fixed number of variables},
+Math. Oper. Res. 8 (1983), 538--548,
+\url{https://doi.org/10.1287/moor.8.4.538}.
+\end{thebibliography}
+\end{document}
