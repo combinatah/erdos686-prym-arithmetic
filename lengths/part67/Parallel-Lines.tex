@@ -1,0 +1,534 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\title{Part LXVII. Distribution on individual parallel lines\\
+\large An intersection estimate for a single large point in Erd\H{o}s problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose that two disjoint length-\(k\) blocks have quotient four
+and that the logarithmic height is at least a fixed positive
+multiple of \(k\log k\). For any fixed direction, one may choose
+one arbitrary segment on each parallel lattice line. The sum of
+absolute errors between the normalized common-prime weights on
+the segments and their uniform masses tends to zero, uniformly
+in the choices. This excludes the periodic array of Part LXVI
+as an arithmetic model at this height. It also determines the
+logarithm of the gcd of the shifted gap with the earlier product
+for all but \(o(k)\) shifts. The proof charges both known small
+intersections and many large intersections to the same resultant.
+It does not imply uniformity on individual cells. This is a
+research draft.
+\end{abstract}
+
+\section{Statements}
+Suppose
+\begin{equation}\label{eq}
+ k\ge2,\quad m,n,k\in\Z,\quad n\ge0,\quad m\ge n+k,\qquad
+ F_k(m)=4F_k(n),\quad F_k(X)=\prod_{i=1}^k(X+i).
+\end{equation}
+Use natural logarithms and fix a real \(c>0\). Throughout take
+\(k\to\infty\) subject to \eqref{eq} and
+\begin{equation}\label{high}
+          L=\log(n+k)\ge c k K,\qquad K=\log(2k).
+\end{equation}
+Put \(P=(m,n)\). To make the translations transparent, use
+the reflected grid \(G=\{(-i,-j):1\le i,j\le k\}\), with
+\[
+ g_z=\gcd(m+i,n+j),\qquad
+ b_z=g_z/\gcd(g_z,M_k),\qquad
+ M_k=\operatorname{lcm}(1,\ldots,k),\qquad
+ \mu_z=\frac{\log b_z}{kL},\quad u_z=\frac1{k^2}
+ \quad (z=(-i,-j)\in G).
+\]
+Extend both measures by zero on the rest of \(\Z^2\).
+For a set \(A\), write \(\mu(A)=\sum_{z\in A}\mu_z\), and
+similarly for \(u\). Fix any nonzero \(v\in\Z^2\), independent
+of \(k\). A line here means a coset of \(\Z v\), so that even
+a fixed nonprimitive step is allowed.
+
+\begin{theorem}\label{lines}
+For the lines \(\ell\) meeting \(G\), one has
+\begin{equation}\label{tv}
+ \sum_\ell\ \max_{\substack{I\subseteq \ell\cap G\\
+               I\text{ consecutive in steps of }v}}
+                    |\mu(I)-u(I)|=o_{c,v}(1).
+\end{equation}
+The same holds on replacing \(b_z\) by the part of \(g_z\)
+supported on primes greater than \(Bk\), for any fixed \(B\ge1\).
+\end{theorem}
+
+For instance, in any fixed direction one may take an arbitrary
+subset of the lines and test their union. This is stronger than
+control for an interval of line indices. With \(v=(0,1)\), all but
+\(o(k)\) of the later terms satisfy, uniformly for consecutive
+\(J\subseteq[1,k]\),
+\[
+ \frac1L\log\gcd\left(m+i,\prod_{j\in J}(n+j)\right)
+                       =|J|/k+o(1).
+\]
+Indeed the rough part is exactly the product of the selected
+rough labels, and the total cost of reinstating small primes
+over all rows is \(o(kL)\), as shown below.
+
+\begin{corollary}\label{gap}
+Write \(d=m-n\) and \(s=m+n+k+1\). For \(Z=d,s\) one has
+\[
+ \frac1k\sum_{|t|<k}
+  \left|\frac{\log\gcd(Z+t,F_k(n))}{L}-
+                         \left(1-\frac{|t|}k\right)\right|=o_c(1).
+\]
+In particular, for all but \(o(k)\) shifts the logarithm of
+\((Z+t)/\gcd(Z+t,F_k(n))\) equals \((|t|/k+o(1))L\).
+\end{corollary}
+
+\section{Some elementary bounds}
+We use the label calculation of Part LXVI \cite{prev}.
+The \(b_z\) are pairwise coprime since \(p^a>k\) can hit at
+most one position on each side. The valuation from levels
+\(p^a\le k\) differs from \(v_p(k!)\) by at most \(v_p(M_k)\)
+in each block. Higher levels occur at a single position, so
+their two excess valuations differ by at most \(v_p(4M_k)\).
+Consequently
+\begin{equation}\label{mass}
+                  1-O(K/L)\le\mu(G)\le1 .
+\end{equation}
+Indeed the lost part of \(F_k(n)\) divides \(4k!M_k^2\)
+and \(\log F_k(n)=kL+O(k)\).
+The logarithm contributed to a block of length \(O_B(k)\)
+by primes at most \(Bk\), for terms of size at most \(O_B(e^L)\),
+is \(O_B(kK+\pi(Bk)L)=o(kL)\). To see this, remove a maximal
+valuation term separately at each prime. The remaining valuation
+is bounded by that of the factorial of the length minus one.
+Here \(\pi(Bk)=O_B(k/K)\) follows by bounding the product of
+primes in \((r,2r]\) by \(\binom{2r}r\) and summing over dyadic
+intervals. The same argument gives \(\log M_h=O(h)\) on including
+prime powers, since the higher powers cost \(O(\sqrt h\log^2(2h))\).
+
+With \(\lambda=4^{1/k}\), the extreme ratios give
+\[
+      (\lambda-1)(n+1)\le m-n\le(\lambda-1)(n+k).
+\]
+Thus \(m/n=\lambda+O(1/n)\) and \(m-n\asymp n/k\).
+For any line meeting \(G\), all its labels divide the same
+nonzero integer \(v_2(m+i)-v_1(n+j)\), of size \(O_v(e^L)\).
+Nonvanishing follows from the preceding comparison if \(v_1=v_2\)
+and from \(m/n\to1\) otherwise. Therefore
+\begin{equation}\label{linecap}
+                         \sup_\ell\mu(\ell)\le 2/k .
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{gap} given Theorem~\ref{lines}]
+For \(p>2k\) occurring in the block products the valuations match
+at unique indices \(i,j\). A contribution to the gcd for \(d+t\)
+forces \(t=i-j\), by the range of \(t\) and the congruence modulo
+\(p\). Conversely that equality supplies the full matched power.
+For \(s+t\) the equality is \(k+1+t=i+j\).
+Thus the rough contributions are precisely the sums along the
+two sets of diagonals, each of cardinality \(k-|t|\) at shift \(t\).
+Use \eqref{tv} and the small-prime bound on the \(2k-1\)
+consecutive integers \(Z+t\). Finally \(\log(Z+t)=L+O(K)\).
+\end{proof}
+
+\section{Interpolation with small coefficients after scaling}
+For a nonzero integral polynomial \(H\) of actual degree \(e\)
+write
+\[
+      h_k(H)=\log\left(\frac{\norm{H(kX,kY)}}{k^e}\right)\ge0,
+\]
+using the sum of absolute coefficients.
+Write \(m_z(H)=\mult_z H\), the least total degree in its
+Taylor expansion at \(z\). This is zero for a nonzero value.
+
+\begin{lemma}\label{interp}
+Let \(\sigma\) be nonnegative on a square of side at most \(Ck\)
+in \([-Ck,Ck]^2\cap\Z^2\), extended by zero.
+Suppose \(\max\sigma\le C/k^2\) and \(B=k\|\sigma\|_2\ge1\).
+For any fixed \(\xi>0\) there is a nonconstant primitive
+irreducible \(F\in\Z[X,Y]\) of degree \(f\ll_{C,\xi} k\)
+with
+\begin{equation}\label{inter}
+ h_k(F)\ll_{C,\xi}f,\qquad
+ \frac{k}{f}\sum_z\sigma_z m_z(F)\ge B-\xi .
+\end{equation}
+Here and below irreducibility is over \(\Q\).
+\end{lemma}
+\begin{proof}
+Take a large fixed integer \(R\) and at points of the support
+require orders \(a_z=\lceil R k^2\sigma_z/B\rceil\).
+They are bounded in terms of \(C,R\) and
+\[
+  \sum a_z(a_z+1)\le (R^2+O_C(R+1))k^2,\qquad
+  \sum \sigma_z a_z\ge RB .
+\]
+Set \(D=\lceil(R+C_1)k\rceil\) with \(C_1\) sufficiently
+large in terms of \(C\). The constraints number at most
+\((1-\delta)\binom{D+2}2\) for a fixed \(\delta>0\)
+depending on \(C,R\).
+
+Use the basis \(\binom Xa\binom Yb,\ a+b\le D\).
+After clearing denominators all Taylor conditions have
+integer entries of modulus \(\exp(O_{C,R}(k))\).
+Indeed, by the binomial addition formula, at an integer \(x\)
+one expands
+\(\binom{x+T}a=\sum_{j=0}^a\binom{x}{a-j}\binom Tj\).
+For \(j>0\) the coefficient of \(T^r\), \(r\ge1\), in
+\[
+             \binom Tj=\frac{(-1)^{j-1}T}{j}
+                          \prod_{i=1}^{j-1}(1-T/i)
+\]
+has denominator dividing \(M_D^r\) and modulus at most \(2^j\).
+The other binomial coefficients are at most \(2^{O_C(k+D)}\)
+in modulus, including negative upper indices. This proves the
+entry bound using \(\log M_D=O(D)\).
+An integer box of side \(\lceil\exp(C_2 k)\rceil\)
+in coefficient space gives a nonzero difference in the kernel.
+With \(N\) columns and \(r\le(1-\delta)N\) rows the number
+of images is at most \((N\exp((C_2+O_{C,R}(1))k))^r\).
+Take \(C_2\) large in terms of \(C,R\).
+
+If the resulting polynomial has actual degree \(e\le D\),
+there are no basis coefficients above degree \(e\) by
+triangularity. Multiply by \(e!\) to give integral \(H\).
+Then \(h_k(H)=O_{C,R}(k)\), since the scaled norm of a single
+basis term after the multiplication and division by \(k^e\)
+is at most
+\[
+    \frac{e!}{a!b!} k^{a+b-e}(1+D/k)^{a+b}
+                           \le \exp(O_{C,R}(k)).
+\]
+Here one uses \((a+b)!/(a!b!)\le 2^{a+b}\) and
+\(e!/(a+b)!\le D^{e-a-b}\).
+
+Factor \(H\) into primitive irreducibles, counted with repetitions.
+Then \(\sum_F h_k(F)\le h_k(H)+O(e)\) by multiplicativity of
+Mahler measure and \(\norm G\le 2^{2\deg G}\mathcal M(G)\)
+for two variables, applied after scaling. The latter bound follows
+by the one-variable binomial coefficient estimate successively in
+each variable, integrating logarithms in the other variable.
+For every factor \(\sum_z m_z(F)\ll_C k f\) on the support.
+Indeed remove any vertical line factors, which contribute at
+most the side length apiece, then restrict to each vertical
+line. Consequently \(B_F=(k/f)\sum\sigma_z m_z(F)\ll_C1\).
+By additivity of multiplicity, \(\sum f B_F\ge RB k\).
+Choose \(R\) so that \(D(B-\xi/2)<RBk\) for large \(k\),
+using \(B\ll_C1\). The factors with \(h_k(F)>C_3 f\)
+have total degree \(O_{C,R}(k/C_3)\). Taking \(C_3\) large
+enough, their contribution is below \(\xi D/2\). For
+\(0<\xi<1\) this proves the assertion by averaging, and
+larger \(\xi\) follow on decreasing it.
+\end{proof}
+
+\section{Simultaneous accounting for small and large intersections}
+\begin{lemma}\label{res}
+Let \(A,B\) be coprime nonconstant integer polynomials of
+degrees \(a,b\), and \(\mathcal Z\) any finite set of integer
+points \((x,y)\). Then
+\begin{equation}\label{resbound}
+ \sum_{(x,y)\in\mathcal Z} m_{(x,y)}(A)m_{(x,y)}(B)
+                         \log\max(k,|y|)
+ \le ab\log k+b h_k(A)+a h_k(B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(p=\deg_X A,\ q=\deg_X B\). If \(p=q=0\) the sum is zero.
+Otherwise the resultant \(R(Y)\) eliminating \(X\) is a nonzero
+integer polynomial. At a fixed \(y\) the order of this resultant
+is at least the sum of the multiplicity products over all listed
+points in that fibre. Here are details including possible degree
+drops. Work over the discrete valuation ring \(\Q[[Y-y]]\).
+The order is the length of the cokernel of the Sylvester map
+\[
+       (U,V)\longmapsto UA+VB,\qquad
+       \deg_X U<q,\quad \deg_X V<p,\quad
+       \deg_X(UA+VB)<p+q ,
+\]
+by diagonal reduction over this ring. For each listed common
+zero with multiplicities \(r,s>0\), map the target to the
+local quotient by \(A,B,(X-x,Y-y)^{r+s}\), using Taylor series
+at that point. The quotient has dimension at least
+\(\binom{r+s+1}2-\binom{s+1}2-\binom{r+1}2=rs\)
+over \(\Q\), by counting multiples in the truncated ring.
+The resulting map onto the direct sum is surjective. Modulo
+\(Y-y\), the local quotients have lengths at most the orders
+at \(x\) of a nonzero specialization among \(A,B\).
+There is one by coprimality. Their total is at most \(p+q\),
+so univariate interpolation modulo the powers of the distinct
+\(X-x\) gives surjectivity there. Lift successively in \(Y-y\),
+which is nilpotent in this direct sum. The map kills the image
+of the Sylvester map, proving the order claim.
+
+Write \(A^*=k^{-a}A(kX,kY)\) and similarly for \(B^*\).
+The resultant scaling identity gives
+\[
+ R(kY)=k^{aq+bp-pq}\operatorname{Res}_X(A^*,B^*),
+ \qquad aq+bp-pq=ab-(a-p)(b-q)\le ab .
+\]
+The sum of absolute coefficients of the last resultant is
+at most \(\norm{A^*}^q\norm{B^*}^p\) by the determinant
+expansion, allowing all column choices independently in each row.
+On the other hand, every integer root \(y\) factors out of
+\(R(Y)\) with its multiplicity over \(\Z\). Its contribution
+to the log Mahler measure of \(R(kY)\) is \(\log\max(k,|y|)\).
+The remaining nonzero integral factor after scaling has Mahler
+measure at least one. The upper bound by the coefficient sum
+proves \eqref{resbound}.
+\end{proof}
+
+We apply the estimate to the translates
+\[
+ \Phi_a(X,Y)=F((X,Y)+av),\qquad n_t=m_{P+tv}(F).
+\]
+Take a fixed \(C_4\) with \(h_k(F)\le C_4 f\).
+For \(|a|\le k\), \(h_k(\Phi_a)=O_{v,C_4}(f)\), by expanding
+the translation after scaling. Choose a first partial derivative nonzero
+on the leading form. It has degree \(f-1\) and scaled height \(O_{v,C_4}(f)\), by differentiating
+the scaled polynomial.
+
+\begin{lemma}\label{intersection}
+Let \(F\) be primitive irreducible with \(f\to\infty\)
+and \(h_k(F)\le C_4 f\). Let \(E\subset[-C_5 k,C_5 k]^2\)
+be a set of integer points for fixed \(C_5\) and let
+\(J\subseteq[-3k,3k]\cap\Z\). For \(0\le a,b\le k\),
+\begin{align}
+ &\sum_{z\in E}m_{z+av}(F)m_{z+bv}(F)
+       +\gamma k\sum_{\ell\in J} n_{\ell+a} n_{\ell+b}
+                 \nonumber\\
+ &\hspace{25mm}\le f^2(1+O(1/K))+\mathbf 1_{a=b}O(k f),
+             \qquad \gamma=\min(c/2,1)>0 . \label{charge}
+\end{align}
+Constants may depend on \(c,v,C_4,C_5\).
+\end{lemma}
+\begin{proof}
+An irreducible polynomial invariant under a nonzero multiple
+of \(v\) is a polynomial in one transverse linear coordinate,
+by restricting to parallel lines. If it has a rational zero
+it must be linear. Since \(f>1\) eventually, we can discard
+the invariant case, in which all displayed multiplicities
+vanish. For \(a\ne b\) the two translates are therefore coprime,
+since the top homogeneous parts agree. Use Lemma~\ref{res}
+on \(E\) and on \(P+\ell v,\ \ell\in J\), disjoint for large
+\(k\). The latter points each cost at least
+\(\log(n-O_v(k))\ge\gamma k\log k\) per multiplicity product.
+Divide by \(\log k\).
+
+For \(a=b\) replace the second polynomial by the chosen
+partial derivative of \(\Phi_a\), coprime to it and of degree
+\(f-1\). Its multiplicity is at least the old multiplicity
+minus one. The linear correction on \(E\) is \(O(kf)\)
+by vertical restriction as before. On the high points the
+sum of multiplicities is at most \(f\), by restriction to
+the line \(P+\Q v\), which is not a component. The correction
+after weighting by \(\gamma k\) is again \(O(kf)\).
+\end{proof}
+
+\section{Averaging in one direction}
+Let \(p_T\) be the uniform probability on \(0,v,\ldots,(T-1)v\).
+Convolution translates the reflected grid by these positive shifts.
+
+\begin{theorem}\label{smooth}
+For each fixed \(0<\eta<1/4\), \(T=\lfloor\eta k\rfloor\),
+\[
+              k\|\mu*p_T\|_2\le 1+o_{c,v,\eta}(1).
+\]
+\end{theorem}
+\begin{proof}
+Suppose \(A=k\|\sigma_0\|_2\ge1+\tau\) on a sequence,
+where \(\sigma_0=\mu*p_T\) and \(\tau>0\) is fixed.
+We will choose \(0<\nu<\eta\) small but fixed. Put
+\(S=\lfloor\nu k\rfloor\), \(\sigma=\sigma_0*p_S\) and
+\(B=k\|\sigma\|_2\). By \eqref{linecap},
+\[
+ \max\sigma\le\max\sigma_0\le2/(kT),\qquad
+ \|\sigma-\sigma_0\|_1\le 2S/T,\qquad
+ 0\le A^2-B^2\ll_\eta \nu .
+\]
+The middle estimate follows by translating the averaging
+interval, and the last uses the first two and contraction
+under averaging. In particular \(A,B\ll_\eta1\).
+Apply Lemma~\ref{interp} with a small fixed \(\xi\) and
+\(B\ge1\). Choose \(\nu,\xi\) so that \(B-\xi\ge1+\tau/2\).
+Further smallness conditions below will be independent of \(k\).
+Write \(F\) for the selected factor and \(f=\deg F\).
+
+Let \(w_t\) be the probability that the sum of two independent
+uniform indices from \([0,T-1]\) and \([0,S-1]\) equals \(t\).
+Thus \(w_t\le1/T\). For each such \(t\) take a Taylor coefficient
+polynomial of order \(n_t=m_{P+tv}(F)\) that is nonzero at
+\(P+tv\), using divided derivatives so its coefficients are
+integral. At \(z+tv\) its order is at least
+\(m_{z+tv}(F)-n_t\). The difference to the evaluation point is
+\(P-z=(m+i,n+j)\). By Taylor expansion and coprimality of the
+labels, the logarithm of its nonzero absolute value is at least
+\[
+     kL\left(\sum_{z\in G}\mu_z m_{z+tv}(F)-n_t\mu(G)\right).
+\]
+The upper bound is \(fL+O_{v,C_4}(fK)\) from \(h_k(F)\le C_4 f\)
+and the binomial bound for differentiation. Average over \(w_t\).
+By \eqref{inter} and \eqref{mass},
+\[
+  1+\tau/2\le B-\xi
+  \le \frac{k}{f}\sum_z \sigma_z m_z(F)
+  \le 1+O_{v,C_4}(K/L)+\frac{k}{f}\sum_t w_t n_t .
+\]
+It follows that
+\begin{equation}\label{large}
+                  \sum_{t=0}^{T+S-2} n_t
+                     \ge \frac{\tau T f}{3k}.
+\end{equation}
+
+The selected degrees must tend to infinity. Otherwise on a
+bounded-degree subsequence \(h_k(F)\le C_4 f\) gives finitely
+many possible integral top forms, while \eqref{large} gives
+\(F(P+tv)=0\) for some \(t\). For the top form \(F^{[f]}\)
+we have \(|F^{[f]}(\lambda,1)|\gg k^{-f}\) by factoring out
+the possible root at \(1\) and using \(\lambda-1\asymp1/k\).
+But dividing the point equation by \((n+tv_2)^f\) gives
+\(|F^{[f]}(\lambda,1)|\ll k/n\) by the scaled coefficient
+bound and \((m+tv_1)/(n+tv_2)=\lambda+O_v(k/n)\).
+These inequalities are incompatible.
+
+Now average \eqref{charge} independently over
+\(0\le a,b<S\) with \(E=\supp\sigma_0\) and
+\(J=[-S,T+S]\cap\Z\). Put
+\[
+ M_z=\frac1S\sum_{a=0}^{S-1}m_{z+av}(F),\qquad
+ N_\ell=\frac1S\sum_{a=0}^{S-1}n_{\ell+a}.
+\]
+The diagonal error \(O(kf/S)=o(f^2)\) since \(\nu\) is fixed
+and \(f\to\infty\). We obtain
+\begin{equation}\label{last}
+              \sum_{z\in E} M_z^2+\gamma k\sum_{\ell\in J}N_\ell^2
+                                       \le (1+o(1))f^2.
+\end{equation}
+The high points consume a fixed positive fraction of this
+bound. Indeed \(J+a\) contains \([0,T+S-2]\) for every
+averaging index \(a\). Hence \eqref{large} gives
+\(\sum_{\ell\in J} N_\ell\ge\tau T f/(3k)\).
+As \(|J|\le4T\), Cauchy--Schwarz gives
+\[
+   \gamma k\sum_{\ell\in J} N_\ell^2
+         \ge \gamma\tau^2 T f^2/(36k)\ge \beta f^2,
+       \qquad \beta=\min(1/2,\gamma\tau^2\eta/72)>0 .
+\]
+By \eqref{inter} and the convolution identity,
+\[
+ f(B-\xi)\le k\sum_{z\in E}\sigma_{0,z}M_z
+              \le A\left(\sum_{z\in E}M_z^2\right)^{1/2}
+              \le Af\sqrt{1-\beta+o(1)} .
+\]
+This is impossible. Indeed \(\beta\) is independent of
+\(\nu,\xi\), and one can choose them at the outset to ensure
+\(A-B+\xi<\beta/4\) as well as \(B-\xi\ge1+\tau/2\).
+All constants in the \(o(1)\) terms are then fixed.
+\end{proof}
+
+\section{From the average to individual lines}
+\begin{proof}[Proof of Theorem~\ref{lines}]
+Keep \(\eta,T\) as above. Enclose \(G+\{0,\dots,T-1\}v\)
+in an axis-parallel square \(D\) containing \(G\) with
+\(|D|\le(1+O_v(\eta))k^2\). Put \(\sigma_0=\mu*p_T\).
+By \eqref{mass} and Theorem~\ref{smooth},
+\[
+ k^2\sum_{z\in D}(\sigma_{0,z}-k^{-2})^2
+       = k^2\|\sigma_0\|_2^2-2\mu(G)+|D|/k^2
+       \le O_v(\eta)+o_{c,v,\eta}(1).
+\]
+Cauchy--Schwarz gives
+\(\|\sigma_0-u\|_1\ll_v\sqrt{\eta}+o_{c,v,\eta}(1)\).
+
+There are \(O_v(k)\) cosets meeting \(G\), by counting positions
+whose predecessors lie outside \(G\). Take one segment on
+each such coset. For each, the discrepancy between its
+\(\mu\) and \(\sigma_0\) masses is at most the \(\mu\) mass
+within \(T\) steps of its two endpoints on that coset.
+The union of these boundary sets has \(\mu\) mass bounded
+by the \(\sigma_0\) mass of their enlargement by another
+\(T\) steps, since every shifted copy of each boundary point
+lands there. The enlarged set has \(O_v(kT)\) points.
+Thus the sum of absolute errors in \eqref{tv} is at most
+\(2\|\sigma_0-u\|_1+O_v(T/k)\), also for the maximizing
+choices. Let \(k\to\infty\) and then \(\eta\downarrow0\).
+The small-prime estimate after \eqref{mass} permits deletion
+of primes up to \(Bk\).
+\end{proof}
+
+\section{What this excludes and what survives}
+The numerical example in Part LXVI uses powers of two \(k\)
+and weights supported on \(j-34i\bmod k\in D_k\) with
+\(|D_k|/k\to 1/16\). With \(v=(1,34)\) this is a union of
+whole cosets on the grid, of uniform mass \(1/16+o(1)\).
+Equation \eqref{tv} forbids it from carrying mass \(1-o(1)\).
+In fact whenever \eqref{high} holds, for any sets of residues
+\(D_k\subseteq\Z/k\Z\) and any fixed integer \(a\),
+\[
+ \sum_{\substack{1\le i,j\le k\\j-ai\bmod k\in D_k}}
+                    \mu_{(-i,-j)}
+                 =|D_k|/k+o_{c,a}(1).
+\]
+One may choose the residues after seeing the labels.
+
+This gain still does not force a small individual-cell energy.
+Here is a second numerical example, with no arithmetic realization
+claimed. Take \(k=2^{2h}\to\infty\), \(a_k=2^h+2\) and
+\(L=kK/4\). Use the subsets \(D_k\) from the paired probabilistic
+construction in Part LXVI, so even and odd counts agree and
+each arithmetic progression of \(r\le k\) residues without
+repetition meets \(D_k\) in \(r/16+O(\sqrt{rK})\) positions.
+Let
+\[
+       p_{(-i,-j)}=\frac{1-8/k}{k|D_k|}
+                         \mathbf 1_{D_k}(j-a_k i\bmod k).
+\]
+There are \(k|D_k|=(1/16+o(1))k^2\) occupied positions and
+\(k^2\sum p_z^2=16+o(1)\). The row, column, diagonal,
+partition, two-linear-form mass and Fourier calculations
+of Part LXVI apply unchanged because \(\gcd(a_k,k)=2\), both
+\(a_k\pm1\) are odd, and the discrete Fourier sum still
+separates on substituting \(z=j-a_k i\).
+
+For any fixed nonzero direction \(v=(v_1,v_2)\) the step
+\(v_2-a_k v_1\) is eventually nonzero of size \(O_v(\sqrt k)\).
+Hence any segment of length at most \(k\) splits into
+\(O_v(\sqrt k)\) progressions without repetition.
+Cauchy--Schwarz bounds the total counting discrepancy on
+that segment by \(O_v(k^{3/4}\sqrt K)=o_v(k)\).
+Summing the normalized errors over the \(O_v(k)\) lines
+proves \eqref{tv} for this same sequence of arrays for
+every fixed \(v\). The straight-line cap of Part LXVI
+also persists. For primitive steps with maximum coordinate
+modulus in \([2,16]\) the count is at most \(k/32+o(k)\),
+and for steps at least \(17\) it is at most \(1+k/17\).
+Axes and the two diagonals were already accounted for.
+This example separates the fixed-direction estimates from
+energy control. The companion addendum
+\texttt{Lattice-Projections.tex} gives a stronger arithmetic
+condition that also excludes this changing-slope example.
+
+\section{Scope of verification}
+The companion checks exercise finite versions of the
+intersection, interpolation, convolution and counting identities.
+The supporting Lean lemmas cover selected algebraic steps.
+The full proof is written mathematics for review. The height
+assumption \eqref{high} enters the lower bound on the cost of
+large intersections.
+The argument neither proves that assumption for every solution
+nor excludes the remaining distributions.
+
+\begin{thebibliography}{9}
+\bibitem{prev} Project, Part LXVI, \emph{Distribution of the
+common prime powers}, \texttt{lengths/part66/Translated-Grid.tex}.
+\end{thebibliography}
+\end{document}
