@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Post-contact jet Smith factors: an arithmetic obstruction to a single common zero}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+This note builds on the small-prime parametrization in Part LXVIII, Taylor-Data.tex. That addendum already proves stronger incomplete-support results than our elementary interpolation argument. The new ingredient here is a largest-Smith-factor obstruction using extra Taylor coefficients of a short-section space forced to vanish at a candidate. No unrestricted exclusion, new excluded length, literature priority, or application of the general arithmetic tensor comparison theorem is claimed.
+
+Write \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(B(T)=F(T)/k!\), \(M=\operatorname{lcm}(1,\ldots,k)\). Assume \(m\ge n+k,\ n\ge1,\ F(m)=4F(n)\). Put \(N=n+k-1\), \(R=B(n)/\gcd(B(n),M)\). For \(p\mid R\), set \(e=v_p(B(n)),c=v_p(M),b=e-c>0\). Each block contains a unique term divisible by \(p^e>k\). Indeed the excess of the valuation of a length-\(k\) product over that of \(k!\) is a sum of zero-one differences of counts of multiples of prime powers, and hence is at most the maximal valuation of a term. The upper block's excess is \(e+v_p(4)\). Assign \(p^b\) to the corresponding cell \((i,j)\); their products \(q_{ij}\) are pairwise coprime, divide \(m+i,n+j\), and satisfy
+\[
+ \prod q_{ij}=R\ge \frac{(N/k)^k}{M},\qquad q_{ij}\le N.
+\]
+Call the cells with \(q_{ij}>1\) occupied.
+
+\paragraph{Integral local parameter.}
+For \(w=B(n)/M\), at a prime assigned to cell \((i,j)\), \(v_p(w)=b\). Set \(c_i=F'(-i)=(-1)^ii!(k-1-i)!\). The two local branches \(X=-i+M U_i(w),Y=-j+M V_j(w)\) are determined by
+\[
+ U_i\prod_{\ell\ne i}(1+MU_i/(\ell-i))=(4k!/c_i)w,\quad
+ V_j\prod_{\ell\ne j}(1+MV_j/(\ell-j))=(k!/c_j)w.
+\]
+Both formal series belong to \(w\mathbb Z[[w]]\): all polynomial coefficients are integral and the linear coefficient on each left side is one. Their evaluations are the actual coordinates since the scaled coordinates lie in \(p\mathbb Z_p\), where subtraction of two evaluations factors as their difference times a unit. Thus integral polynomials have integral Taylor coefficients at the cell in this parameter, also for small primes. The same holds for the integer coordinate lattice in the shifted-binomial basis of Part LXVIII, by binomial addition and the integrality of \(\binom{MU}{r}\) for \(r\le k\).
+
+\begin{theorem}[Global post-contact Smith obstruction]
+Let \(S\) contain the occupied cells. Let \(P_1,\ldots,P_d\) be integral-coefficient auxiliary polynomials (or sections with integral local expansions as above), vanishing to order at least \(a\) at each cell of \(S\) on the local branches. Suppose that \(P_\nu(m,n)=0\) for every \(\nu\). For each cell \(z=(i,j)\in S\) form a block of \(t_z\ge1\) columns, consisting of the coefficients of \(w^a,\ldots,w^{a+t_z-1}\) in the expansions of the \(P_\nu\). Concatenate the blocks into an integer matrix \(A\). If \(A\) has full column rank and largest Smith factor \(s_{\max}\), then
+\[
+                 \prod_{z\in S}q_z^{t_z}\mid s_{\max}.
+\]
+More generally, let \(I\) be any set of independent columns of \(A\) and \(s_I\) the largest Smith factor of the resulting full-column-rank matrix. The same divisibility holds with the product over cells whose entire column block is contained in \(I\).
+\end{theorem}
+\begin{proof}
+For a prime \(p\) assigned to cell \(z\), write the expansions as \(w^a f_\nu(w)\) with integral \(f_\nu\). They vanish at the nonzero local parameter of the candidate. Thus the block multiplied by the column vector \((1,w,\ldots,w^{t_z-1})^T\) vanishes modulo \(p^{bt_z}\). Extend the vector by zero in every other selected column block; this is a primitive vector over \(\mathbb Z_p\). If the selected matrix is full column rank, its Smith decomposition transports this vector by an invertible integral change of coordinates to another primitive vector. Some coordinate is a unit, so the corresponding nonzero Smith factor is divisible by \(p^{bt_z}\). The largest factor is divisible by it. Multiplication over distinct assigned primes proves the assertion.
+\end{proof}
+
+For uniform \(t_z=t\), write \(s=|S|\), and let \(u=ts-\operatorname{rank} A\). Choose a maximal independent column set \(I\). At most \(u\) cells lose a column. If \(u<k\), the theorem gives the explicit necessary bound
+\[
+ \boxed{N^{k-u}\le k^k M\,s_I^{1/t}.}
+\]
+Indeed \(R\le N^u s_I^{1/t}\). A separate archimedean argument is needed to force all the \(P_\nu\) to vanish at the candidate; the theorem is conditional on that vanishing. Once it is forced, this is a height certificate even when the candidate is an isolated common zero. A uniform estimate \(\log s_I\le Ctk\log k\) with \(u\le(1-\delta)k\), for fixed \(C,\delta>0\), would give a polynomial height bound and, combined with a valid superpolynomial lower-gap theorem, exclude sufficiently large lengths in the covered regime. Neither the estimate nor the requisite all-support construction is established here.
+
+\paragraph{Rank and the existing short-section problem.}
+Suppose the projective ratio-four curve is geometrically integral as assumed in Part LXVIII; its smooth grid points define Cartier divisors. Let \(V=H^0(C,\mathcal O_C(D)(-a\sum_{z\in S}z))\) and \(W\subset V\) be the rational span of short sections. If \(kD-(a+t)s>k(k-3)\), the map from \(V\) onto the first \(t\) post-contact jets at the selected cells is surjective by Serre duality, adjunction for a plane curve and vanishing of sections of negative-degree line bundles on an integral projective curve. The exact sequence for restriction to the grid jets gives the assertion. Thus \(ts-\operatorname{rank}(A)\le\operatorname{codim}_V W\). This is a sufficient rank criterion, not a proof of shortness or of the Smith-factor upper bound.
+
+\paragraph{Arithmetic form of the singleton obstruction.}
+Let \(L\) be the full coefficient lattice in \(V\), \(L_W=L\cap W\), and \(J:L\to\mathbb Z^r\) a projection to independent jet columns for which \(J(L_W)\) has full rank. Write \(K=\ker J\). Then
+\[
+ J(L)/J(L_W)\cong L/(L_W+K).
+\]
+Consequently the largest Smith factor of \(J(L_W)\) divides the product of the exponents of \(\mathbb Z^r/J(L)\) and \(L/(L_W+K)\). In the codimension-one case \(L_W=\ker\ell\) for a primitive integral functional \(\ell\) on \(L\), the latter quotient is \(\mathbb Z/g\mathbb Z\) with \(g=\gcd\{\ell(v):v\in K\}\); if \(J(L)=\mathbb Z^r\), the largest factor equals \(g\). This gives a rank-one arithmetic alternative to the projected Gram determinant in Part LXVIII. Replacing an arbitrary generating lattice by its saturation in \(L\) is legitimate after vanishing is forced and can only decrease the image exponent. A bound for \(g\), or its analogues at larger codimension, is still needed.
+
+\paragraph{Exact demonstration.}
+For \(k=7,D=6,a=t=1\), take
+\[
+ S=\{(0,1),(0,3),(1,1),(1,2),(2,0),(2,3),(3,0),(3,5),
+ (4,4),(4,6),(5,2),(5,5),(6,4),(6,6)\}.
+\]
+Using the degree-at-most-six monomials, take the rational nullspace of grid evaluation, clear denominators row by row, make each row primitive and LLL-reduce the rows. The executed script obtains 14 rows of maximum coefficient one-norm \(H=284642\), and a \(14\)-column post-contact matrix of rank \(14\), with largest Smith factor
+\[
+ s_I=1131449493717419460880917530246400000.
+\]
+The row lattice is not claimed saturated. If the exact occupied support is contained in \(S\), its selected prime powers force vanishing for \(N>H\,2^D k^kM=6301073227169280\): every value has absolute value at most \(H\,2^D N^D<R\), since the ratio equation implies \(m+k-1<2N\). But the necessary Smith bound \(N^k\le k^kMs_I\) is inconsistent with this range. Thus this particular support is excluded there. This is a demonstration of the certificate, not a new excluded length or a general improved height bound at seven. Saturated-basis computation in the local environment was unsuccessful and is not used.
+
+\paragraph{Verification.}
+The companion replay was executed in Python with SymPy 1.14.0: 448 full-rank matrix cases, 407 rank-deficient matrix cases, 160 local-series cases (77 at small primes), 500 maximal-valuation and prime-mass cases, and the fixed-support calculation. These are 1515 constituent checks plus the fixed example; none formally proves the general statement. Lean source, if supplied, is a candidate for checking selected elementary lemmas only; no Lean or Lake executable was present. The theorem is an elementary integral linear-algebra comparison, not an invocation of OpenAI's general simultaneous adelic comparison theorem.
+\end{document}
