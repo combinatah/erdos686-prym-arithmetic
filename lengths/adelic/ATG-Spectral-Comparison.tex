@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Simultaneous adelic comparison, Smith quantiles, and the singleton bottleneck}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We apply the actual simultaneous adelic comparison inequality of OpenAI's December 14 preprint to the complementary jet matrix, obtaining a near-full-spectrum estimate. We prove sharp limitations of the matrix comparison, ordinary tensor powers and a natural multiway block-diagonal residual tensor. We also give a separate fixed-length decision reduction assuming the effective Vojta theorem claimed in the December 11 preprint. Neither the necessary exceptional-set algorithm nor the missing coupled tensor construction has been implemented. No new length exclusion, publication priority, or uniform impossibility is claimed.
+
+\section{An application of simultaneous adelic comparison}
+Put \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(M=\operatorname{lcm}(1,\ldots,k)\), \(w=F(Y)/(k!M)\) on \(F(X)=4F(Y)\).
+Use the integral scaled rectangular basis
+\[
+ \binom{-X}{i}\binom{-Y}{j}w^v,\quad 0\le i,j<k,\quad
+ 0\le v<L,\quad i+j+kv\le e.
+\]
+Let \(O\) be an omitted-cell mask with \(L|O|>ke\), and let \(A\) be the integer jet matrix at these cells, truncated at order \(t_0=\lfloor ke/|O|\rfloor+1\). This does not remove any columns since \(t_0k>e\). The matrix has full column rank \(N\le k(e+1)\) by global irreducibility and Bezout, as in Row-Hermite-Spectrum.tex. Write its invariant factors \(d_1\mid\cdots\mid d_N\). They are componentwise multiples of those of the full jet matrix, by deletion of rows (or the inclusion of the corresponding row lattices). Set
+\[
+ Q=32k^2M^2\,2^{k-1},\qquad
+ B=(2k+2)\log3+(t_0-1)\log Q+\tfrac12\log(t_0|O|N).
+\]
+The Lagrange-inversion coefficient bound from the preceding note gives \(\log\|A\|_{\rm F}\le B\).
+
+The opening matrix comparison and Theorem 1.3 of the December 14 paper \emph{Simultaneous adelic comparison and arithmetic tensor geometry} assert
+\[
+ \sum_p \log\frac{N}{\sum_{i=1}^N p^{-\lambda v_p(d_i)}}
+ \le \lambda\log\|A\|_{\rm F}\qquad(\lambda>0).
+\]
+All the hypotheses are met: \(A\) is an integral nonzero tensor with two indices at distance one, and the rank is \(N\). There is no need to assume any higher-order tensor identity for this specialization.
+\begin{theorem}
+For every \(1\le t\le N\),
+\[
+ \log d_{N-t+1}\le NB/t.
+\]
+If \(h=|O|-\lfloor ke/L\rfloor\ge\delta k^2\) and \(e\ge k\), then all but at most \(\lceil N/\log(2k)\rceil-1\) of the full projection's invariant factors have logarithm \(O_\delta(e\log(2k))\). For any \(0<\theta\le1\), all but at most \(\lceil\theta N\rceil-1\) have logarithm \(O_\delta(e/\theta)\).
+\end{theorem}
+\begin{proof}
+Divide the comparison by \(\lambda\) and let \(\lambda\) decrease to zero. Only finitely many primes contribute, and differentiation of each finite sum gives
+\[
+ \frac1N\sum_i\log d_i\le\log\|A\|_{\rm F}\le B.
+\]
+Since the last \(t\) factors are multiples of \(d_{N-t+1}\), this proves the first assertion. The elementary Chebyshev bound \(\log M=O(k)\) gives \(B=O_\delta(e)\) under the stated assumptions: \(t_0-1\le e/(\delta k)\) and \(t_0|O|N\) is polynomially bounded in \(k,e\). Choose \(t=\lceil N/\log(2k)\rceil\), or \(\lceil\theta N\rceil\).
+\end{proof}
+The matrix specialization has an independent classical proof. The product of the Smith factors is the gcd of the maximal minors; Hadamard's inequality bounds any nonzero such minor by \(\|A\|_{\rm F}^N\). The finite-scale inequality then follows from Jensen's inequality. Thus this new use of the comparison does not require accepting the general new tensor theorem. The quantile estimate strengthens the fixed-fraction guarantee of the row-Hermite argument, but does not control the largest factor at the desired scale.
+
+\section{Sharp matrix and tensor-power obstruction}
+For \(N\ge2\) and \(D=2^b\), \(b\ge1\), let \(B_N\) be upper bidiagonal with diagonal \(D\) and superdiagonal one. Its determinant is \(D^N\), and the minor formed by the first \(N-1\) rows and last \(N-1\) columns has determinant one. Hence its Smith factors are \(1,\ldots,1,D^N\), while
+\[
+ \|B_N\|_{\rm F}^2=ND^2+N-1.
+\]
+The only nonzero local loss at distance one is
+\[
+ \log\frac{N}{N-1+2^{-\lambda bN}}.
+\]
+For every scale this is at most \(\lambda b\log2\) by the arithmetic-geometric mean inequality, and at most \(\log(N/(N-1))\). It satisfies the comparison at every scale and has \(N-1\) unit factors. Taking \(N=k^2,b=k\) yields height \(O(k)\) and largest-factor logarithm \(\Theta(k^3)\). Consequently no inference from just the height bound, matrix comparison, and small initial invariant factors can improve the general cubic bound to \(O(k\log k)\).
+
+For ordinary tensor powers of matrices, the Smith diagonal entries are products of the original entries up to sorting prime by prime. The local partition sum and the rank are both multiplicative, so the comparison loss scales exactly by the tensor power. The Frobenius logarithmic height scales by the same factor. There is no amplification of the ratio of loss to height. For the exterior power of degree \(j\), the above counterexample has \(\binom{N-1}{j}\) unit factors and \(\binom{N-1}{j-1}\) factors \(D^N\). These are actual integer matrices, not a claimed grid mask or a ratio-four representation.
+
+\section{Multiway block-diagonal residual tensors}
+There is a related obstruction even with three or more indices. Let \(S\) be a finite planar placement of positive half-perimeter \(W=W(S)\), and \(D_S(b_0)\) the shared-label tensor of dimension \(b_0\ge1\). Take pairwise coprime positive integers \(q_1,\ldots,q_s\), \(s\ge2\), and \(t\ge1\). Form the direct sum, with disjoint blocks at every point,
+\[
+ T=\bigoplus_{z=1}^s q_z^t D_S(b_0).
+\]
+The definitions and direct-sum and scalar rules of the December 14 preprint give, for every permitted local functional at every scale,
+\[
+ H(T)=W\log(sb_0),\qquad
+ P_{p,\lambda}(T)=W\log\left(b_0\sum_z p^{-\lambda t v_p(q_z)/W}\right).
+\]
+Indeed a shared label is a direct sum of unit scalars; in the geometric trivial valuation each nonzero scalar contributes zero. Thus
+\[
+ 0\le H(T)-P_{p,\lambda}(T)
+ \le \min\left\{ W\log\frac{s}{s-1},
+                  \frac{\lambda t}{s}\sum_z v_p(q_z)\log p\right\}.
+\]
+The first bound uses coprimality, the second Jensen. In the limit of small scale the sum of the losses divided by \(\lambda\) is exactly \((t/s)\log\prod_z q_z\), whereas the archimedean height is \(\frac12\log(b_0\sum_z q_z^{2t})\), already at least that average. The finite-scale comparison is therefore automatic for this entire model. Copying each label more times inside the disjoint blocks, changing their common placement, and taking tensor powers do not recover the missing factor \(s\).
+
+This is relevant to our residual jet formula in which the matched prime powers \(q_z\) are coprime and the exact cyclic cokernel has order \((\prod_zq_z)^t\). Encoding the separate blocks as weighted shared-label tensors does not detect that order at full weight. This is a countermodel to that particular strategy, not a disproof of a more sophisticated arithmetic tensor approach. A coupled tensor of multiplication and jet evaluation with non-disjoint labels may avoid this obstacle, but one would need to prove a local cost comparison and a conflicting archimedean bound. The polynomial-window theorem in the December 14 paper assumes independent variables ranging over full finite-ring limits, rather than the fixed pair \((m,n)\); it cannot be applied to the hypothetical point by simply treating its coordinates as independent inputs.
+
+\section{A conditional fixed-length decision procedure}
+The December 11 preprint \emph{Vojta's conjecture and strong Bombieri--Lang}, Theorem A, claims an effective truncated Vojta inequality, with a computable proper exceptional locus; in positive dimension the additive integer may be prescribed. Assuming that theorem in its stated algorithmic form, there is a particularly direct way to enumerate all integer ratio-four points for any fixed \(k\ge3\), without first calculating a numerical height cutoff.
+
+Let \(C\) be the smooth projective normalization of the geometrically integral projective plane curve \(F(X)=4F(Y)\), and \(D_\infty\) the inverse image of its points at infinity. The \(k\) infinity points are distinct and smooth because the leading form \(X^k-4Y^k\) has distinct slopes in characteristic zero. Thus \(\deg D_\infty=k\). The line bundle \(\mathcal L=K_C+D_\infty\) has degree \(2g(C)-2+k\ge2g(C)+1\) for \(k\ge3\), hence is very ample. Choose a projective embedding using it, and the same nonnegative projective Weil height for both the log canonical bundle and the big bundle in the theorem. A positive integral point is smooth in the affine chart, since the derivatives of \(F\) are positive on the positive real axis, so has a rational lift to \(C\). At all primes outside a computable finite set where the normalization map and boundary extend to integral models, its projective image has coordinates \([m:n:1]\); it cannot reduce to infinity. Hence its truncated contact count is zero in the theorem with this finite set excluded, and the discriminant term is zero over \(\mathbb Q\).
+
+Apply the claimed theorem with degree bound one, tolerance \(1/2\), and prescribed additive constant \(-1\). Every such integral point outside the computed exceptional set would satisfy \(h_{\mathcal L}\le h_{\mathcal L}/2-1\), impossible. The proper closed exceptional set on the integral curve is finite, so computing its rational points and checking the original equation gives an exact decision algorithm for that fixed length. This is a direct specialization of effective Siegel-type machinery, not an independent new effective Vojta theorem. The preprint's algorithm has not been implemented here, its general theorem has not been independently verified here, and its exceptional loci depend on \(k\). A finite decision algorithm for each input length is not a decision for the universally quantified statement over unbounded lengths. No new length is excluded.
+
+\paragraph{Sources and verification.}
+OpenAI, \emph{Simultaneous adelic comparison and arithmetic tensor geometry}, December 14, 2026, introduction and Theorem 1.3, \url{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}; and OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, December 11, 2026, Theorem A, \url{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}. The statements were inspected in the LaTeX sources, not inferred from the abstracts. The general Vojta theorem is explicitly an external assumption in Section 4. The preceding matrix and diagonal arguments have elementary direct proofs. The companion Python program completed 52 singleton-matrix tests, 416 exterior profiles, six actual grid matrices with 107 quantile checks, 105 local diagonal partition checks and 210 tensor-power partition identities. A larger exact Smith run timed out and is not counted. Lean/Lake were unavailable. Uniform ratio-four impossibility and the short-section coefficient-height bound remain unresolved.
+\end{document}
