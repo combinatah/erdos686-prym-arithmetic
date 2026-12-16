@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A common exceptional curve for short star-contact certificates}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.}
+We combine the simultaneous-star-contact lemma with the common-component
+strategy of Part VIII, but with the height budget of curve jets rather than
+ordinary ambient multiplicities. This removes the logarithmic-form
+separation loss away from one exceptional curve. A second use of
+interpolation recovers an exceptional curve of small degree from its
+grid points if it meets too many of them. In the Runge-scale height
+window the result forces at least a constant times \(\sqrt{\log k}\)
+clipped matching neighbors at all but \(O(\log k)\) of the original
+factors. The exceptional cells are not eliminated; this is not a uniform
+minimum-degree theorem, an energy bound stronger than Part VIII, or a
+new whole-length exclusion. The earlier Part XXXV gives stronger
+minimum-degree conclusions in other parameter ranges. No publication
+priority or independent formal verification is claimed.
+
+\section{Setup and short contact input}
+Use positive zero-based starts, with \(m\ge n+k\), \(n\ge1\),
+\(F(T)=\prod_{i=0}^{k-1}(T+i)\), and \(F(m)=4F(n)\).
+Put \(L=\log n,\ K=\log(2k),\ M=\operatorname{lcm}(1,\ldots,k)\),
+\(Y_0=n+k-1\). The local parameter is \(w=F(Y)/(k!M)\).
+Write
+\[
+ g_{ij}=\gcd(m+i,n+j),\quad
+ q_{ij}=g_{ij}/\gcd(g_{ij},M),\quad
+ \widehat q_{ij}=q_{ij}/\gcd(q_{ij},M).
+\]
+The \(q_{ij}\) are pairwise coprime.
+By Simultaneous-Star-Contact.tex, every ordinary integral polynomial
+with order at least \(t\) along the curve at a set \(S\) of cells
+takes at \(P=(m,n)\) a value divisible by
+\(\prod_{(i,j)\in S}\widehat q_{ij}^{\,t}\).
+Also the product of \(q_{ij}/\widehat q_{ij}\) over all cells divides
+\(M\), and
+\[
+ \frac{m+i}{\prod_j q_{ij}}\mid4M^2,\qquad
+ \frac{n+j}{\prod_i q_{ij}}\mid M^2.                    \tag{1}
+\]
+In particular every clipped graph vertex carries incident mass at
+least \(L-O(k)\). Here mass means the sum of logarithms of the
+positive cell labels, not the number of occupied cells.
+
+Fix an integer \(r\ge1\), \(k>8r\), and put \(D=4r,t=6r\).
+For every set \(S\) of at most \(r\) cells the preceding star-contact
+lemma constructs a nonzero \(H\in\mathbb Z[X,Y]\) of degree at most
+\(D\), curve contact at least \(t\) on \(S\), and
+\[
+ \log\|H\|_1\le C_0kr.                                   \tag{2}
+\]
+Indeed the number of constraints is at most \(6r^2\), less than
+three quarters of \(\binom{4r+2}{2}\), and the integral scaled jet
+coefficient bound gives (2). We use this earlier proved existence
+bound, not a claim that every null vector is short.
+
+\section{An exceptional curve independent of the cell set}
+For an integer polynomial \(H\) of degree at most \(D\), every
+integer polynomial divisor \(G\) satisfies
+\(\|G\|_1\le 4^D\|H\|_1\), by the multivariate Mahler-measure
+coefficient bound in Part VIII. It applies also to the quotient
+after removing all copies of a primitive irreducible factor.
+Choose an absolute \(C_1\) sufficiently larger than \(C_0\), and
+write \(U=C_1kr\). This budget covers the polynomials in (2),
+their integer divisors, and a divisor multiplied by the power
+of a grid row or column line, provided the resulting total degree
+does not exceed \(D\). The last assertion follows from
+\(\log\|(X+i)^b\|_1\le b\log k\), and the same for \(Y+j\),
+with \(b\le D\). It also covers the primitive irreducible factors
+of all such polynomials, by increasing \(C_1\) once.
+
+\begin{lemma}[Unique short irreducible factor]
+If \(L>2DU+\log2\), among primitive rationally irreducible integer
+polynomials of degree at most \(D\) and logarithmic norm at most \(U\)
+there is at most one, up to sign, vanishing at \(P\).
+\end{lemma}
+\begin{proof}
+Two distinct such polynomials \(A,B\) are coprime in
+\(\mathbb Q[X,Y]\). If both are independent of \(X\), they cannot
+share the root \(n\). Otherwise their resultant eliminating \(X\)
+is a nonzero integer polynomial \(R(Y)\) with \(R(n)=0\).
+This remains true when just one polynomial is independent of \(X\),
+using the usual degree-zero resultant. A common factor over
+\(\mathbb Q(Y)[X]\) would give a common positive-\(X\)-degree factor
+over \(\mathbb Q[X,Y]\), by Gauss's lemma.
+The coefficient one-norm of the Sylvester determinant is bounded
+by the product of its row coefficient one-norms (expand over
+permutations and majorize by the sum over all column choices).
+Thus
+\[
+ \|R\|_1\le\|A\|_1^{\deg_X B}\|B\|_1^{\deg_X A}
+         \le e^{2DU}.
+\]
+An integer root of a nonzero integer polynomial has modulus at
+most \(1+\|R\|_1\), by the elementary root bound. This contradicts
+the stated height hypothesis.
+\end{proof}
+Denote the possible unique factor by \(E\), of degree \(f\le D\);
+if there is none, treat its grid zero set as empty.
+In the remainder, enlarge the absolute constant in \(L>Ckr^2\)
+so that the uniqueness lemma holds, \(n\ge k\), and the elementary
+\(O(k)\) losses below are dominated by \(L/3\).
+
+\begin{theorem}[Localized subset capacity]
+If \(k>8r\) and \(L>Ckr^2\), there is at most one exceptional
+curve \(E=0\) as above, and for every set \(S\) of at most \(r\)
+cells disjoint from its grid zero set,
+\[
+ \boxed{\sum_{(i,j)\in S}\log q_{ij}\le \tfrac23 L+C_2k.} \tag{3}
+\]
+The constants \(C,C_2\) are absolute. This part uses no Matveev
+estimate: only the previous elementary star-contact construction,
+local divisibility, Mahler measure, and the resultant.
+\end{theorem}
+\begin{proof}
+Construct \(H\) as in (2). If \(E\) exists, remove all copies of
+it from \(H\), obtaining an integral polynomial \(G\). Since \(E\)
+is a unit in the local characteristic-zero curve ring at every
+point of \(S\), contact of \(G\) there is unchanged. If \(E\)
+does not exist, simply take \(G=H\).
+In both cases \(G(P)\ne0\): otherwise a primitive irreducible
+factor of \(G\) would be within the norm and degree budget, and
+would vanish at \(P\) while differing from \(E\), or would
+contradict the nonexistence of \(E\).
+The coefficient bound gives \(\log\|G\|_1\le U\).
+The local divisibilities, coprimality and \(m\le2Y_0\) yield
+\[
+ t\sum_{S}\log\widehat q_{ij}
+ \le \log|G(P)|\le D\log(2Y_0)+U .
+\]
+Divide by \(t=6r\), use \(Y_0<2n\), and restore the at most
+\(\log M=O(k)\) total clipped loss. This is (3).
+\end{proof}
+In particular, the set of off-curve cells with
+\(\log q_{ij}>(2L/3+C_2k)/r\) has fewer than \(r\) elements:
+otherwise a choice of \(r\) would violate (3).
+
+\section{Bounding the number of exceptional grid cells}
+We now reintroduce the Part VII Matveev separation lemma,
+but for a curve whose coefficients can be recovered at much
+smaller height if it has many grid zeros.
+
+\begin{lemma}
+Let \(E\) be a primitive rationally irreducible integer
+polynomial of degree \(f\le D<k/2\). If it has more than
+\(f^2\) distinct grid zeros, then
+\[
+ \log\|E\|_1\le C_3 f^3\log(2k).
+\]
+\end{lemma}
+\begin{proof}
+Take any \(f^2+1\) of those zeros. The evaluation matrix on
+all monomials of total degree at most \(f\) has entries at most
+\(k^f\) in modulus, and a nonzero rational kernel since \(E\)
+belongs to it. Write \(N_f=\binom{f+2}{2}\) and \(\rho<N_f\)
+for its rank. Cramer's rule on a nonzero rank minor gives
+a nonzero integer vector in the kernel with coefficient one-norm
+at most \(N_f(N_fk^f)^{N_f-1}\): choose a free column, set its
+coefficient to the determinant, set other free coefficients to
+zero and solve on the chosen rows by cofactors. The remaining
+rows are in their rational span.
+The corresponding polynomial shares more than \(f^2\) zeros
+with \(E\). If it were coprime to \(E\), Bezout over the
+algebraic closure would contradict this count. Coprimality
+over \(\mathbb Q\) suffices: any common geometric factor implies
+a common rational factor by Galois conjugation, or equivalently
+by extension of scalars for the resultant. Since \(E\) is
+rationally irreducible and the new polynomial has degree at
+most \(f\), it is a rational scalar multiple of \(E\).
+By primitivity the scalar is a nonzero integer, so the norm
+bound for \(E\) follows by taking logarithms.
+\end{proof}
+The Part VII separation lemma states that a nonzero integer
+polynomial of degree \(f<k/2\), vanishing at \(P\), satisfies
+\[
+ L\ll f^3\log(2f)K\bigl(f+\log((f+1)\|E\|_1)\bigr).
+\]
+This follows there from Matveev's published logarithmic-form
+theorem and the real slope approximation; we do not reprove
+that external theorem. The index translation between notes
+costs \(O(f)\) in logarithmic coefficient height.
+Consequently, if
+\[
+ L>C_4 r^6\log(2r)K^2,                                   \tag{4}
+\]
+the exceptional curve of the preceding theorem meets at most
+\(f^2\le16r^2\) grid cells. Indeed the preceding small-height
+recovery would contradict the separation lemma and (4).
+
+\begin{corollary}[Almost uniform vertex fragmentation]
+There is an effective absolute constant \(C_5\) such that
+if \(k>8r\) and
+\[
+ L>C_5\max\{kr^2,\ r^6\log(2r)\log^2(2k)\},
+\]
+then all but at most \(32r^2\) of the \(2k\) clipped graph
+vertices have degree greater than \(r\). Moreover all but at
+most \(16r^2+r-1\) cells obey
+\[
+ \log q_{ij}\le (2L/3+C_2k)/r .
+\]
+\end{corollary}
+\begin{proof}
+By (1), a vertex with at most \(r\) occupied incident cells,
+none on the exceptional curve, would carry at least \(L-O(k)\)
+mass but at most \(2L/3+C_2k\) by (3), impossible. Thus each
+such vertex meets an occupied exceptional cell. Each cell
+can meet at most two vertices, giving the first conclusion.
+The second follows from the off-curve heavy-cell count and
+the bound on grid zeros.
+\end{proof}
+Fix \(c>0\) and let \(L\ge ckK\) along a sequence with \(k\to\infty\).
+Take \(r=\lfloor\eta_c\sqrt K\rfloor\) for a sufficiently small
+positive \(\eta_c\). Both height hypotheses hold for sufficiently
+large \(k\), since \(r^6\log(2r)K^2=O(K^5\log(2K))=o(kK)\).
+Thus all but \(O_c(\log k)\) vertices have at least
+\(\gg_c\sqrt{\log k}\) occupied clipped cells, and hence at least
+that many distinct prime divisors. More strongly, remove the
+vertices incident to the at most \(16r^2+r-1\) exceptional or heavy
+cells. On every remaining vertex every full prime-power factor
+is at most \(\exp((2L/3+C_2k)/r+O(k))=n^{O_c(1/\sqrt{\log k})}\),
+by (1), since each prime appears in at most one clipped cell.
+This still leaves \(O_c(\log k)\) exceptional vertices.
+The result is a majority statement in a range where the preceding
+individual star bound with its extra \(\log k\) could not force
+growing degree. It does not improve the global Part VIII energy
+bound or force a contradiction in the Runge window.
+
+\section{A further necessary high-contact condition on a low-degree star}
+Suppose a vertex with at most \(r\) occupied incident cells exists
+under the localized capacity theorem's height hypothesis. Use
+its actual occupied star \(S\), all of whose points lie on the
+grid line \(V=X+i=0\) for a row, or \(V=Y+j=0\) for a column.
+The star is nonempty by (1). All its mass is at least \(L-O(k)\).
+Hence the polynomial \(H\) of (2) vanishes at \(P\) by the
+divisibility and coefficient comparison without removing any
+factor. In particular \(E\) exists and \(H=E^aG\), with \(a\ge1\)
+and \(G\) coprime to \(E\).
+
+Suppose that the contact of \(E\) at every cell in \(S\) is at most
+\(f=\deg E\). The grid line \(V\) has contact exactly one at every
+such point since both \(F'(-i),F'(-j)\) are nonzero. Replacing \(E^a\)
+by \(V^{af}\) gives an integral polynomial
+\(H'=V^{af}G\) of no greater degree, still having contact at least
+\(t\) at every cell in the star. It lies within the enlarged norm
+budget \(U\) and is coprime to \(E\), since \(V(P)\ne0\).
+The same divisibility and coefficient comparison forces
+\(H'(P)=0\) if \(C\) in the height hypothesis is sufficiently
+large. This contradicts the uniqueness lemma.
+We have proved that every low-degree vertex has an occupied cell
+where \(E\) has contact strictly greater than \(f\).
+In particular \(f\ne1\): a line of contact at least two is the
+actual tangent line of the ratio-four curve at that grid point.
+Its equation is the first tangent equation in
+Vertex-Tangent-Quadratics.tex; exact tangent equality at a positive
+ratio-four point implies
+\(n\le5M^2H_{k-1}4^{k-1}=\exp(O(k))\)
+by the elementary second-coefficient noncancellation proved there
+(\(H_{k-1}\) denotes a harmonic number here).
+This contradicts the height hypothesis for a sufficiently large
+absolute constant. Thus any exceptional curve supporting a
+low-degree vertex has degree between two and \(4r\) and a cell of
+contact exceeding its degree on every such star.
+No assertion is made that a general curve of degree at least two
+cannot meet these conditions.
+
+\paragraph{Verification and sources.}
+The companion Python program was executed locally. All 884 constituent
+checks passed: 150 factor-height bounds, 150 resultant-height bounds,
+four recoveries of primitive irreducible polynomials from integer-box
+points, 80 contact-removal identities, 240 local prime-power
+divisibilities, 60 line-replacement controls, and 200 synthetic
+exceptional-incidence controls. These are not positive ratio-four
+solutions or a formal verification of the asymptotic theorem.
+No Lean/Lake executable was available. The common-component and
+Mahler-measure strategy is explicitly credited to Part VIII
+(\texttt{lengths/part8/Common-Component-Energy.tex}); the local precision
+and short contact budget are those of Simultaneous-Star-Contact.tex.
+The separation input is Part VII, using E. M. Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form
+in the logarithms of algebraic numbers. II}, Izv. Math. 64 (2000),
+1217--1269, \url{https://doi.org/10.1070/IM2000v064n06ABEH000314}.
+We have not eliminated the small exceptional curve, established a
+contradictory upper bound on support size, or excluded any additional
+length. Uniform ratio-four impossibility remains open.
+\end{document}
