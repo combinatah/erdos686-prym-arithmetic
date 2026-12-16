@@ -30,6 +30,7 @@
 | [Multiplication-Amplification](Multiplication-Amplification.tex) | Multiplication couples the original Smith witness to many higher-degree directions; all-prime largest-factor and real conditioning bounds \(O_\delta(ke)\) on a logarithmic scale, and \(O_{\delta,\eta}(e\log k)\) arithmetic bound on primes with reduction rank at least \(\eta k\). |
 
 | [Residual-Multiplicity-Certificates](Residual-Multiplicity-Certificates.tex) | Tangent derivative forcing against isolated residual roots; generic transverse sections; sharp single-section height target for eventual even-length impossibility. |
+| [Normal-Derivative-Lifts](Normal-Derivative-Lifts.tex) | Lift sections by powers of the curve equation so ordinary partial derivatives retain grid contacts and decrease degree; alternative one-section certificate with contact order four for even lengths. |
 
 All of these are research notes, not independently refereed or fully formalized proofs. Literature priority is not established. Classical techniques and earlier literature are distinguished within the manuscripts. The ATG-Spectral-Comparison note explicitly applies the December 14 comparison in its matrix and shared-label cases, which also have elementary proofs. No general higher-order coupled tensor contradiction is claimed.
 
@@ -51,3 +52,5 @@ The complete complementary projection has no torsion above \(k\) in the indicate
 Ten additional even lengths 16412–16430 passed exact local lower/upper replay (165 windows). The coverage record is [here](even-extension/coverage_16412_16430.txt). Raw streams and hashes were packaged in the separately supplied local archive, not uploaded to this repository in this update. The all-height interpretation still uses Parts IX and LXIV.
 
 The residual multiplicity note reduces the eventual even-length exclusion, conditional on the stated prior height and gap inputs, to one squarefree-residual integral section of degree at most 5k/2, contact order five, and logarithmic coefficient height O(k log k) for each mask of size at most 0.3k². Generic existence is proved; the sharp coefficient bound is not. The unrestricted odd-length problem remains open.
+
+The normal-derivative lift gives an alternative sharp target: a squarefree-residual ambient representative of degree at most floor(2.9k), contact order four on each assigned cell, and contact order three for both ordinary first partial derivatives. Its logarithmic coefficient height would need to be O(k log k). Generic existence and a coarse O(sk + k log k) coefficient estimate are proved; the sharp estimate remains open. Five exact masks and 216 local divisibility checks passed. No new finite length is claimed in this round.
