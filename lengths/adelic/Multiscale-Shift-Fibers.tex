@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Multiscale tangent-residue fibers and third-order translation isolation}
+\author{AI-assisted research for Elijah Jasper}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+We strengthen the local bounded-shift estimates in
+Bounded-Shift-Precision.tex by bounding the total number of preserving
+translations in arbitrary windows and by excluding all nontrivial
+two-step translations at third-order precision for sufficiently large
+matching primes. The first argument uses an elementary prime-power
+divisor budget for short differences of signed binomial coefficients;
+it requires neither near-primorial stability nor a distribution
+hypothesis for factorial residues modulo a prime. These are
+restrictions on the translated signatures of a hypothetical point,
+not an exclusion of that original point. No new length exclusion or
+global energy estimate is claimed.
+
+\section{Notation and a weighted collision budget}
+Use positive zero-based starts, \(F_k(X)=\prod_{i=0}^{k-1}(X+i)\),
+\(F_k(m)=4F_k(n)\), \(m\ge n+k\). Set
+\[
+ c_i=F_k'(-i)=(-1)^i i!(k-1-i)!,
+ \qquad B_i=(-1)^i\binom{k-1}{i}=(k-1)!/c_i .
+\]
+Let \(\mathcal B\) be any finite set of primes \(p>2k\) with
+assigned positive exponents \(e_p\), put \(q_p=p^{e_p}\),
+\(w_p=\log q_p\), and \(S=\sum_{\mathcal B}w_p\).
+For now the prime set and exponents need not come from a solution.
+Each \(B_i,c_i\) is a unit modulo \(q_p\).
+For \(1\le d\le k\), define the ordered collision defect
+\[
+ C_p(d)=\#\{(i,j):0\le i,j<k,\ |i-j|<d,\
+              B_i\ne B_j,\ B_i\equiv B_j\bmod q_p\}.
+\]
+We exclude exact integer equalities from the defect. Those
+equalities are simple: for even \(k\) every \(B_i\) is distinct,
+while for odd \(k\) the only repeats are the reflection pairs
+\(i,k-1-i\). This follows from strict binomial unimodality up
+to the central symmetric pair and the alternating signs.
+Write \(\kappa_k=1\) for even \(k\) and \(2\) for odd \(k\).
+
+\begin{theorem}[Multiscale prime-power budget]
+For every such set of primes and every \(d\),
+\[
+ \boxed{\sum_{p\in\mathcal B} w_p C_p(d)
+ \le 2\sum_{a=1}^{d-1}(k-a)\log\left(2\binom{k-1}{a}\right)
+ \ll k d^2\log(ek/d).}                                    \tag{1}
+\]
+For every \(\epsilon>0\), the total \(w_p\)-mass of primes
+for which \(C_p(d)>\epsilon d\) for \emph{some} integer \(d\)
+between \(1\) and \(k\) is \(O(k^2/\epsilon)\).
+All implied constants are absolute.
+\end{theorem}
+\begin{proof}
+For \(i\ge a\) the exact ratio is
+\[
+ \frac{c_i}{c_{i-a}}=(-1)^a
+                  \frac{\binom ia}{\binom{k-1-i+a}{a}}.
+\]
+Consequently \(B_i=B_{i-a}\) if and only if
+\(D_{i,a}=(-1)^a\binom ia-\binom{k-1-i+a}{a}=0\).
+When \(D_{i,a}\ne0\), the congruence \(B_i\equiv B_{i-a}\bmod q_p\)
+implies \(q_p\mid D_{i,a}\); all displayed binomial factors
+are units at \(p>2k\).
+The distinct prime powers are pairwise coprime, so the sum of
+their logarithms over such congruences at this pair is at most
+\(\log|D_{i,a}|\le\log(2\binom{k-1}{a})\).
+Summing over all pairs and counting both orientations proves
+the first bound. The usual binomial estimate gives the second,
+using monotonicity of \(x\log(ek/x)\) on \(1\le x\le k\).
+
+Take the dyadic scales \(D=1,2,4,\ldots\) not exceeding \(k\),
+and append \(D=k\) if needed. For each \(d\) one can find
+\(d\le D\le2d\). Since \(C_p(d)\) is nondecreasing, a bad
+prime at \(d\) satisfies \(C_p(D)>\epsilon D/2\).
+For each scale, (1) bounds the bad mass by
+\(O(kD\log(ek/D)/\epsilon)\).
+The sum of \(D\log(ek/D)\) over these scales is \(O(k)\):
+enumerating backwards from the largest power of two reduces
+the estimate to the convergent series
+\(\sum_{j\ge0}(1+j)2^{-j}\).
+This proves the simultaneous assertion, without a factor
+\(\log k\) from the number of scales.
+\end{proof}
+
+\section{Tangent fibers in arbitrary windows}
+For intervals \(I,J\subseteq\{0,\ldots,k-1\}\), each of
+length at most \(d\), and any unit \(r\bmod q_p\), set
+\[
+ N_p(I,J;r)=\#\{(u,v)\in I\times J:B_v\equiv rB_u\bmod q_p\}.
+\]
+If \(f_I(t)\) counts indices of \(I\) with residue \(t\), then
+\[
+ \sum_t f_I(t)^2\le\kappa_k|I|+C_p(d)
+\]
+and similarly for \(J\), since each exact integer residue
+has integer multiplicity at most \(\kappa_k\) before reduction
+modulo \(q_p\). By Cauchy--Schwarz and the fact that multiplication
+by a unit permutes the residue classes,
+\[
+ \boxed{N_p(I,J;r)
+ \le\sqrt{(\kappa_k|I|+C_p(d))(\kappa_k|J|+C_p(d))}
+ \le\kappa_k d+C_p(d).}                                  \tag{2}
+\]
+On good primes in the simultaneous conclusion of (1), this
+is at most \((\kappa_k+\epsilon)d\) for every interval pair,
+every \(d\), and every ratio \(r\).
+In even length, deleting every index involved in a nonexact
+collision in a given interval leaves an injective residue
+sequence; at most \(C_p(d)\) indices need be removed. In odd
+length the same removal leaves injectivity on reflection
+classes. We do not assert injectivity of the ratio map on
+the whole grid; (2) is only a fiber-size bound.
+
+Return now to a hypothetical exact point and take the
+exponents \(e_p=v_p(F_k(n))\) for any subset of its primes
+greater than \(2k\). Let \((i_p,j_p)\) be the unique original
+matching cell, \(A=m+i_p,\ B=n+j_p\); both have valuation
+\(e_p\). For an integer translation \((a,b)\) with
+\(|a|,|b|<k\), say the signature is retained if the original
+divisible terms remain in the new blocks, equivalently
+\(u=i_p-a,\ v=j_p-b\) are both valid grid indices.
+Define \(W_t(a,b)\), \(t\ge2\), as the sum of \(w_p\) over
+the retained primes for which the shifted discrepancy is
+divisible by \(p^{te_p}\). The shift \((0,0)\) is allowed.
+Since the first-order Taylor identities at both matched
+cells give
+\[
+ c_{i_p}A\equiv4c_{j_p}B,\quad
+ c_u A\equiv4c_v B\pmod{q_p^2},
+\]
+second-order preservation is equivalent to
+\(c_u/c_v\equiv c_{i_p}/c_{j_p}\bmod q_p\).
+In terms of the binomial sequence this is
+\(B_v/B_u\equiv B_{j_p}/B_{i_p}\bmod q_p\).
+At higher precision it is still necessary.
+
+\begin{theorem}[Total translation mass in a window]
+For any two integer translation intervals \(\mathcal A,\mathcal D\),
+each of length at most \(d\le k\) and contained in \([1-k,k-1]\),
+and any integer \(t\ge2\),
+\[
+ \boxed{\sum_{a\in\mathcal A,\ b\in\mathcal D}W_t(a,b)
+ \le \kappa_k d S+
+ 2\sum_{\ell=1}^{d-1}(k-\ell)
+           \log\left(2\binom{k-1}{\ell}\right).}         \tag{3}
+\]
+For every prime outside an exceptional set of mass
+\(O(k^2/\epsilon)\), at most \((\kappa_k+\epsilon)d\) shifts
+in \emph{each} such window can preserve its signature,
+simultaneously for every \(d\) and every window.
+\end{theorem}
+\begin{proof}
+For a fixed prime, the retained shifted indices in each
+coordinate form an interval of length at most \(d\).
+Apply (2) to the original tangent ratio. Multiply by \(w_p\)
+and sum, interchanging the finite sums. Equation (1) gives
+(3). The simultaneous conclusion follows from the corresponding
+part of (1). These arguments apply also when the original
+pair only satisfies the assigned local congruences at the
+relevant precisions, with both factor valuations exactly
+\(e_p\); no use of global equality is required for that
+local version.
+\end{proof}
+
+For all rough matching primes above \(2k\), at heights
+\(L=\log(n+k-1)\asymp k\log k\) we have \(S=(1-o(1))kL\)
+by the earlier maximal-valuation deletion estimate. Taking
+\(\epsilon=(\log k)^{-1/2}\), the exceptional fraction of
+mass is \(O((\log k)^{-1/2})\).
+In an entire \(d\)-by-\(d\) translation window, the
+average preserved fraction is at most
+\[
+ \frac{\kappa_k}{d}+O\left(\frac{\log(ek/d)}{L}\right)
+ =\frac{\kappa_k+O(k/L)}{d},
+\]
+where \(d\log(ek/d)\le k\).
+This holds uniformly over \(1\le d\le k\).
+For a full box of shifts of side \(2k-1\), the same proof
+applies directly with the retained index intervals of length
+at most \(k\), so its average fraction is \(O(1/k)\).
+At the near-primorial prime band the weights are
+\(\asymp\log k\) and the same exceptional estimate, when
+the band supplies \(\asymp kL\) mass, is also a count
+estimate of \(O(k^2/\sqrt{\log k})\) bad primes.
+No uniformity of original occupied cells within the grid
+is deduced from these translate-fiber estimates.
+
+\section{Third-order isolation for all two-step shifts}
+For \(|a|,|b|<k\), use the boundary polynomials \(U_a,V_a\)
+and the integral shift polynomial
+\[
+ P_{a,b}(X,Y)=
+  \bigl(U_a(X)V_b(Y)-V_a(X)U_b(Y)\bigr)/k
+\]
+from Bounded-Shift-Precision.tex. At a retained prime
+\(p>2k\) all boundary values are units. The identity in
+that note gives
+\[
+ \Delta(m+a,n+b)V_a(m)V_b(n)
+ =\Delta(m,n)U_a(m)V_b(n)+4kF_k(n)P_{a,b}(m,n),
+ \quad\Delta(X,Y)=F_k(X)-4F_k(Y).                         \tag{4}
+\]
+
+\begin{theorem}
+Let \(k\ge3,\ p>5k^2\), and suppose an original matched
+pair satisfies \(\Delta(m,n)\equiv0\bmod p^{3e}\) with
+both products of valuation \(e>0\).
+For every retained nonzero shift \((a,b)\in[-2,2]^2\)
+of integers, the shifted discrepancy has valuation either
+\(e\) or \(2e\), never \(3e\) or more.
+\end{theorem}
+\begin{proof}
+The exact two-step classification in Bounded-Shift-Precision.tex
+applies locally: if second-order precision is preserved,
+then either the shifts have equal nonzero magnitudes with
+the matching cell on the corresponding symmetry diagonal,
+or one shift is zero and the other has magnitude two, at
+the single central index permitted for odd \(k\).
+Otherwise (4) gives valuation \(e\).
+It suffices to prove that in all permitted cases
+\(v_p(P_{a,b}(m,n))=e\).
+In the axial case \(P_{2,0}=2X+k+1\), and the other cases
+follow by coordinate swap and reflection. At the central
+index this equals \(2A\), which has valuation \(e\).
+
+For equal positive shifts \(a=b=s\in\{1,2\}\), the
+polynomial is divisible by \(X-Y\). Its quotient at
+\((-i,-i)\) is
+\[
+ \frac{U_s'(-i)V_s(-i)-V_s'(-i)U_s(-i)}{k}
+ =-\sum_{r=0}^{s-1}
+      \prod_{\substack{0\le \ell<s\\\ell\ne r}}
+                       (k-i+\ell)(-i+\ell).
+\]
+Every term on the right has the same sign and is nonzero,
+because the cell is retained (\(s\le i<k\)).
+Its absolute value is at most \(s(k-1)^{2s-2}<5k^2\).
+Hence the quotient is a unit modulo \(p\).
+At \(i=j\), the original tangent congruence gives
+\(A/p^e\equiv4B/p^e\bmod p\), so
+\(v_p(X-Y)=v_p(A-B)=e\) at the matched pair.
+This proves the asserted valuation for these two shifts.
+
+For other signs, reflect the appropriate variables
+by \(X\mapsto-X-k+1\) or \(Y\mapsto-Y-k+1\).
+The identity
+\(U_{-s}(X)=(-1)^s U_s(-X-k+1)\),
+and its counterpart for \(V\), transforms the shift
+polynomial up to a sign. It also converts the reflected
+cell into a main-diagonal cell.
+When exactly one variable is reflected, the relevant
+linear factor becomes \(X+Y+k-1\), with evaluation \(A+B\).
+Since \(c_{k-1-i}=(-1)^{k-1}c_i\), the tangent congruence
+now gives \(A/p^e\equiv4(-1)^{k-1}B/p^e\bmod p\).
+The sum of the normalized factors is a unit because
+\(p>5\). If both variables are reflected the previous
+difference argument is unchanged up to sign.
+All allowed cases have \(v_p(P_{a,b}(m,n))=e\).
+In (4) the original discrepancy term has valuation
+at least \(3e\), while the new term has valuation \(2e\);
+thus the shifted discrepancy has exactly that valuation.
+\end{proof}
+The conclusion is valid for arbitrary \(e\) and even for
+a merely local original pair. It is stronger than excluding
+a repeated root at precision \(p^2\), but only concerns
+the stated bounded translations. At primes in the
+near-primorial band it rules out all third-order retention
+in the two-step box. It provides no reason for the original
+point to have any nontrivial translated signature.
+
+\paragraph{Verification and boundary.}
+The companion standard-library program was executed locally.
+It passed 20,824 signed-binomial difference checks,
+234 exact weighted collision product divisibilities,
+2,500 window-fiber inequalities, and 58,693 third-order
+isolation controls on Hensel-generated local pairs.
+These are 82,251 constituent checks, not exact positive
+ratio-four solutions. The product checks avoid numerical
+logarithms. The proof of the new estimates is elementary;
+the standard asymptotic rough-mass estimate uses the
+prime number theorem or a Chebyshev bound for \(\pi(x)\)
+as in Part V. The classical literature on factorial residues
+in short intervals is related in subject but not used as a
+theorem here: see \emph{Distribution of factorials modulo p},
+\url{https://arxiv.org/abs/1505.01198}, and
+\emph{On the sequence n! mod p},
+\url{https://arxiv.org/abs/2204.01153}.
+Neither a sharp global energy bound nor a pointwise
+exclusion of the original near-primorial configuration
+follows from (1)--(4). We do not claim literature priority,
+Lean verification, or a new individual length exclusion.
+Uniform ratio-four impossibility remains open.
+\end{document}
