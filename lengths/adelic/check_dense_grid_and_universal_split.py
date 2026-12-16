@@ -11,7 +11,7 @@ counts=Counter()
 
 def mul(a,b,L,p):
     c=[0]*L
-    for i,x in enumerate(a[:L]):
+    for i,x in enumerate(a):
         if x:
             for j,y in enumerate(b[:L-i]): c[i+j]=(c[i+j]+x*y)%p
     return tuple(c)
