@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{All-prime diagonal covers and uniform sieve losses in their least common multiples}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We retain the entire binomial prime mass and derive an assignment-independent obstruction to covering it by displacement diagonals. The main new quantitative ingredient is a second-moment sieve giving an \(\exp(\Omega(k\log k))\) loss between the product and least common multiple of \emph{any} \(k\) distinct positive integers selected from an interval of length \(2k-1\), uniformly in the translate. This yields a new mass-leakage and mixed-line-cover obstruction at both parities and all heights. It does not establish that every hypothetical solution has such a cover. No new block length is excluded, no publication priority is claimed, and no general higher-order arithmetic tensor comparison theorem is required.
+
+\section{Exact carry mass and assignment-independent covers}
+Use zero-based positive starts:
+\[
+ F_k(T)=\prod_{i=0}^{k-1}(T+i),\quad
+ F_k(m)=4F_k(n),\quad m\ge n+k,\quad n\ge1,\quad
+ d=m-n,\quad Y_0=n+k-1,\quad
+ B=F_k(n)/k!=\binom{n+k-1}{k}.
+\]
+For each \(p^e\Vert B\), \(e>0\), define the eligible cell set
+\[
+ E_p=\{(i,j):0\le i,j<k,\ p^e\mid m+i,\ p^e\mid n+j\}.
+\]
+Every \(E_p\) is nonempty. In fact the number of multiples of \(p^a\) in a block of \(k\) consecutive integers differs from \(\lfloor k/p^a\rfloor\) by zero or one. Summing these differences shows that the valuation of the binomial coefficient of the block is no greater than the largest valuation of an individual term. The later block has binomial coefficient \(4B\), so the same conclusion applies there. This is the earlier carry observation, now used without the subtraction of \(v_p(\operatorname{lcm}(1,\ldots,k))\). Choose independently one eligible cell for each prime, assigning its entire power \(p^e\). The cell products are pairwise coprime and their total product is \(B\); no uniqueness is needed at the small primes.
+
+For any union \(U\) of grid cells, let \(B_{\rm miss}(U)\) be the product of \(p^e\Vert B\) for which \(E_p\cap U=\varnothing\). The complementary product \(B/B_{\rm miss}(U)\) is exactly the maximum prime-power product that can be assigned inside \(U\), because assignments for distinct primes can be made independently. This is an arithmetic mass, not the number of grid cells.
+
+Consider the four line families, indexed by offsets:
+\[
+ i-j=u,\quad i+j=u,\quad i=u,\quad j=u.
+\]
+At an eligible cell the corresponding integer values
+\[
+ d+u,\quad m+n+u,\quad m+u,\quad n+u
+\]
+are divisible by \(p^e\). They are all positive. If \(U\) is a union of selected lines in these families, it follows prime by prime that \(B/B_{\rm miss}(U)\) divides the product, over the four families, of the least common multiples of their selected values. In particular for a set \(D\subseteq[1-k,k-1]\cap\mathbb Z\) of difference offsets,
+\[
+ \boxed{B_{\rm miss}(D)\ge B/\operatorname{lcm}_{u\in D}(d+u).}       \tag{1}
+\]
+Here \(B_{\rm miss}(D)\) means the union of the indicated displacement diagonals, and an empty least common multiple is one.
+
+\section{A uniform strict gap comparison}
+Put \(\beta=4^{1/k}-1\), \(A=(k-1)/2\). Convexity of \(x\mapsto\log(1+d/x)\) on the positive reals gives by Jensen
+\[
+ \log4\ge k\log(1+d/(n+A)),\qquad n+A\ge d/\beta.
+\]
+Pairing symmetric factors shows
+\(F_k(n)^{1/k}\ge\sqrt{n(n+k-1)}\), since
+\((n+i)(n+k-1-i)\ge n(n+k-1)\).
+As \(A/d<1/2\), while the arithmetic--geometric mean inequality gives \(F_k(d)^{1/k}\le d+A<3d/2\), we obtain
+\[
+ \left(\frac{B}{F_k(d)}\right)^{1/k}
+ \ge\frac{\sqrt{\beta^{-2}-1/4}}{(3/2)(k!)^{1/k}}.                 \tag{2}
+\]
+\begin{lemma}
+For \(k\ge11\),
+\[
+ B>c_k^k F_k(d),\qquad
+ c_k=\begin{cases}201/200&11\le k<32,\\49/45&k\ge32.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For \(k\ge32\), \(k\beta\le71/50\), because \((1+71/(50k))^k\) is increasing and its value at 32 exceeds four (an exact rational-power comparison). Thus
+\(\beta^{-2}-1/4>(7k/10)^2\).
+The elementary integral upper bound
+\(\log k!\le k\log k-k+1+\log k\) and the monotonicity of \((1+\log k)/k\) give \((k!)^{1/k}<3k/7\): the comparison at 32 follows from \(e^{31}>32(7/3)^{32}\). For example the rational lower estimate \(e>2718/1000\), from the sum through \(1/6!\), suffices for this exact comparison. These bounds in (2) give \(49/45\).
+For \(11\le k<32\), let \(b_k\) be the least positive multiple of \(10^{-6}\) with \((1+b_k)^k\ge4\). The companion standard-library script performs the 21 exact rational comparisons
+\[
+ (b_k^{-2}-1/4)^k>
+       \bigl((3/2)(201/200)\bigr)^{2k}(k!)^2 .
+\]
+Since \(\beta\le b_k\), this proves the remaining finite assertions.
+\end{proof}
+For any \(D\) of \(u\) distinct displacement offsets, \(0\le u\le2k-1\),
+\[
+ \prod_{a\in D}(d+a)\le F_k(d)d^{u-k}.                           \tag{3}
+\]
+Indeed the \(k\) largest values in the full interval of possible shifts are \(d,\ldots,d+k-1\). For \(u\le k\) extend the maximizing selection to these \(k\) values, each new factor at least \(d\); for \(u>k\), every added value is at most \(d\).
+Equations (1)--(3) already give \(B_{\rm miss}(D)>c_k^k d^{k-u}\) for \(k\ge11\). In particular no assignment can be supported on only \(k\) displacement diagonals, at any height.
+
+\section{The exact interval correction and mixed line covers}
+For an interval of \(\ell\) consecutive positive integers, with product \(P\) and least common multiple \(L\), one has
+\[
+ \frac{\ell!}{M_\ell}\mid P/L,\qquad M_\ell=\operatorname{lcm}(1,\ldots,\ell).
+                                                               \tag{4}
+\]
+Indeed the count of multiples of \(p^a\) is at least \(\lfloor\ell/p^a\rfloor\). Removing one maximal-valuation term subtracts exactly one from each nonzero count, and hence the remaining valuation is at least
+\(\sum_{a\ge1}\max(0,\lfloor\ell/p^a\rfloor-1)=v_p(\ell!)-v_p(M_\ell)\).
+The tempting larger divisor \((\ell-1)!\) is false: for \(3,4,5\) the product equals the lcm. The initial computational test identified this error; (4) is the corrected divisor.
+For a set of selected offsets in any one of the four line families, split it into maximal consecutive runs. Let \(\Lambda\) be the product of \(\ell!/M_\ell\) over all runs in all families. The lcm of a union divides the product of the individual lcms, so the product of the selected line values divided by \(\Lambda\) is an upper bound for the captured prime mass.
+
+Suppose \(U\) uses \(u\) displacement lines and \(v\) other lines from the three remaining families, with distinct offsets within a family. The extreme factor ratios give \(d\ge\beta n\) and \(d\le\beta Y_0\). Since \((1+1/k)^k<4\), we have \(\beta>1/k\), hence \(Y_0\le(k+1)d\) by \(d\ge k\). Every other line value is at most \(m+n+2(k-1)=d+2Y_0\le(2k+3)d\).
+The preceding lemmas give the explicit all-height certificate
+\[
+ \boxed{B_{\rm miss}(U)>
+        c_k^k\, d^{k-u-v}\,\Lambda/(2k+3)^v}\qquad(k\ge11).       \tag{5}
+\]
+Whenever the right side is at least one, no eligible assignment can lie completely inside the chosen cover. For example every interval of \(k\) consecutive displacement offsets misses a prime-power product greater than \(c_k^k k!/M_k\), with logarithm \(k\log k-O(k)\). The extra factorial correction here is valid only with the stated divisor; separate run corrections do not in general multiply with another overlapping lcm correction.
+
+\section{A second-moment sieve for arbitrary selections}
+The interval correction is weak for an alternating or fragmented offset selection. We now show that no such fragmentation avoids a positive constant times \(k\log k\) lcm loss.
+\begin{theorem}
+For all sufficiently large \(k\), every interval \(I\) of \(2k-1\) consecutive positive integers and every subset \(J\subset I\) of cardinality at least \(99k/100\) satisfy
+\[
+ \boxed{\log\frac{\prod_{x\in J}x}{\operatorname{lcm}_{x\in J}x}
+         \ge \frac{k\log k}{100}.}                             \tag{6}
+\]
+The threshold is independent of the translate; no numerical value for it is claimed.
+\end{theorem}
+\begin{proof}
+Choose the band of primes \(\mathcal P=\{p:k^{1/16}\le p\le k^{3/8}\}\), put \(s=|\mathcal P|\), \(L=2k-1\), and \(\mu=\sum_{p\in\mathcal P}1/p\).
+For \(x\in I\) set \(X(x)=\sum_{p\in\mathcal P}1_{p\mid x}\).
+Counts of multiples of each prime, and of each product of two distinct primes, differ from their expected values by at most one, uniformly in the translate. Consequently
+\[
+ \sum_{x\in I}X(x)\ge L\mu-s,\qquad
+ \sum_{x\in I}X(x)^2\le L(\mu+\mu^2)+s^2.
+\]
+Thus the number of elements of \(I\) divisible by some prime in the band is at least
+\[
+ \frac{(L\mu-s)_+^2}{L(\mu+\mu^2)+s^2}.                          \tag{7}
+\]
+Mertens' second theorem in its classical form \(\sum_{p\le x}1/p=\log\log x+C+o(1)\) gives \(\mu\to\log6>5/3\). Also \(s\le k^{3/8}\), so \(s^2/L=o(1)\). By (7), the proportion of such elements is eventually greater than \(5/8\), uniformly in the translate. Hence \(J\) contains at least \(99k/100-(3/8)(2k-1)\ge 24k/100\) such elements.
+
+Let \(N_p\) count members of \(J\) divisible by \(p\). The valuation of its product divided by its lcm is at least \(\max(0,N_p-1)\). Thus
+\[
+ \log\frac{\prod_{x\in J}x}{\operatorname{lcm}_{x\in J}x}
+ \ge\sum_{p\in\mathcal P}\max(0,N_p-1)\log p
+ \ge (24k/100-s)\frac{\log k}{16}.
+\]
+This exceeds \(k\log k/100\) for sufficiently large \(k\).
+\end{proof}
+This is an elementary two-moment argument using the classical reciprocal-prime asymptotic, rather than an assumption about independence of prime factors. It applies to intervals arbitrarily far from the origin. Formula (7), with its finite rational inputs, gives an effective finite-band substitute for the asymptotic estimate.
+
+\section{Consequences for the uniform ratio-four problem}
+Combining (1)--(3) and (6), every choice of \(k\) displacement offsets misses prime-power mass greater than
+\[
+ \boxed{B_{\rm miss}(D)>c_k^k k^{k/100}.}                        \tag{8}
+\]
+More generally (8) with an extra \(d^{k-u}\) holds for \(u\ge99k/100\).
+If an actual assignment has \(r\) occupied displacement diagonals, choose any \(k\) of them; (8) and the capacity of the remaining \(r-k\) diagonals give
+\[
+ r\ge k+
+ \frac{k\log c_k+(k/100)\log k}{\log(d+k-1)}.
+\]
+This lower bound is an integer constraint, and holds for every choice of all-prime assignment. In particular the excess over \(k\) diverges when \(\log Y_0=o(k\log k)\). It does not exceed the full \(2k-1\) available shifts throughout the currently unresolved height ranges.
+
+Likewise suppose a complete cover uses exactly \(k\) lines in the four families and \(v\le k/200\) of them are not displacement lines. Then \(u\ge99k/100\). Using (6) on the displacement family instead of its run correction in (5) gives
+\[
+ \log B_{\rm miss}(U)>
+ k\log c_k+\frac{k\log k}{100}-v\log(2k+3)>0
+\]
+for sufficiently large \(k\). Thus \emph{any} complete \(k\)-line cover in these families must use more than \(k/200\) non-displacement lines. This excludes a class of mixed covers without the previous transverse-section or last-minimum hypotheses. Ordinary row covers of \(k\) lines remain possible, as they must.
+
+For comparison, if all assigned mass can be covered by a single interval of \(r\) consecutive displacement shifts, then \(r\ge k+1\), and (4) and \(B\ge(Y_0/k)^k\) give
+\[
+ (r-k)\log(Y_0/k)\ge \log(r!/M_r)-r\log(71/25)
+\]
+for \(k\ge32\): each displacement value is at most \(2d\le(71/25)Y_0/k\).
+Using \(\log M_r=O(r)\), the elementary Chebyshev estimate, and \(\log r!\ge r\log r-O(r)\), this implies
+\[
+ \boxed{(r-k)\log(Y_0/k^2)\ge k\log k-O(k).}                    \tag{9}
+\]
+The constants are independent of \(r,n\). The full interval gives the familiar cubic-scale lower bound on \(Y_0\); the useful refinement here is the dependence on the span of the assigned shifts. At heights with \(\log Y_0\le(1/2+o(1))k\log k\), (9) requires \(r\ge k+2\) eventually; with \((1/4+o(1))k\log k\) it requires \(r\ge k+4\). These are conditional applications of the earlier written even Runge bounds, not a replay of those estimates.
+
+The sieve argument also applies to every fixed positive integral multiplier \(c>1\). The same carry assignment works; replace \(\beta\) by \(c^{1/k}-1\) in (2). For large \(k\), the comparison gives \(B/F_k(d)\ge \exp(-O_c(k))\) (use \(\beta\le2\log(c)/k\) and \(k!\le k^k\)). Therefore any \(k\) displacement lines still miss mass at least \(\exp((k/100)\log k-O_c(k))\). This generalization concerns the support constraint, not the universality conjecture.
+
+\paragraph{Verification and literature.}
+The companion script was executed locally. It passed 21 finite constant certificates, four rational uniform-constant checks, 450 gap comparisons under the necessary midpoint inequality, 400 interval/run lcm checks, 8572 individual carry-assignment checks, 300 mixed-cover divisibility controls, 36 finite sieve interval checks and 72 selected-subset checks. These are constituent checks on arbitrary blocks and integer intervals, not presumed positive ratio-four solutions. The proof of (6) is asymptotic; its length threshold has not been evaluated or tested exhaustively. The original incorrect factorial divisor failed a test and was replaced by (4). No Lean verification was performed.
+The reciprocal-prime input is classical (e.g. T. Tao, \emph{254A, Notes 1: Elementary multiplicative number theory}, Theorem 15, \url{https://terrytao.wordpress.com/2014/11/23/254a-notes-1-elementary-multiplicative-number-theory/}). Prime transport, displacement congruences and full-interval lcm bounds already appear in Parts V, XXIII, and the earlier adelic displacement note. The present refinement concerns unavoidable mass for arbitrary diagonal selections and mixed covers. A targeted public search did not establish priority; the underlying sieve is standard. The remaining task is to force a prohibited cover or combine the new leakage inequality with independent geometric constraints. Neither follows from the present proof, and uniform ratio-four impossibility remains open.
+\end{document}
