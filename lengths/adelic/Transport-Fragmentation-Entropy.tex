@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Common-denominator entropy and arithmetic fragmentation of exact prime transport}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We combine the bounded-relation rigidity theorem of the preceding note with a shared denominator for all unions of the parts of an arbitrary vertex partition. This gives a quantitative lower bound on the arithmetic mass needed to fragment an exact prime-transport graph, without requiring its parts to be balanced. A separate factorial-lcm estimate controls the mass carried by any selected displacement diagonals in an arbitrary exact transport. No new length exclusion or uniform impossibility is established.
+
+\section{Common denominators for arbitrary partitions}
+Write \(F_k(t)=\prod_{i=0}^{k-1}(t+i)\), and suppose \(m\ge n+k,\ n\ge2k,\ F_k(m)=4F_k(n)\). Put \(L=\log n,\ K=\log(2k)\). Use the exact transport of Part XXIII:
+\[
+ \prod_i t_{ij}=n+j,\qquad
+ \prod_j t_{ij}=(m+i)/2^{a_i},\qquad
+ \sum_i a_i=2,\quad a_i\ge0.
+\]
+All \(t_{ij}\) are positive integers. Partition the \(2k\) vertices into \(c\) nonempty parts. Set \(Q_\partial=\prod t_{ij}\), the product over edges whose endpoints belong to different parts, and \(W=\log Q_\partial\). For each union \(S\) of parts let \(I_S,J_S\) be the selected row and column indices and
+\[
+ R_S=\frac{\prod_{i\in I_S}(m+i)}{\prod_{j\in J_S}(n+j)}.
+\]
+The exact cut identity gives \(R_S=2^{a_{I_S}}U_S/V_S\), where the two directed crossing products \(U_S,V_S\) divide \(Q_\partial\). Hence both the reduced denominator of \(R_S\) and that of \(R_S^{-1}\) divide \(4Q_\partial\). This common denominator is valid even when different \(t_{ij}\) share primes and the selected sets have unequal sizes.
+
+For each integer \(q\ge1\) define
+\[
+ T_q=\prod_{h=0}^{q-1}(1+k^{h+1})^2.
+\]
+Group the \(2^c\) unions by their separate row and column moment signatures \((\sum_{i\in I_S}i^h,\sum_{j\in J_S}j^h)_{h=0}^{q-1}\), using \(i^0=1\) including at \(i=0\). There are at most \(T_q\) classes.
+
+\begin{theorem}[Partition entropy]
+Assume that the bounded-relation rigidity theorem of Bounded-Relation-Rigidity.tex applies with \(H=1\); in particular it suffices that \(k\) is sufficiently large and \(L>C\sqrt{k}K^2\) for a sufficiently large absolute constant. For every partition as above and every integer \(q\ge1\),
+\[
+ \boxed{2^c\le T_q\left(1+\frac{64k^{q+1}Q_\partial}{n^q}\right).}
+\]
+Consequently, if \(2^c\ge2T_q\), then
+\[
+ \boxed{W\ge qL-(q+1)\log k+c\log2-\log T_q-\log128.}
+\]
+\end{theorem}
+\begin{proof}
+Two distinct unions in the same moment class have different ratios: equality would give a balanced relation with coefficients in \(\{-1,0,1\}\), value one, and zero separate sums. Rigidity makes it the zero relation, which is impossible since the parts are nonempty and disjoint.
+
+Within each class, put \(a=|I_S|,\ b=|J_S|\), which are constant throughout the class. If \(a\ge b\), then \(R_S\ge1\) since every later factor exceeds every earlier factor; choose \(f_S=1/R_S\). If \(a<b\), choose \(f_S=R_S\). In the latter case \(R_S\le4\): discard \(b-a\) earlier denominator factors, compare the remaining equal-size subproducts using the full ratio-four relation and the fact that the complementary equal-size ratio is at least one (this also covers \(a=0\)). Thus \(0<f_S\le4\) in either orientation. The numbers \(f_S\) are distinct and belong to \((4Q_\partial)^{-1}\mathbb Z\).
+
+For any two unions in the same class, the differences of their row and column indicator vectors have coefficients of modulus at most one and vanish in moments of orders zero through \(q-1\). Expanding \(\log(t+i)=\log t+\sum_{h\ge1}(-1)^{h+1}i^h/(ht^h)\) at \(t=m,n\) yields
+\[
+ |\log R_S-\log R_{S'}|\le4k^{q+1}/n^q.
+\]
+Indeed each remaining logarithmic tail is at most \(k\sum_{h\ge q}(k/n)^h\le2k^{q+1}/n^q\). The same logarithmic difference bound holds after taking the common reciprocal orientation. The mean value theorem and \(f_S\le4\) show that the class has diameter at most \(16k^{q+1}/n^q\). The common-denominator lattice therefore contains at most \(1+64Q_\partial k^{q+1}/n^q\) distinct values in that class. Sum over all classes. If \(2^c\ge2T_q\), then \(2^c/T_q-1\ge2^{c-1}/T_q\); rearrange and take logarithms.
+\end{proof}
+
+\begin{corollary}[Fragmentation bound]
+For the same height range there is an absolute constant \(C_1\) such that
+\[
+ \boxed{c\le C_1 K\bigl(1+(W/L)^2\bigr).}
+\]
+In particular deleting edges of total logarithmic mass \(O(L)\) leaves at most \(O(\log k)\) connected components. More generally, if \(c\ge32K/\log2\), then with \(q=\lfloor\sqrt{c\log2/(8K)}\rfloor\) one has
+\[
+ W\ge q(L-2K)+\tfrac12 c\log2-\log128.
+\]
+\end{corollary}
+\begin{proof}
+The estimate \(\log T_q\le(q^2+3q)K\le4q^2K\) holds for \(q\ge1\). For the indicated choice of \(q\ge2\) this is at most \(c\log2/2\), and \(2^c\ge2T_q\). Apply the theorem and use \(q+1\le2q\). Since \(q\ge\tfrac12\sqrt{c\log2/(8K)}\) and \(L\gg K\) in the height range, the claimed bound follows, absorbing the bounded-\(c/K\) case and constant terms. If deleting some edges gives the partition into connected components, every edge crossing those components is among the deleted ones, so \(W\) is at most the mass deleted.
+\end{proof}
+
+\section{Displacement capacity for exact transports}
+Put \(d=m-n\). For any selected set of displacement offsets \(D\subseteq\{1-k,\ldots,k-1\}\), let \(E\) be any set of edges with \(i-j\in D\). Then, in every exact transport,
+\[
+ \boxed{\prod_{(i,j)\in E}t_{ij}
+   \ \mid\ ((k-1)!)^2\operatorname{lcm}_{u\in D}(d+u).}
+\]
+Here the lcm over an empty set is one. The assertion also holds for partial transports with row and column divisibility in place of the exact totals.
+\begin{proof}
+At any prime \(p\), choose a row \(i_*\) and column \(j_*\) of maximum valuation in their respective consecutive blocks. After removal of a term with maximum valuation from a length-\(k\) block, at each \(p^h\) at most \(\lfloor(k-1)/p^h\rfloor\) terms remain divisible by \(p^h\): if any term is divisible, a maximum-valuation term is among them. Hence the remaining valuation sum is at most \(v_p((k-1)!)\). Every cell other than \((i_*,j_*)\) is in a nonmaximal row or a nonmaximal column. Transport capacities bound the sum of valuations on those cells by twice that factorial valuation. If the distinguished cell is in \(E\), its label divides both \(m+i_*\) and \(n+j_*\), hence divides \(d+i_*-j_*\), a selected displacement value. Sum these contributions prime by prime.
+\end{proof}
+For a canonical transport that first sends \(\min(v_p(m+i_*),v_p(n+j_*))\) units at the maximum cell for each \(p\), the squared factorial can be replaced by a single \((k-1)!\). Indeed either maximal valuation is at least \(v_p(F_k(n))-v_p((k-1)!)\), since the later total valuation is at least the earlier total. The unassigned earlier demand after this first step is at most \(v_p((k-1)!)\). The remaining units can be sent greedily into remaining row capacities. This proves the stronger bound for that choice of transport, not for every transport.
+
+\begin{corollary}[Deletion of displacement lines]
+Delete all edges on \(u\) specified displacement diagonals from any exact transport. If \(c\) components remain, then in the high-height regime of the entropy theorem,
+\[
+ c\ll K\left[1+\left(\frac{2\log((k-1)!)+u\log(d+k-1)}{L}\right)^2\right].
+\]
+In particular, at \(L\ge c_0k\log(2k)\) with fixed \(c_0>0\), this is \(c=O_{c_0}((u+1)^2\log k)\). One may replace the capacity estimate \(u\log(d+k-1)\) by the exact logarithm of the selected lcm. In particular the earlier all-prime diagonal sieve saving is available when sufficiently many diagonals are selected.
+\end{corollary}
+\begin{proof}
+Every edge crossing the remaining components lies in the deleted set. Apply the factorial-lcm capacity and fragmentation theorem. Since \(d\le (4^{1/k}-1)(n+k-1)\), one has \(\log(d+k-1)\le L+O(1)\) at the stated heights. The factorial logarithm is \(O(kK)\).
+\end{proof}
+
+\paragraph{What this does not prove.}
+The new necessary lower bound for cross-part mass is independent of whether the parts are balanced and uses a common rational denominator instead of multiplying two unrelated denominator bounds. It does not provide a partition with too many components and too little crossing mass. Dense, well-connected weighted graphs are not excluded by this estimate. In particular we have not derived a rank upper bound contradicting the near-full valuation rank or a prohibited line cover. Uniform ratio-four impossibility remains open. The high-height results use the previous bounded-relation theorem (and hence its published Borwein--Erdelyi--Kos and Matveev inputs), not an independently re-established proof of it.
+
+\paragraph{Verification.}
+The accompanying standard-library Python program completed 4492 exact common-denominator controls on synthetic transports, 18371 moment-class diameter controls on ordinary consecutive blocks near the real slope, 18371 rational lattice-spacing controls, and 400 factorial-lcm capacity controls on arbitrary partial transports between consecutive blocks. The rounded-slope examples use a ratio bound of five instead of four and the corresponding diameter constant twenty. These constituent checks do not assume or certify a global positive ratio-four solution. No new length exclusion, Lean verification, or publication priority is claimed.
+\end{document}
