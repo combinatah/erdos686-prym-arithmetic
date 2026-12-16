@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Row-Hermite interpolation, all-prime Smith interlacing and a short-truncation bound}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We bypass local-field splitting by interpolating within rows of the original grid and then across rows with multiplicity. This gives an explicit common integer divisible by the first several invariant factors of the complete complementary projection, simultaneously at every prime. It bounds the largest factor at the sharp logarithmic scale when there are sufficiently many complete rows. Independently we give an improved coarse all-prime bound for the largest factor for arbitrary masks by using the minimum jet truncation sufficient for Bezout injectivity. Neither result addresses the coefficient heights of short residual sections or excludes a new length. No uniform impossibility, publication priority or kernel verification is claimed.
+
+\section{Notation and scaled coordinates}
+Let \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(k\ge2\), \(M=\operatorname{lcm}(1,\ldots,k)\), \(K=k!M\), and \(w=F(Y)/K\) on \(F(X)=4F(Y)\). The scaled branches at the grid cells \((-i,-j)\) are \(X_i(w)=-i+M U_i(w)\), \(Y_j(w)=-j+M V_j(w)\), where \(U_i,V_j\in w\mathbb Z[[w]]\) solve
+\[
+ U_i\prod_{a\ne i}\bigl(1+MU_i/(a-i)\bigr)
+   =4\lambda_i w,\qquad
+ V_j\prod_{a\ne j}\bigl(1+MV_j/(a-j)\bigr)
+   =\lambda_j w,\qquad
+ \lambda_j=k!/F'(-j).
+\]
+In particular \(\lambda_j=(-1)^j k\binom{k-1}{j}\).
+The linear term on the left is one and all coefficients are integral, so formal recursion gives the claimed series. The binomial polynomials \(\binom{-X}{a},\binom{-Y}{b}\) for \(a,b<k\) have integral expansions there, by binomial addition and the identity
+\(\binom{MU}{r}=(M/r)U\prod_{1\le j<r}((M/j)U-1)\).
+For \(L\ge1\) and \(e\ge0\) consider the lattice with basis
+\[
+ b_{a,b,v}=\binom{-X}{a}\binom{-Y}{b}w^v,
+ \qquad 0\le a,b<k,\quad 0\le v<L,\quad a+b+kv\le e.
+\]
+Its integer jet map \(A\) takes the first \(L\) coefficients at each cell in a set \(O\). Here a row means a fixed \(Y=-j\).
+Whenever \(e<kL\), expansion in ordinary monomials identifies this lattice rationally with all ordinary polynomials of total degree at most \(e\) and \(X\)-degree below \(k\): the triangular change of basis has nonzero diagonal, and \(w=F(Y)/K\). An ordinary polynomial in this space with coefficients in \(p\mathbb Z_p\) has scaled basis coordinates in \(p\mathbb Z_p\). Indeed successive monic division by \(F(Y)\), followed by replacement of \(F(Y)^v\) by \(K^vw^v\), and integral conversion of ordinary monomials of degrees below \(k\) to binomial polynomials prove this claim. Thus a primitive scaled coefficient vector has some ordinary coefficient of valuation at most zero.
+
+\section{Row-Hermite theorem}
+Suppose \(1\le r\le k\) and \(s\ge1\) distinct rows each contain at least \(r\) cells of \(O\). Put \(\ell=\lfloor e/s\rfloor+1\) and suppose \(\ell\le L\). Let \(A_r\) be the restriction to basis elements with \(a<r\), and let \(\tau_r\) be its largest Smith factor.
+\begin{theorem}
+The map \(A_r\) is injective over \(\mathbb Q\). At every prime \(p\),
+\[
+ v_p(\tau_r)\le
+ (\ell+1)v_p((k-1)!)+4(\ell-1)v_p(M).
+\]
+Equivalently
+\[
+ \boxed{\tau_r\mid C_{k,\ell}:=((k-1)!)^{\ell+1}M^{4(\ell-1)}.}
+\]
+No assumption of monicity or of local irreducibility is used.
+\end{theorem}
+\begin{proof}
+Write \(H(X,Y)=\sum_{i<r}A_i(Y)X^i\) in ordinary coordinates. Since \(s\ell>e\) and \(s\le k\), the degree satisfies \(e<kL\). Suppose all selected jets through order \(\ell-1\) are divisible by \(p^b\), \(b\ge0\). Set \(D=v_p((k-1)!)\), \(c=v_p(M)\).
+Choose \(r\) cells in each of the \(s\) rows. Work first in the truncated series ring \(\mathbb Q_p[w]/(w^\ell)\). For distinct column indices \(i,i'\),
+\[
+ X_i(w)-X_{i'}(w)=(i'-i)(1+wE_{ii'}(w)),\quad E_{ii'}\in\mathbb Z_p[[w]],
+\]
+because \(i'-i\mid M\). Lagrange interpolation in \(X\) at the selected \(r\) branches thus recovers every \(A_i(Y_j(w))\) with coefficient valuations at least \(b-D\): in each denominator the product of distinct differences from one index divides \(i!(k-1-i)!\), hence divides \((k-1)!\); the remaining power series factor is an integral unit. All numerator polynomials have integral coefficients.
+
+Change from \(w\) to \(u=Y+j\) at row \(j\) using
+\[
+ w=\frac{u}{M\lambda_j}\prod_{a\ne j}(1+u/(a-j)).
+\]
+This is the formal inverse of \(Y_j(w)+j\) over \(\mathbb Q_p\), by the branch equation and the nonzero linear coefficient. We have \(v_p(\lambda_j)\le2c\): \(k\mid M\) and the factorial valuation formula for \(\binom{k-1}{j}\) gives at most one carry at each power of \(p\) up to \(k-1\), so this binomial divides \(M\). In the coefficient of \(u^h\) of \(w(u)^v\), for \(1\le v\le h\), the denominator valuation is at most \(3vc+(h-v)c\le3hc\); the coefficient for \(v=0\) is trivial. Therefore the first \(\ell\) ordinary Taylor coefficients of every \(A_i(-j+u)\) have valuation at least \(b-D-3(\ell-1)c\).
+
+For Hermite interpolation across the chosen row indices \(J\), set
+\[
+ P_j(Y)=\prod_{\substack{a\in J\\a\ne j}}(Y+a)^\ell.
+\]
+The constant \(P_j(-j)\) has valuation at most \(\ell D\); the coefficient of \(u^h\) of \(P_j(-j+u)^{-1}\) has valuation at least \(-\ell D-hc\), by expanding the factors \((1+u/(a-j))^{-\ell}\) and using \(v_p(a-j)\le c\). Multiply the known ordinary jets of \(A_i(-j+u)\) by this truncated inverse, and denote the resulting polynomial of \(u\)-degree below \(\ell\) by \(R_{ij}(u)\). Then
+\[
+ A_i(Y)=\sum_{j\in J}P_j(Y)R_{ij}(Y+j).
+\]
+Indeed the right side reproduces all required jets, has degree less than \(s\ell\), and \(A_i\) has degree at most \(e<s\ell\); uniqueness follows by divisibility of the difference by \(\prod_{j\in J}(Y+j)^\ell\).
+The recovered coefficients have valuation at least
+\[
+ b-D-3(\ell-1)c-\ell D-(\ell-1)c
+ =b-(\ell+1)D-4(\ell-1)c .
+\]
+This also proves rational injectivity by the exact interpolation identity with zero data. A primitive scaled vector cannot have every ordinary coefficient in \(p\mathbb Z_p\). Apply the inequality to a primitive vector whose jets are all divisible by \(p^{v_p(\tau_r)}\), as supplied by Smith normal form. This proves the bound at every prime, hence the stated divisibility.
+\end{proof}
+
+\section{All-prime interlacing for arbitrary masks}
+Assume the full \(A\) has full column rank \(N\), and write its invariant factors in order \(d_1\mid\cdots\mid d_N\). Let \(R\) be the rank of the sublattice \(a<r\). It is a direct summand, and \(R\ge rN/k\), since the number of basis elements for a fixed \(a\) is nonincreasing in \(a\).
+\begin{corollary}
+Under the row-Hermite hypotheses,
+\[
+ d_1\mid\cdots\mid d_R\mid C_{k,\ell}.
+\]
+In particular if \(r=k\), the largest factor of the full projection divides \(C_{k,\ell}\).
+\end{corollary}
+\begin{proof}
+Fix \(p\) and put \(B=v_p(C_{k,\ell})\). If fewer than \(R\) of the full Smith exponents were at most \(B\), the span over \(\mathbb Q_p\) of the Smith basis vectors with exponent greater than \(B\) would have dimension greater than \(N-R\). It must intersect the restricted subspace nontrivially. Normalize a nonzero vector in the intersection to an integral primitive vector. Since the restricted coordinate sublattice is a direct summand, this vector is also primitive in it, yet its image is divisible by \(p^{B+1}\). This contradicts the row-Hermite theorem. Thus \(v_p(d_R)\le B\) for every prime, proving the global divisibility.
+\end{proof}
+
+Now suppose \(h=|O|-\lfloor ke/L\rfloor>0\). The full map is injective: the curve is geometrically integral in characteristic zero (the preceding orthogonal-grid theorem or the Beukers--Shorey--Tijdeman classification), and a nonzero normal-form polynomial of degree \(\le e\) cannot have at least \(L|O|>ke\) intersections there by Bezout. Every grid cell is smooth over characteristic zero, and the scaled parameter is a formal uniformizer over \(\mathbb Q\). Choose
+\[
+ r=\left\lceil h/(2k)\right\rceil,\qquad
+ s=\#\{j:\#\{i:(i,j)\in O\}\ge r\}.
+\]
+Counting the cells gives \(s\ge |O|/k-(r-1)>e/L+(h-1)/k-(r-1)\ge e/L\), and \(s\ge(h+1)/(2k)\). The theorem applies with \(\ell=\lfloor e/s\rfloor+1\le L\).
+If \(h\ge\delta k^2\), \(\delta>0\), then \(r\ge\delta k/2\), \(s\ge\delta k/2\), and \(\ell\le2e/(\delta k)+1\).
+Consequently at least \(\delta N/2\) of the ordered full Smith factors divide a single integer whose logarithm is
+\[
+ \log C_{k,\ell}=O_\delta((e+k)\log(2k)).
+\]
+Indeed \(\log((k-1)!)\le k\log k\) and \(\log M\le\log k!\); likewise
+\(v_p(C_{k,\ell})\le(5\ell-3)k/(p-1)\) by Legendre's formula. For \(e\ge k\), including the forcing-degree complementary range, the logarithmic bound is \(O_\delta(e\log k)\). This controls the same initial invariant factors simultaneously at all primes. More generally one can optimize over every \(r\) for which \(s(r)L>e\), using the actual row counts to bound progressively larger initial segments of the spectrum. For \(r=k\) and \(s\gg k\) complete rows, with \(sL>e\), the desired bound holds for the largest factor. Arbitrary dense masks need not contain a single complete row, so this special case cannot be assumed for a hypothetical representation.
+
+\section{Coarse all-prime bound for the largest factor}
+Still assuming \(L|O|>ke\), define
+\[
+ t_0=\lfloor ke/|O|\rfloor+1\le L,\qquad
+ \Lambda=4k2^{k-1},\qquad Q=8kM^2\Lambda.
+\]
+The projection truncated at \(t_0\) is injective by the same Bezout argument. It uses exactly the same basis elements, since \(t_0 k>e\). Let \(N\) denote their number; \(N\le k(e+1)\).
+\begin{theorem}
+For the full largest Smith factor \(\tau\),
+\[
+ \boxed{\log\tau\le
+ N\big((2k+2)\log3+(t_0-1)\log Q+\tfrac12\log N\big).}
+\]
+In particular if \(h\ge\delta k^2\), then
+\[
+ \log\tau=O_\delta\big(k(e+1)(e+k+\log(k(e+1)))\big).
+\]
+For \(e=O(k)\), this is \(O_\delta(k^3)\), simultaneously for all primes.
+\end{theorem}
+\begin{proof}
+The branch coefficients are bounded using formal Lagrange inversion. For either branch \(U(w)\) with linear coefficient \(\lambda\), \(|\lambda|\le\Lambda\), its implicit equation gives
+\[
+ |[w^n]U|\le
+ \frac{|\lambda|^n M^{n-1}}{n}\binom{kn-2}{n-1}
+ \le |\lambda|^n M^{n-1}(6k)^{n-1}\qquad(n\ge1).
+\]
+The first inequality follows by taking absolute values of the coefficients of the product of \((1+M U/(a-i))^{-n}\); the binomial coefficient counts the coefficients of \((1-MU)^{-n(k-1)}\). For \(n\ge2\) use \(\binom{kn-2}{n-1}\le(\mathrm e kn/(n-1))^{n-1}\le(6k)^{n-1}\), and \(n=1\) is immediate. Here \(\mathrm e\) is the base of natural logarithms.
+Use the power-series coefficient one-norm weighted by \(Q^{-n}\) at order \(n\), which is submultiplicative. The preceding inequality gives \(\|MU\|\le\sum_{n\ge1}(6k)^{n-1}(M\Lambda/Q)^n\le1\). Hence for \(a<k\), the norm of the binomial polynomial on a branch is at most \((k+1)^a/a!\le\exp(k+1)\). A product of the two binomial polynomials times \(w^v\) has norm at most \(\exp(2k+2)\). In particular each integer matrix entry of the truncated map is bounded in absolute value by \(3^{2k+2}Q^{t_0-1}\).
+A nonzero \(N\)-rowed minor exists by rational injectivity. Its determinant is divisible by the largest Smith factor of the full map, since the truncated matrix is a submatrix of the full matrix. Hadamard's inequality bounds the determinant by \((\sqrt N\,3^{2k+2}Q^{t_0-1})^N\), proving the explicit bound.
+For the asymptotic use the classical elementary Chebyshev estimate \(\log M=O(k)\), so \(\log Q=O(k)\); also \(|O|\ge h\ge\delta k^2\) and \(t_0-1\le e/(\delta k)\). This proves the result.
+\end{proof}
+Unlike the previous split-factor determinant estimate, this bound covers all primes with no local irreducibility hypotheses and uses a truncation independent of the possibly much larger available jet depth. It remains substantially larger than the required \(O_\delta(e\log k)\) bound for the full largest factor when \(e\asymp k\). Interlacing controls a positive fraction of factors at the correct scale, but the residual singleton obstruction can still be carried by one of the largest factors. No uniform height bound on right-inverse lifts or short-section spanning theorem is implied.
+
+\paragraph{Verification and related work.}
+The standard-library program check_row_hermite_spectrum.py was executed locally. It passed 210 restricted prime-exponent tests (including 110 full-largest-factor tests), 210 corresponding interlacing checks, 42 explicit coefficient-majorant matrix tests, and 30 arbitrary positive-margin masks with 90 additional prime-spectrum tests and 30 short-truncation rank checks over \(\mathbb F_{11}\). Counts overlap; the program uses exact modular elimination, with precision one greater than the claimed upper bound to identify all Smith exponents at or below that bound. The tests do not prove the general assertions. Lean/Lake were not available.
+Ordinary Hermite interpolation in Chinese-remainder form, p-adic Hermite extrapolation and Lagrange inversion are classical. Relevant precedents include van der Poorten, \emph{Hermite interpolation and p-adic exponential polynomials}, J. Austral. Math. Soc. A 22 (1976), 12--26, and the 2026 work \emph{Duals of multiplicity codes}, DOI 10.1007/s10623-026-01812-2. A targeted search did not locate the stated common factorial-divisor bound and margin-dependent Smith spectrum theorem for this scaled consecutive-product curve. This is preliminary evidence only, not established publication priority. No general arithmetic tensor comparison theorem is invoked. No new finite-length computation is claimed.
+\end{document}
