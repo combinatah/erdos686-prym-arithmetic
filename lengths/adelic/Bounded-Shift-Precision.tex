@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Bounded-shift precision and two-variable local signature isolation}
+\author{AI-assisted research for Elijah Jasper}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope and audit.}
+We generalize the adjacent-translation argument of
+Second-Order-List-Sieve.tex using a low-degree exact shift
+polynomial. We prove a joint-start local spacing theorem for
+modular signatures, and classify the 24 nonzero shifts in
+\([-2,2]^2\) at primes exceeding \(5k^2\).
+We also correct the interpretation of the preceding weighted
+larger sieve: at its intended high-precision asymptotic threshold
+the integer discrepancy size already forces exact equality.
+No pointwise exclusion of an original ratio-four point, new
+length exclusion, or global energy upper bound is obtained.
+
+\section{Audit of high-precision modular compression}
+Write \(F_k(T)=\prod_{i=0}^{k-1}(T+i)\). If \(1\le m,n\le N\)
+and \(F_k(m)\ne4F_k(n)\), then
+\[
+ 0<|F_k(m)-4F_k(n)|\le4(N+k-1)^k.
+\]
+For a fixed set \(\mathcal B\) of primes \(p>k\) dividing \(F_k(n)\),
+put \(e_p=v_p(F_k(n))\) and
+\(S_{\mathcal B}=\sum_{\mathcal B}e_p\log p\).
+If a subset of these primes of mass at least \(\eta S_{\mathcal B}\)
+satisfies \(F_k(m)\equiv4F_k(n)\bmod p^{t e_p}\), its product
+of coprime moduli divides the discrepancy. Therefore
+\[
+ \boxed{t\eta S_{\mathcal B}>
+ k\log(N+k-1)+\log4\quad\Longrightarrow\quad F_k(m)=4F_k(n).}
+ \tag{1}
+\]
+At fixed \(n\) there is then at most one \(m\), by strict
+monotonicity on the positive integers. In particular in the
+full rough-prime regime \(S_{\mathcal B}\sim k\log n\),
+\(\log N\sim\log n\asymp k\log k\), fixed \(t,\eta\) with
+\(t\eta^2>1\) imply \(t\eta>1\). Thus the previous \(O(k)\)
+list bound is true, but is redundant there. Likewise the
+fixed-band version with its strict asymptotic denominator
+margin already satisfies the discrepancy-size test. We do not
+claim a new compression advantage from those earlier bounds.
+A useful local signature theorem should allow a fixed set
+of primes whose mass is below the threshold in (1), or
+simultaneously varying starts.
+
+\section{Exact shift polynomial}
+For any integer \(a\) with \(|a|<k\), define monic polynomials
+\(U_a,V_a\) of degree \(|a|\) by
+\[
+\begin{array}{ll}
+ U_a(X)=\prod_{r=0}^{a-1}(X+k+r),&
+ V_a(X)=\prod_{r=0}^{a-1}(X+r),\quad a\ge0,\\
+ U_a(X)=\prod_{r=1}^{-a}(X-r),&
+ V_a(X)=\prod_{r=1}^{-a}(X+k-r),\quad a<0 .
+\end{array}
+\]
+Empty products are one. Cancellation of the overlapping
+factors gives \(F_k(X+a)V_a(X)=F_k(X)U_a(X)\).
+For two shifts \(a,b\), let \(h=|a|+|b|>0\) and
+\[
+ P_{a,b}(X,Y)=
+ \frac{U_a(X)V_b(Y)-V_a(X)U_b(Y)}{k}.
+\]
+The numerator belongs to \(k\mathbb Z[X,Y]\), since corresponding
+linear factors in the two products differ by \(k\) or \(-k\).
+Telescoping the difference of these products proves more:
+\(P_{a,b}\) is a sum of \(h\) signed products of \(h-1\)
+linear factors, each of the form \(X+c\) or \(Y+c\) with
+\(|c|\le2k\). Hence it has integer coefficients, total degree
+at most \(h-1\), and for positive \(x,y\),
+\[
+ |P_{a,b}(x,y)|\le h(\max(x,y)+2k)^{h-1}.                 \tag{2}
+\]
+Writing \(\Delta(x,y)=F_k(x)-4F_k(y)\), the exact identity is
+\[
+ \Delta(x+a,y+b)V_a(x)V_b(y)
+ =\Delta(x,y)U_a(x)V_b(y)+4kF_k(y)P_{a,b}(x,y).          \tag{3}
+\]
+
+\paragraph{Nonvanishing in the local box.}
+Assume \(n\ge4k^2,\ m>n,\ F_k(m)/F_k(n)=c\in(1,4]\),
+\(|a|<k,\ |b|\le k/4,\ (a,b)\ne(0,0)\).
+Then \(P_{a,b}(m,n)\ne0\).
+Indeed let \(x=M(y)\) be the unique positive real solution of
+\(F_k(x)=c F_k(y)\). For \(y>0\), \(M(y)>y\), and implicit
+differentiation gives
+\[
+ 1<M'(y)=\frac{\sum_{j=0}^{k-1}(y+j)^{-1}}
+                    {\sum_{j=0}^{k-1}(M(y)+j)^{-1}}
+ \le\frac{M(y)+k-1}{y}.
+\]
+Since \(M(y)\le c^{1/k}(y+k-1)\) and
+\(c^{1/k}\le4^{1/k}\le1+2/k\) (by convexity of the
+exponential on \([0,1/2]\)), this upper bound is at most
+\(1+2/k+3(k-1)/y\). On the segment from \(n\) to \(n+b\)
+one has \(y\ge3k^2\), so \(M'(y)<1+3/k\).
+For nonzero integral \(b\) in the stated range, the absolute
+change in \(M\) is strictly between \(|b|\) and
+\(|b|+3|b|/k\le|b|+3/4\); it cannot be an integer.
+For \(b=0\), a nonzero \(a\) changes the value by monotonicity.
+If \(P_{a,b}(m,n)=0\), the shifted pair would be on the same
+ratio-\(c\) level curve, a contradiction. No Diophantine
+approximation theorem is needed for this local nonvanishing.
+
+\section{Precision mass and joint-start spacing}
+Suppose first that \(\Delta(m,n)=0\) and that the same height
+and shift hypotheses hold. For a prime \(p>2k\) with
+\(e=v_p(F_k(n))>0\), equality ensures that the matching factors
+\(m+i,n+j\), \(0\le i,j<k\), have valuations exactly \(e\)
+and their indices are unique. The prime is retained by the
+shift if \(0\le i-a,j-b<k\). In this case every factor in
+\(U_a(m),V_a(m),U_b(n),V_b(n)\) is a \(p\)-adic unit:
+these factors are boundary terms outside the overlapping
+part, and their index differences from the matching factors
+have absolute value less than \(2k<p\).
+Equation (3) gives the exact valuation relation
+\[
+ v_p(\Delta(m+a,n+b))-e=v_p(P_{a,b}(m,n)).                 \tag{4}
+\]
+Put \(L=\log(n+k-1)\). From \(m\le2(n+k-1)\) and
+\(n\ge4k^2\), (2) gives
+\[
+ \boxed{\sum_{p\ {\rm retained}}
+ [v_p(\Delta(m+a,n+b))-e_p]\log p
+ \le (h-1)L+(h-1)\log3+\log h.}                         \tag{5}
+\]
+The discrepancy is nonzero by the level-curve argument.
+In particular the mass \(W_t\) of retained primes preserving
+precision \(p^{t e_p}\), for \(t\ge2\), is at most the
+right side of (5) divided by \(t-1\).
+
+More generally, consider two pairs \((m,n),(m+a,n+b)\)
+with positive integer starts, \(m,n\le N\),
+\(n\ge4k^2\), \(1<F_k(m)/F_k(n)\le4\),
+and the same shift restrictions as before.
+Fix any finite set of primes \(p>2k\) with assigned
+positive integral exponents \(e_p\), not necessarily all
+the rough primes of either block. Say a pair satisfies
+a signature at \(p\) if both block products have valuation
+\(e_p\) and its discrepancy is divisible by \(p^{t e_p}\).
+If both pairs satisfy the signature at \(p\), the matching
+terms must be retained: the difference of the old and new
+factor indices, including the translation, has absolute
+value less than \(2k\) and is divisible by \(p\), so is zero.
+All boundary denominators are therefore units as above.
+In (3) both discrepancies are divisible by \(p^{t e_p}\),
+while \(v_p(F_k(n))=e_p\) and \(p\nmid4k\). Hence
+\(p^{(t-1)e_p}\mid P_{a,b}(m,n)\).
+By nonvanishing and (2),
+\[
+ \boxed{(t-1)\sum_{p\ {\rm shared}}e_p\log p
+ \le(h-1)\log(N+2k)+\log h.}                            \tag{6}
+\]
+This does not assume either discrepancy is zero.
+
+\begin{corollary}[Two-coordinate local list]
+Let \(S_{\mathcal B}=\sum_{p\in\mathcal B}e_p\log p\)
+for a fixed signature supply, and consider pairs in the
+above level-ratio and height range, with both starts at most
+\(N\), satisfying a mass at least \(\eta S_{\mathcal B}\)
+for a fixed \(\eta>1/2\).
+If \(1\le d\le k/4\) is integral and
+\[
+ (t-1)(2\eta-1)S_{\mathcal B}>
+ (2d-1)\log(N+2k)+\log(2d),
+\]
+then any axis-parallel square of side \(d\) contains at most
+one such integer pair.
+\end{corollary}
+The shared mass is at least \((2\eta-1)S_{\mathcal B}\)
+by weighted inclusion-exclusion, while two distinct points
+in the square have \(h\le2d\). Equation (6) contradicts
+the hypothesis. Unlike the fixed-earlier-start sieve,
+this constrains both unknown coordinates simultaneously.
+It is only a local spacing bound; it does not imply global
+uniqueness. The supplied prime mass can be below the
+discrepancy-size threshold (1).
+
+\section{Classification at critical-band primes}
+At a retained grid cell \((-i,-j)\) all the boundary factors
+in the telescoping expression have absolute value at most
+\(k-1\). Thus
+\[
+ |P_{a,b}(-i,-j)|\le h(k-1)^{h-1}.                       \tag{7}
+\]
+For a matching prime \(p\), (4), or the shared-signature
+argument, implies that preservation at second order
+requires \(P_{a,b}(-i,-j)\equiv0\bmod p\).
+For \(h\le3\) and \(p>5k^2\), (7) implies exact equality
+at the grid. The remaining shifts in \([-2,2]^2\), with
+\(|a|=|b|=2\), can be handled by factorization.
+
+Write \(c_i=F_k'(-i)=(-1)^i i!(k-1-i)!\).
+At a retained cell the rational value \(U_a(-i)/V_a(-i)\)
+equals \(c_{i-a}/c_i\), by cancellation of the simple
+root. Reflect the index \(i\mapsto k-1-i\) when \(a<0\),
+and \(j\mapsto k-1-j\) when \(b<0\); the derivative ratios
+become those for positive shifts of sizes \(|a|,|b|\),
+because \(c_{k-1-i}=(-1)^{k-1}c_i\).
+For \(s=0,1,2\) and oriented index \(u\ge s\), the ratios are
+\[
+ R_0(u)=1,\quad R_1(u)=-\frac{k-u}{u},\quad
+ R_2(u)=\frac{(k-u)(k-u+1)}{u(u-1)} .
+\]
+The odd and even ratios have opposite signs. Each nonconstant
+ratio is injective on its integer domain (strict monotonicity
+of the individual positive factors for the absolute values).
+The equation \(R_2(u)=1\) reduces to
+\(k(k+1-2u)=0\).
+For the remaining \(2,2\) case, the numerator of
+\(R_2(i)-R_2(j)\) is
+\[
+ k(i-j)\bigl[2ij-(k+1)(i+j)+k+1\bigr].
+\]
+The bracket has absolute value less than \(5k^2\).
+If \(i\ne j\) it is nonzero by injectivity, and neither
+the bracket nor \(k(i-j)\) is divisible by \(p>5k^2\).
+This handles the reflected cases as well.
+
+\begin{theorem}[Two-step signature isolation]
+For all nonzero shifts \(a,b\in\{-2,-1,0,1,2\}\),
+all retained matching primes \(p>5k^2\) which preserve
+second-order precision are located as follows:
+\[
+\begin{array}{c|l}
+ |a|=|b|>0&
+ i=j\ (ab>0),\quad i+j=k-1\ (ab<0)\\
+ \{|a|,|b|\}=\{0,2\}&
+ \text{one central oriented index }u=(k+1)/2
+ \text{, requiring odd }k\\
+ \text{all other nonzero shifts}&\text{none}.
+\end{array}
+\]
+For an actual ratio-four point, the total logarithmic mass of
+such primes is at most \(L+\log3\) for each shift, since the
+prime powers on the two diagonals divide \(m-n\) or
+\(m+n+k-1\), and those on a single row or column divide its
+factor. The statement is a necessary location classification;
+exact grid equality need not suffice for precision at an
+arbitrary shifted point, except at precision two with exponent
+one, where it does by (4).
+\end{theorem}
+In particular the whole fixed band \([a_0 k^2\log k,b_0
+k^2\log k]\), for \(0<a_0<b_0\) fixed and sufficiently large
+\(k\), is covered by this result. In the fine-stability
+regime that band's matching mass is of order \(kL\).
+Every nonzero two-step translation then retains at most
+\(O(1/k)\) of that mass at second order. This is an isolation
+property, not an obstruction to the original near-primorial
+point.
+
+\paragraph{Verification and limitations.}
+The accompanying standard-library Python program was executed
+locally. It passed 1199 exact shift identity and size controls,
+1779 local Hensel precision and grid-size controls, and
+161772 retained-cell classifications (all nonzero shifts in
+the two-step box for \(3\le k\le28\)).
+These are constituent checks on synthetic local data and
+ordinary integer pairs, not actual positive ratio-four
+solutions. The previous adjacent-shift and larger-sieve
+arguments are credited explicitly; the audit (1) supplies
+the stronger interpretation of their high-precision regime.
+No external analytic theorem beyond the earlier prime-supply
+asymptotics is needed for the new local identities.
+No Lean replay, new block-length exclusion, global
+near-primorial exclusion, or literature priority is claimed.
+Uniform ratio-four impossibility remains open.
+\end{document}
