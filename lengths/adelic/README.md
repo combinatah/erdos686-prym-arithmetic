@@ -1,0 +1,38 @@
+# Adelic grid research — index and verification scope
+
+**Current objective:** prove that no positive disjoint blocks of equal length \(k\ge2\) have quotient four. Uniform impossibility is open.
+
+## Research notes
+
+| Note | Principal result and scope |
+|---|---|
+| [Congruence-Lattice](Congruence-Lattice.tex) | Local matching normal form, CRT lattice and real window. |
+| [Heavy-Cells-Secants](Heavy-Cells-Secants.tex) | Heavy-cell and common-signature separation. |
+| [Symmetric-Powers-Sparse-Jets](Symmetric-Powers-Sparse-Jets.tex) | Symmetric-power invariant factors and finite-precision barriers. |
+| [Positive-Certificates](Positive-Certificates.tex) | Positive auxiliary polynomials and grid-contact restrictions. |
+| [Prouhet-Matching-Infinity](Prouhet-Matching-Infinity.tex) | Full-prime matching and an independent length-eight proof. |
+| [Post-Contact-Smith](Post-Contact-Smith.tex) | Post-contact largest Smith factor obstruction. |
+| [Rank-Free-Smith](Rank-Free-Smith.tex) | Rank-free refinement and abstract saturation countermodel. |
+| [Jet-Ideal-Spectra](Jet-Ideal-Spectra.tex) | Exact local ideals and reciprocal-series spectra. |
+| [Scaled-Jet-Saturation](Scaled-Jet-Saturation.tex) | All-prime enlarged jet lattice and denominator comparison. |
+| [Optimal-Grid-Degree](Optimal-Grid-Degree.tex) | Exact full-grid degree threshold; exclusions 16386–16404. |
+| [Partial-Grid-Integral-Duality](Partial-Grid-Integral-Duality.tex) | Integral filtered duality and degree-one residual saturation; 16406 replay. |
+| [Orthogonal-Grid-Irreducibility](Orthogonal-Grid-Irreducibility.tex) | Absolute irreducibility above \(k\), forcing-degree rough-prime saturation; 16408 replay. |
+| [Spectral-Classification-Ramified-Norm](Spectral-Classification-Ramified-Norm.tex) | Real-root spectral criterion, multiplier-four classification, odd-length 2-adic norm bound. |
+| [Quantitative-Prime-Power-Irreducibility](Quantitative-Prime-Power-Irreducibility.tex) | Factor-precision theorem, conditional resultant-content bound. |
+| [Even-Ramified-Norm](Even-Ramified-Norm.tex) | Explicit valuation basis for \(k\equiv2\bmod4\), extending the general 2-adic jet bound to \(4\nmid k\). |
+
+All of these are research notes, not independently refereed or fully formalized proofs. Literature priority is not established. Classical techniques and earlier literature are distinguished within the manuscripts. No general arithmetic tensor comparison theorem is claimed to have been applied.
+
+## Reproduction
+
+- [Even-length extension certificates](even-extension/README.md): raw lower/upper streams for all thirteen even lengths 16386–16410, exact replayers, original adapted generators, SHA-256 hashes and coverage table. All 26 raw certificate blobs were compared with the local originals and match; the upper streams were also independently regenerated and exactly replayed in the connector runtime. Combined, the extension comprises 215 windows. The exclusion uses the earlier written Part IX and LXIV analytic estimates, which were not independently re-established in this synchronization.
+- [Quantitative tests](quantitative): the two exact scripts and their recorded outputs.
+- Other supporting tests are the `check_*.py` files here. Most require Python 3.10+ and SymPy 1.14; the exploratory component-peeling script also uses NetworkX. Do not run with Python assertions disabled.
+- The Lean files here are candidate supporting declarations. Lean/Lake were unavailable in the local environment; do not describe them as kernel-verified. Older repository parts have their own separate verification records.
+
+The 54 local source and raw-certificate files synchronized from the recent research sessions were compared by Git blob hash to the remote copies. ZIP archives are packaging of these files, not separate mathematical data.
+
+## Open gaps
+
+The complete complementary projection has no torsion above \(k\) in the indicated degree range, and its two-part has a quantitative bound for \(4\nmid k\). The general odd small-prime bounds, the case \(4\mid k\), the short-section coefficient-height theorem, and the elimination of a singleton residual rational point are unresolved. Neither the new finite exclusions nor the exact lattice saturation results imply uniform ratio-four impossibility.
