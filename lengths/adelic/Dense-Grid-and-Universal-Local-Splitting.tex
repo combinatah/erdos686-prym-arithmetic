@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Dense split-root curves over finite fields and universal local splitting at bad primes}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} The first theorem generalizes the complementary-residue flag from Orthogonal-Grid-Irreducibility.tex to two arbitrary dense root sets over any finite field, subject to the characteristic not dividing their size. It classifies every geometric factor in an explicit degree regime, without a consecutive-root hypothesis. The second theorem extends the negative-coordinate two-factor obstruction in Odd-Prime-Norm-and-Split-Barrier.tex to every rank-one completion extending the two-adic valuation at lengths divisible by eight, and gives an analogous universal reducibility result at a class of odd primes. These are written proofs with finite constituent checks, not a new length exclusion, an all-prime Smith-exponent bound, a short-coefficient theorem, publication priority, or a proof of uniform ratio-four impossibility.
+
+\section{Dense split-root curves}
+Let \(K=\mathbb F_q\), of characteristic \(p\), and let \(I,J\subset K\) have cardinality \(k=q-h\), where \(h\ge2,\ k\ge2h,\ p\nmid k\). Define
+\[
+ f(X)=\prod_{x\in I}(X-x),\qquad
+ g(Y)=\prod_{y\in J}(Y-y),\qquad c\in K^*,
+ \qquad g_0=\gcd(k,q-1)=\gcd(h-1,q-1).
+\]
+All geometric factors of \(f(X)-cg(Y)\) can be normalized to be monic in \(X\), and have \(X\)-degree and \(Y\)-degree equal to their total degree. This follows from the squarefree top form \(X^k-cY^k\) and the additivity of degrees. A factor of degree \(r<k\) has coefficients in \(K\): specialize at the \(k\) roots of \(g\), where it is a monic divisor of the split squarefree \(f\), then interpolate its coefficient polynomials in \(Y\), each of degree at most \(r\). The same assertion holds for any union of proper factors of total degree below \(k\). In particular, if \(c\in\overline K^*\setminus K\), the polynomial is absolutely irreducible (both proper factors of a hypothetical factorization would be defined over \(K\)).
+
+\begin{lemma}[Complementary-residue slope rigidity]
+For every monic factor \(H\) of \(f(X)-cg(Y)\) of degree \(1\le r\le k-h\), every slope at infinity \(\lambda\) of \(H\) belongs to \(K^*\) and satisfies \(\lambda^k=c\). Consequently \(r\le g_0\).
+\end{lemma}
+\begin{proof}
+The slopes \(\lambda_1,\ldots,\lambda_r\) of the top form of \(H\) are distinct and satisfy \(\lambda_i^k=c\).
+At each \(y\in J\) the row of its grid incidence matrix contains \(r\) distinct roots in \(I\), and at each \(x\in I\) the column contains \(r\) distinct roots in \(J\).
+Write \(T\) for the row trace operator from functions on \(I\) to functions on \(J\), and \(T^*\) for its transpose, adjoint for counting bilinear forms. For \(D=I,J\) let \(V_j^D\) be the flag of functions represented by polynomials of degree at most \(j<k\). Newton's identities, or the formal logarithmic derivative of a monic polynomial, show that both operators preserve the degree flags, with leading multipliers \(s_j=\sum_i\lambda_i^j\) and \(s_{-j}\) in the two directions. No division by \(j\) is needed to express power sums in elementary symmetric coefficients, so this holds even in extension fields of small characteristic.
+
+Let \(Q_D(Z)=\prod_{x\in K\setminus D}(Z-x)\), and put \(U_j^D=V_j^D\cap (V_{h-1}^D)^\perp\).
+For any \(j\le k-1\), this is exactly the subspace of polynomials divisible by \(Q_D\). Indeed, for degrees at most \(j\) and \(h-1\), the product has degree at most \(q-2\), whose sum over \(K\) is zero. Its sum over \(D\) is therefore minus its sum over the complement, and evaluation of degree-at-most-\(h-1\) polynomials on that complement is an isomorphism. Flag preservation and adjointness imply \(T(U_j^I)\subseteq U_j^J\) and \(T^*(U_j^J)\subseteq U_j^I\).
+
+For \(h\le j\le k-1\) write \(\ell=q-1-j\), so \(h\le\ell\le k-1\), and use the monic polynomials \(u_j^D=Q_D Z^{j-h}\). The pairing of \(u_j^D\) and \(u_\ell^D\) is \(-1\), by the full-field sum of a monic polynomial of degree \(q-1\) vanishing on the complement. Pairing either one with a lower-degree element of the appropriate \(U\) space gives zero by the same argument. Thus
+\[
+ -s_j=\langle T u_j^I,u_\ell^J\rangle_J
+ =\langle u_j^I,T^*u_\ell^J\rangle_I=-s_{-\ell},
+ \qquad
+ c s_j=s_{j+1-h}.
+\]
+Taking \(j=h,\ldots,h+r-1\), which are allowed since \(r\le k-h\), gives
+\[
+ \sum_{i=1}^r(c\lambda_i^{h-1}-1)\lambda_i^a=0,\qquad 1\le a\le r.
+\]
+The Vandermonde matrix is invertible (distinct nonzero slopes). Hence \(c\lambda_i^{h-1}=1\), and combining with \(\lambda_i^k=c\) yields \(\lambda_i^{q-1}=1\). There are at most \(g_0\) roots of \(T^k=c\) in \(K^*\), proving the claim.
+\end{proof}
+
+\begin{theorem}[Giant component and affine classification]
+The curve \(f(X)-cg(Y)=0\) has exactly one geometrically irreducible component of degree \(>k-h\). Its degree is at least \(k-g_0\). Every other component has its slopes at infinity in \(K\), and the sum of their degrees is at most \(g_0\).
+Every nonlinear smaller irreducible component of degree \(r\) satisfies
+\[
+ hr\ge q+1.
+\]
+In particular, if \(hg_0<q+1\), the full geometric factorization consists of the distinguished component and the lines \(X-aY-b=0\) for which \(a\in K^*,\ b\in K,\ a^k=c,\ aJ+b=I\).
+If \(T^k=c\) has no root in \(K\), the curve is absolutely irreducible without the last inequality.
+\end{theorem}
+\begin{proof}
+If no component had degree \(>k-h\), all \(k\) distinct slopes would be in \(K\), contradicting \(g_0\le h-1<k\). At most one can have degree \(>k-h\ge k/2\). All the remaining slopes lie among the at most \(g_0\) roots in \(K\) of the top binomial. This also proves the final assertion.
+
+A nonlinear smaller component of degree \(r\ge2\) contains \(kr\) distinct affine grid points and \(r\) distinct rational points at infinity. These grid points are smooth because the full separated curve is smooth at each grid point (the two root polynomials are squarefree). The infinity points are distinct because the top form is squarefree. Choose a rational smooth grid point \(P\) of the component. Every projective rational point different from \(P\) lies on exactly one of the \(q+1\) rational lines through \(P\). No such line is a component, by geometric irreducibility and \(r\ge2\). Bezout gives at most \(r-1\) other distinct points on each line, and at most \(r-2\) on the rational tangent line. Hence
+\[
+ (k+1)r\le \#H(K)\le 1+q(r-1)+(r-2)=(q+1)(r-1).
+\]
+Rearrange to obtain \(hr\ge q+1\). If \(hg_0<q+1\) there are no nonlinear smaller components. A linear factor necessarily has the indicated form (both variable degrees are one), and substitution proves its equivalence with the affine bijection and leading coefficient condition.
+\end{proof}
+More generally the number of nonlinear smaller components is at most
+\(\lfloor hg_0/(q+1)\rfloor\). The classical Sziklai bound of Homma and Kim gives the stronger necessary inequality \((h-1)r\ge q-1\) for each nonlinear smaller component, by replacing the upper point count with \((r-1)q+1\). The exceptional field of order four in that theorem is outside our hypotheses. The elementary proof above does not need this external input.
+
+\begin{corollary}[Same-set multiplier test]
+Assume \(I=J,\ c\ne1\). There is at most one linear factor, and any such factor has slope \(c\) and requires \(c^h=1\). In particular, under \(hg_0<q+1\) and \(c^h\ne1\), the polynomial is absolutely irreducible. In the line-only regime it is reducible precisely if the omitted set is a union of full nontrivial orbits of multiplication by \(c\) around a fixed center in \(I\).
+\end{corollary}
+\begin{proof}
+An affine bijection preserving \(I\) with slope \(a\ne1\) has one fixed center, and every other orbit has size equal to the multiplicative order of \(a\). Since \(a^k=c\ne1\), its center must be in \(I\), and \(k\equiv1\) modulo that order; consequently \(a=c\) and the omitted set is a union of orbits of size dividing \(h\) (each nontrivial orbit has exactly that order). Conversely such an orbit decomposition about a center in \(I\) gives an affine bijection with slope \(c\), and \(c^k=c\) since \(c^h=1\) and \(c^{q-1}=1\). Two different bijections with the same slope would produce a nonidentity translation preserving \(I\). Its orbits have size \(p\), impossible since \(p\nmid k\). This proves uniqueness, the equivalence in the line-only regime, and the sufficient irreducibility condition.
+\end{proof}
+For \(h=1\), after translating the omitted elements to zero, the equation becomes \(X^{q-1}-cY^{q-1}+(c-1)=0\). For \(c\ne1\) its projective closure is smooth (all coefficients are nonzero and the degree is prime to \(p\)); hence it is geometrically irreducible. For \(c=1\) it splits into \(q-1\) lines. This case is independent of the giant-component theorem.
+
+For example, if two arbitrary integer offset sets of size \(k\) have distinct reductions modulo a prime \(q=p>k\) with \(h=p-k\ge2,\ k\ge2h,\ hg_0<p+1\), then the associated ratio-four separated polynomial has absolutely irreducible reduction unless the two reduced sets admit an affine bijection of slope \(a\) with \(a^k=4\). For equal offset sets it suffices that \(4^h\ne1\bmod p\). This applies to dense nonconsecutive subproducts. As in Orthogonal-Grid-Irreducibility.tex, if such a reduction is geometrically integral, the degree-\(d\) projection to all \(L\) jets on any selected grid set \(S\) is surjective over the field whenever \(kd>k(k-3)+L|S|\). Indeed the monic quotient by the curve and \(g(Y)^L\) has rectangular normal basis, top degree \((L+1)k-2\), and complementary projection duality from the top-coefficient pairing. A nonzero complementary polynomial of degree \(e=(L+1)k-3-d\) cannot have \(L(k^2-|S|)>ke\) intersections with the integral curve. This is the earlier Bezout argument, now applicable to these dense subproducts. It does not assert small-prime saturation for the original length-\(k\) curve when roots collide modulo \(p\).
+
+\section{Universal two-adic splitting including the boundary}
+Write \(F_k(T)=\prod_{i=0}^{k-1}(T+i)\), and suppose \(k=8r\), \(r\ge1\). Put \(U(T)=T(T+k-1)\), \(m=k/2,\ d=k/4\), and
+\[
+ \Phi(Z)=\prod_{i=0}^{m-1}(Z+i(k-1-i)),\qquad F_k(T)=\Phi(U(T)).
+\]
+We strengthen the earlier square congruence to
+\[
+ \Phi(Z)\equiv Z^{m}+4\epsilon Z^{m-1}+4\epsilon Z^{m-2}\pmod8,
+ \qquad \epsilon=r\bmod2\in\{0,1\}.
+\]
+Indeed at length eight the symmetric polynomial is \(Z^4+28Z^3+252Z^2+720Z\), congruent to \(Z^4+4Z^3+4Z^2\bmod8\). Periodicity gives \(F_{8r}(T)\equiv F_8(T)^r\bmod8\), and \(U_{8r}(T)\equiv U_8(T)\bmod8\). Substitution of a monic nonconstant polynomial is injective over every coefficient ring by the highest nonzero term, so expansion of that \(r\)-th power proves the congruence.
+
+Thus \(\Phi(Z)=Z^{2d}(1+Q(1/Z))\), where \(Q\) has zero constant term and \(Q(V)\equiv4\epsilon(V+V^2)\bmod8\).
+There is now a restricted square-root series, converging even for unit arguments:
+\[
+ A(V)=(1+2\epsilon V)
+ \sum_{n\ge0}\binom{1/2}{n}
+ \left(\frac{1+Q(V)-(1+2\epsilon V)^2}{(1+2\epsilon V)^2}\right)^n.
+\]
+The expression in parentheses belongs to \(8\mathbb Z_2\langle V\rangle\), where the angle brackets denote the ring of power series whose coefficients tend to zero. This follows by the geometric series for the inverse of \(1+2\epsilon V\). Since \(v_2(\binom{1/2}{n})\ge-2n+1\) for \(n\ge1\), the displayed series converges in that ring, has constant coefficient one, has all other coefficients divisible by two, and satisfies \(A(V)^2=1+Q(V)\). The formal binomial identity holds over \(\mathbb Q_2[[V]]\) and hence for the restricted series. It defines \(S(Z)=Z^d A(1/Z)\) on every \(Z\) of nonpositive valuation, with \(S(Z)^2=\Phi(Z)\).
+
+\begin{theorem}[No full-degree local field at two]
+Let \(K\) be any complete rank-one nonarchimedean valued field extending \(\mathbb Q_2\), with valuation \(\nu(2)=1\), and let \(Y\in K\) be transcendental over \(\mathbb Q_2\).
+If \(8\mid k\), the polynomial \(F_k(X)-4F_k(Y)\) factors in \(K[X]\) into two monic polynomials of degree \(k/2\).
+In particular this holds at every rank-one completion of \(\mathbb Q_2(Y)\) extending \(v_2\), not just at negative-weight Gauss valuations.
+\end{theorem}
+\begin{proof}
+If \(\nu(Y)>-2/k\), the right side \(4F_k(Y)\) has positive valuation: when \(Y\) is integral use integrality of the product, and when \(\nu(Y)<0\) use \(\nu(F_k(Y))=k\nu(Y)\). The polynomial is integral and its reduction is \(X^m(X+1)^m\). Coprime Hensel factorization gives the two monic factors of degree \(m\).
+
+Otherwise \(\nu(Y)\le-2/k<0\). Every \(X\)-root has negative valuation when the inequality is strict. At equality, every \(X\)-root is integral and reduces to neither zero nor one, because the right side has valuation zero. In either case \(U(X)\) has nonpositive valuation. Also \(\nu(U(Y))<0\).
+Consider the \(2d\) roots \(Z\) of \(\Phi(Z)-4\Phi(U(Y))\) in a finite splitting field, complete with the uniquely extended valuation. They are distinct: a repeated root would be a critical root of the constant polynomial \(\Phi\) and have an algebraic constant \(\Phi\)-value, contradicting transcendence of \(\Phi(U(Y))\). Each gives two distinct \(X\)-roots, since the critical value of the quadratic \(U\) likewise cannot solve the transcendental equation. All \(Z\) have nonpositive valuation and satisfy precisely one of \(S(Z)=C\) and \(S(Z)=-C\), where \(C=2S(U(Y))\ne0\). As \(A\) is a unit on integral arguments, they have the same valuation, with \(d\nu(Z)=\nu(C)\).
+
+Fix one root \(Z_0\) and put \(\gamma=1/Z_0\), so \(\nu(\gamma)\ge0,\ \nu(C\gamma^d)=0\). Setting \(1/Z=\gamma V\), the two sign equations become \(A(\gamma V)\mp C\gamma^dV^d=0\). All roots under consideration give unit \(V\). The constant and degree-\(d\) coefficients of each restricted series are units, and all coefficients beyond degree \(d\) have positive valuation. Strassmann's theorem bounds each sign class by \(d\), including at \(\nu(\gamma)=0\). This theorem holds for a restricted series over any complete rank-one nonarchimedean field: division by \(V-v\) for a root \(|v|\le1\) lowers the largest index of a coefficient of maximum norm by one, as follows by summing the convergent tail of the series. Thus each of the two classes has exactly \(d\) roots. The sign is invariant under all automorphisms over \(K\), since the series coefficients and \(C\) belong to \(K\) and the valuation extends uniquely. Taking products over sign classes gives two monic factors of degree \(d\) in \(Z\). Substituting \(U(X)\) yields degree \(2d=m\) factors in \(X\).
+\end{proof}
+The theorem does not assert that these half-degree factors are themselves irreducible at all valuations. At integral negative Gauss weights \(B=-\nu(Y)>2/k\), the earlier denominator argument proves that they are. In particular there cannot exist a valuation-independent basis of size \(k\) over any one such completed field by evaluating at a single root. A bound for polynomial witnesses using the combined split algebra or several places is not ruled out.
+
+\section{Odd-prime universal reducibility}
+Let \(p\) be odd, \(p\mid k\), and \(c\in\mathbb Z_p^*\). Suppose an integer \(d_0>1\) divides \(k/p\), is prime to \(p\), and \(\bar c\) is a \(d_0\)-th power in \(\mathbb F_p^*\).
+\begin{theorem}
+For every complete rank-one nonarchimedean valued field \(K\) extending \(\mathbb Q_p\) and every \(Y\in K\) transcendental over \(\mathbb Q_p\), \(F_k(X)-cF_k(Y)\) is reducible over \(K\).
+If \(\nu(Y)<0\), it has a monic factor of degree \(k/d_0\). If \(Y\) is integral and \(\overline{F_k(Y)}\ne0\), it also has a factor of degree \(k/d_0\); otherwise it has a factor of degree \(k/p\).
+\end{theorem}
+\begin{proof}
+The unit \(c\) has a \(d_0\)-th root \(\beta\) in \(\mathbb Q_p\) by Hensel's lemma.
+For negative \(\nu(Y)\), all \(X\)-roots have the same negative valuation. The formal series \(A_0(V)=(\prod_{i=0}^{k-1}(1+iV))^{1/d_0}\) has integral coefficients and constant one, by coefficient recursion (division by \(d_0\) is by a unit), and converges at positive valuation \(V\). With \(m_0=k/d_0\), set \(S_0(T)=T^{m_0}A_0(1/T)\). Each root satisfies \(S_0(X)=\eta S_0(Y)\) for one of the \(d_0\) distinct roots \(\eta\) of \(\eta^{d_0}=c\). Work in a finite complete splitting field. Normalization of \(1/X\) by the inverse of one root gives, as in the preceding Strassmann argument, at most \(m_0\) roots per class: the constant and degree-\(m_0\) coefficients are units and all later coefficients have positive valuation. All \(k\) roots are distinct by transcendence, so every class has exactly \(m_0\) roots. The class \(\eta=\beta\in K\) is Galois invariant and gives a proper factor.
+
+For integral \(Y\), the reduction of \(F_k(T)\) is \((T^p-T)^{k/p}\), since the offsets comprise complete residue blocks. If \(\overline{F_k(Y)}=0\), there are \(p\) coprime monic factors \((X-a)^{k/p}\) of the reduction, for \(a\in\mathbb F_p\); Hensel lifting gives the claim. Otherwise use the difference of \(d_0\)-th powers in
+\[
+ (X^p-X)^{k/p}-\bar c\,( \bar Y^p-\bar Y)^{k/p}.
+\]
+The factor \((X^p-X)^{k/(pd_0)}-\bar\beta(\bar Y^p-\bar Y)^{k/(pd_0)}\) has degree \(k/d_0\) and is coprime to the complementary quotient: the difference-of-powers derivative at its constant value is a unit (characteristic prime to \(d_0\), value nonzero). Hensel gives the desired factor.
+\end{proof}
+In particular at every even length divisible by an odd prime \(p\), the ratio-four polynomial is reducible at every rank-one completion extending \(v_p\) (take \(d_0=2\)). This does not imply global reducibility over \(\mathbb Q_p(Y)\), which is a different assertion. Together with the two-adic theorem it identifies a substantial class of local places where a single-full-degree-field norm argument is structurally impossible. Controlling the finite-degree cost of approximating any of the local factors by polynomial witnesses remains a possible approach.
+
+\paragraph{Verification and literature.}
+The companion standard-library Python program was executed. It checked 1597 exact prime-field factorizations (526 reducible controls), 26 extension-field factorizations over fields of orders 9,16,25 (nine reducible controls and two large-gcd cases), the strengthened modulo-eight congruence in 8320 coefficients at 64 lengths, and 512 boundary square-root lifts modulo \(2^{18}\). Categories overlap; these are finite tests, not formal proofs or tests on actual global ratio-four solutions. The factor search enumerates subsets of a split simple-root fiber and lifts to order \(k+1\); total-degree conditions on both lifted factors certify exact polynomial factorization. The extension-field computations use the same procedure with exact field arithmetic. Lean/Lake are not installed.
+
+The root-grid trace method extends our previous orthogonal-grid proof. Classical precedents include the separated-variable reducibility literature (Beukers--Shorey--Tijdeman, 1999; Behajaina--K\"onig--Neftin, arXiv:2603.27728), ordinary incidence and B\'ezout bounds, and the Sziklai bound as proved by Homma--Kim (see Homma, arXiv:1108.4975, and the references therein). Classical Hensel and Strassmann arguments are used for the local theorems. A targeted search did not identify this dense arbitrary-root giant-component classification or the all-rank-one-completion two-adic splitting statement. This is preliminary evidence for specialized contributions, not proof of literature priority. No general arithmetic tensor comparison theorem is invoked. The unrestricted largest Smith-exponent estimate, the short-coefficient spanning problem, and uniform ratio-four impossibility remain open.
+\end{document}
