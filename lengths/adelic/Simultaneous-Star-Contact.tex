@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Simultaneous high-order contact at matching vertices}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We generalize the degree-two tangent obstruction by constructing one short ordinary polynomial with simultaneous high-order curve contact at all cells of a small subset. The argument gives a polynomial dependence on the desired minimum vertex degree and requires only \(k>8r\), not a double-exponential length threshold. The price is a logarithmic height threshold with an additional \(\log k\) factor and an unspecified effective absolute constant. We use the previous Matveev-based separation lemma of Part VII. We do not claim an improvement over all earlier fragmentation results in the Runge-scale window, a new block length exclusion, priority, or uniform ratio-four impossibility.
+
+\section{Local precision and the extra clipping}
+Use zero-based indices and positive starts \(m\ge n+k,\ n\ge1\), with
+\[
+ F(T)=\prod_{i=0}^{k-1}(T+i),\qquad F(m)=4F(n).
+\]
+Put \(M=\operatorname{lcm}(1,\ldots,k)\), \(K=k!M\), \(Y_0=n+k-1\),
+\(w=F(Y)/K\), \(A_i=m+i,\ B_j=n+j\).
+Let \(g_{ij}=\gcd(A_i,B_j)\), \(q_{ij}=g_{ij}/\gcd(g_{ij},M)\).
+Define the twice-clipped labels
+\[
+ \widehat q_{ij}=q_{ij}/\gcd(q_{ij},M).
+\]
+The \(q_{ij}\), hence the \(\widehat q_{ij}\), are pairwise coprime.
+For each prime put \(h=v_p(M)=\lfloor\log_p k\rfloor\).
+Then \(v_p(\widehat q_{ij})=\max(0,v_p(g_{ij})-2h)\).
+If this is positive, the valuation of the earlier binomial coefficient
+\(F(n)/k!\) is at least \(v_p(B_j)-h\): at each level
+\(p^a\le k\) there are at least \(\lfloor k/p^a\rfloor\) multiples
+in the block, and levels above \(h\) contribute at least
+\(v_p(B_j)-h\). Consequently
+\[
+ v_p(w(P))\ge v_p(\widehat q_{ij})>0,\qquad P=(m,n).
+\]
+At this prime, \(U=(m+i)/M,\ V=(n+j)/M\) both lie in \(p\mathbb Z_p\).
+The integral formal branches at cell \((-i,-j)\) are
+\[
+ X_i=-i+MU_i(w),\quad Y_j=-j+MV_j(w),\qquad
+ U_i\prod_{s\ne i}(1+MU_i/(s-i))=4(k!/F'(-i))w,
+\]
+with the analogous equation for \(V_j\), without the four.
+The left polynomial has integral coefficients and linear coefficient one;
+hence its inverse series is integral. Evaluation at \(w(P)\) converges
+and gives the actual scaled increments, by uniqueness on \(p\mathbb Z_p\)
+(the difference of two distinct inputs there times a unit equals their
+output difference). Therefore an ordinary integral polynomial \(H\)
+with the first \(t\) coefficients of \(H(X_i(w),Y_j(w))\) zero satisfies
+\(\widehat q_{ij}^t\mid H(P)\). The extra clipping is important: we do
+not assume \(v_p(w(P))\ge v_p(q_{ij})\) for small primes.
+
+The residual lemma of Vertex-Tangent-Quadratics.tex gives
+\(A_i/\prod_j q_{ij}\mid4M^2\) and \(B_j/\prod_i q_{ij}\mid M^2\).
+For completeness, the total valuation difference of the two blocks is
+\(\delta=v_p(4)\), and their counts at the levels \(1,\ldots,h\)
+differ by at most \(h\) in sum. Each side has at most one term with
+valuation above \(h\); their excesses differ by at most \(h+\delta\)
+in one direction and \(h\) in the other. Removing their common excess,
+if positive, leaves per-term valuations at most \(2h+\delta,2h\).
+This proves the residual lemma. The product of all \(\gcd(q_{ij},M)\)
+divides \(M\), by pairwise coprimality. Thus
+\[
+ \boxed{A_i/\prod_j\widehat q_{ij}\mid4M^3,\qquad
+ B_j/\prod_i\widehat q_{ij}\mid M^3.}                       \tag{1}
+\]
+
+\section{Short simultaneous contact polynomials}
+Let \(S\) be any set of \(r\ge1\) cells. Fix positive integers \(D,t\);
+put \(N=(D+1)(D+2)/2\) and assume \(rt\le3N/4\).
+The \(rt\) equations of contact through order \(t-1\) at \(S\)
+in the ordinary monomials \(X^aY^b\), \(a+b\le D\), are integral
+homogeneous linear equations.
+
+An explicit archimedean entry bound follows directly from the above
+implicit branches. Set \(\Lambda=4k2^{k-1}\) and \(Q=8kM\Lambda\).
+On the complex circle \(|U|=1/(4kM)\), the modulus of the left
+polynomial in the branch equation is at least
+\((1-1/(4k))^{k-1}/(4kM)\ge3/(16kM)\).
+For \(|w|\le1/Q\) the right side has modulus at most
+\(1/(8kM)\). Rouch\'e's theorem gives one simple root in the
+circle (the other roots of the left polynomial have modulus
+at least \(1/M\)); the root defines a holomorphic branch on a
+neighborhood of the closed \(w\)-disk. Thus
+\(|X_i(w)|,|Y_j(w)|\le k\) there. Cauchy's coefficient bound
+gives the integer jet entry bound \(k^D Q^\ell\) in order \(\ell\).
+In particular all entries are at most \(B=k^D Q^{t-1}\) in modulus.
+
+Set \(J=(3NB)^3+1\). The integer coefficient box \(\{0,\ldots,J\}^N\)
+has more points than possible contact images: each image coordinate
+has at most \(2NBJ+1\le3NBJ\) possible integer values and
+\(J^{N-rt}>(3NB)^{rt}\) since \(rt\le3N/4\).
+Subtracting two distinct vectors with the same image gives a
+nonzero integral polynomial \(H\) of degree at most \(D\) with
+all required contacts and \(\|H\|_1\le NJ\).
+The elementary estimate \(\log M=O(k)\) yields
+\[
+ \log(NJ)=O(kt+D\log(2k)+\log(2D)).                     \tag{2}
+\]
+No contact upper bound, full-rank assumption, or computation of
+a last successive minimum is required. The coefficient bound is
+an existence bound, not a bound on every kernel vector.
+
+\begin{theorem}[Subset contact capacity]
+For \(1\le D<k/2,\ n\ge k\), either
+\[
+ t\sum_{(i,j)\in S}\log\widehat q_{ij}
+ \le D\log(2Y_0)+\log(NJ),                              \tag{3}
+\]
+or there is a nonzero polynomial of degree at most \(D\) and
+coefficient maximum at most \(J\) vanishing at \(P\).
+In particular (3) holds whenever
+\[
+ \log n>C D^3\log(2D)\log(2k)
+              \bigl(kt+D\log(2k)+\log(2D)\bigr),         \tag{4}
+\]
+for a sufficiently large effective absolute \(C\).
+\end{theorem}
+\begin{proof}
+The local divisibilities and coprimality show that
+\(\prod_S\widehat q_{ij}^t\mid H(P)\).
+If this value is nonzero, the bound \(m\le2Y_0\) gives (3).
+Otherwise \(H(P)=0\), and the separation lemma in Part VII,
+Matveev-Energy.tex, equation (1), bounds the logarithmic height by
+\(O(D^3\log(2D)\log(2k)(D+\log((D+1)J)))\).
+Translation between the two index conventions increases the
+logarithmic coefficient bound by at most \(O(D+\log(2D))\).
+Equation (2) then proves (4) as a sufficient condition for
+nonvanishing. The separation lemma is a previous written result
+using Matveev's published theorem, not a new independent proof.
+\end{proof}
+
+\section{Minimum-degree consequence}
+Choose \(D=4r,\ t=6r\). Then \(N=8r^2+6r+1\) and
+\(rt=6r^2<3N/4\). For \(k>8r\), condition (4) is implied by
+\[
+ \log n>C_1kr^4\log(2r)\log(2k),
+\]
+since \(\log(2k)=O(k)\).
+For any set of \(r\) cells at these heights, (3), \(Y_0<2n\)
+and (2) give
+\[
+ \boxed{\sum_S\log q_{ij}\le\tfrac23\log n+O(k).}         \tag{5}
+\]
+Indeed divide (3) by \(6r\), then restore the clipped mass at
+cost at most \(\log M\) across all selected cells.
+
+Suppose a vertex has at most \(r\) occupied cells in the
+clipped graph. Enlarge its incident set to \(r\) cells, if needed.
+All weights are nonnegative, and (1) implies that this vertex
+has total incident clipped logarithmic mass at least
+\(\log n-\log(4M^3)=\log n-O(k)\).
+Equation (5) implies \(\log n=O(k)\), contradicting the height
+threshold for sufficiently large absolute \(C_1\).
+\begin{corollary}
+For all integers \(r\ge1,\ k>8r\), a hypothetical positive
+disjoint ratio-four point with
+\[
+ \boxed{\log n>C_1kr^4\log(2r)\log(2k)}
+\]
+has clipped matching minimum degree greater than \(r\).
+Equivalently, a vertex of degree \(r\ge1\), \(8r<k\), implies
+the reverse non-strict height bound.
+\end{corollary}
+In this range the clipped graph has at least \((r+1)k\) edges.
+The rough graph has at least \((r+1)k-\pi(k)\) edges, since
+discarding primes at most \(k\) removes at most one cell per such
+prime. Each vertex has at least \(r+1\) distinct prime divisors,
+since distinct clipped labels are coprime. These are necessary
+restrictions. In particular for \(\log n/(k\log(2k))\to\infty\)
+the bound allows \(r\) to grow at a fourth-root rate up to the
+additional logarithm and \(k/8\) restriction. It cannot force
+minimum degree exceeding \(k\). Nor can the unspecified constant
+\(C_1\) be assumed to be below the even Runge cap.
+
+The earlier Part XXXI fragmentation theorem has a height
+threshold without the factor \(\log k\), but it requires a very
+large length threshold depending on the desired degree. Part XXXV
+gives further improvements in its stated parameter range. The
+present construction trades those hypotheses for the elementary
+length constraint \(k>8r\); it is not asserted to dominate either
+result throughout the Runge-scale height window.
+
+\paragraph{Verification.}
+The companion program completed four exact contact matrices at
+\(k=9,12,17,19\), including four explicit integral null vectors
+within the stated pigeonhole coefficient budget, 60 jet-row
+majorant checks and 60 prime-power evaluations at rational local
+parameters. It also completed 1000 prime-precision and 500
+twice-clipped residual controls. All assertions passed in the
+reduced run. An additional \(k=25,r=3\) exact integer nullspace
+calculation timed out and is not counted. The controls are not
+positive ratio-four solutions or formal verification of the
+separation lemma. Lean was unavailable locally. The external
+input is E. M. Matveev, \emph{An explicit lower bound for a
+homogeneous rational linear form in the logarithms of algebraic
+numbers. II}, Izv. Math. 64 (2000), 1217--1269,
+\url{https://doi.org/10.1070/IM2000v064n06ABEH000314}.
+No literature priority or new block length exclusion is claimed.
+Uniform ratio-four impossibility remains open.
+\end{document}
