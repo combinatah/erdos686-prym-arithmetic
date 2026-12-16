@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Second ramification at two and unrestricted norm witnesses for lengths \(2\bmod4\)}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} This note extends Spectral-Classification-Ramified-Norm.tex, where the ramified norm estimate at two required odd length, to \(k\equiv2\pmod4\). The auxiliary polynomial can be arbitrary in the primitive scaled coefficient lattice, not necessarily monic or with irreducible reduction. We use a second fractional valuation to obtain a valuation-independent basis. No uniform ratio-four impossibility, new individual length exclusion, publication priority, or kernel verification is claimed.
+
+\section{Two valuation steps}
+Put \(F(T)=\prod_{j=0}^{k-1}(T+j)\). Write \(k=2r\) with \(r\) odd. On \(\mathbb Q_2(Y)\) take the Gauss valuation \(\nu\) with \(\nu(2)=1,\nu(Y)=-2\), so \(\nu(\sum a_jY^j)=\min_j(v_2(a_j)-2j)\). Extend it to an algebraic closure and take any root \(X\) of \(F(X)-4F(Y)\). Since \(\nu(F(Y))=-2k\) and \(F\) is monic integral, \(X\) has negative valuation and \(\nu(X)=-2+1/r\).
+
+Write \(F(T)/T^k=1+a_1/T+\cdots+a_k/T^k\), where \(a_1=r(2r-1)\) is odd and all other coefficients are integral. It follows that
+\[
+ \nu(F(X)/X^k-1)=2-1/r,\qquad
+ \nu(F(Y)/Y^k-1)=2.
+\]
+Indeed the first term has precisely the indicated valuation and every subsequent nonzero term has larger valuation. For \(Z=X^r/(2Y^r)\), the curve equation gives
+\[
+ Z^2=\frac{F(Y)/Y^k}{F(X)/X^k},
+ \qquad \nu(Z^2-1)=2-1/r<2.
+\]
+The residue of \(Z\) is one, since the residue characteristic is two and \(Z^2\) reduces to one. Thus \(\nu(Z-1)>0\). If \(\nu(Z-1)\ge1\), both \(Z-1\) and \(Z+1\) have valuation at least one, contrary to the displayed strict inequality. Therefore their valuations coincide and
+\[
+ \nu(Z-1)=1-\frac1{2r},\qquad
+ \nu(X^r-2Y^r)=2-2r-\frac1{2r}.
+\]
+
+\begin{theorem}[Explicit valuation basis]
+The \(k\) elements
+\[
+ X^i,\quad X^i(X^r-2Y^r),\qquad 0\le i<r,
+\]
+have distinct fractional valuations modulo \(\mathbb Z\), namely \(i/r\) and \(i/r-1/(2r)\), respectively. Consequently \(F(X)-4F(Y)\) is irreducible even over the completion of \(\mathbb Q_2(Y)\) in the indicated Gauss valuation and generates a totally ramified extension of degree \(k\). For any nonzero \(H=\sum_{i<k}a_i(Y)X^i\), \(a_i\in\mathbb Q_2[Y]\), one has the exact formula
+\[
+\begin{split}
+ \nu(H(X,Y))=\min_{0\le i<r}\big\{&
+ \nu(a_i(Y)+2Y^r a_{i+r}(Y))+i(-2+1/r),\\
+ &\nu(a_{i+r}(Y))+i(-2+1/r)+2-2r-1/(2r)\big\}.
+\end{split}
+\]
+In particular if at least one ordinary polynomial coefficient of \(H\) has valuation at most zero, then \(\nu(H(X,Y))\le0\) for every root.
+\end{theorem}
+\begin{proof}
+The fractional valuations were computed above. A sum with coefficient functions in the base field cannot cancel its unique least-valuation nonzero term. The \(k\) distinct fractional valuations imply linear independence over the completed field (whose value group is still \(\mathbb Z\)), so the extension has degree \(k\) and ramification index \(k\). To obtain the formula, express \(H\) in the displayed basis by replacing \(a_i\) by \(a_i+2Y^r a_{i+r}\). This change of coefficient polynomials and its inverse are integral, hence preserve the property that some ordinary coefficient has valuation at most zero. The Gauss weight of \(Y\) is negative and the valuations of the basis elements are nonpositive, proving the last claim.
+\end{proof}
+The same valuation calculation works for multiplier \(4u\) with a \(2\)-adic unit \(u\equiv1\bmod4\): the ratio for \(Z^2\) acquires a factor \(u\), whose deviation from one has valuation at least two.
+
+\section{General primitive Smith witnesses}
+Use \(M=\operatorname{lcm}(1,\ldots,k)\), \(K=k!M\), \(w=F(Y)/K\). For a selected omitted set \(O\) take the degree-at-most-\(e\) part of the scaled grid basis
+\[
+ \binom{-X}{i}\binom{-Y}{j}w^v,\qquad
+ 0\le i,j<k,\quad 0\le v<L,\quad i+j+kv\le e.
+\]
+Let \(\tau\) be the largest nonzero Smith factor of its projection to the first \(L\) local \(w\)-jets at every cell of \(O\). Suppose \(h=|O|-\lfloor ke/L\rfloor>0\).
+
+\begin{corollary}
+The projection has full column rank and for every \(k\equiv2\bmod4\),
+\[
+ \boxed{h\,v_2(\tau)\le (v_2(K)+2k)ke.}
+\]
+Combining with the previous odd-length theorem, for \(4\nmid k\), \(k\ge2\), and \(h\ge\delta k^2>0\),
+\[
+ v_2(\tau)\le4e/\delta .
+\]
+\end{corollary}
+\begin{proof}
+A nonzero primitive scaled-basis coefficient vector has at least one ordinary coefficient of valuation at most zero. Otherwise integral conversion of monomials to binomial polynomials, and repeated monic division by \(F(Y)\) followed by replacing \(F(Y)\) with \(Kw\), would give all scaled coefficients divisible by two. The uniqueness of the rectangular basis follows from its triangular degree change to the monomial normal form with \(X\)-degree \(<k\), \(Y\)-degree \(<Lk\).
+
+For its auxiliary polynomial \(H\), form the iterated resultant norm \(N(w)\) over all \(k^2\) roots \((X,Y)\) of \(F(X)=4Kw,F(Y)=Kw\). Its coefficients are integral at two by the scaled formal branch expansions at \(w=0\); these exist because the equations in \(U=(X+i)/M,V=(Y+j)/M\) have integer coefficients and linear term one on the left. The degree of \(N\) is at most \(ke\), by the pole orders \(1/k\) of \(X,Y\) at infinity. If all the indicated jets are divisible by \(2^b\), every coefficient of the norm of order at most \(ke\) is divisible by \(2^{bh}\): at most \(\lfloor ke/L\rfloor\) selected factors can contribute terms of order at least \(L\).
+
+On \(\mathbb Q_2(w)\) choose the Gauss valuation with weight \(-D\), where \(D=v_2(K)+2k\). Every root \(Y\) now has valuation \(-2\), and \(4Y\) has transcendental residue because its \(k\)-th power reduces to a nonzero constant times the residue of \(2^Dw\). Thus the restriction to \(\mathbb Q_2(Y)\) is the Gauss valuation of the theorem. Every \(H\) evaluation has valuation at most zero and is nonzero, so the norm is nonzero and has valuation at most zero. The preceding coefficient divisibility then gives \(bh-Dke\le0\). Exact zero jets are impossible by the same nonzero norm and \(L|O|>ke\). Smith form now yields the claimed bound by choosing a primitive vector with all its projected coordinates divisible by the largest factor's two-part. Finally \(v_2(k!M)\le2k\); use also the earlier odd-length bound with \(v_2(K)+k\) in place of \(D\).
+\end{proof}
+
+The result concerns the complete projection, not the short-section span. It gives the 2-adic estimate in the forcing regime when a positive omitted-grid margin is available, but does not bound all small odd primes, the case \(4\mid k\), or the archimedean heights. At \(4\mid k\), the coefficient \(a_1\) is even, and for the Gauss weight \(-2\) all relative corrections have valuation greater than two: for the term of index one use \(v_2(a_1)\ge1\), and for indices \(j\ge2\) use \(j(2-1/r)\ge3\). The second ramification step above cannot be transferred unchanged.
+
+\paragraph{Verification and prior work.} The companion script was executed in the local Python environment. It checked 76 exact first resultants (19 each at \(k=2,6,10,14\)), eight iterated norms at \(k=2,6\), including the degree inequality, and seven boundary controls at lengths divisible by four. These checks do not formally verify the theorem. Lean/Lake are unavailable. The method uses classical valuation independence and is related to higher-order Newton polygons and Mac Lane's key-polynomial methods, rather than a new general valuation theory. A targeted search did not establish publication priority for this specific Gauss-weight calculation or its application to grid-jet Smith exponents. No general arithmetic tensor comparison theorem is invoked.
+\end{document}
