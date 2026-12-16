@@ -27,6 +27,7 @@ for k in range(2,129,2):
         assert prod(n+1+i for i in A)*b < prod(n+1+i for i in B)*a
         counts['ratio']+=1
 
+# Removing a maximal term: valid even for blocks not satisfying ratio four.
 rng=Random(686)
 for _ in range(1500):
     k=rng.randint(2,32); n=rng.randint(1,2000)

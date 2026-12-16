@@ -1,0 +1,3 @@
+resultants 125
+positive_content 42
+degree_controls 27
