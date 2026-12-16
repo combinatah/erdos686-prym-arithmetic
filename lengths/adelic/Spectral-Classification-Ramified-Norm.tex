@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Spectral rigidity of real-rooted separated polynomials and a ramified norm bound for grid jets}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We extend Orthogonal-Grid-Irreducibility.tex to distinct root configurations, classify the multiplier-four reducible pairs among monic rational polynomials with distinct real roots, and prove a norm-amplification bound for complementary grid projection exponents at primes satisfying a coprime ramification condition. For ratio four it applies at two for every odd length, including the forcing degree range. These are supporting theorems with written proofs and constituent tests. They do not establish uniform ratio-four impossibility, a new excluded length, publication priority, or an application of the general arithmetic tensor comparison theorem.
+
+\section{Spectral criterion for distinct real root sets}
+For a monic real polynomial \(f\) with \(k\) distinct real roots \(I\), let \(P_j^I\) be the monic degree-\(j\) polynomial orthogonal to degrees below \(j\) under counting measure on \(I\), \(0\le j<k\), and put \(H_j(f)=\sum_{x\in I}P_j^I(x)^2>0\). Define \(J,P_j^J,H_j(g)\) analogously for \(g\).
+
+\begin{theorem}
+Let \(f,g\) be monic real polynomials of degree \(k\ge2\) with distinct real roots. If \(f(X)-c g(Y)\) is reducible over \(\mathbb C\), \(c\ne0\), then \(c\in\mathbb R\) and for some \(1\le j\le\lfloor k/2\rfloor\),
+\[
+ \frac{H_j(f)}{H_j(g)}=|c|^{2j/k}.
+\]
+The same equality holds at \(k-j\) with its corresponding exponent. In particular there are at most \(2\lfloor k/2\rfloor\) nonzero exceptional multipliers.
+\end{theorem}
+\begin{proof}
+Choose a smallest proper irreducible factor \(H\) of degree \(r\le k/2\). Its top form is a nonzero multiple of a product of \(r\) distinct linear forms \(X-\lambda_iY\) with \(\lambda_i^k=c\). Hence it can be made monic in \(X\), and its \(X\)- and \(Y\)-degrees are both \(r\). At every root \(y\) of \(g\), \(H(X,y)\) is a monic divisor of the split squarefree \(f\), so all its coefficients are real. Interpolating the coefficients, each of \(Y\)-degree at most \(r<k\), shows \(H\) is real. Its top slopes are closed under conjugation; therefore \(c\) is real.
+
+The incidence matrix \(T\) of its root-grid points has all row and column sums \(r\). For \(s_j=\sum_i\lambda_i^j\), Newton identities show that \(T\) maps degree-at-most-\(j\) polynomials on \(I\) to those on \(J\), with leading multiplier \(s_j\); the transpose has multiplier \(s_{-j}\) and preserves the reverse flags. Adjointness implies \(TP_j^I=s_jP_j^J\) and \(T^{\mathsf T}P_j^J=s_{-j}P_j^I\), since the image is orthogonal to all lower degrees. Thus
+\[
+ s_jH_j(g)=s_{-j}H_j(f)\qquad(0\le j<k).
+\]
+Writing \(\rho=|c|^{1/k}\), we have \(s_{-j}=\rho^{-2j}\overline{s_j}\). If \(s_j\ne0\), take absolute values to obtain the claimed ratio. Some \(s_j\) with \(1\le j\le r\) is nonzero, since otherwise Newton identities give zero product of the nonzero slopes. Also \(s_{k-j}=c s_{-j}\ne0\), proving the paired assertion.
+\end{proof}
+The exceptional set is contained in the numbers \(\pm(H_j(f)/H_j(g))^{k/(2j)}\). This is a necessary test, not a general sufficiency assertion.
+
+\section{Exact multiplier-four classification}
+\begin{theorem}
+If \(f,g\in\mathbb Q[T]\) are monic of degree \(k\ge2\) and both have distinct real roots, then \(f(X)-4g(Y)\) is geometrically reducible if and only if \(k\) is even and
+\[
+ f=A^2-4v,\qquad g=B^2-v
+\]
+for monic \(A,B\in\mathbb Q[T]\) of degree \(k/2\) and \(v\in\mathbb Q_{>0}\).
+\end{theorem}
+\begin{proof}
+The converse follows by difference of squares. For the forward implication use the smallest factor of the preceding proof, and its slopes \(\lambda_i\). All Gram norms are rational: the moments are rational by Newton identities and the Gram norm is the ratio of successive nonzero moment determinants. For any \(1\le j<k\) with \(s_j\ne0\) the norm ratio equals \(2^{4j/k}\), so \(k\mid4j\).
+
+Put \(q_0=\gcd(k,4)\), \(d=k/q_0\), and label slopes by \(\lambda=\rho\zeta^a\), \(\rho=4^{1/k}\), where \(\zeta\) is a primitive \(k\)-th root. The Fourier coefficients of the indicator of the selected slope indices are \(s_j/\rho^j\); they vanish except at multiples of \(d\). Fourier inversion therefore makes the indicator invariant under translation by \(q_0\). The slope set is a union of cosets of the order-\(d\) subgroup of roots of unity. As \(1\le r\le k/2\), \(q_0=1\) is impossible. If \(q_0=2\), the set is one coset. If \(q_0=4\), it is one or two cosets. Two adjacent cosets are impossible: their \(s_d\) is \(d\sqrt 2(i^a+i^{a+1})\) for some integer \(a\), nonreal, whereas \(H\) is real. Two opposite cosets are a single coset of the order-\(2d\) subgroup. Thus in every possible case the slope set is a single coset of the order-\(r\) subgroup, and \(q=k/r\in\{2,4\}\).
+
+For such a coset, \(s_js_{-j}=r^2\) when \(r\mid j\), zero otherwise. The degree-flag diagonalization above gives \(T T^{\mathsf T}/r^2\) a real symmetric idempotent matrix. Its diagonal entries are \(1/r\), every entry lies between zero and \(1/r\) (it counts common neighbors divided by \(r^2\)), and its row sums are one. Idempotence gives equality in the rowwise inequality
+\[
+ \sum_\ell D_{j\ell}^2\le (1/r)\sum_\ell D_{j\ell}=1/r,\qquad D=TT^{\mathsf T}/r^2.
+\]
+So each entry is zero or \(1/r\). Any two neighborhoods are disjoint or identical, and the regular row and column counts force the graph to consist of \(q\) disjoint complete bipartite blocks of size \(r\) on each side.
+
+Within one group of \(r\) roots \(y\), the polynomial \(H(X,y)\) is identical. For \(1\le j<r\), its coefficient of \(X^{r-j}\) is a polynomial in \(Y\) of degree at most \(j<r\); it must be constant identically, because it has the same value at those \(r\) distinct roots. Hence \(H(X,Y)=A_0(X)-\beta B_0(Y)\), with \(A_0,B_0\) monic real polynomials of degree \(r\), and \(\beta^q=4\) by the top form. The \(q\) groups have distinct values \(b_\ell=B_0(y)\), each attained at \(r\) roots, and the corresponding \(A_0(x)\) values are \(\beta b_\ell\). Let \(P(T)=\prod_{\ell=1}^q(T-b_\ell)\). The split fibers imply \(f=4P(A_0/\beta)\), \(g=P(B_0)\).
+
+Center \(P\) by putting \(\mu=[T^{q-1}]P/q\), \(P_1(T)=P(T-\mu)\), \(A_1=A_0+\beta\mu\), \(B_1=B_0+\mu\). The coefficient of \(T^{q-1}\) in \(P_1\) vanishes. The polynomial parts of the monic formal \(q\)-th roots of \(f,g\) at infinity are precisely \(A_1,B_1\), so they have rational coefficients, by the binomial expansion. The identity \(g=P_1(B_1)\), with monic \(B_1\in\mathbb Q[T]\), forces \(P_1\in\mathbb Q[T]\) by successive leading coefficient comparison. Similarly \(4P_1(T/\beta)\in\mathbb Q[T]\) because its composition with \(A_1\) is rational.
+
+If \(q=2\), \(P_1(T)=T^2+p_0\) and \(\beta^2=4\). Hence \(f=A_1^2+4p_0\), \(g=B_1^2+p_0\). If \(q=4\), \(\beta=\pm\sqrt2\), and \(P_1(T)=T^4+p_2T^2+p_1T+p_0\). The coefficient \(4p_1/\beta\) must be rational, hence \(p_1=0\). Completing squares gives
+\[
+ f=(A_1^2+p_2)^2+4(p_0-p_2^2/4),\quad
+ g=(B_1^2+p_2/2)^2+(p_0-p_2^2/4).
+\]
+In both cases the constant added to the square for \(g\) is strictly negative, since \(g\) has real roots and none are repeated. Its negative is the required \(v\).
+\end{proof}
+
+\begin{corollary}
+There is an absolute \(C\) such that for any subsets \(U,V\subseteq\{0,\ldots,K-1\}\) of the same size \(\ell>C\sqrt K\),
+\[
+ \prod_{i\in U}(X+i)-4\prod_{j\in V}(Y+j)
+\]
+is absolutely irreducible in characteristic zero.
+\end{corollary}
+\begin{proof}
+Odd \(\ell\) is immediate. Otherwise put \(r=\ell/2\). Reducibility implies \(F_U=A^2-u\), \(u>0\). Since its roots are rational, evaluating \(A\) at a root proves \(\sqrt u\in\mathbb Q\). Its two monic factors \(A-\sqrt u,A+\sqrt u\) split the roots into equal groups \(U_1,U_2\). They differ only in constant term, so Newton identities give equal power sums of offsets through order \(r-1\). Consequently \(\sum_{i\in U_1}Z^i-\sum_{i\in U_2}Z^i\) is nonzero, has coefficients in \(\{-1,0,1\}\), and vanishes to order at least \(r\) at one. Remove its initial monomial factor to get constant coefficient \(\pm1\). The published Borwein--Erd\H{o}lyi--K\'os multiplicity bound yields \(r\ll\sqrt K\), a contradiction for sufficiently large absolute \(C\).
+\end{proof}
+This supplies irreducibility of arbitrary dense subproducts for auxiliary intersection arguments, not an exclusion of isolated integral points. The constant in the quoted multiplicity bound has not been evaluated here.
+
+\section{Ramified norm amplification for complementary grid jets}
+Let \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(M=\operatorname{lcm}(1,\ldots,k)\), \(K_0=k!M\). In this section \(c\) is a nonzero integer multiplier, \(p\) is a prime, and \(v_p(c)=v>0\) satisfies \(\gcd(v,k)=1\). Put \(w=F(Y)/K_0\). Work with the scaled basis
+\[
+ b_{r,s,j}=\binom{-X}{r}\binom{-Y}{s}w^j,\quad
+ 0\le r,s<k,\quad 0\le j<L,
+\]
+on \(F(X)=cF(Y)\). Take degree at most \(e\) (basis degree \(r+s+kj\)), and project to the first \(L\) local \(w\)-jets at a set \(O\) of grid cells. The local expansions \(X_i=-i+M U_i(w)\) and \(Y_j=-j+M V_j(w)\) are integral, since the implicit equations
+\[
+ U_i\prod_{\ell\ne i}(1+MU_i/(\ell-i))=(c k!/F'(-i))w,\qquad
+ V_j\prod_{\ell\ne j}(1+MV_j/(\ell-j))=(k!/F'(-j))w
+\]
+have linear coefficient one on the left and integral coefficients on both sides. Binomial addition gives integral series for the basis, as in the preceding notes.
+
+Put \(h=|O|-\lfloor ke/L\rfloor\), and suppose \(h>0\). Define \(B=\lfloor v/k\rfloor+1\), \(D=v_p(K_0)+Bk\).
+\begin{theorem}
+The complementary projection has full column rank, and its largest Smith factor \(\tau\) satisfies
+\[
+ \boxed{h\,v_p(\tau)\le Dke.}
+\]
+For ratio four at odd length \(k\ge3\) and \(p=2\) one may take \(B=1\). In particular if \(h\ge\delta k^2\), \(\delta>0\), then \(v_2(\tau)\le3e/\delta\).
+\end{theorem}
+\begin{proof}
+Let \(H\ne0\) have primitive \(p\)-adic scaled-basis coefficients and degree at most \(e\); primitive means that at least one coefficient is a unit. Rewrite it as a polynomial \(\sum_{i,j}a_{ij}X^iY^j\) of \(X\)-degree below \(k\), using \(w=F(Y)/K_0\). At least one ordinary coefficient has \(p\)-valuation at most zero. Otherwise conversion back would make the scaled coefficients divisible by \(p\): division of powers of \(Y\) by the monic \(F(Y)\) expresses them integrally in powers of \(K_0w\) times polynomials of \(Y\)-degree below \(k\), and ordinary integral monomials expand with integral coefficients in the binomial basis. Uniqueness follows from triangularity.
+
+Form the norm polynomial
+\[
+ N_H(w)=\prod_{i,j=0}^{k-1}H(X_i(w),Y_j(w)).
+\]
+It is a polynomial over \(\mathbb Q_p\), by symmetry in the roots of the two monic polynomials \(F(X)-cK_0w,F(Y)-K_0w\) (equivalently by iterated resultants), and its coefficients are integral by the formal expansions. Its degree is at most \(ke\): with the valuation at infinity normalized by \(\operatorname{ord}_\infty(w)=-1\), each of the \(k^2\) factors has pole order at most \(e/k\).
+
+To bound its content, put the Gauss valuation \(\nu\) on \(\mathbb Q_p(w)\) defined by \(\nu(w)=-D\), and extend it to an algebraic closure. The element \(p^D w\) has transcendental residue. At any pair of roots of the two polynomials,
+\[
+ \nu(Y)=-B,\qquad \nu(X)=-B+v/k<0.
+\]
+Indeed \(F\) is monic integral, so a root with negative valuation has \(F\)-valuation \(k\) times its own, and the right sides have negative valuation. Moreover \(p^BY\) has transcendental residue, since its \(k\)-th power reduces to a nonzero constant multiple of the residue of \(p^Dw\). Thus
+\[
+ \nu\left(\sum_j a_{ij}Y^j\right)=\min_j(v_p(a_{ij})-Bj)
+\]
+for each nonzero coefficient polynomial; the terms of minimal valuation cannot cancel on that transcendental residue. For distinct \(i<k\), the fractional parts of the valuations after multiplying by \(X^i\) are distinct because \(\gcd(v,k)=1\). Therefore each pair satisfies the same exact formula
+\[
+ \nu(H(X,Y))=\min_{i,j}\{v_p(a_{ij})-B(i+j)+vi/k\}\le0.
+\]
+The final inequality uses an ordinary coefficient of valuation at most zero and \(B>v/k\). In particular \(N_H\ne0\) and \(\nu(N_H)\le0\).
+
+Now suppose all its first \(L\) local jets on \(O\) are divisible by \(p^b\), with integer \(b\ge0\). A coefficient of degree \(j\) of the product defining \(N_H\) has valuation at least \(b(|O|-\lfloor j/L\rfloor)\) when the latter is nonnegative: at most \(\lfloor j/L\rfloor\) of the selected factors can contribute a term of order at least \(L\). All coefficients of degree at most \(ke\) are thus divisible by \(p^{bh}\). By the Gauss valuation, \(0\ge\nu(N_H)\ge bh-Dke\). Exact zero jets would instead force the nonzero polynomial to have order at least \(L|O|>ke\), impossible. This proves injectivity. Smith form gives a primitive coefficient vector with all projected coordinates divisible by \(p^{v_p(\tau)}\) (when the exponent is zero the bound is automatic). Applying the preceding estimate proves the assertion. At \(p=2\) and odd \(k\), \(v=2\), \(B=1\) and \(D=v_2(k!M)+k\le3k\).
+\end{proof}
+
+For the dual occupied-grid projection of degree \(d=(L+1)k-3-e\), the integral comparison of Partial-Grid-Integral-Duality.tex transfers the bound at two with an additive loss at most \(2v_2(M)\). In the forcing degree example \(L=a+t,\ d=ak-2\), one has \(e=(t+1)k-1\). If at least a fixed fraction of all cells are omitted and \(a\) is sufficiently large relative to \(t\) and that fraction, then \(h\gg k^2\) and the 2-adic projection exponent is \(O((t+1)k)\), with constants depending on the omitted fraction. The preceding orthogonal-grid irreducibility theorem eliminates the projection torsion at every \(p>k\) for ratio four and \(k\ge4\). We have not bounded all the remaining primes \(3\le p\le k\), nor the real coefficient heights of the short auxiliary generators. The theorem concerns the complete projection, not the subspace of short sections. It supplies no contradiction for a singleton by itself.
+
+\section{Prior work and checks}
+The broader separated-variable reducibility problem has a substantial literature. In particular, Behajaina--K\"onig--Neftin, arXiv:2603.27728 (29 March 2026), gives a general characteristic-zero classification in terms of common left composition factors and exceptional pairs. The present elementary spectral test and multiplier-four classification are specialized; we did not establish whether they are recorded consequences of that classification or elsewhere. For the consecutive-root case, Beukers--Shorey--Tijdeman (1999), DOI \href{https://doi.org/10.1515/9783110285581.11}{10.1515/9783110285581.11}, is earlier work. The zero-multiplicity input is Borwein--Erd\H{o}lyi--K\'os, \emph{Acta Arithmetica} 159 (2013), 387--395, DOI \href{https://doi.org/10.4064/aa159-4-7}{10.4064/aa159-4-7}. Searches for the specific real-root Gram-norm criterion and the all-\(p>k\) finite-field theorem did not locate identical statements; that is not proof of novelty. The norm method uses standard Gauss valuations, resultants and Smith form; the specific quantitative inequality has not been compared exhaustively with effective interpolation results. The strongest candidate for further review remains the preceding finite-characteristic theorem and its complementary-residue proof, together with these spectral refinements.
+
+A completed reduced test run in Python/SymPy 1.14.0 checked 163 rational-split factorizations (nine constructed reducible controls, with 18 incidence-block tests), 20 nonsplit factorizations over the known totally real splitting field, three quartic-orbit controls by exact factor identities and real-root counting, 12 exact iterated norms (27 nonvacuous norm bounds), and 18 integer Smith projections (four with nonzero 2-adic exponent). Counts overlap. A larger combined stress run timed out and is not counted. The first test attempt used an inappropriate SymPy univariate remainder domain; it was corrected before the completed run. Finite tests are not proof verification. Lean/Lake were not available. No new length computation was attempted in this round.
+\end{document}
