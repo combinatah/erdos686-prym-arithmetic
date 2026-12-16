@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Prime-size duality, an unavoidable variance gap, and a CRT density bound}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.}
+We strengthen the finite prime-supply lower bound of Light-Prime-Stability.tex
+by optimizing over individual logarithmic prime sizes, rather than just their
+number. The resulting exact defect identity separates omitted small primes,
+included large primes, composite cells and repeated prime powers. An
+asymptotic variance gap of order \(k^2\) follows unconditionally along
+hypothetical Runge-scale representations, using the classical prime number
+theorem. A separate CRT counting argument proves sparsity of near-primorial
+starts; it does not exclude an individual start. No global energy upper
+bound, uniform impossibility, or new length exclusion is established.
+
+\section{An exact prime-size dual}
+Write \(F_k(T)=\prod_{i=0}^{k-1}(T+i)\), and suppose
+\(F_k(m)=4F_k(n)\), \(m\ge n+k,\ n\ge1,\ k\ge2\).
+Let \(L=\log(n+k-1)\), \(K=\log k\), and
+\(r_{ij}=\gcd(m+i,n+j)_{>k}\).
+These labels are pairwise coprime, and their product is the entire
+rough-prime part of \(F_k(n)\). Write \(w_{ij}=\log r_{ij}\),
+\(S=\sum w_{ij}\), \(E=\sum w_{ij}^2\).
+As in Light-Prime-Stability.tex, \(T,P,A\) denote respectively the number
+of occupied cells, distinct rough primes, and rough prime factors counted
+with multiplicity. Let \(\mathcal P\) be the set of actual rough primes.
+For an occupied cell \(z\), put
+\[
+ u_z=\sum_{p\mid r_z}\log p,\qquad v_z=w_z-u_z\ge0 .
+\]
+For a real parameter \(0<x\le3K\), define
+\[
+ B_x(S)=xS-\sum_{k<p<e^x}\log p\,(x-\log p).
+\]
+The following formula is exact:
+\begin{theorem}[Prime-size duality and defects]
+\[
+ \boxed{\begin{aligned}
+ E-B_x(S)={}&
+ \sum_{\substack{k<p<e^x\\p\notin\mathcal P}}\log p\,(x-\log p)\\
+ &+\sum_{\substack{p\in\mathcal P\\p>e^x}}\log p\,(\log p-x)\\
+ &+\sum_{z:r_z>1}\left[
+ 2\sum_{\substack{p<q\\p,q\mid r_z}}\log p\log q
+ +v_z(2u_z+v_z-x)\right].
+ \end{aligned}}
+\]
+Every displayed term is nonnegative. In particular
+\[
+ E\ge B_x(S),\qquad
+ E-B_x(S)\ge
+ \min\{2K^2,(3K-x)K\}(A-T).
+\]
+\end{theorem}
+\begin{proof}
+Set \(f_x(a)=a(a-x)\). At an occupied cell direct expansion gives
+\[
+ f_x(w_z)-\sum_{p\mid r_z}f_x(\log p)
+ =2\sum_{p<q,\ p,q\mid r_z}\log p\log q
+   +v_z(2u_z+v_z-x).
+\]
+If \(v_z>0\), both \(u_z,v_z\ge K\), so \(2u_z+v_z-x\ge3K-x\).
+If \(v_z=0\), the corresponding term vanishes.
+Summing over cells uses each distinct prime once by coprimality.
+Adding the sum over all primes with \(f_x(\log p)<0\) subtracted
+in \(B_x\) yields exactly the stated missing-prime and extra-prime
+sums. A cell containing \(d_z\) distinct primes contributes at least
+\(2(d_z-1)K^2\) to the cross-product sum, because \(\binom{d_z}{2}
+\ge d_z-1\). The sum of the \(v_z\) is at least \((A-P)K\).
+Combine these facts and \(A-T=(P-T)+(A-P)\).
+\end{proof}
+No consecutive-block estimate beyond disjoint prime supports is
+required for this identity. It therefore also applies to abstract
+pairwise coprime integer label systems.
+
+Let \(b_j\) be the \(j\)-th prime greater than \(k\), set
+\(\Theta_k(t)=\sum_{j=1}^{t}\log b_j\), with \(\Theta_k(0)=0\),
+and \(t_*=\max\{t:\Theta_k(t)\le S\}\).
+The function \(x\mapsto B_x(S)\) is continuous, concave and piecewise
+linear, with slope \(S-\Theta_k(t)\) between \(\log b_t\) and
+\(\log b_{t+1}\). Thus it is maximized over \(x\ge0\) at
+\(x_*=\log b_{t_*+1}\) (possibly on an interval if a slope is zero).
+If \(x_*\le3K\), substitution into the theorem gives
+\[
+ \boxed{E\ge B_*(S):=\sum_{j=1}^{t_*}(\log b_j)^2+
+ x_*(S-\Theta_k(t_*)).}                                  \tag{1}
+\]
+For \(S=0\) the bound is trivial. The restriction \(x_*\le3K\) is
+essential to the nonnegativity argument for repeated factors; no
+claim is made for the unrestricted optimum when it fails.
+
+\section{An unavoidable prime variance gap}
+Suppose along hypothetical representations \(k\to\infty\) and
+\(L/(k\log k)\to c\in(0,\infty)\). The earlier small-prime deletion
+bound gives
+\[
+ k\log n-\log((k-1)!)-\pi(k)L\le S\le kL.
+\]
+By the prime number theorem \(S\sim kL\), \(t_*\sim ck^2/2\),
+\(b_{t_*}\sim ck^2\log k\), and \(x_*\sim2K\).
+In particular (1) applies eventually.
+
+\begin{theorem}
+In this height regime, without any upper-energy or stability hypothesis,
+\[
+ \boxed{E\ge \frac{S^2}{t_*}+(1-o(1))t_*.}               \tag{2}
+\]
+Equivalently the additional necessary normalized energy is at least
+\((1/(2c)+o(1))/(\log k)^2\).
+\end{theorem}
+\begin{proof}
+Write \(t=t_*,a_j=\log b_j,\overline a=\Theta_k(t)/t\) and
+\(\rho=S-\Theta_k(t)\in[0,x_*)\).
+An exact expansion gives
+\[
+ B_*(S)-S^2/t
+ =\sum_{j=1}^t(a_j-\overline a)^2+(x_*-2\overline a)\rho-\rho^2/t .
+\]
+The last two terms are \(O(K^2)=o(t)\).
+It remains to prove that the empirical variance of \(a_j\) tends to one.
+For any fixed \(0<\epsilon<1\), the prime number theorem
+\(p_j\sim j\log j\) gives uniformly for \(\epsilon t\le j\le t\)
+\[
+ \log(b_j/b_t)=\log(j/t)+o(1),
+\]
+because \(\pi(k)=o(t)\) and the ratio of the corresponding index
+logarithms tends to one uniformly. There is an absolute bound
+\(0\le\log(b_t/b_j)\le C+2\log(t/j)\) for every \(j\le t\)
+and all sufficiently large \(k\). Indeed \(p_s\asymp s\log s\)
+for \(s\ge2\), and
+\((\pi(k)+t)/(\pi(k)+j)\le t/j\), with the ratio of index
+logarithms at most the ratio of indices. The discrete averages
+of the square of this bound over \(j<\epsilon t\) tend uniformly
+to zero as \(\epsilon\downarrow0\) in the limit \(t\to\infty\);
+compare the decreasing integrable function
+\((C+2\log(1/u))^2\) with its integral from zero to \(\epsilon\).
+The same holds for the first power. Riemann sums then give the
+first and second empirical moments of \(\log(b_j/b_t)\)
+as \(-1+o(1)\) and \(2+o(1)\), respectively, from
+\(\int_0^1\log u\,du=-1\) and \(\int_0^1(\log u)^2\,du=2\).
+The empirical variance is \(1+o(1)\); it is unchanged by the
+constant shift \(\log b_t\). This proves (2).
+\end{proof}
+This improves the earlier Cauchy--Schwarz supply bound by a strictly
+positive second-moment term. It is smaller in order than the previously
+recorded Rosser endpoint improvement of order \(L^2\log\log k/\log k\)
+relative to the leading critical constants, and does not replace that result.
+
+\section{Localized omission and composition penalties}
+In the same height regime let \(G=E-B_*(S)\ge0\).
+The defect theorem at \(x=x_*\) yields
+\[
+ A-T\le\frac{G}{(1-o(1))K^2}.
+\]
+For any fixed \(0<a<b<1\), every omitted prime in
+\([a b_{t_*+1},b b_{t_*+1}]\) contributes at least
+\(K\log(1/b)\) to \(G\) eventually: \(\log p\ge K\) and
+\(x_*-\log p\ge\log(1/b)\).
+For fixed \(1<a'<b'<\infty\), each included prime in
+\([a'b_{t_*+1},b'b_{t_*+1}]\) similarly contributes at least
+\(K\log a'\).
+Thus if \(G=O(k^2)\), the number of extra prime factors counted
+with multiplicity is \(O(k^2/K^2)\), and the number of omissions
+or excess primes in any such fixed relative band is \(O(k^2/K)\).
+These are conditional stability estimates; no upper bound \(G=O(k^2)\)
+is asserted. More generally the first line of the dual identity
+can be restricted to primes missing from the displacement interval
+\(\{m-n-(k-1),\ldots,m-n+(k-1)\}\), since those cannot be in
+\(\mathcal P\). We do not prove that many primes are missing there.
+
+\section{CRT sparsity of near-primorial starts}
+Here we address the earlier fine-stability pattern without
+assuming probabilistic independence beyond exact CRT.
+Let \(\mathcal B\) be any finite set of \(M_B\) primes in
+\([P_-,P_+]\), with \(P_->k\), and for each positive start \(n\)
+let \(H(n)=\#\{p\in\mathcal B:p\mid F_k(n)\}\).
+For positive integers \(N,h,r\) satisfying
+\(1\le r\le h\le M_B\) and \(P_+^r\le N\), one has
+\[
+ \boxed{\#\{1\le n\le N:H(n)\ge h\}
+ \le 2N\,\frac{\binom{M_B}{r}}{\binom{h}{r}}
+                 \left(\frac{k}{P_-}\right)^r.}         \tag{3}
+\]
+Indeed sum \(\binom{H(n)}r\) over \(n\le N\). For each fixed
+\(r\)-element subset of primes, CRT shows that the admissible
+starts comprise exactly \(k^r\) residue classes modulo their
+product \(q\): each prime has the \(k\) distinct residues
+\(-j\bmod p,\ 0\le j<k\). Each class contains at most
+\(N/q+1\le 2N/q\) starts. Sum over subsets and use
+\(\binom{H(n)}r\ge\binom hr\) for every counted start.
+
+For fixed constants \(c>0,\ 0<a<b,\ 0<\eta\le1\), take
+\(N=\lfloor\exp(ck\log k)\rfloor\) and let \(\mathcal B\)
+contain all primes in \([ak^2\log k,bk^2\log k]\).
+Then \(M_B\sim (b-a)k^2/2\) by the prime number theorem.
+Choose \(h=\lceil\eta M_B\rceil\) and
+\(r=\lfloor\log N/\log(bk^2\log k)\rfloor\sim ck/2\).
+Eventually \(r\le h/2\), so the binomial ratio is at most
+\((2/\eta)^r\) by its product representation.
+Taking logarithms in (3) proves
+\[
+ \boxed{\#\{n\le N:H(n)\ge\eta M_B\}\le N^{1/2+o(1)}.}   \tag{4}
+\]
+This shows that near-primorial starts have exponentially small
+relative density in the Runge-scale height box, even for one block.
+It is still a large absolute number. Neither this estimate nor
+the prime-size dual excludes a single exceptionally located start.
+The second-order matching congruences were not used in (3);
+their incorporation into a pointwise exclusion remains unresolved.
+We make no claim that this elementary CRT bound improves the
+earlier actual candidate-list algorithms for even lengths.
+
+\paragraph{Reproducibility and sources.}
+The companion script completed 46,287 exact rational cell identities,
+3,000 exact dual-defect controls, 15,000 exact dual-optimization checks,
+and 160 exact CRT counting controls on ordinary intervals.
+It also prints floating-point illustrations of the population variance
+of logarithms of the first \(\lfloor k^2/8\rfloor\) primes above \(k\)
+at \(k=50,100,200,500,1000\). The latter are illustrative, not
+exact analytic verification. Synthetic weights and ordinary interval
+tests are not global ratio-four solutions. No Lean replay was run.
+The prime number theorem is the classical external input, in the form
+\(p_j\sim j\log j\); see NIST DLMF \url{https://dlmf.nist.gov/27.12}.
+The finite supply definition and fine-stability target come from
+Light-Prime-Stability.tex, and the small-prime deletion bound from
+Part V. No exhaustive literature priority comparison, new length
+exclusion, or uniform impossibility is claimed.
+\end{document}
