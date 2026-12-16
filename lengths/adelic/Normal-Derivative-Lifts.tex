@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Normal derivative lifts and single-point exclusion}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We refine Residual-Multiplicity-Certificates.tex by lifting a section of the ratio-four curve to an ambient polynomial whose ordinary partial derivatives have prescribed grid contacts. Ordinary differentiation decreases degree, unlike the tangent derivation, but this entails additional interpolation constraints. The construction gives a new sufficient certificate for a single point, and an effective coarse coefficient bound, not a uniform impossibility proof or a sharper unconditional even-length height cutoff.
+
+\section{Normal derivative lifting}
+Let \(k\ge2\), \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(C(X,Y)=F(X)-4F(Y)\); use the geometric integrality in the prior notes. Let \(S\) be a grid subset of size \(s\), with \(Q_{ij}=(-i,-j)\). Fix integers \(a>t\ge1\), \(d\ge tk\), satisfying
+\[
+ k(d-tk)-(a-t)s\ge k(k-3)+3. \tag{1}
+\]
+For any polynomial \(H\in\mathbb Q[X,Y]\) of degree at most \(d\) having order at least \(a\) on the curve at each point of \(S\), there is a polynomial
+\[
+ \widetilde H=H+\sum_{j=1}^t C^jG_j,\qquad
+ \deg G_j\le d-jk ,
+\]
+such that for every \(u,v\ge0\), \(u+v\le t\), the restriction of
+\(\partial_X^u\partial_Y^v\widetilde H\) to the curve has order at least \(a-u-v\) at each point of \(S\).
+
+\begin{proof}
+At step \(j\), the \(j\)-th \(X\)-derivative of \(C^jG_j\) restricted to the curve equals \(j!C_X^jG_j\); all lower derivatives are zero there. At each grid point \(C_X\ne0\), so prescribing the first \(a-j\) jets of \(G_j|_C\) to cancel the jets of the existing \(j\)-th derivative is possible over \(\mathbb Q\), provided the jet evaluation is surjective. The invertible sheaf \(\mathcal O_C(d-jk)(-(a-j)\sum_{Q\in S}Q)\) has degree \(k(d-jk)-(a-j)s\), nonincreasing as \(j\) increases since \(s\le k^2\). By (1) its degree exceeds \(2g_a-2=k(k-3)\), where \(g_a\) is the arithmetic genus. Serre duality gives the vanishing of \(H^1\), hence surjectivity of jets. Sections of \(\mathcal O_C(d-jk)\) lift to plane polynomials by the hypersurface exact sequence. This constructs the corrections recursively. In a local parameter \(Y+j_0\) at a grid point, \(d/dY=\partial_Y+(4F'(Y)/F'(X))\partial_X\) on restrictions. Its multiplier is a regular local function. Starting from all pure \(X\)-derivative contact bounds, induct on the number of \(Y\)-derivatives: differentiate the preceding bound along the branch and subtract the corresponding higher \(X\)-derivative times the regular multiplier. This yields the mixed bounds. \end{proof}
+
+\section{A new direct certificate}
+Assume \(P=(m,n)\) is a hypothetical positive integral disjoint ratio-four point. Set \(Y_0=n+k-1\), \(M=\operatorname{lcm}(1,\ldots,k)\), \(K=k!M\), \(w=F(Y)/K\), \(R_*=(F(n)/k!)/\gcd(F(n)/k!,M)\). Use the all-prime matching assignment \(q_z\) of Residual-Multiplicity-Certificates.tex, with support \(S\). For each assigned prime, the positive point lies on the integral scaled grid branch at \(w(P)\in p\mathbb Z_p\). Hence an integral polynomial with contact order \(b\) at every point of \(S\) takes at \(P\) a value divisible by \(R_*^b\). Also \(R_*\ge Y_0^k/(k^kM)\), and \(m\le2Y_0\).
+
+Let \(\widetilde H\in\mathbb Z[X,Y]\) satisfy the mixed contact bounds above; assume its restriction to the curve is nonzero. The resultant \(\operatorname{Res}_X(C,\widetilde H)\) is unchanged by adding multiples of \(C\) to \(H\); multiplying by a scalar only multiplies the resultant by the \(k\)-th power of that scalar. Remove all grid factors \(Y+j\). Suppose the residual polynomial has no root of multiplicity greater than \(t\) (a squarefree residual suffices for \(t=1\)). Then at least one ordinary partial derivative of total order at most \(t\) must be nonzero at \(P\): otherwise the restriction has order at least \(t+1\) in \(Y-n\), which by resultant multiplicativity would force the same lower bound at \(n\) for the residual polynomial. This uses \(F'(m)>0\).
+
+\begin{theorem}
+If \(dR_*\ge2Y_0\), every such point satisfies
+\[
+ \boxed{R_*^{a-t}\le d^t\|\widetilde H\|_1(2Y_0)^{d-t}.} \tag{2}
+\]
+In particular, if \(\gamma=(a-t)k-d+t>0\), then
+\[
+ \boxed{Y_0^\gamma\le 2^{d-t}d^t\|\widetilde H\|_1(k^kM)^{a-t}.} \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+For a partial derivative of order \(u\le t\) that does not vanish, integrality and the mixed contact bounds give \(R_*^{a-u}\le d^u\|\widetilde H\|_1(2Y_0)^{d-u}\). If \(dR_*\ge2Y_0\), division by \(R_*^{t-u}\) and comparison with the order-\(t\) bound proves (2). The lower bound on \(R_*\) then gives (3). Without that hypothesis, one has the unconditional alternative inequality:
+\[
+ R_*^{a-t}\le \|\widetilde H\|_1
+ \max_{0\le u\le t} \frac{d^u(2Y_0)^{d-u}}{R_*^{t-u}} .
+\]
+Thus (2) and (3) hold whenever \(d R_*\ge2Y_0\). If this condition fails, the point already satisfies
+\[
+ Y_0^{k-1}<2 k^kM/d.
+\]
+These alternatives cover all heights. \end{proof}
+The hypothesis \(dR_*\ge2Y_0\) is to be understood in (2)--(3); otherwise use the last explicit bound. In particular for \(k\to\infty\) the alternative gives \(\log Y_0=O(\log k)\).
+
+\section{Generic existence and coarse coefficient bound}
+Condition (1) implies \(kd-as\ge k(k-3)+3\). By the very-ampleness and fiber-separation argument of Residual-Multiplicity-Certificates.tex there is a Zariski-open set of curve sections with squarefree residual resultant of degree \(R=kd-as\), exact order \(a\) at \(S\) and no extra grid or infinity zeros. Normal derivative lifting is surjective onto this space, so this open condition is attainable among the ambient polynomials satisfying the mixed contacts.
+
+For fixed \(a,t\), \(d=O(k)\), there is a coarse bound
+\[
+ \log\|\widetilde H\|_1=O_{a,t}(sk+k\log(2k)).
+\]
+Here is a direct integer-matrix proof that avoids separately bounding each correction. In the plane use the triangular basis
+\[
+ \binom{-X}{i}\binom{-Y}{j}\, w^v\,\widehat C^u,
+ \quad i,j<k,\quad i+j+k(u+v)\le d,\quad
+ \widehat C=M^2C/K.
+\]
+It is a rational basis: the leading monomials in lexicographic order on \(X,Y\) have degrees \(i+ku,j+kv\), one for each ordinary monomial. At a grid branch use \(X=X_i(w)+Mz\), \(Y=Y_j(w)\). Every basis polynomial has an integral series in \(w,z\). For the binomial factors this follows from binomial addition and \(r\mid M\) for \(1\le r<k\); for \(\widehat C\) it follows from \(k!/F'(-i)=\pm k\binom{k-1}{i}\mid M^2\) up to sign and the scaled branch equation. Impose zero coefficients \(z^j w^\ell\), \(0\le j\le t,\ 0\le\ell<a-j\), at \(S\). They give precisely the pure derivative conditions over \(\mathbb Q\); mixed ones follow as above. The integer matrix has at most \(s\sum_{j=0}^t(a-j)\) rows. Its entries are \(\exp(O_{a,t}(k))\): use the series one-norm with \(w\) weight \(Q^{-1}\) from Row-Hermite-Spectrum.tex (so \(\|MU_i\|,\|MV_j\|\le1\)) and \(z\) weight \(M^{-1}\). Binomial-factor norms are at most \(\exp(O(k))\) by factorial denominators; \(\|\widehat C\|\le 5M(2k+2)^k/k!=\exp(O(k))\); \(w\) has norm at most one. Recovering the specified coefficients costs at most \(M^t Q^{a-1}=\exp(O_{a,t}(k))\). Cramer's rule gives an integer spanning set for the rational kernel with logarithmic coefficient bound \(O_{a,t}(sk)\). Ordinary denominators divide \(((k-1)!)^2K^{\lfloor d/k\rfloor}\), and the ordinary basis norms have logarithms \(O_a(k)\). The leading coefficient times discriminant of the residual resultant is a nonzero polynomial of degree at most \(k(2R-1)\) in kernel parameters, by generic existence. The finite grid \(\{0,\ldots,k(2R-1)\}\) in each parameter contains a nonzero evaluation, giving the asserted coarse bound after clearing denominators.
+
+\section{Implication for even lengths and remaining gap}
+Use the written Part IX even-length Runge bound and matching assignment: \(s\le(1/4+o(1))k^2\). For sufficiently large even \(k\) take \(s\le3k^2/10\), \(a=4\), \(t=1\), \(d=\lfloor29k/10\rfloor\). Condition (1) holds and \(\gamma=3k-d+1\ge k/10+1\). A sharp estimate \(\log\|\widetilde H\|_1=O(k\log k)\) for one squarefree-residual lift would imply \(\log Y_0=O(\log k)\) by (3) or its small-\(R_*\) alternative. Together with the external superpolynomial-gap theorem of Yu, this would exclude sufficiently large even lengths. The proved coarse estimate gives only \(O(s+\log k)\) for \(\log Y_0\), insufficient when \(s\asymp k^2\). The normal lift reduces the contact order needed in this certificate from the earlier sufficient \(a=5\) to \(a=4\), but increases the number of linear constraints and does not establish a smaller total coefficient cost. It is an alternative to, not a solution of, the sharp transverse-section problem. Odd lengths with dense support are not covered uniformly either.
+
+\paragraph{Exact checks.} The reduced local script completed five masks at \(k=3,4,5\), seven normal lifts, 21 mixed contact tests and 216 prime-power evaluations. All passed. The residual resultants were squarefree. A larger symbolic run timed out; no further cases are counted. No new block-length exclusion is claimed in this round. No Lean verification or literature priority established.
+\end{document}
