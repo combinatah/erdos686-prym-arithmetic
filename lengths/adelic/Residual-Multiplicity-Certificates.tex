@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Residual multiplicity certificates for a single hypothetical ratio-four point}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.}
+We give a direct one-polynomial certificate for eliminating a residual
+rational point: force the tangent derivatives of the auxiliary polynomial
+to vanish beyond the largest multiplicity of its residual resultant.
+A squarefree residual resultant needs only one derivative, not a bound
+on the whole residual degree. We prove generic existence of such a
+polynomial and an explicit coefficient bound; the latter is too large
+to exclude every length. A sharp height bound for just one transverse
+section, substantially weaker than spanning the entire short-section
+lattice, would exclude all sufficiently large even lengths, using the
+published-input superpolynomial gap theorem. We have not proved this
+sharp bound. Separately, ten more even lengths have passed the existing
+exact interval certificates. Uniform ratio-four impossibility and
+publication priority remain open.
+
+\section{All-prime matching weights and tangent differentiation}
+Use positive starts \(m\ge n+k,\ n\ge1\), and
+\[
+ F(T)=\prod_{i=0}^{k-1}(T+i),\qquad C(X,Y)=F(X)-4F(Y),\qquad
+ P=(m,n),\qquad Y_0=n+k-1.
+\]
+Assume \(k\ge2\) and \(C(P)=0\). Put
+\[
+ M=\operatorname{lcm}(1,\ldots,k),\quad K=k!M,\quad
+ B(n)=F(n)/k!,\quad R_*=\frac{B(n)}{\gcd(B(n),M)},\quad w=F(Y)/K.
+\]
+As in Taylor-Data.tex and Scaled-Jet-Saturation.tex, for a prime \(p\)
+with \(b_p=v_p(B(n))>c_p=v_p(M)\) there are unique indices \(i,j\)
+such that \(v_p(m+i)\ge b_p+v_p(4)\) and \(v_p(n+j)\ge b_p\).
+Indeed the difference between the count of multiples of \(p^u\) in
+a block of length \(k\) and \(\lfloor k/p^u\rfloor\) is zero or one,
+so the binomial valuation cannot exceed the largest term valuation.
+Uniqueness follows from \(p^{b_p}>k\).
+Assign \(p^{b_p-c_p}\) to cell \(z=(-i,-j)\); write \(q_z\) for the
+product of assigned powers and \(S=\{z:q_z>1\}\). The \(q_z\) are
+pairwise coprime with product \(R_*\).
+
+At \(z\), the formal branches
+\(X=-i+M U_i(w),\ Y=-j+M V_j(w)\) have integral coefficients, by
+\[
+ U_i\prod_{\ell\ne i}(1+MU_i/(\ell-i))
+       =\frac{4k!}{F'(-i)}w,\qquad
+ V_j\prod_{\ell\ne j}(1+MV_j/(\ell-j))
+       =\frac{k!}{F'(-j)}w.
+\]
+The linear coefficients on the left are one, and the right sides
+have integer coefficients. At an assigned prime the actual point
+is obtained by evaluating these series at \(w(P)\in p\mathbb Z_p\):
+the scaled increments belong to \(p\mathbb Z_p\), and the equations
+have unique solutions there. Hence an ordinary integral polynomial
+having contact order \(a_z\) with \(C\) at each grid cell \(z\)
+has value divisible by \(\prod_z q_z^{a_z}\). Contact order means
+order in the local parameter \(w\) over \(\mathbb Q\); since the
+grid points are smooth, this is the ordinary curve intersection
+order. This assignment also accounts for the small primes.
+
+Consider the integral derivation
+\[
+ \mathcal D=4F'(Y)\partial_X+F'(X)\partial_Y .
+\]
+It satisfies \(\mathcal D C=0\), so acts on the coordinate ring.
+It lowers contact order at a grid cell by at most one.
+At the positive point \(P\) it is a nonzero tangent derivation:
+\(F'(m)>0\), and in the local coordinate \(Y-n\) it acts as
+\(F'(X)d/dY\). Thus vanishing of \(H,\mathcal D H,\ldots,\mathcal D^\ell H\)
+at \(P\) forces contact at least \(\ell+1\) there.
+
+\section{The residual multiplicity certificate}
+Let \(H\in\mathbb Z[X,Y]\) be nonzero, with \(\deg_X H<k\),
+\(\deg H\le d\), \(d\ge1\), and contact at least \(a_z\ge0\) at each
+grid cell. The global ratio-four curve is geometrically integral,
+by the characteristic-zero theorem in Orthogonal-Grid-Irreducibility.tex
+(or the classical Beukers--Shorey--Tijdeman irreducibility classification).
+Hence
+\[
+ N_H(Y)=\operatorname{Res}_X(C(X,Y),H(X,Y))\ne0.
+\]
+It has degree at most \(kd\): the \(k\) roots of \(C(X,Y)\) grow as
+\(O(|Y|)\) for large complex \(Y\), and each evaluation of \(H\)
+is \(O(|Y|^d)\).
+Remove \emph{all} factors \(Y+j\), \(0\le j<k\), from this nonzero
+integer polynomial. Call the resulting polynomial \(R_H(Y)\).
+Let \(\mu\) be its maximum root multiplicity over \(\overline{\mathbb Q}\),
+or zero if it is constant. It is computable by exact squarefree
+decomposition. One can instead take the maximum multiplicity of
+its positive integer roots, with zero when there are none, by
+exact rational factorization.
+
+\begin{theorem}[Single-point exclusion by derivative forcing]
+Define
+\[
+ A_\ell=\|H\|_1(5F'(1))^\ell
+               \prod_{v=0}^{\ell-1}(d+v(k-2)),\qquad
+ d_\ell=d+\ell(k-2),
+\]
+where \(\|H\|_1\) is its ordinary coefficient one-norm.
+Every positive integral ratio-four representation satisfies
+\[
+ \boxed{\displaystyle
+ \prod_z q_z^{\max(a_z-\mu,0)}
+ \ \le\ A_\mu(2Y_0)^{d_\mu}.}                     \tag{1}
+\]
+In particular, if \(R_H\) is squarefree and nonconstant,
+\[
+ \prod_z q_z^{\max(a_z-1,0)}
+ \le 5dF'(1)\|H\|_1(2Y_0)^{d+k-2}.              \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+Each \(\mathcal D^\ell H\) has ordinary integral coefficients,
+degree at most \(d_\ell\), and norm at most \(A_\ell\):
+differentiation has coefficient one-norm operator bound given by
+the total degree, and \(F'\) has nonnegative coefficients and
+one-norm \(F'(1)\). The archimedean ratio bound is \(m\le2Y_0\):
+\(F(m)\ge m^k\), \(F(n)\le Y_0^k\), and \(4^{1/k}\le2\).
+Thus
+\[
+ |\mathcal D^\ell H(P)|\le A_\ell(2Y_0)^{d_\ell},\qquad
+ \prod_z q_z^{\max(a_z-\ell,0)}\mid\mathcal D^\ell H(P).
+\]
+The upper bound is nondecreasing in \(\ell\), and the divisor
+is nonincreasing. If (1) failed, all derivatives through order
+\(\mu\), including \(H\), would have value zero at \(P\).
+
+To see the contradiction without any assumptions about other
+points in the fiber \(Y=n\), solve \(C(X,n+u)=0\) for the root
+\(X=\xi(u)\) with \(\xi(0)=m\) by the formal implicit function
+theorem. In \(\mathbb Q[[u]][X]\), \(X-\xi(u)\) is a monic
+factor of \(C\). Resultant multiplicativity shows that
+\(H(\xi(u),n+u)\) divides \(N_H(n+u)\) in \(\mathbb Q[[u]]\):
+the other resultant is a formal power series, not a pole.
+The derivative vanishing gives order at least \(\mu+1\) of
+this first factor. Since \(n\ge1\), removing the grid factors
+does not affect the order at \(n\). This contradicts the
+definition of \(\mu\). The assertion when \(\mu=0\) follows
+in the same way. Equation (2) is the specialization \(\mu=1\).
+\end{proof}
+
+This certificate attacks the singleton directly. In particular,
+one need not find two independent short contact polynomials
+or bound the full last successive minimum if one has a short
+polynomial with a sufficiently small residual multiplicity.
+One cannot simply assume that a short polynomial has such a
+residual resultant: a short subspace may have a fixed multiple
+base point.
+
+\begin{corollary}[Uniform contact and explicit height]
+Suppose \(a_z\ge a\) at every cell of \(S\), \(a>\mu\), and
+\[
+ \gamma=ak-d-(2k-2)\mu>0.
+\]
+Then
+\[
+ \boxed{\displaystyle
+ Y_0^\gamma\le
+ 2^{d_\mu} A_\mu(k^kM)^{a-\mu}.}                 \tag{3}
+\]
+\end{corollary}
+\begin{proof}
+Use \(B(n)=\prod_{i=1}^k(1+(n-1)/i)\ge (Y_0/k)^k\)
+and \(R_*\ge B(n)/M\) in (1).
+The exponent difference is \(k(a-\mu)-d_\mu=\gamma\).
+\end{proof}
+
+\section{Existence of transverse residual sections, and an explicit coarse bound}
+Let \(s=|S|\), \(h=k^2-s>0\), \(g_a=(k-1)(k-2)/2\) be
+the arithmetic genus of the integral projective plane curve.
+Fix \(a,d\) with \(d<ak\) and
+\[
+ R=kd-as\ge 2g_a+1=k(k-3)+3.
+\]
+The invertible sheaf \(\mathcal O_C(d)(-a\sum_{z\in S}z)\)
+has degree \(R\), hence is very ample by the standard degree
+criterion for geometrically integral proper curves
+(Stacks Project, Tag 0H2V). Its complete rational section space
+is exactly the degree-at-most-\(d\) normal polynomials with
+the indicated contacts, since sections of \(\mathcal O_C(d)\)
+lift to homogeneous plane forms and monic reduction gives
+\(\deg_X<k\).
+
+\begin{lemma}
+There is a nonempty Zariski open set in this space whose
+sections have exact contacts \(a\) on \(S\), no other zeros
+on grid fibers or at infinity, and squarefree residual
+resultant of degree \(R\).
+\end{lemma}
+\begin{proof}
+The finite set of grid, singular, ramification and infinity
+points can be avoided by the residual divisor, using basepoint
+freeness. The projection \([X:Y:Z]\mapsto[Y:Z]\) is a
+finite morphism: the indeterminacy point is not on the curve,
+and the affine equation is monic in \(X\).
+Very ampleness separates length-two schemes and distinct
+points. Requiring a double zero at a varying smooth point
+imposes two independent linear equations; the incidence locus
+has dimension at most one less than the dimension of the
+section space. Requiring zeros at two distinct points with
+the same \(Y\)-coordinate has the same bound, because pairs
+in one fiber of the finite projection vary in a locus of
+dimension at most one. Thus a generic section avoids both
+conditions. The resultant records these simple affine zeros
+at distinct non-grid coordinates, after removing the prescribed
+grid factors. Its degree is \(R\): avoiding infinity makes
+the degree-\(kd\) coefficient of the full resultant nonzero,
+as is also seen from the distinct slopes at infinity.
+\end{proof}
+
+This geometric existence does not address the coefficient height.
+For completeness, an effective but coarse bound follows by
+elementary elimination. In the scaled basis
+\[
+ \binom{-X}{i}\binom{-Y}{j}w^v,\qquad
+ i,j<k,\quad i+j+kv\le d ,
+\]
+the \(N\le k(d+1)\) columns of the order-\(a\) contact matrix
+have integer entries of size at most
+\[
+ B=3^{2k+2}Q^{a-1},\qquad Q=32k^2M^2\,2^{k-1},
+\]
+by the coefficient majorant of Row-Hermite-Spectrum.tex.
+Write \(\rho\) for its rank, at most \(as\).
+Using a nonzero \(\rho\)-rowed minor and Cramer's rule on
+the free coordinates produces an integer basis of the rational
+kernel (not necessarily a lattice basis) with sup norms at
+most \(J=\max(1,(\rho B)^\rho)\), using \(J=1\) if \(\rho=0\).
+
+For all sections in the space the fixed polynomial
+\(\prod_{j=0}^{k-1}(Y+j)^{a s_j}\), where
+\(s_j=\#\{i:(-i,-j)\in S\}\), divides the resultant.
+After removal of this fixed polynomial, the quotient is
+a polynomial of degree at most \(R\) in \(Y\), whose
+coefficients are homogeneous degree \(k\) polynomials in
+the section parameters. This follows from the monic norm
+description of the resultant and exact division by a fixed
+monic polynomial. Its leading coefficient in degree \(R\)
+times its degree-\(R\) discriminant is a nonzero polynomial
+in the section parameters, by the lemma, of degree at most
+\(D=k(2R-1)\). A nonzero polynomial of total degree \(D\)
+cannot vanish on the full product of the sets
+\(\{0,\ldots,D\}\), by repeated univariate interpolation.
+Consequently there is an integer linear combination of the
+kernel basis with coefficients at most \(D\) giving a squarefree
+residual resultant. Clearing the ordinary basis denominators
+by
+\[
+ D_d=((k-1)!)^2(k!M)^{\lfloor d/k\rfloor}
+\]
+gives an ordinary integral normal polynomial with
+\[
+ \boxed{\|H\|_1\le D_d N^2 D J.}                 \tag{4}
+\]
+The coefficient one-norm of each unmultiplied scaled basis
+element is at most one, which gives (4).
+
+For \(h\ge\delta k^2\) with \(\delta>0\) fixed, take
+\(a=\lceil5/\delta\rceil\), \(d=(a-3)k\).
+Then \(R\ge2k^2\), \(\mu=1\), and \(\gamma=k+2\).
+The explicit bound (4) gives
+\(\log\|H\|_1=O_\delta(k^3)\) and hence
+\(\log Y_0=O_\delta(k^2)\) by (3).
+This is an independent one-polynomial/one-derivative derivation
+of a high-height cutoff for fixed positive omitted fraction,
+not an asymptotic improvement on the stronger height-dependent
+bounds of Part LXVIII. It is not sufficient in the even Runge
+window or for dense masks.
+
+\section{A concrete sharp target for uniform even-length impossibility}
+Assume the established written even-length Runge bound of Part IX,
+\(\log Y_0\le(1/2+o(1))k\log k\) for ratio four.
+Since the \(s\) positive assigned integers \(q_z>1\) are pairwise
+coprime, each contributes a distinct prime. Thus
+\((s+1)!\le R_*\le Y_0^k\), and Stirling implies
+\(s\le(1/4+o(1))k^2\) (the case \(s=o(k^2)\) is automatic).
+In particular \(s\le3k^2/10\) for sufficiently large even \(k\).
+Take
+\[
+ a=5,\qquad d=5k/2,\qquad
+ R=5k^2/2-5s\ge k^2,\qquad\gamma=k/2+2.
+\]
+Generic squarefree residual sections exist by the preceding lemma.
+The following \emph{single-section} assertion would be sufficient:
+there is an absolute \(C_1\) such that for every such mask there
+is a nonzero integral normal polynomial \(H\) of degree at most
+\(5k/2\), contact at least five on \(S\), squarefree residual
+resultant, and \(\log\|H\|_1\le C_1 k\log(2k)\).
+Indeed (3), with the one-derivative bound, would then imply
+\(\log Y_0=O(\log k)\). Yi Yu's preprint
+\emph{Fixed Integer Ratios Require Superpolynomial Gaps Between Blocks},
+aiXiv:2612.01971, states that for fixed ratio and every fixed
+power \(A>0\), sufficiently large lengths require gap greater
+than \(k^A\). Assuming that external theorem, the resulting
+polynomial bound on \(Y_0\), hence on the gap, contradicts it.
+This would eliminate all sufficiently large even lengths. For
+general fixed positive omitted fraction, the analogous statement
+with \(a=\lceil5/\delta\rceil\), \(d=(a-3)k\) suffices.
+
+The sharp assertion is unproved. It asks for only one short
+transverse section, not a short basis or full spanning of the
+contact lattice. The coarse existence theorem does not prove it.
+For the odd lengths one must also handle masks with no positive
+omitted fraction, and a complete uniform proof must cover all
+remaining finite lengths with effective thresholds. No claim of
+a general arithmetic tensor geometry contradiction is made.
+
+\section{Exact checks and separate finite extension}
+The companion Python source completed twelve exact auxiliary
+resultants for twelve masks at lengths three through six, all
+with nonconstant squarefree residuals and positive one-derivative
+slack, 24 coefficient/degree derivative checks, 684 local
+derivative divisibility checks at primes \(2,3,7\), and fifteen
+sharp multiplicity controls on nonintegral rational points of
+the length-two conic. The local controls evaluate the integral
+scaled branches modulo prime powers; they do not presume any
+global positive integral representation. Counts overlap.
+The observed upper bounds from (3) have binary logarithms
+at most 6 through 63 in these small mask examples; these are
+conditional height caps for the particular masks, not new
+whole-length exclusions. No Lean kernel verification was run.
+
+Separately, the existing exact lower and upper phase replayers
+passed all ten even lengths \(16412,16414,\ldots,16430\), with
+30 lower and 135 upper intervals (165 in total). The lower
+chains end at \(2^{77}\); the upper chains start at \(2^{76}\)
+and reach the Part IX cutoff. These are unconditional integer
+certificate checks, conditional for their interpretation as
+all-height exclusions on the written Part IX and LXIV analytic
+estimates. Those estimates were not independently re-established
+here. Combined with the earlier ranges, this extends the contiguous
+even-length exclusion through 16430 under those inputs.
+Raw streams and checksums are in the separate local verification
+archive; a coverage record is committed with this note.
+
+\paragraph{Literature and scope.}
+The geometric criterion uses the standard very-ampleness bound
+for integral curves (Stacks Project, \url{https://stacks.math.columbia.edu/tag/0H2V}),
+elementary resultant multiplicativity and tangent differentiation.
+The superpolynomial-gap input is the preprint
+\url{https://aixiv.online/abs/2612.01971}; it is explicitly an
+external assumption for the sharp-target implication, not an
+independent proof here. The direct derivative certificate is
+compatible with the earlier adelic and arithmetic tensor
+comparison work but does not rely on a general tensor-functional
+theorem. No exhaustive novelty search or priority claim is made.
+Uniform ratio-four impossibility remains open.
+\end{document}
