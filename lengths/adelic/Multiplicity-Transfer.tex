@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Multiplicity transfer to initial grid jets and concentration of arithmetic mass}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} A direct alternative to finding a short transverse section. We use a short section supplied by the pigeonhole principle, force a multiple zero at a hypothetical positive ratio-four point, and transfer that multiplicity into divisibility of the first nonzero grid coefficients. This yields an explicit subset-mass inequality, without any squarefree residual assumption, and a support-sensitive height bound for subsets carrying more than their grid-density share of the arithmetic mass. It is not a proof of uniform impossibility, and no new individual length exclusion or priority claim is made.
+
+\section{The local multiplicity transfer}
+Use the notation of Residual-Multiplicity-Certificates.tex:
+\[
+ F(T)=\prod_{i=0}^{k-1}(T+i),\quad C(X,Y)=F(X)-4F(Y),\quad
+ P=(m,n),\quad Y_0=n+k-1,\quad M=\operatorname{lcm}(1,\ldots,k),
+ \quad K=k!M,\quad w=F(Y)/K.
+\]
+Assume a hypothetical positive integral solution with disjoint blocks, \(k\ge2\). Its assigned integers \(q_z\) are pairwise coprime, their product \(R_*\) is \( (F(n)/k!)/\gcd(F(n)/k!,M)\), and \(R_*\ge(Y_0/k)^k/M\).
+At a prime assigned to cell \(z=(-i,-j)\), \(v_p(q_z)=v_p(w(P))>0\), and the scaled branches with integer series coefficients give the actual coordinates at \(w(P)\). These facts follow from the matching argument in that earlier note.
+For a nonzero normal polynomial \(H\), with integer coordinates in the scaled basis
+\[
+ b_{r,s,v}=\binom{-X}{r}\binom{-Y}{s}w^v,\qquad
+ 0\le r,s<k,
+\]
+write \(H_z(w)=w^{b_z}G_z(w)\), with \(G_z\in\mathbb Z[[w]]\), \(c_z=G_z(0)\ne0\). The expansion is nonzero by geometric integrality of the curve (the real-root orthogonal-grid theorem); \(b_z\) is its contact order.
+
+\begin{lemma}
+If the restriction of \(H\) has order at least \(\mu\) at \(P\), then \(q_z^\mu\mid c_z\) at every assigned cell.
+\end{lemma}
+\begin{proof}
+Fix an assigned prime. The nonzero parameter \(w_0=w(P)\) lies in \(p\mathbb Z_p\). On the local analytic branch near \(P\), \(w-w_0\) is a parameter over \(\mathbb Q_p\), since \(F'(n)\ne0\), \(F'(m)\ne0\) and \(K\ne0\). The formal power series of the branch at zero converges at \(w_0\); its implicit equation identifies its germ at \(w_0\) with the smooth local branch at \(P\). Thus \(G_z\) has a zero of order at least \(\mu\) at \(w_0\) because \(w_0\ne0\). The shifted coefficients
+\[
+ g_\ell=\sum_{j\ge\ell}\binom j\ell [w^j]G_z(w)\,w_0^{j-\ell}
+\]
+are integral at \(p\) and converge. For \(\ell<\mu\) they vanish. The convergent shift identity
+\(G_z(0)=\sum_{\ell\ge\mu}g_\ell(-w_0)^\ell\)
+then gives valuation at least \(\mu v_p(w_0)\). Taking the product over the assigned primes proves the lemma. This argument allows \(w_0\) to be rational with denominator prime to the assigned prime.
+\end{proof}
+
+\section{An explicit short-section certificate}
+Take a nonempty subset \(T\) of the assigned cells, of size \(s\), put \(Q_T=\prod_{z\in T}q_z\). Prescribe uniform contact order \(a\ge1\) at \(T\). Use degree \(d\ge1\) and the entire normal scaled basis with \(r+s'+kv\le d\); its number of elements is
+\[
+ N=\sum_{r=0}^{\min(k-1,d)}(d-r+1).
+\]
+Assume \(N>as\). Put \(Q=32k^2M^2\,2^{k-1}\), \(B_0=3^{2k+2}\), \(B=B_0Q^{a-1}\), and
+\[
+ J=\left\lceil(3NB)^{as/(N-as)}\right\rceil+1,\qquad
+ D_d=((k-1)!)^2 K^{\lfloor d/k\rfloor}.
+\]
+The coefficient bound of Row-Hermite-Spectrum.tex says that the order-\(j\) jet of any basis element has absolute value at most \(B_0Q^j\). The contact matrix is integral with entries bounded by \(B\) (also when some \(w^v\) with \(v\ge a\) have zero columns). The box of integer vectors \(\{0,\ldots,J\}^N\) has more elements than its possible contact images, because
+\(J^{N-as}>(3NB)^{as}\) and each of the \(as\) coordinates has at most \(2NBJ+1\le3NBJ\) choices. Subtract two vectors with identical image. This yields a nonzero scaled section \(H\) with coefficient sup norm at most \(J\) and all required contacts. Its ordinary polynomial has degree \(d\) or less and \(X\)-degree below \(k\). The denominator-clearing multiple \(D_dH\) is integral and has coefficient one-norm at most \(D_d N J\), since each scaled basis element has ordinary one-norm at most one.
+
+Let \(0\le t<a\) be an integer. Write \(d_t=d+t(k-2)\) and
+\[
+ A_t=D_d N J\,(5F'(1)d_t)^t .
+\]
+\begin{theorem}[Multiplicity-transfer alternative]
+If
+\[
+ Q_T^{a-t}> A_t(2Y_0)^{d_t},                                      \tag{1}
+\]
+then \(H\) has order at least \(t+1\) at \(P\). In particular,
+\[
+ (t+1)\log Q_T
+ \le s\log(NJB_0)+(kd-t-1)\log Q.                                \tag{2}
+\]
+More generally, for every nonempty \(U\subseteq T\),
+\[
+ (t+1)\log Q_U\le |U|\log(NJB_0)
+    +(kd-a(s-|U|)-t-1)\log Q.                                    \tag{3}
+\]
+If \(kd<as+t+1\), condition (1) itself is impossible.
+\end{theorem}
+\begin{proof}
+Use the integral tangent derivation \(\mathcal D=4F'(Y)\partial_X+F'(X)\partial_Y\). For \(0\le j\le t\), \(\mathcal D^j(D_d H)\) has degree at most \(d_t\), norm at most \(A_t\), and order at least \(a-j\) on each cell of \(T\). Its value at \(P\) is divisible by \(Q_T^{a-j}\) by integral scaled branch evaluation, and has absolute value at most \(A_t(2Y_0)^{d_t}\) because \(m\le2Y_0\). Under (1), all these values vanish. The tangent derivation is nonzero at the smooth positive point, so the order there is at least \(t+1\).
+At each \(z\), the lemma gives \(q_z^{t+1}\mid c_z\) while the jet majorant gives \(0<|c_z|\le NJB_0Q^{b_z}\).
+Bezout and geometric integrality imply
+\(\sum_{z\in T} b_z+(t+1)\le kd\), since the positive point is distinct from all grid points. Also \(b_z\ge a\) on \(T\). Taking logarithms and summing over \(U\) yields (3), hence (2), and the last assertion. No claim about the multiplicity of other roots of the residual resultant is needed.
+\end{proof}
+
+\section{A concentration-sensitive height bound}
+Let \(\rho=|T|/k^2\), and suppose for some \(0<\delta<1\) and \(\rho+\delta\le\alpha\le1\) that
+\[
+ \log Q_T\ge \alpha\log R_*.
+\]
+\begin{corollary}
+There is a constant \(C_\delta\), independent of \(k,n,m,T\), such that
+\[
+ \boxed{\log(n+k-1)\le C_\delta (|T|+\log(2k)).}                  \tag{4}
+\]
+This is a necessary condition for both parities. In particular, for the complete assigned support of density at most \(1-\delta\), it bounds the height by \(O_\delta(|S|+\log k)\) without a transverse-section or last-minimum hypothesis.
+\end{corollary}
+\begin{proof}
+For sufficiently large \(k\) depending on \(\delta\), choose \(a=k^2\), \(\lambda=\min(2\rho,(\rho+\alpha)/2)\), \(d=\lceil\lambda ak\rceil+k\), and \(t=\lfloor\delta a/8\rfloor\).
+Here \(\lambda>\rho\), \(\alpha-\lambda\ge\delta/2\), and \(\rho/(\lambda-\rho)\le\max(1,2/\delta)\). Moreover \(kd\le4as\), \(N\ge kd-k^2/2>as\), and \(as/(N-as)=O_\delta(1)\). The elementary Chebyshev estimate \(\log M=O(k)\) gives \(\log Q=O(k)\), and therefore \(\log(NJB_0)=O_\delta(ak)\), because \(N=O(k^4)\). We also have \(\log A_t=O_\delta(ak\log(2k))\) by \(\log D_d=O((d+k)\log(2k))\), \(F'(1)\le k\,k!\), \(d_t=O(ak)\), and \(t\le a\).
+The coefficient of \(\log Y_0\) in the comparison of the logarithms of the two sides of (1), using \(\log Q_T\ge\alpha(k\log Y_0-k\log k-\log M)\), is at least
+\[
+ (a-t)\alpha k-d-t(k-2)
+ \ge \delta ak/2-k-1-2tk\ge\delta ak/8.
+\]
+Thus either \(\log Y_0=O_\delta(\log(2k))\), or (1) holds. In the latter case (2), \(t+1\ge\delta a/8\), and \(kd\le4as\) show \(\log Q_T=O_\delta(ks)\). Since \(\alpha\ge\delta\), the lower bound on \(R_*\) implies (4).
+For the finitely many \(k\) below the chosen threshold, use a larger fixed multiple of \(k^2\) in the choice of \(a\) (depending only on \(\delta\)), so that \(\delta a/4-k-1\) in the degree estimate after multiplication by \(k\) has the required positive slack. The same estimates, with adjusted constants, apply. Equivalently these bounded lengths can be handled directly by choosing \(a\) arbitrarily large for each fixed \(k,T\) with the same strict inequality \(\rho<\alpha\).
+\end{proof}
+For example, at any hypothetical sequence with \(\log Y_0/\log k\to\infty\), a subset carrying a fixed fraction of \(R_*\) and having density bounded strictly below that fraction must contain \(\gg_\delta\log Y_0\) cells. In an exponential height regime this is a restriction on prime-mass concentration; it does not imply a contradiction at every height. The result also does not cover a fully occupied grid with perfectly uniform mass. It is not asserted to improve all earlier global height or energy bounds (in particular Part XLVII and LXVIII); the different feature is the subset-wise certificate and the absence of a transverse-section assumption.
+
+\paragraph{Verification and limits.}
+The companion script check_multiplicity_transfer.py completed 400 exact polynomial multiplicity-transfer controls with rational parameter, 400 products with integral scaled branch expansions, nine actual grid-section resultant/degree checks and 27 first-jet majorant checks. The controls do not assume a global positive ratio-four solution. The general argument above is mathematical, not kernel checked; Lean/Lake are unavailable. No new length was excluded, and no literature priority or uniform impossibility claim is made. The underlying p-adic Taylor expansion, Bezout and pigeonhole arguments are classical. The next target is a substantially sharper distribution restriction (or a sharp short transverse-section bound) that applies to all matching-prime distributions, not only concentrated subsets.
+\end{document}
