@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{All-prime tangent bounds and quadratic identities at degree-two matching vertices}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We return from abstract separator constraints to the exact
+consecutive-product equation. We prove an elementary square-root bound on
+each full common divisor after an explicit factorial-free clipping loss.
+If the first tangent coefficient cancels exactly, the second cannot cancel
+at a slope between one and four. We then use the first tangent congruence
+to give a nonzero quadratic polynomial of logarithmic height \(O(k)\)
+vanishing at any hypothetical representation with a degree-two clipped
+matching vertex. Part VII's published-input Matveev separation excludes
+such a vertex above \(Ck\log(2k)\). These results are necessary local
+restrictions, not uniform impossibility. Earlier Part XXXI obtains
+stronger fragmentation at very large length thresholds; no superiority
+over all earlier asymptotic estimates, new length exclusion, or publication
+priority is claimed.
+
+\section{All-prime tangent congruences}
+Use zero-based indices and positive starts. Suppose
+\[
+ F(T)=\prod_{s=0}^{k-1}(T+s),\quad F(m)=4F(n),
+ \quad k\ge2,\quad m\ge n+k,\quad n\ge1.
+\]
+Put \(M=\operatorname{lcm}(1,\ldots,k)\), \(Y_0=n+k-1\),
+\(A_i=m+i,\ B_j=n+j\), and
+\[
+ \lambda_i=(-1)^i\binom{k-1}{i},\quad
+ S_i=\sum_{s\ne i}(s-i)^{-1}=H_{k-1-i}-H_i,
+ \quad H_r=\sum_{s=1}^r1/s,\ H_0=0.
+\]
+In particular \(F'(-i)=(k-1)!/\lambda_i\) and \(MS_i\in\mathbb Z\).
+For a cell write \(g=\gcd(A_i,B_j)\),
+\(q=g/\gcd(g,M)\), and \(a=A_i/g,\ b=B_j/g\).
+Since the blocks are disjoint, \(1<a/b<4\): pair the other \(k-1\)
+later factors arbitrarily with the other earlier factors and use the
+full quotient four. Exact expansion at the two grid roots gives
+\[
+ \lambda_j a\,\prod_{s\ne i}\left(1+\frac{ga}{s-i}\right)
+ =
+ 4\lambda_i b\,\prod_{s\ne j}\left(1+\frac{gb}{s-j}\right).
+ \tag{1}
+\]
+For every prime dividing \(q\), the rational number \(z=g/M\) has
+positive valuation equal to \(v_p(q)\). Each product in (1) is a
+polynomial in \(z\) with integral coefficients, since \(s-i\mid M\)
+and \(s-j\mid M\). Reduction gives the first congruence
+\[
+ \boxed{q\mid \lambda_j a-4\lambda_i b,\qquad
+ q^2\mid \lambda_j A_i-4\lambda_i B_j.}                  \tag{2}
+\]
+The latter follows since \(q\mid g\). This proof includes small primes
+with high powers; it does not divide by a possibly nonunit
+\(\lambda_i\) modulo such primes.
+
+\begin{lemma}[No exact second tangent cancellation]
+If \(\lambda_j a=4\lambda_i b\) with \(1<a/b<4\), then
+\(aS_i-bS_j\ne0\).
+\end{lemma}
+\begin{proof}
+The tangent equality implies that the two signed binomial coefficients
+have the same sign and \(|\lambda_i|<|\lambda_j|\).
+The sequence \(S_i\) is strictly decreasing, positive to the left
+of the center \((k-1)/2\), negative to its right, and zero at the
+center if it is an integer. If the two \(S\)'s have opposite signs,
+or just one is zero, the desired inequality is immediate. Both cannot
+be zero, since that would give \(i=j\) and \(a/b=4\).
+If both are positive, the binomial coefficients strictly increase
+in absolute value on this half, so \(i<j\), and
+\(aS_i>bS_j\). If both are negative, their absolute binomial
+coefficients strictly decrease on the right half, so \(i>j\), and
+\(aS_i<bS_j\). This exhausts the cases.
+\end{proof}
+If the first coefficient in (2) vanishes as an integer, (1) implies
+equality of the two products (their common leading multiplier is
+nonzero). Subtract and divide by \(z\) as a rational identity evaluated
+at \(g/M\). The constant term is \(M(aS_i-bS_j)\); all other terms
+are multiples of \(z\) with integral coefficients. Thus
+\[
+ \boxed{q\mid M(aS_i-bS_j)\ne0.}                         \tag{3}
+\]
+There is no assumption that \(g/M\) is integral at primes not dividing
+\(q\). Equations (2)--(3) are proved separately at the primes that do
+divide \(q\).
+
+\begin{theorem}[Uniform square-root bound]
+Define the integer
+\[
+ C_k=\max\{8\,2^{k-1},\,5MH_{k-1}\}.
+\]
+Then every cell satisfies
+\[
+ \boxed{gq\le C_kY_0,\qquad q^2\le C_kY_0,\qquad
+        g^2\le MC_kY_0.}                                \tag{4}
+\]
+Moreover an exact first tangent equality at any cell forces
+\[
+ \boxed{n\le 5M^2H_{k-1}\,4^{k-1}.}                    \tag{5}
+\]
+\end{theorem}
+\begin{proof}
+If the first integer in (2) is nonzero, its absolute value is
+at most \(2^{k-1}(a+4b)\le8\,2^{k-1}Y_0/g\), since \(a<4b\)
+and \(b\le Y_0/g\). Otherwise use (3), whose absolute value is
+at most \(5MH_{k-1}Y_0/g\). This proves the first bound.
+Use \(q\le g\le Mq\) for the remaining bounds in (4).
+In the exact tangent case the reduced denominator of
+\(a/b=4\lambda_i/\lambda_j\) is at most \(2^{k-1}\),
+so \(b\le2^{k-1}\). Equation (3) then gives
+\(q\le5MH_{k-1}2^{k-1}\) and \(n\le B_j=gb\le Mqb\),
+which proves (5).
+\end{proof}
+Since \(\log M=O(k)\) by the elementary Chebyshev estimate,
+this gives \(g\le \sqrt{Y_0}\exp(O(k))\) at all cells.
+In particular if \(\log n/k\to\infty\), then every full common
+divisor is at most \(n^{1/2+o(1)}\), with no excluded exceptional
+heavy cell. The first tangent equality is impossible in this
+asymptotic regime by (5). No uniform constant-energy bound follows.
+
+\section{Per-vertex clipped residuals}
+Write \(q_{ij}=\gcd(A_i,B_j)/\gcd(\gcd(A_i,B_j),M)\).
+As in Localized-Fragmentation.tex, the positive prime-power labels
+of these cells are pairwise coprime. Here a vertex is incident to a
+cell precisely when \(q_{ij}>1\).
+\begin{lemma}
+The residual integers
+\[
+ R_i=\frac{A_i}{\prod_j q_{ij}},\qquad
+ T_j=\frac{B_j}{\prod_i q_{ij}}
+\]
+satisfy \(R_i\mid4M^2\) and \(T_j\mid M^2\).
+\end{lemma}
+\begin{proof}
+Fix \(p\), put \(h=v_p(M)=\lfloor\log_p k\rfloor\), and let
+\(E_A=\max(0,\max_i v_p(A_i)-h)\), with \(E_B\) similarly.
+At most one term on each side has valuation greater than \(h\),
+since \(p^{h+1}>k\). The total valuation on each side is the sum
+of the counts of multiples at levels \(p^r\) for \(1\le r\le h\),
+plus its excess \(E_A\) or \(E_B\).
+Each of the two counts at a given low level differs by at most one.
+Their total difference lies between \(-h\) and \(h\).
+Because the full product valuation difference is
+\(\delta=v_p(4)\), we have
+\[
+ E_A-E_B\le h+\delta,\qquad E_B-E_A\le h.
+\]
+If both excesses are positive, their minimum is exactly the
+valuation of the unique clipped matching label at this prime.
+If either is zero, no such label occurs.
+All other terms have valuation at most \(h\). After removing the
+clipped label, the maximum remaining term valuation is at most
+\(2h+\delta\) on the later side and \(2h\) on the earlier side.
+This proves the asserted divisibilities, including \(p>k\)
+where \(h=0\).
+\end{proof}
+\begin{corollary}[Elementary minimum degree]
+If \(n\ge k\) and \(n>32C_kM^4\), every vertex of the clipped
+matching graph has degree at least two.
+\end{corollary}
+\begin{proof}
+A vertex of degree zero or one has the product of its clipped
+labels at most \(\max(1,\sqrt{C_kY_0})\) by (4).
+But this product is at least \(n/(4M^2)\) by the residual lemma.
+Since \(Y_0<2n\), squaring implies \(n\le32C_kM^4\).
+\end{proof}
+The threshold has logarithm \(O(k)\). In this range every original
+factor has at least two distinct primes whose valuations are high
+enough to contribute to the clipped labels. This is an explicit
+all-length elementary necessary condition, not an improvement over
+all of the earlier large-length fragmentation theorems.
+
+\section{Degree-two vertices give a quadratic identity}
+Assume a later vertex \(i\) has exactly two clipped labels
+\(u=q_{ij_1}>1,\ v=q_{ij_2}>1\), with \(j_1\ne j_2\).
+Put \(R=R_i\), so \(A_i=Ruv\), \(R\mid4M^2\).
+By (2) the two integers
+\[
+ h_\ell=\frac{\lambda_{j_\ell}A_i-4\lambda_i B_{j_\ell}}
+                  {q_{ij_\ell}^2},\qquad \ell=1,2
+\]
+are well defined. Multiplying yields the exact identity
+\[
+ R^2(\lambda_{j_1}A_i-4\lambda_i B_{j_1})
+      (\lambda_{j_2}A_i-4\lambda_i B_{j_2})
+       -h_1h_2 A_i^2=0.                                \tag{6}
+\]
+Since \(0<B_j/A_i<1\), division by \(A_i^2\) bounds
+\[
+ |h_1h_2|\le25 R^2\,4^{k-1}.
+\]
+No bound on the two separate integer quotients is necessary.
+Replacing \(A_i\) by \(X+i\), \(B_{j_\ell}\) by \(Y+j_\ell\)
+in the left side of (6) gives a nonzero integer polynomial
+of degree two, since its \(Y^2\) coefficient is
+\(16R^2\lambda_i^2\ne0\).
+All its coefficients have absolute value at most
+\(256 R^2\,4^{k-1}(k+1)^2\), by expansion.
+The logarithm of this bound is \(O(k)\).
+
+For an earlier vertex \(j\) of degree two, with neighbors
+\(i_1,i_2\), put \(T=T_j\), so \(B_j=T q_{i_1j}q_{i_2j}\),
+\(T\mid M^2\), and use
+\[
+ h_\ell=\frac{\lambda_j A_{i_\ell}-4\lambda_{i_\ell} B_j}
+                  {q_{i_\ell j}^2}.
+\]
+The exact identity is now
+\[
+ T^2(\lambda_j A_{i_1}-4\lambda_{i_1} B_j)
+      (\lambda_j A_{i_2}-4\lambda_{i_2} B_j)
+       -h_1h_2 B_j^2=0.                                \tag{7}
+\]
+Since \(A_i/B_j<4\), the quotient product is at most
+\(64T^2\,4^{k-1}\) in absolute value.
+The \(X^2\) coefficient of the corresponding polynomial is
+\(T^2\lambda_j^2\ne0\). The same coefficient bound with \(T\)
+replacing \(R\) holds (or use the larger harmless constant 1024).
+Thus both parities and both types of vertex yield an actual
+quadratic relation with small coefficients, not merely an
+approximation to a zero or a relation involving a chain.
+
+\begin{theorem}[Degree-two exclusion at high height]
+There is an effective absolute constant \(C\) such that, for every
+\(k\ge5\), a hypothetical solution with
+\[
+ \log n>C k\log(2k)
+\]
+has clipped matching minimum degree at least three.
+\end{theorem}
+\begin{proof}
+The elementary degree-one bound covers the zero- and one-degree
+cases for sufficiently large \(C\).
+For degree two use the exact polynomial (6) or (7).
+The uniform separation lemma of Part VII
+(\texttt{lengths/part7/Matveev-Energy.tex}, equation (1))
+states that a nonzero integer polynomial of total degree
+\(D<k/2\), coefficient maximum \(H\), vanishing at the
+ratio-four point has
+\[
+ \log(n+k-1)\ll D^3\log(2D)\log(2k)
+                   \bigl(D+\log((D+1)H)\bigr).
+\]
+The change from one-based to zero-based starts is harmless:
+translate both variables by one, which multiplies the
+coefficient bound for \(D=2\) by an absolute constant.
+Here \(D=2<k/2\) and \(\log H=O(k)\), giving the desired
+contradiction. This uses the published Matveev theorem through
+the earlier written lemma, not an independent proof of it.
+\end{proof}
+In particular the clipped graph then has at least \(3k\) edges.
+Removing high powers of primes \(p\le k\) can remove at most
+\(\pi(k)\) edges, so the rough graph has at least \(3k-\pi(k)\)
+edges and degree at least three except possibly at \(2\pi(k)\)
+vertices. These edge counts do not improve the prior
+superlinear-support estimates at comparable heights. The advantage
+here is an explicit local obstruction at a single vertex, independent
+of path length, genericity, or the shape of the rest of the graph.
+The constant in the \(Ck\log(2k)\) height threshold has not been
+optimized; it cannot be assumed to lie below the even Runge cap.
+Nor does the argument treat vertices of arbitrary larger degree.
+
+\paragraph{Exact checks and literature.}
+The companion standard-library program checks 338349 ordered
+tangent pairs for \(2\le k\le100\), of which 5264 have slopes in
+\((1,4)\); it verifies all 5264 second-coefficient nonvanishings.
+It also performs 1000 first and 1000 second scaled-product
+congruence checks, 500 prime-local residual controls, and 200
+row plus 200 column exact quadratic identities with CRT-generated
+local data. These synthetic controls are not positive ratio-four
+solutions and do not formally verify the analytic separation
+lemma. All assertions passed. The tangent congruence for rough
+primes and pairwise heavy-cell separation occur in earlier
+Heavy-Cells-Secants.tex; the new argument includes clipped small
+primes and resolves exact tangent cancellation at a single cell.
+The local degree-two approach differs from Part XXV's eight-edge
+chain theorem. No exhaustive priority comparison, Lean replay,
+new individual length exclusion, or proof of uniform impossibility
+is claimed. External input: E. M. Matveev, \emph{An explicit lower
+bound for a homogeneous rational linear form in the logarithms of
+algebraic numbers. II}, Izv. Math. 64 (2000), 1217--1269,
+\url{https://doi.org/10.1070/IM2000v064n06ABEH000314}.
+\end{document}
