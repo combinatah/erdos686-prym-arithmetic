@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Odd-prime weighted norm bounds and the two-factor obstruction at lengths divisible by eight}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We extend the unrestricted primitive-witness norm bound to a class of odd primes. The bound for covered small primes has aggregate logarithmic size \(O(e\log k)\). We also prove that at \(8\mid k\) the whole negative-weight Gauss region in which both coordinates have negative valuation necessarily has a two-factor splitting. At integral weights these are exactly two irreducible factors. This identifies a limitation, not an impossibility proof, of the preceding single-field approach. No new length exclusion, publication priority, general arithmetic tensor comparison theorem, or Lean kernel verification is claimed.
+
+\section{The two-factor obstruction at two}
+Write \(F(T)=F_k(T)=\prod_{i=0}^{k-1}(T+i)\) and \(U_k(T)=T(T+k-1)\). If \(k=2^s r\), \(r\) odd, \(s\ge2\), then
+\[
+ F_k(T)\equiv U_k(T)^{k/2}\pmod{2^{s-1}}.
+\]
+For \(s=2\) this follows by reducing the consecutive factors modulo two. For the induction from length \(n=2^{s-1}r\) to length \(k=2n\), use \(F_{2n}(T)=F_n(T)F_n(T+n)\equiv F_n(T)^2\bmod 2^{s-1}\), then square the congruence at length \(n\), and use \(U_{2n}(T)=U_n(T)+nT\). The squared error is divisible by \(2^{s-1}\) since \(s\ge3\).
+The exact symmetric pairing gives \(F_k(T)=\Phi(U_k(T))\), with
+\[
+ \Phi(U)=\prod_{i=0}^{k/2-1}(U+i(k-1-i)).
+\]
+Substitution of the monic \(U_k(T)\) is injective over every coefficient ring (by highest nonzero degree), so the congruence holds for \(\Phi(U)\equiv U^{k/2}\) as well.
+
+\begin{theorem}
+If \(8\mid k\), let \(K_B\) be the completion of \(\mathbb Q_2(Y)\) for the Gauss valuation \(\nu(Y)=-B\), where \(B>2/k\) is rational and \(\nu(2)=1\).
+Then \(F_k(X)-4F_k(Y)\) is a product of two monic factors in \(K_B[X]\), each of degree \(k/2\). If \(B\) is integral, these are both irreducible and each defines a totally ramified extension of degree \(k/2\).
+\end{theorem}
+\begin{proof}
+Put \(d=k/4\), \(U=U_k\), so \(\Phi(U)\) has degree \(2d\). The congruence above gives
+\(\Phi(U)=U^{2d}(1+Q(1/U))\) with \(Q\in4V\mathbb Z[V]\), \(V=1/U\).
+There is a formal square root \(A(V)\in1+2V\mathbb Z_2[[V]]\) of \(1+Q(V)\): compare coefficients recursively in \(A^2=1+Q\); the next coefficient times two is divisible by four, since all previously determined nonconstant coefficients are even. The series converges at every positive valuation \(V\), and is then a unit.
+Put \(S(U)=U^dA(1/U)\); this gives \(S(U)^2=\Phi(U)\) whenever \(\nu(U)<0\).
+
+Every root \(X\) of the curve equation has \(\nu(X)=-B+2/k<0\), by monicity and integrality of \(F_k\), and similarly \(\nu(U(X))=-2B+4/k<0\). The polynomial \(\Phi(T)-4\Phi(U(Y))\) is separable over \(K_B\): a common root with its derivative would be algebraic over the constant field \(\mathbb Q_2\), with algebraic constant \(\Phi\)-value, contrary to transcendence of \(\Phi(U(Y))\). It has \(2d\) distinct roots, all of valuation \(-2B+4/k\). Each satisfies exactly one of \(S(T)=2S(U(Y))\) and \(S(T)=-2S(U(Y))\).
+
+To count these sign classes choose \(\gamma\) in a finite algebraic extension of \(K_B\) with \(\nu(\gamma)=2B-4/k\), and write \(V=1/T=\gamma Z\). Write \(C=2S(U(Y))\). We have \(\nu(C\gamma^d)=0\). Each sign equation becomes
+\[
+ A(\gamma Z)\mp C\gamma^d Z^d=0.
+\]
+The coefficients tend to zero in the valued field; the constant and degree-\(d\) coefficients are units, and every coefficient of higher degree has positive valuation. Strassmann's theorem bounds the number of distinct zeros in the closed unit ball by \(d\), applied in a finite complete extension containing \(\gamma\) and all the roots. All \(2d\) roots are in one or the other sign class with \(Z\) a unit. Each class therefore contains exactly \(d\) roots. The sign is invariant under the absolute Galois group of \(K_B\) because the valuation extends uniquely and the convergent series has coefficients in the base field. The sign classes give two polynomial factors over \(K_B\), each of degree \(d\) in \(U\). Each \(U\)-root gives two distinct \(X\)-roots (the possible repeated-root value of \(U(X)=T\) is a constant, so cannot solve the transcendental equation). Substitution gives the claimed factors of degree \(2d=k/2\) in \(X\).
+
+For integral \(B\), the base value group is \(\mathbb Z\). The fractional valuation of any \(X\) has exact denominator \(k/2\); hence the ramification index of any root extension is a multiple of \(k/2\). Since it belongs to one of the two degree-\(k/2\) factors, its degree and ramification index are both \(k/2\).
+\end{proof}
+This proves reducibility throughout the specified negative-coordinate region; it is not a claim about every completion of the function field or the global polynomial over \(\mathbb Q_2(Y)\). The preceding full-degree valuation-basis approach cannot extend to this region at \(8\mid k\). Strassmann's theorem is classical; e.g. see \url{https://people.maths.bris.ac.uk/~malab/PDFs/Strassmann.pdf}. The specific sign splitting follows from the consecutive-product congruence.
+
+\section{Odd-prime mixed residue--ramification bases}
+Let \(p\) be an odd prime and write \(k=qr\), \(q=p^s\), \(p\nmid r\). Assume that \(T^r-4\) is irreducible over \(\mathbb F_p\) (the degree-one case is included).
+We cover the following alternatives:
+\begin{enumerate}
+\item \(s=0\), with \(B=1/k\);
+\item \(s\ge1\) and \(4^{p-1}\not\equiv1\bmod p^2\), with \(B=2/(p-1)\);
+\item \(s=1\) and \(r>1\), with \(B=1/(p-1)\), without the non-Wieferich condition.
+\end{enumerate}
+For any overlap of the cases one can choose the smaller applicable weight. In particular all alternatives require odd \(k\), since a binomial \(T^r-4\) of even degree is reducible at odd primes. The binomial condition is explicitly decidable, for example by the classical finite-field irreducible-binomial criterion of Lidl and Niederreiter, \emph{Finite Fields}, Theorem 3.75.
+
+\begin{theorem}
+In the corresponding Gauss completion with \(\nu(Y)=-B\), every root \(X\) of the ratio-four equation generates an extension of degree \(k\). In cases 2 and 3 its ramification index is \(q\) and its residue degree is \(r\). In case 1 the extension is unramified of residue degree \(k\).
+Expand any polynomial of \(X\)-degree \(<k\) uniquely in the monic basis
+\[
+ H=\sum_{i=0}^{r-1}\sum_{j=0}^{q-1}
+ a_{ij}(Y)X^i(X^r-4Y^r)^j.
+\]
+Then at every root
+\[
+ \boxed{\nu(H)=\min_{i,j}\bigl(\nu(a_{ij}(Y))-B(i+rj)+j/q\bigr).}
+\]
+If \(H\ne0\) has some ordinary polynomial coefficient of valuation at most zero, then \(\nu(H)\le0\).
+\end{theorem}
+\begin{proof}
+Let \(B=b/d\) in lowest terms. The base value group is \((1/d)\mathbb Z\) and its residue field is \(\mathbb F_p(t)\), with \(t=\overline{p^bY^d}\) transcendental; this follows by grouping tied polynomial terms according to exponents modulo \(d\) and then taking quotients.
+Every \(X\)-root has \(\nu(X)=\nu(Y)=-B\). The residue \(\rho=\overline{X/Y}\) satisfies \(\rho^k=4\), hence \(\rho^r=4\) in characteristic \(p\). By the binomial hypothesis its degree is \(r\) over \(\mathbb F_p(t)\), since finite-field irreducibility persists over a purely transcendental extension.
+
+For \(q=1\) this already supplies a residue basis of size \(k\). For \(q>1\), put \(J=(p-1)p^{s-1}\). In characteristic \(p\),
+\[
+ F(T)=(T^p-T)^{k/p}=(T^{p^s}-T^{p^{s-1}})^r.
+\]
+Thus every coefficient of \(T^{k-i}\) with \(1\le i<J\) is divisible by \(p\), and that at \(i=J\) is \(-r\bmod p\).
+In case 2, the relative correction \(F(T)/T^k-1\) has valuation \(>1\) at both \(T=X,Y\): for \(i<J\) use \(1+iB>1\), and for \(i\ge J\) use \(JB\ge2\).
+With \(Z=(X/Y)^r\), the ratio-four equation implies \(\nu(Z^q-4)>1\).
+The non-Wieferich condition gives \(v_p(4^q-4)=1\), because \(q-1=(p-1)(1+p+\cdots+p^{s-1})\) and the second factor is prime to \(p\). Therefore \(\nu(Z^q-4^q)=1\).
+
+In case 3, \(q=p\), \(J=p-1\), \(B=1/J\), and \(t=\overline{pY^J}\). The first relative correction has valuation precisely one; all others have higher valuation. Taking residues gives
+\[
+ \overline{(Z^p-4)/p}= -4r(1-\rho^{-J})/t.
+\]
+Its coefficient of \(1/t\) is nonzero, since \(r>1\) and the irreducible binomial implies \(\rho\notin\mathbb F_p\). Subtract the constant residue \(\overline{(4^p-4)/p}\); the result remains nonzero by transcendence of \(t\). Hence here too \(\nu(Z^q-4^q)=1\), even if \(v_p(4^{p-1}-1)>1\).
+
+In either wild case \(Z-4\) has positive valuation. Expand \(Z^q-4^q\) in \(Z-4\). Every intermediate binomial coefficient is divisible by \(p\), so its term has valuation strictly greater than one. Thus \(\nu(Z-4)=1/q\). The base value group in both wild cases has denominator dividing \(p-1\); the \(q\) fractional classes \(j/q\) are distinct modulo this group.
+
+For fixed \(j\), independence of \(1,\rho,\ldots,\rho^{r-1}\) over the base residue field prevents cancellation among the terms \(a_{ij}X^i\) of minimal valuation, after writing \(X^i=Y^i(X/Y)^i\) and normalizing by a base-field element. Multiplication by \((X^r-4Y^r)^j\) adds \(j/q-rBj\); distinct \(j\)'s lie in distinct classes modulo the base value group. This proves the exact minimum formula and the independence of all \(k\) basis elements over the completed field. The degree and the asserted residue/ramification degrees follow by the fundamental inequality. The basis change and its inverse are integral over \(\mathbb Z_p[Y]\) by triangularity, so a polynomial with an ordinary coefficient of valuation \(\le0\) has a transformed coefficient with that property. The weights \(-B(i+rj)+j/q\) are all nonpositive (in the wild cases \(rB\ge1/q\)). The Gauss weight of \(Y\) is negative. This proves the final assertion.
+\end{proof}
+For example, at every odd prime-power length \(k=p^s\), \(p\) itself is covered whenever it is not base-2 Wieferich, since \(r=1\). Case 3 also works with four replaced by any integer \(p\)-adic unit \(c\) for which \(T^r-\bar c\) is irreducible: in the proof replace the lift 4 by \(c\). The transcendental term is what removes the non-Wieferich restriction in that case.
+
+\section{Consequences for jet Smith exponents}
+Retain \(M=\operatorname{lcm}(1,\ldots,k)\), \(K_0=k!M\), \(w=F(Y)/K_0\). Use the scaled integral basis
+\[
+ \binom{-X}{i}\binom{-Y}{j}w^v,\qquad
+ 0\le i,j<k,\quad 0\le v<L,\quad i+j+kv\le e .
+\]
+Let \(\tau\) denote the largest nonzero Smith factor of projection of this degree-bounded lattice to the first \(L\) local \(w\)-jets on the omitted set \(O\), with \(h=|O|-\lfloor ke/L\rfloor>0\). The grid branches are integral in the scaled parameter by the implicit equations of Scaled-Jet-Saturation.tex.
+
+\begin{corollary}
+At every odd prime covered by the preceding theorem, the complementary projection has full column rank and
+\[
+ h\,v_p(\tau)\le \bigl(v_p(K_0)+kB\bigr)ke .
+\]
+If \(p\le k\) and \(h\ge\delta k^2\), this implies \(v_p(\tau)\le 4e/(\delta(p-1))\). In particular, if \(\mathcal P\) is any set of covered odd primes at most \(k\),
+\[
+ \sum_{p\in\mathcal P} v_p(\tau)\log p
+ \le \frac{12e}{\delta}\log k.
+\]
+\end{corollary}
+\begin{proof}
+A primitive scaled coefficient vector has some ordinary coefficient of valuation at most zero, by integral monic division in \(Y\) by \(F(Y)\), substitution of \(K_0w\) for \(F(Y)\), and integral conversion of ordinary monomials to the binomial basis. The full grid norm \(N_H(w)=\prod H(X_i(w),Y_j(w))\) is a polynomial of degree at most \(ke\) by the pole orders of the \(k^2\) factors, and has integral coefficients by the local series at the grid. If the indicated jets are divisible by \(p^b\), every norm coefficient is divisible by \(p^{bh}\), since at most \(\lfloor ke/L\rfloor\) of the selected factors in a contributing product can use an order at least \(L\).
+
+On \(\mathbb Q_p(w)\) take the Gauss weight \(-D=-v_p(K_0)-kB\). Each \(Y\)-root has valuation \(-B\), and the restriction is the required Gauss valuation: writing \(B=b_0/d_0\) reduced, the unit \(p^{b_0}Y^{d_0}\) has transcendental residue, since its \(k\)-th power has residue that of \(p^{kb_0}K_0^{d_0}w^{d_0}\). The latter is transcendental by the Gauss definition. The odd-prime theorem gives \(\nu(H)\le0\) for every root pair and prevents zero factors. Therefore \(0\ge\nu(N_H)\ge bh-Dke\). Exact zero jets would force a nonzero polynomial of degree at most \(ke\) to have order at least \(L|O|>ke\), impossible. Smith form supplies a primitive vector realizing the largest exponent, proving the first bound.
+
+For \(p\le k\), \(v_p(K_0)\le2k/(p-1)\), by Legendre's formula and \(v_p(M)=\lfloor\log_p k\rfloor\le k/(p-1)\). All three weight choices give \(kB\le2k/(p-1)\). Finally \(v_p(k!)\ge\lfloor k/p\rfloor\ge k/(2p)\), so \(1/(p-1)\le3v_p(k!)/k\) for odd \(p\). Summing with \(\log p\) and using \(\log k!\le k\log k\) proves the aggregate estimate.
+\end{proof}
+
+\begin{corollary}
+For every even \(k\ge4\), restrict the scaled coefficient lattice to \(X\)-degree \(<k/2\); denote its largest projection Smith factor by \(\tau_{\rm low}\). Then
+\[
+ h\,v_2(\tau_{\rm low})\le (v_2(K_0)+k)ke .
+\]
+In particular at least half of the Smith factors of the full complementary projection have 2-adic valuation at most \(3e/\delta\) when \(h\ge\delta k^2\).
+\end{corollary}
+\begin{proof}
+At the Gauss weight \(\nu(Y)=-1\), every \(X\)-root has valuation \(-1+2/k\). For \(X\)-degree \(<k/2\), the powers of \(X\) have distinct fractional valuations over the base field; no cancellation is possible. The same norm proof applies without any claim of irreducibility of the entire local polynomial. The degree restriction is a direct summand of the scaled basis and contains at least half its columns: for any fixed \(j,v\), it retains at least half of the consecutive permitted \(i\)'s. The full projection is injective under \(h>0\), by the characteristic-zero irreducibility theorem and Bezout as in Orthogonal-Grid-Irreducibility.tex. If a full-column-rank matrix has \(N\) columns and a direct summand of rank \(R\) on which the largest exponent is at most \(C\), it cannot have more than \(N-R\) Smith exponents greater than \(C\): their Smith-coordinate subspace over \(\mathbb Q_p\) would intersect the restricted subspace nontrivially; a primitive integral vector in the intersection would map into \(p^{\lfloor C\rfloor+1}\), contradiction. Use \(C=(v_2(K_0)+k)ke/h\le3e/\delta\).
+\end{proof}
+This does not bound the largest factor at \(8\mid k\); the remaining half can include that factor. The unrestricted odd-prime theorem likewise does not cover all small odd primes (and its binomial hypothesis fails for even \(k\)). It controls the full projection, not short-section coefficient heights or the residual singleton.
+
+\paragraph{Verification and literature scope.}
+The accompanying script was executed locally using exact SymPy rational resultants and coefficient valuations. It passed 85 first ratio-four resultant tests (including the mixed case \(k=21,p=7\) with \(B=1/6\)), six iterated norms with degree checks, three additional Teichmuller-lift multiplier controls at \(p=7,k=21,c=18\) with \(c^6\equiv1\bmod49\), ten low-\(X\)-degree norm controls at \(k=8,16\), and 32 symmetric-product congruence checks at multiples of eight up to 256, with 4352 integral square-root coefficient checks. These finite tests are supporting evidence, not formal verification or tests of global ratio-four solutions. Lean and Lake were unavailable. The argument uses classical Gauss valuations, residue-field independence, binomial irreducibility and Strassmann's theorem. A targeted literature search did not identify the specific two-factor classification for these consecutive-product Gauss completions or the corresponding jet bounds. Publication priority remains unestablished. The natural next problem is to handle arbitrary witnesses in the split completion by comparing their remainders in the two factors, rather than seeking another full-degree valuation basis.
+\end{document}
