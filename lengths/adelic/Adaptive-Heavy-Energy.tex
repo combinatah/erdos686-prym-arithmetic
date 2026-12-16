@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Adaptive full-grid heavy energy with maximum-contact cost}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.}
+We extend Quotient-Contact-Energy.tex from the exceptional curve to
+all cells above a chosen weight cutoff. Keeping the actual maximum
+contact order in the integer interpolation height budget improves
+the cutoff at Runge-scale heights, using the earlier Part XXXV
+maximum-gcd theorem. We do not bound the energy of the light entries
+by a constant. In particular the result does not improve Part VIII's
+global square-root energy estimate or prove uniform impossibility.
+
+\section{Notation and previous inputs}
+Use positive zero-based starts \(m\ge n+k,\ n\ge1\), with
+\(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(F(m)=4F(n)\).
+Let \(L=\log n,\ K=\log(2k),\ Y_0=n+k-1,\ L_0=\log(2Y_0)\),
+\(M=\operatorname{lcm}(1,\ldots,k)\).
+Set \(g_{ij}=\gcd(m+i,n+j)\),
+\(q_{ij}=g_{ij}/\gcd(g_{ij},M)\),
+\(\widehat q_{ij}=q_{ij}/\gcd(q_{ij},M)\), and
+\[
+ z_{ij}=\log\widehat q_{ij}/L_0,\qquad Z=\max_{ij}z_{ij}\le1 .
+\]
+The labels are pairwise coprime. As in Simultaneous-Star-Contact.tex,
+ordinary integral polynomials with local curve contact \(t_{ij}\)
+have evaluations divisible by \(\prod\widehat q_{ij}^{t_{ij}}\).
+The integral scaled-branch monomial jet entries at degree \(d\) and
+order \(\ell\) are bounded by \(k^d Q^\ell\) with
+\(Q=32k^2M2^{k-1}\), so \(\log Q=O(k)\).
+For any selected monomial subspace of degree at most \(d\) of
+dimension \(N\), contact equations totaling at most \((1-\eta)N\),
+with largest contact order \(T\ge1\), admit a nonzero integer
+coefficient vector of logarithmic norm
+\[
+ O(\eta^{-1}(kT+dK+\log(2d))).
+\]
+This is the box pigeonhole argument in Quotient-Contact-Energy.tex.
+Importantly the bound uses \(T\), not \(d\).
+For \(T=0\) a constant suffices.
+
+\section{Global heavy-entry theorem}
+\begin{theorem}
+Let \(0<\tau,\delta\le1,\ D=\lceil16/\tau\rceil,\ 2D<k\).
+There is an effective absolute constant \(C\) such that
+\[
+ L>C\max\left\{
+     D^2(kZ+K)/\delta^2,\quad D^6\log(2D)K^2
+               \right\}
+ \quad\Longrightarrow\quad
+ \boxed{\sum_{z_{ij}\ge\tau}z_{ij}^2\le1+2\delta.}
+\]
+\end{theorem}
+\begin{proof}
+First consider any set of cells of weight at least \(\tau\) having
+squared mass at least \(\delta\). Stop accumulating cells when
+the mass first reaches \(\delta\), so a subset \(S\) has
+\(e=\sum_S z_{ij}^2\in[\delta,\delta+Z^2]\subseteq[\delta,2]\).
+Take \(t_{ij}=\lfloor2Dz_{ij}/e\rfloor\) on \(S\), zero elsewhere.
+Then
+\[
+ \sum t_{ij}\le2D/\tau\le\tfrac12\binom{D+2}{2},\quad
+ \max t_{ij}\le2DZ/\delta,\quad
+ \sum t_{ij}z_{ij}\ge2D-e/\tau\ge3D/2 .
+\]
+The bounds use \(\sum_S z_{ij}\le e/\tau\).
+Full monomial interpolation gives an integral nonzero \(H\)
+of degree at most \(D\), with these contacts, and logarithmic
+coefficient norm at most \(C_1D(kZ/\delta+K)\).
+If \(H(P)\ne0\), local divisibility and \(m\le2Y_0\) imply
+\(3DL_0/2\le DL_0+\log\|H\|_1\), impossible by the hypothesis.
+
+Put \(U=C_2 D(kZ/\delta+K)\) with a sufficiently large absolute
+\(C_2\). All integer divisors of the constructed polynomials,
+including quotients after removing primitive factors, and their
+irreducible factors, meet this budget by the Mahler-measure
+coefficient bound of Part VIII. Under \(L>2DU+\log2\), at most
+one primitive rationally irreducible integer polynomial of degree
+at most \(D\) and logarithmic norm at most \(U\) vanishes at \(P\).
+Indeed two coprime polynomials would have a nonzero resultant
+eliminating \(X\), of coefficient one-norm at most \(e^{2DU}\),
+with root \(n\); if both are independent of \(X\) they cannot
+have a common root by coprimality. The elementary root bound
+contradicts the inequality. This is the uniqueness argument
+of Common-Star-Contact.tex, with the new budget.
+
+If no exceptional polynomial exists, the first interpolation
+already bounds the full heavy squared mass by \(\delta\).
+Otherwise denote the unique exceptional polynomial by \(E\),
+and \(f=\deg E\le D\). If heavy cells outside its grid zero set
+had squared mass at least \(\delta\), construct the same \(H\)
+on that subset. Remove every copy of \(E\) from \(H\).
+The quotient preserves the prescribed local contact orders,
+since \(E\) is nonzero at these grid points, and still has
+degree at most \(D\) and logarithmic norm at most \(U\).
+The same divisibility forces the quotient to vanish at \(P\),
+contradicting uniqueness. Thus the off-exceptional heavy energy
+is less than \(\delta\).
+
+The exceptional curve has at most \(f^2\) grid zeros: otherwise
+the interpolation recovery lemma of Common-Star-Contact.tex
+recovers its primitive integer equation with logarithmic norm
+\(O(f^3 K)\) by cofactors of grid evaluation matrices and Bezout.
+The Matveev-based separation lemma of Part VII would then give
+\(L\ll f^6\log(2f)K^2\). The second height hypothesis excludes
+this. This step relies on the earlier written separation lemma,
+not an independent proof of Matveev.
+
+Suppose the entire exceptional grid energy is at least \(1+\delta\).
+Select cells \(S'\) with \(1+\delta\le e'\le1+\delta+Z^2\le3\),
+and put \(d=\lceil64D/\delta\rceil\).
+As in Quotient-Contact-Energy.tex prescribe
+\[
+ t'_{ij}=\left\lfloor(1+\delta/8)d z_{ij}/e'\right\rfloor.
+\]
+By Cauchy--Schwarz \(\sum_{S'}z_{ij}\le f\sqrt{e'}\).
+In the standard-monomial complement to the leading monomial
+of \(E\), of dimension \(N_E(d)=f(2d-f+3)/2\), these orders
+satisfy
+\[
+ \sum t'_{ij}\le(1-\delta/16)N_E(d),\quad
+ \sum t'_{ij}z_{ij}\ge(1+\delta/16)d,\quad
+ \max t'_{ij}\le dZ .
+\]
+Indeed the first follows from
+\((1+\delta/8)/\sqrt{1+\delta}\le1-\delta/8\)
+and \(N_E(d)\ge fd(1-\delta/128)\); the second uses
+\(f\sqrt{e'}\le2f\le\delta d/32\); the last uses \(e'\ge1+\delta\).
+The new point is the last bound, which gives an integral
+nonzero auxiliary polynomial \(G\), not divisible by \(E\),
+with logarithmic norm \(U_1=O(d(kZ+K)/\delta)\).
+The gain forces \(G(P)=0\), since \(L_0>16U_1/(\delta d)\)
+under the height hypothesis with sufficiently large \(C\).
+The asymmetric resultant between \(G,E\) then gives
+\[
+ L\le fU_1+dU+\log2
+   =O(D^2(kZ+K)/\delta^2),
+\]
+a contradiction. In this second interpolation there is no need
+for \(d<k/2\); only the exceptional polynomial's original degree
+\(f\le D<k/2\) must satisfy the separation lemma.
+Thus the entire exceptional energy is less than \(1+\delta\),
+and adding the off-exceptional heavy contribution proves the result.
+\end{proof}
+
+\section{Runge-scale consequence and limitation}
+For fixed \(c>0\), \(L\ge ckK\) and large \(k\), Part XXXV's
+written all-grid modular contact and fragmentation theorem gives
+\[
+ Z=O_c(K^{-1/3}(\log(2K))^{2/3}).
+\]
+Its polynomial length hypothesis is met with
+\(t\) of order \((K/(\log(2K))^2)^{1/3}\); this use is conditional
+on the earlier written Part XXXV proof, not its independent
+verification here.
+For any fixed \(0<\epsilon<2/3\), choose
+\(\tau=K^{-2/3+\epsilon}\), \(\delta=K^{-\epsilon/2}\).
+The first height budget is
+\(O_c(kK^{1-\epsilon}(\log(2K))^{2/3}
+       +K^{7/3-\epsilon})=o(kK)\);
+the second is a fixed power of \(K\) times \(\log(2K)\), also
+\(o(kK)\). Hence
+\[
+ \sum_{z_{ij}\ge K^{-2/3+\epsilon}}z_{ij}^2\le1+o(1).
+\]
+The theorem also bounds the rough-prime weights, when normalized
+by \(L_0\) and at the same cutoff, since they are individually
+no larger than \(z_{ij}\). Without Part XXXV, \(Z\le1\) gives
+the weaker cutoff \(K^{-1/2+\epsilon}\) for \(0<\epsilon<1/2\),
+with \(\delta=K^{-\epsilon/2}\).
+
+This is a full-grid heavy-energy bound, not a constant full-energy
+bound. The total mass is at most \(k\) in these units, so a trivial
+light-energy upper bound is \(k\tau\), still too large and even
+weaker than the Part VIII global bound. To illustrate the obstruction
+to inferring more from this result and line capacities alone,
+take any prime \(b\ge7\), \(k\) divisible by \(b\), and the abstract
+array \(z_{ij}=b/k\) on \(i+2j\equiv0\bmod b\), zero elsewhere.
+Every row and column has mass one, both diagonal families have
+mass at most one per line (their coefficients in the congruence
+are units modulo \(b\)), and the normalized energy is exactly \(b\).
+Yet all nonzero weights are below the above logarithmic cutoffs
+for large \(k\). Taking \(b=11\) even accommodates the abstract
+support budget \(k^2/8\). This is a countermodel only to sufficiency
+of these numerical conditions; it is not asserted to arise from
+integer factors or to satisfy all earlier arithmetic constraints.
+The light-entry problem and uniform ratio-four impossibility remain open.
+
+\paragraph{Verification.}
+The local companion script completed 1500 rational heavy-subset
+rounding and dimension controls, 1150 quotient energy controls,
+and 12 abstract diffuse-array checks. These are exact constituent
+checks, not global solutions, proof of the earlier external
+inputs, or Lean verification. The existing results used are
+Part VII (Matveev separation), Part VIII (Mahler factor bounds),
+Part XXXV (maximum-cell bound), and the prior star and quotient
+contact notes. No new individual block length or literature
+priority is claimed.
+\end{document}
