@@ -31,6 +31,7 @@
 
 | [Residual-Multiplicity-Certificates](Residual-Multiplicity-Certificates.tex) | Tangent derivative forcing against isolated residual roots; generic transverse sections; sharp single-section height target for eventual even-length impossibility. |
 | [Normal-Derivative-Lifts](Normal-Derivative-Lifts.tex) | Lift sections by powers of the curve equation so ordinary partial derivatives retain grid contacts and decrease degree; alternative one-section certificate with contact order four for even lengths. |
+| [Multiplicity-Transfer](Multiplicity-Transfer.tex) | Transfer a forced multiple zero at the hypothetical point into divisibility of first nonzero grid jets; explicit subset-mass certificate and concentration-sensitive height bound without transversality. |
 
 All of these are research notes, not independently refereed or fully formalized proofs. Literature priority is not established. Classical techniques and earlier literature are distinguished within the manuscripts. The ATG-Spectral-Comparison note explicitly applies the December 14 comparison in its matrix and shared-label cases, which also have elementary proofs. No general higher-order coupled tensor contradiction is claimed.
 
@@ -54,3 +55,5 @@ Ten additional even lengths 16412–16430 passed exact local lower/upper replay 
 The residual multiplicity note reduces the eventual even-length exclusion, conditional on the stated prior height and gap inputs, to one squarefree-residual integral section of degree at most 5k/2, contact order five, and logarithmic coefficient height O(k log k) for each mask of size at most 0.3k². Generic existence is proved; the sharp coefficient bound is not. The unrestricted odd-length problem remains open.
 
 The normal-derivative lift gives an alternative sharp target: a squarefree-residual ambient representative of degree at most floor(2.9k), contact order four on each assigned cell, and contact order three for both ordinary first partial derivatives. Its logarithmic coefficient height would need to be O(k log k). Generic existence and a coarse O(sk + k log k) coefficient estimate are proved; the sharp estimate remains open. Five exact masks and 216 local divisibility checks passed. No new finite length is claimed in this round.
+
+Multiplicity transfer gives an alternative to squarefree residual sections: for a subset T of assigned cells carrying fraction alpha of log R_* with alpha at least |T|/k² + delta, the necessary height bound is O_delta(|T| + log k), with no transversality assumption. This restricts concentrated mass, not arbitrary dense masks or the entire unbounded length problem. No new length was excluded.
