@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A mixed ramification--residue norm bound at lengths \(4\bmod8\)}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We extend the unrestricted 2-adic norm estimate of
+Spectral-Classification-Ramified-Norm.tex and Even-Ramified-Norm.tex to
+lengths \(k\equiv4\bmod8\), using a residue extension in place of an
+additional ramification denominator. The complete projection, rather than
+the short-section span, is controlled. No uniform ratio-four impossibility,
+new individual length exclusion, literature priority, or Lean kernel
+verification is claimed.
+
+\section{A valuation basis via Artin--Schreier reduction}
+Let \(k=4r\), \(r\ge1\) odd, \(F(T)=\prod_{i=0}^{k-1}(T+i)\), and
+\(U(T)=T(T+k-1)\). Pairing symmetric roots gives
+\[
+ F(T)=\prod_{i=0}^{2r-1}(U(T)+2b_i),\qquad
+ b_i=i(k-1-i)/2\in\mathbb Z,
+ \qquad
+ \sum_i b_i=r(2r-1)(4r-1)/3.
+\]
+In particular the sum is odd. On \(\mathbb Q_2(Y)\) take the Gauss
+valuation \(\nu\) with \(\nu(2)=1\),
+\(\nu(Y)=-B=-(r+1)/(2r)\). The value group is \((1/r)\mathbb Z\) and
+the residue field is \(\mathbb F_2(t)\), where
+\(t=\overline{2^{(r+1)/2}Y^r}\) is transcendental. Indeed terms in a
+polynomial with equal weighted valuation have exponents congruent
+modulo \(r\), so after normalization their initial forms are a
+monomial times a Laurent polynomial in \(t\). Taking quotients of
+polynomials proves the residue-field assertion. Completion does not
+change either invariant.
+
+Extend the valuation to any root \(X\) of \(F(X)=4F(Y)\). Since
+\(\nu(F(Y))=-kB\), the root has negative valuation and
+\(\nu(X)=-1/2\). Thus \(\nu(U(X))=-1\) and
+\(\nu(U(Y))=-2B=-(r+1)/r\).
+Put \(A=2U(X)\) and \(Z=U(X)^r/(2U(Y)^r)\), both units. With a bar
+denoting residue, the curve equation and the symmetric product give
+\[
+ Z^2=\frac{\prod_i(1+2b_i/U(Y))}
+             {\prod_i(1+2b_i/U(X))}.
+\]
+The numerator differs from one by valuation strictly greater than two:
+each correction has valuation at least \(2+1/r\). The denominator is
+\(1+4(\sum_i b_i)/A\) modulo terms of valuation greater than two.
+It follows that \(\nu(Z^2-1)=2\) and
+\(\overline{(Z^2-1)/4}=1/\bar A\).
+The residue of \(Z\) is one. If \(\nu(Z-1)<1\), then
+\(\nu(Z+1)=\nu(Z-1)\), contradicting \(\nu(Z^2-1)=2\).
+Hence \(W=(Z-1)/2\) is integral and
+\[
+ \bar W^2+\bar W=1/\bar A,\qquad \bar A^r=t^2.
+\]
+The second identity follows from the residue of \(Z=1\) and
+\(\overline{2^{r+1}U(Y)^r}=t^2\).
+
+The equation for \(\bar A\) has degree \(r\) over \(\mathbb F_2(t)\):
+the valuation at \(t=0\) of any root is \(2/r\), of denominator \(r\).
+In that extension put \(s=t/\bar A^{(r-1)/2}\); then
+\(s^2=\bar A,\ s^r=t\), so the extension is precisely
+\(\mathbb F_2(s)\).
+The equation for \(\bar W\), after the translation
+\(\bar W\mapsto\bar W+1/s\), becomes an Artin--Schreier equation with
+right side \(1/s\). This is irreducible over \(\mathbb F_2(s)\):
+a rational function with a pole of order \(d>0\) at \(s=0\) has
+its square plus itself of pole order \(2d\), whereas \(1/s\) has
+pole order one. A function regular at zero cannot give that pole
+either. In particular \(\bar W\ne0\).
+Thus the residue degree is at least \(2r\). The value group also
+contains \(-1/2\), outside \((1/r)\mathbb Z\), so the ramification
+index is at least two. The fundamental inequality, or the independent
+basis constructed below, implies degree at least \(4r\).
+
+\begin{theorem}
+The polynomial \(F(X)-4F(Y)\) is irreducible over the completion of
+\(\mathbb Q_2(Y)\) in this weighted Gauss valuation; its extension has
+ramification index two and residue degree \(2r\).
+Put \(C=U(X)^r-2U(Y)^r=4U(Y)^rW\).
+For any polynomial \(H\in\mathbb Q_2[X,Y]\) with \(X\)-degree
+less than \(k\), write uniquely
+\[
+ H=\sum_{\epsilon,\eta\in\{0,1\}}\sum_{j=0}^{r-1}
+ a_{\epsilon j\eta}(Y)X^\epsilon U(X)^j C^\eta.
+\]
+Then at every root of the curve equation,
+\[
+ \boxed{\displaystyle
+ \nu(H)=\min_{\epsilon,j,\eta}
+ \bigl(\nu(a_{\epsilon j\eta})-\epsilon/2-j+(1-r)\eta\bigr).}
+\]
+In particular any nonzero \(H\) having an ordinary polynomial
+coefficient of valuation at most zero satisfies \(\nu(H)\le0\).
+\end{theorem}
+\begin{proof}
+The \(2r\) residue monomials \(\bar A^j\bar W^\eta\), \(0\le j<r\),
+\(\eta=0,1\), are linearly independent over \(\mathbb F_2(t)\)
+by the preceding field-degree computation. Since
+\(U(X)=A/2\) and \(C=4U(Y)^r W\), scalar multiples of these
+monomials have precisely the predicted minimum valuation:
+normalize the least valuation by an element of the base field
+and use residue independence to exclude cancellation. This works
+for each fixed \(\epsilon\); the two resulting valuations belong
+to disjoint cosets modulo the base value group because \(r\) is
+odd and \(\nu(X)=-1/2\).
+Thus all \(k\) basis elements are independent over the completed
+field. The degree is exactly \(k\), and the fundamental inequality
+then gives the asserted indices. The basis polynomials have distinct
+\(X\)-degrees \(0,\ldots,k-1\), are monic in \(X\), and their
+change of basis and its inverse are integral over \(\mathbb Z_2[Y]\).
+Consequently some \(a_{\epsilon j\eta}\) has an ordinary coefficient
+of valuation at most zero whenever \(H\) does. All basis weights
+are nonpositive since \(r\ge1\), and the Gauss weight of \(Y\) is
+negative, proving the final assertion.
+\end{proof}
+
+The same argument permits a multiplier \(4u\) for any
+\(u\in\mathbb Z_2^\times\) with \(u\equiv1\bmod4\). In the residue
+equation for \(W\), the right side gains the constant
+\(\overline{(u-1)/4}\). After the translation by \(1/s\), the
+simple pole remains and still proves irreducibility.
+This extension is a consequence of the written argument, not part
+of the executed tests.
+
+\section{Application to unrestricted primitive jet witnesses}
+Use \(M=\operatorname{lcm}(1,\ldots,k)\), \(K=k!M\),
+\(w=F(Y)/K\). On the scaled grid basis
+\[
+ \binom{-X}{i}\binom{-Y}{j}w^v,\quad
+ 0\le i,j<k,\quad 0\le v<L,\quad i+j+kv\le e,
+\]
+let \(\tau\) be the largest nonzero Smith factor of projection onto
+the first \(L\) jets at each cell of an omitted set \(O\).
+Put \(h=|O|-\lfloor ke/L\rfloor>0\).
+\begin{corollary}
+The projection has full column rank, and for \(k=4r\), \(r\) odd,
+\[
+ \boxed{h\,v_2(\tau)\le
+       (v_2(K)+2r+2)ke.}
+\]
+In particular \(v_2(\tau)\le 3e/\delta\) if
+\(h\ge\delta k^2\). Combining the odd-length and second-ramification
+results with this theorem yields \(v_2(\tau)\le4e/\delta\)
+uniformly for \(8\nmid k\).
+\end{corollary}
+\begin{proof}
+For a nonzero primitive scaled coefficient vector \(H\), some
+ordinary polynomial coefficient has valuation at most zero:
+monic division in \(Y\) by \(F(Y)\), replacement of its powers
+by \(K^v w^v\), and integral conversion of monomials to the
+binomial basis would otherwise make the scaled vector divisible
+by two. This conversion respects the normal form
+\(\deg_X H<k,\ \deg_Y H<Lk\).
+Form the norm \(N_H(w)\) over all \(k^2\) branches solving
+\(F(X)=4Kw,\ F(Y)=Kw\). By symmetry it is a polynomial of
+degree at most \(ke\), and its coefficients are integral by the
+scaled local expansions at the grid.
+As in the previous norm arguments, if all the selected jets
+are divisible by \(2^b\), every coefficient of \(N_H\) has
+valuation at least \(bh\): among the terms in a coefficient
+of degree at most \(ke\), at most \(\lfloor ke/L\rfloor\)
+of the selected factors can contribute jets beyond order \(L-1\).
+
+Take the Gauss valuation on \(\mathbb Q_2(w)\) with weight
+\(-D=-v_2(K)-2r-2\). Each \(Y\)-root has valuation \(-B\)
+as above and \(t=\overline{2^{(r+1)/2}Y^r}\) is transcendental,
+since its fourth power equals a nonzero constant multiple of the
+transcendental residue of \(2^Dw\). This also proves the restriction
+to \(\mathbb Q_2(Y)\) is the indicated weighted Gauss valuation:
+terms with tied valuation reduce to a nonzero Laurent polynomial
+in \(t\). The theorem applies to every pair of roots; hence \(N_H\ne0\)
+and \(\nu(N_H)\le0\). The coefficient divisibility yields
+\(0\ge\nu(N_H)\ge bh-Dke\).
+Exact vanishing of the jets would force a nonzero polynomial of
+degree at most \(ke\) to vanish to order at least \(L|O|>ke\)
+at zero, so the projection is injective over \(\mathbb Q\).
+Smith form now supplies a primitive coefficient vector with all
+projected coordinates divisible by \(2^{v_2(\tau)}\), proving
+the bound. Finally \(v_2(k!M)\le2k\) and \(2r+2\le k\).
+\end{proof}
+Via the prior filtered duality this bounds the corresponding
+occupied-grid projection at two with additive loss
+\(2v_2(M)\), conditional on that written duality theorem.
+It does not control the remaining odd small primes, the
+lengths divisible by eight, or the coefficient heights of the
+short generators. In particular no isolated point is excluded
+by this estimate alone.
+
+\paragraph{Verification and literature scope.}
+The reproducible script check_quartic_ramified_norm.py passed
+32 first resultant calculations (16 each at \(k=4,12\)) and
+four iterated norm calculations at \(k=4\), using exact rational
+polynomial arithmetic. A larger symbolic run timed out after
+the first 32 checks and is not counted additionally. The
+computations support the valuation formula and norm degree
+inequality but are not formal proof verification. Lean/Lake
+were unavailable. Weighted Gauss valuations, residual polynomial
+methods and Artin--Schreier irreducibility are classical;
+the specific mixed residue/ramification calculation for
+consecutive products and its Smith-exponent application have
+not been exhaustively compared with the literature. No novelty
+or priority assertion is made. The research direction is to
+obtain analogous valuation bases or a quantitative alternative
+for \(8\mid k\) and odd small primes, then address short-section
+spanning separately.
+\end{document}
