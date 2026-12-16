@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Arbitrary half-product separation and quantitative balanced-cut expansion}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We apply the classical Borwein--Erdelyi--Kos multiplicity bound and Matveev's real logarithmic-form theorem to the exact all-prime transport of Part XXIII. Unlike its Walsh cuts, the resulting bound applies to arbitrary balanced half-cuts, and yields strict Hall expansion for every exact transport at sufficiently large logarithmic heights. The transport need not have coprime entries. We do not assert the same expansion for the rough-prime support, a new individual length exclusion, priority, or uniform ratio-four impossibility.
+
+\section{Half-products cannot have ratio two at high height}
+Let \(F_k(t)=\prod_{i=0}^{k-1}(t+i)\), and assume positive integral starts \(m\ge n+k\), \(n\ge1\), with \(F_k(m)=4F_k(n)\). Write \(L=\log n\), \(K=\log(2k)\) and \(\alpha=4^{1/k}\). The factor ratios give
+\[
+ 0\le m-\alpha n\le(\alpha-1)(k-1)<2,
+\]
+using \((1+2/k)^k\ge4\) for \(k\ge2\).
+In particular for \(n\ge2k\), \(m/n\le3\).
+
+\begin{lemma}
+There are absolute constants \(C,k_0\) such that, for even \(k\ge k_0\) and \(L>C\sqrt{k}K^2\), no two subsets \(I,J\subset\{0,\ldots,k-1\}\) of size \(r=k/2\) satisfy
+\[
+ \prod_{i\in I}(m+i)=2\prod_{j\in J}(n+j).
+\]
+\end{lemma}
+\begin{proof}
+For a half-set \(I\), put \(\epsilon_i=1\) on \(I\), \(-1\) off \(I\), and
+\[
+ h_I(t)=\sum_{i=0}^{k-1}\epsilon_i\log(t+i),\qquad
+ M_j(I)=\sum_{i=0}^{k-1}\epsilon_i i^j .
+\]
+The first nonzero moment order \(\ell_I\) is the multiplicity at \(Z=1\) of \(\sum_i\epsilon_i Z^i\), since falling factorials and ordinary powers have an invertible triangular change of basis. The published Borwein--Erdelyi--Kos bound for coefficients of modulus at most one and constant coefficient of modulus one gives \(\ell_I\le C_0\sqrt{k}\). In particular \(\ell_I<r\) for sufficiently large \(k\). Also \(M_0=0\), \(1\le |M_{\ell_I}|\le k^{\ell_I+1}\). For \(t\ge2k\), the convergent logarithmic series gives
+\[
+ h_I(t)=\frac{(-1)^{\ell_I+1}M_{\ell_I}(I)}{\ell_I t^{\ell_I}}
+          +E_I(t),\qquad
+ |E_I(t)|\le 2k^{\ell_I+2}t^{-\ell_I-1}.
+\]
+The proposed ratio-two equality and the full ratio-four equality imply \(h_I(m)=h_J(n)\), by taking the complementary half-products too. For the stated height, the errors are less than half their respective leading terms. If the first moment orders differ, say \(\ell_I<\ell_J\), the lower bound \(1/(2\ell_I m^{\ell_I})\) for \(|h_I(m)|\) and the upper bound \(2k^{\ell_J+1}/n^{\ell_J}\) for \(|h_J(n)|\) imply
+\[
+ n^{\ell_J-\ell_I}\le4\ell_I\,3^{\ell_I}k^{\ell_J+1}.
+\]
+The other ordering gives the same type of estimate. Either contradicts \(L>C\sqrt{k}K^2\).
+
+Write the common order as \(\ell\). Equality of the expansions and the slope bound give
+\[
+ |M_\ell(I)-\alpha^\ell M_\ell(J)|
+   \le 10\ell\,3^\ell k^{\ell+2}/n.
+\]
+Indeed multiply by \(\ell m^\ell\), bound the two tails, and use
+\(|(m/n)^\ell-\alpha^\ell|\le 2\ell 3^{\ell-1}/n\) and \(|M_\ell(J)|\le k^{\ell+1}\).
+The moments have the same sign and their ratio \(q>0\) is rational of logarithmic height at most \((\ell+1)\log k\). It cannot equal \(\alpha^\ell=2^{\ell/r}\) for \(1\le\ell<r\), by the integer two-adic valuation of a rational number. Consequently
+\[
+ \Lambda=r\log q-\ell\log2\ne0,\qquad
+ |\Lambda|\le 20k\ell\,3^\ell k^{\ell+2}/n.
+\]
+The real two-logarithm case of Matveev's theorem over \(\mathbb Q\) gives
+\(\log|\Lambda|\ge-C_1(\ell+1)K^2\); this follows since the height and absolute logarithm of \(q\) are \(O((\ell+1)K)\), the height/logarithm of \(2\) is fixed, and the integer coefficients are at most \(k\). If \(q=1\), the lower bound holds directly. Comparing upper and lower bounds gives \(L\ll(\ell+1)K^2\ll\sqrt{k}K^2\), a contradiction with sufficiently large \(C\).
+\end{proof}
+All constants are absolute and effective in principle using the cited bounds; we do not evaluate a usable numerical threshold.
+
+\section{Exact transport and general balanced cuts}
+Let \(t_{ij}\) be any exact prime transport from Part XXIII, with
+\[
+ \prod_i t_{ij}=n+j,\qquad
+ \prod_j t_{ij}=(m+i)/2^{a_i},\qquad
+ a_i\ge0,\quad\sum_i a_i=2 .
+\]
+Its existence follows by allocating valuations prime by prime to row capacities and column demands; only the prime two has excess capacity. Take arbitrary \(I,J\) of the same cardinality \(s\), \(1\le s<k\). Define
+\[
+ U=\prod_{i\in I,j\notin J}t_{ij},\quad
+ V=\prod_{i\notin I,j\in J}t_{ij},\quad
+ a_I=\sum_{i\in I}a_i,\quad
+ c=\frac{\prod_{i\in I}(m+i)}{\prod_{j\in J}(n+j)}
+     =2^{a_I}U/V .
+\]
+The subproduct ratio satisfies \(1<c<4\) since both it and the complementary ratio exceed one and their product is four. Thus \(1/4<U/V<4\).
+For \(n\ge2k\), the slope bound and \(0\le i,j<k\) give
+\[
+ |\log c-s\log\alpha|\le 4k^2/n .
+\]
+This follows by comparing \(\log(m+i)-\log(n+j)\) with \(\log\alpha\), term by term, after any bijection between the selected sets; use \(\log(1+x)\le x\) for \(x\ge0\).
+
+\begin{theorem}[Quantitative balanced-cut expansion]
+For sufficiently large \(k\) and \(L>C\sqrt{k}K^2\), uniformly for every exact transport and every such \(I,J\),
+\[
+ \boxed{\log\min(U,V)\ge \frac{L-C_2 K}{C_3K}-C_4}
+\]
+with absolute constants \(C_2,C_3,C_4>0\).
+If \(s=k/2\), put \(\ell=\min(\ell_I,\ell_J)\) for the signed first moment orders. Then the stronger bound
+\[
+ \boxed{\min(U,V)\ge n^\ell/(16 k^{\ell+1})}
+\]
+holds.
+\end{theorem}
+\begin{proof}
+The logarithmic form \(k\log c-s\log4\) is nonzero: otherwise rationality of \(c=4^{s/k}\) forces \(2s=k\), \(c=2\), which is excluded by the lemma. Its absolute value is at most \(4k^3/n\). The real two-logarithm theorem gives a lower bound
+\[
+ \log|k\log c-s\log4|\ge -C_5 K\log(4\max(U,V)),
+\]
+because the rational height of \(c\) is at most \(\log(4\max(U,V))\), its absolute logarithm is at most \(\log4\), and the other rational input is four. Combining inequalities and using \(\max(U,V)<4\min(U,V)\) gives the first assertion after adjusting absolute constants.
+
+For a half-cut the exact ratio-four relation gives
+\[
+ \log(c/2)=(h_I(m)-h_J(n))/2 .
+\]
+Using the logarithmic series and \(n\ge2k\) bounds the absolute value by \(2 k^{\ell+1}/n^\ell\). This is at most one for the high-height hypothesis. Therefore \(|c-2|\le 8k^{\ell+1}/n^\ell\); one may use \(e^u-1\le2u\) for \(0\le u\le1\). Since \(c\ne2\), the integer \(2^{a_I}U-2V\) is nonzero. Hence \(V\ge n^\ell/(8 k^{\ell+1})\). To bound \(U\) use \(2^{a_I}-2V/U=2^{a_I}(c-2)/c\), which gives \(U\ge n^\ell/(32k^{\ell+1})\) using \(c>1\). More sharply, the logarithmic inequality itself implies
+\[
+ |\log(2^{a_I}U/(2V))|\le 2k^{\ell+1}/n^\ell.
+\]
+For two distinct positive integers \(A,B\), \(|\log(A/B)|\ge1/\max(A,B)\), by integrating \(1/x\). Here \(A=2^{a_I}U,\ B=2V\), and their ratio is between \(e^{-1}\) and \(e\). At the stipulated height it is between \(1/2\) and \(2\). Thus \(\max(A,B)\ge n^\ell/(2k^{\ell+1})\), and \(\min(A,B)\ge n^\ell/(4k^{\ell+1})\); divide by at most four to obtain the claimed bound.
+\end{proof}
+If \(U=1\) the cut identity would force \(c=2\) or \(4/3\); if \(V=1\) it would force \(c=2\) or \(3\). The theorem excludes all these possibilities and more, and uses no choice of transport favorable to one cut.
+
+\begin{corollary}
+In this height range the support graph \(t_{ij}>1\) has strict Hall expansion on both sides: every proper nonempty subset of \(s\) vertices has at least \(s+1\) neighbors. It is connected, every edge lies in some perfect matching, and every vertex cover of exactly \(k\) vertices consists of all rows or all columns.
+\end{corollary}
+\begin{proof}
+If a proper \(s\)-set of rows has at most \(s\) neighbors, enlarge its neighbor set to a column set of size \(s\). Then \(U=1\), impossible. Reverse the roles for columns and \(V\). The full sets have all opposite neighbors because \(m+i>4\) and \(n+j>1\) at the stipulated heights. Connectedness follows because components would otherwise give two proper nonempty sets violating strict Hall on at least one side. To place any edge in a perfect matching, remove its two endpoints and use Hall's marriage theorem on the remaining graph: each nonempty subset of remaining rows lost at most one neighbor from its original strict bound. Finally a mixed cover of \(k\) vertices leaves a proper row set and a proper column set of equal size after complementing the chosen row set only; there are no edges from that row set to the complement of the chosen columns. This contradicts strict Hall. Pure row and pure column covers always exist.
+\end{proof}
+
+\section{Limits and verification}
+At Runge-scale height \(L\ge c k\log k\) for fixed \(c>0\) the threshold is satisfied eventually. The result applies to both parities at these heights. It does not show that a hypothetical support is covered by \(k\) lines including nonaxis lines; indeed pure axis covers are unavoidable. The proof controls exact transport, not the rough-prime graph or the single-label all-prime assignment (small primes may be split among several cells). Nor does it supply a transverse auxiliary polynomial or eliminate a single point. The effective constants and the lower-height regime remain unresolved. No new length exclusion is claimed.
+
+The companion standard-library Python script was executed: 17,574 signed-moment and finite-tail controls (including two small-length cases where the first order equals the half-degree), 570 rational slope-ratio controls, and 500 exact synthetic transport cut identities. These controls are not global ratio-four solutions, formal verification of the asymptotic lemma, or an independent proof of the cited theorems. No Lean replay was performed. The particular arbitrary-half-set application has not been exhaustively compared with previous papers or project notes; priority is not claimed.
+
+\paragraph{References.}
+P. Borwein, T. Erdelyi, G. Kos, \emph{The multiplicity of the zero at 1 of polynomials with constrained coefficients}, Acta Arith. 159 (2013), 387--395, DOI \href{https://doi.org/10.4064/aa159-4-7}{10.4064/aa159-4-7}; E. M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izv. Math. 64 (2000), 1217--1269, DOI \href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{10.1070/IM2000v064n06ABEH000314}. The two-logarithm specialization and the multiplicity estimate are used as published external theorems. The exact transport is the one in Part XXIII, Prime-Transport-Prouhet.tex.
+\end{document}
