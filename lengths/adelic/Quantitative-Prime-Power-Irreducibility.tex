@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Quantitative prime-power irreducibility by approximate orthogonal-grid traces}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} This is an explicit prime-power obstruction for monic proper polynomial factorizations, not a uniform bound for arbitrary post-contact Smith witnesses. It extends the spectral argument of Orthogonal-Grid-Irreducibility.tex to small primes. We prove a conditional norm-content bound for monic auxiliary polynomials with irreducible reduction. No new length exclusion, general arithmetic tensor comparison theorem, uniform ratio-four impossibility, publication priority, or Lean kernel verification is claimed.
+
+\section{Quantitative factorization obstruction}
+Let \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(k\ge2\), and \(c\in\mathbb Z\setminus\{0,1,-1\}\).
+\begin{theorem}
+If
+\[
+ F(X)-cF(Y)\equiv H(X,Y)J(X,Y)\pmod{p^b}
+\]
+coefficientwise for monic-in-\(X\) polynomials over \(\mathbb Z_p\) of positive \(X\)-degrees \(r,k-r\) and total degrees at most those respective degrees, then
+\[
+ b\le 10v_p((2k)!)+2v_p(c)+v_p(c^2-1).
+\]
+The same argument works with the valuation ring of any finite extension of \(\mathbb Q_p\), with valuations normalized by \(v_p(p)=1\). In particular a modulus \(m_0\) admitting such a factorization over \(\mathbb Z/m_0\mathbb Z\) divides \(((2k)!)^{10}c^2|c^2-1|\).
+\end{theorem}
+\begin{proof}
+Put \(A=v_p((2k)!)\), \(D=v_p((k-1)!)\), \(v=v_p(c)\), and suppose \(b>10A+2v+v_p(c^2-1)\). In particular \(b>2D+2v\). The leading coefficients \(a=[Y^r]H\), \(a'=[Y^{k-r}]J\) are constants, and their product is congruent to \(-c\) modulo \(p^b\); hence both are nonzero with valuations at most \(v\).
+
+At every cell \((x,y)\) of the grid \(I^2\), \(I=\{0,-1,\ldots,-(k-1)\}\), the product \(H(x,y)J(x,y)\) has valuation at least \(b\). Differentiating the congruence in \(X\) shows that the smaller of the two valuations is at most \(v_p(F'(x))\le D\), since the coefficients of both derivatives are integral and \(b>D\). Exactly one of the two factors therefore has valuation at least \(b-D\). Assign a cell to that factor.
+
+For either factor of \(X\)-degree \(s\), at most \(s\) cells in any row or column can be assigned to it. Otherwise interpolate the leading coefficient of its univariate specialization from \(s+1\) values of valuation at least \(b-D\). Every Lagrange denominator is a product of distinct differences from one grid root, so its valuation is at most \(D\). The leading coefficient would have valuation at least \(b-2D>v\), contrary to monicity in \(X\) or the bound on its leading coefficient in \(Y\). Since the two factors have complementary degrees and the assignments partition the grid, the incidence graph of \(H\) is exactly \(r\)-regular on both sides.
+
+In each row the monic polynomial \(H(X,y)\) differs from the monic product of its assigned linear factors by a degree-\(<r\) polynomial with values of valuation at least \(b-D\) at its assigned roots. Lagrange interpolation gives coefficientwise precision at least \(b-2D\). In each column divide by \(a\), and the corresponding precision for \(H(x,Y)/a\) is at least \(B=b-2D-v>0\). These statements hold over the extension valuation ring as well.
+
+Let \(P(T)=H_r(T,1)\), the monic top-form polynomial, and let \(P^\vee(T)=T^rP(1/T)/a\), its monic reciprocal. Their roots are nonzero and reciprocal, respectively. Write \(s_j,s_{-j}\) for their power sums. The \(s_j\) are integral, because \(P\) is integral and monic. Newton identities show that the power sums of the roots of \(H(X,Y)\), as a polynomial in \(X\), are polynomials in \(Y\) of degree at most \(j\), with leading coefficient \(s_j\). For \(H(X,Y)/a\) as a polynomial in \(Y\), the leading coefficient is \(s_{-j}\). The preceding row and column approximations show that these polynomials agree at the grid with the corresponding incidence traces of \(T^j\), with precision \(B\).
+
+Let \(G_j\) be the degree-\(j\) monic discrete Gram polynomial on \(I\), \(0\le j<k\), with squared norm
+\[
+ h_j=\frac{(j!)^4}{(2j)!}\binom{k+j}{2j+1}.
+\]
+This classical formula follows from the finite-difference Rodrigues formula in Orthogonal-Grid-Irreducibility.tex; its coefficients have denominators dividing \((2j)!\). Therefore \(v_p(h_j)\le5A\) and the coefficients of \(G_j\) have valuations at least \(-A\). Let \(T\) denote the integer incidence operator of the assigned graph. Applying the trace approximations to \(G_j\) and pairing with \(G_j\) gives
+\[
+ \langle TG_j,G_j\rangle\equiv s_jh_j\pmod{p^{B-2A}},\qquad
+ \langle T^{\mathsf T}G_j,G_j\rangle\equiv s_{-j}h_j\pmod{p^{B-2A}}.
+\]
+Indeed the approximating polynomial has degree at most \(j\) and the asserted leading coefficient, so orthogonality kills its lower-degree part. The two left sides are equal. It follows that, for \(1\le j\le r\le k-1\),
+\[
+ v_p(s_j-s_{-j})\ge b-9A-v.
+\]
+In particular the inverse power sums through order \(r\) are integral. Newton's identities, by induction on the coefficient index \(j\), lose at most \(v_p(j!)\) in passing from the precision of these power sums to the precision of elementary symmetric coefficients. Thus
+\[
+ P\equiv P^\vee\pmod{p^{b-10A-v}}.
+\]
+For the induction, subtract the identities for \(j e_j\) and \(j e'_j\); write each difference of products as a previous elementary-coefficient difference times an integral inverse power sum plus an integral original elementary coefficient times a power-sum difference.
+
+If \(v>0\), at least one factor has \(v_p(a)>0\); apply the preceding argument to that factor (its degree can exceed \(k/2\)). The constant terms of \(P,P^\vee\) are \(a,a^{-1}\), so their difference has negative valuation, contradicting the positive precision just proved.
+
+If \(v=0\), both top-form factors are integral with unit constant terms. Write the other top-form factor as \(Q\). We have \(PQ\equiv T^k-c\pmod{p^b}\) and \(P^\vee Q^\vee\equiv T^k-c^{-1}\pmod{p^b}\), by taking monic reciprocals. Substitution of \(P\) for \(P^\vee\) implies that \(P\) divides the constant \(c-c^{-1}\) modulo \(p^{b-10A}\). A monic polynomial of positive degree cannot divide a nonzero constant over this quotient ring, by monic division. Thus \(v_p(c^2-1)\ge b-10A\), the final contradiction.
+\end{proof}
+
+For \(c=4\), the global bound is \(m_0\mid 240((2k)!)^{10}\), whose logarithm is \(O(k\log k)\). The theorem does not concern modular points of the curve. When \(k\ge4\), the previous exact finite-field result also excludes every prime \(p>k\) from such a modulus.
+
+\section{Automatic degree control at tame primes}
+\begin{lemma}
+Suppose \(p\nmid kc\) and there is a coefficientwise factorization modulo \(p^b\) into polynomials monic in \(X\) of degrees \(r,k-r>0\), without a total-degree hypothesis. Then all terms of total degree greater than the respective \(X\)-degrees vanish modulo \(p^b\).
+\end{lemma}
+\begin{proof}
+Modulo \(p\) this follows from additivity of total degree over a field. Homogenize each factor using its \(X\)-degree, replacing \(X\) by \(T/Z\), \(Y\) by \(1/Z\), then multiplying by the corresponding power of \(Z\). Write the resulting Laurent polynomials as \(H_++H_-\), \(J_++J_-\), with negative \(Z\)-powers confined to the minus terms. Suppose a negative coefficient survives modulo \(p^b\), and let \(a_0<b\) be their smallest valuation, so \(a_0\ge1\) (over \(\mathbb Z_p\)). Divide the negative terms by \(p^{a_0}\) and reduce modulo \(p\); their product with each other does not contribute at precision \(p^{a_0+1}\). The product of the two plus parts contains no negative powers. At the least negative exponent occurring in the reduced minus terms, the coefficient of the product must be zero, and is \(A_0D_0+B_0C_0\), where \(A_0,B_0\) are the \(Z^0\) coefficients of the two plus parts modulo \(p\), and \(C_0,D_0\) are the reduced minus coefficients at that exponent. The first two are monic of degrees \(r,k-r\) and their product is \(T^k-c\); they are coprime because \(p\nmid kc\). The negative coefficients have \(T\)-degrees strictly less than the respective \(X\)-degrees because the original factors were monic in \(X\). Coprimality forces \(C_0=D_0=0\), a contradiction. This proves the assertion. The same proof works over an unramified extension, or with the uniformizer replacing \(p\) in a ramified discrete valuation ring.
+\end{proof}
+
+\section{A bridge to resultant content for special jet witnesses}
+Let \(C_p=10v_p((2k)!)+2v_p(c)+v_p(c^2-1)\). Suppose \(H\in\mathbb Z_p[X,Y]\) is monic of \(X\)-degree \(r\), \(1\le r<k\), total degree \(e\), and its reduction is irreducible in \(\mathbb F_p(Y)[X]\). Assume either \(e=r\) or \(p\nmid kc\). Divide \(F(X)-cF(Y)\) by \(H\) in \(X\), with remainder \(R\). If \(s\) denotes the minimum valuation of a coefficient of \(R\), then \(s\le C_p\). Indeed a larger precision would contradict the factorization theorem, using the automatic-degree lemma if needed (and if \(R=0\), choose any precision). Furthermore
+\[
+ v_p(\operatorname{content}_Y\operatorname{Res}_X(H,F(X)-cF(Y)))=rs.
+\]
+Here the content valuation means the minimum coefficient valuation. The resultant equals \(\operatorname{Res}_X(H,R)\). Factoring \(p^s\) out of \(R\) extracts \(p^{rs}\); the remaining resultant is nonzero modulo \(p\) since the primitive remainder has smaller \(X\)-degree than the irreducible reduction of \(H\).
+
+Put \(M=\operatorname{lcm}(1,\ldots,k)\), \(K_0=k!M\), \(w=F(Y)/K_0\), and use the scaled integral grid branches from Spectral-Classification-Ramified-Norm.tex. If the first \(L\) jets of \(H\) at each of a set \(O\) of cells are divisible by \(p^b\), and
+\[
+ h=|O|-\lfloor ke/L\rfloor>0,
+\]
+then
+\[
+ \boxed{bh\le kr C_p+v_p(K_0)ke.}
+\]
+Indeed the norm over all \(k^2\) branches is an integral polynomial \(N_H(w)\) of degree at most \(ke\) (pole orders at infinity give the degree). Its coefficients are divisible by \(p^{bh}\), since at most \(\lfloor ke/L\rfloor\) of the selected factors can contribute a coefficient beyond the first \(L\). Take the Gauss valuation with \(\nu(w)=-v_p(K_0)\). Every \(Y\)-root has valuation zero and transcendental residue: \(F(Y)=K_0w\) has valuation zero and transcendental residue, and a negative valuation of \(Y\) would imply negative valuation of \(F(Y)\). Hence evaluating the resultant at any of the \(k\) \(Y\)-roots has valuation equal to its coefficient content valuation \(rs\). Thus \(\nu(N_H)=krs\le kr C_p\). The divisibility and degree give the opposite estimate \(\nu(N_H)\ge bh-v_p(K_0)ke\).
+
+For \(c=4\), \(h\ge\delta k^2\), and \(e=O(k)\), this is \(O_\delta(e/(p-1))\) for the individual jet precision \(b\), with an additional harmless contribution at 2,3,5. The sum weighted by \(\log p\) over \(p\le k\) is \(O_\delta(e\log k)\), by the factorial bound directly (or the elementary Chebyshev estimate). However, a general primitive vector witnessing a large Smith factor need not be monic in \(X\), need not have irreducible reduction, and may have denominators in its ordinary coefficients. The theorem does not bound those general witnesses, and approximate factors over the completion of \(\mathbb Q_p(Y)\) may have rational-function coefficients with poles. This is the precise missing extension; the monic polynomial factor theorem does not automatically apply to such factors.
+
+\paragraph{Verification and literature.}
+Executed exact checks: 175340 linear factor candidates and 185960 quadratic candidates modulo small prime powers (179 modulus/length/degree cases), of which 164 and 358 respectively are factors within the enumerated ranges; 112 high-precision controls with \(c\equiv\pm1\bmod p^b\), 12488 grid-cell checks within these controls, 209 rational Gram norms, and 1463 valuation-budget checks. A second script checks 125 exact resultants, including 42 with positive content valuation, and 27 degree-overflow controls. These are supporting checks, not proof verification; the quadratic enumeration includes \(X\)-degree two at length three. No new length search was undertaken. Lean is unavailable locally.
+
+The classical separated-polynomial result of Beukers--Shorey--Tijdeman (1999), DOI \href{https://doi.org/10.1515/9783110285581.11}{10.1515/9783110285581.11}, the general characteristic-zero classification of Behajaina--K\"onig--Neftin (arXiv:2603.27728), and effective irreducibility forms (Kaltofen, Ruppert; see also Gao--Rodrigues, J. Number Theory 101 (2003), 32--47, and arXiv:0906.2925) are related prior work. They establish general irreducibility and quantitative reduction methods. A targeted search did not locate the stated factorial-divisibility bound or its approximate Gram-incidence proof for consecutive products. This is preliminary evidence only, not a demonstration of priority or a quantitative comparison against every Noether-form bound. Uniform ratio-four impossibility remains open.
+\end{document}
