@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Bounded multiplicative relation rigidity, valuation rank and simultaneous balanced-cut separation}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We extend Balanced-Transport-Expansion.tex from half-products to arbitrary balanced integer exponent vectors of bounded size. This gives an almost full rank statement for the odd-prime valuation matrix in the Runge-scale logarithmic height window, as well as simultaneous spacing and counting bounds for balanced cuts with matching moments. The argument uses published Littlewood-polynomial multiplicity and logarithmic-form estimates. It does not prove that a hypothetical representation has low rank, many low-mass cuts, or a prohibited cover. No additional length exclusion or uniform impossibility is claimed.
+
+\section{Bounded balanced relations}
+Use positive starts \(m\ge n+k\), \(n\ge1\), and \(F_k(T)=\prod_{i=0}^{k-1}(T+i)\). Suppose \(F_k(m)=4F_k(n)\). Put \(L=\log n,\ K=\log(2k),\ \alpha=4^{1/k}\), and let \(H\ge1\) be an integer with \(Q=\log(2H)\).
+\begin{theorem}
+There exist absolute positive constants \(c_0,C\) such that if
+\[
+ Q\le c_0 k,\qquad
+ L>C\bigl(\sqrt{kQ}K^2+QK\bigr),
+\]
+then every integer relation
+\[
+ \prod_i(m+i)^{a_i}\prod_j(n+j)^{b_j}=2^c,\qquad
+ |a_i|,|b_j|\le H,\qquad \sum_i(a_i+b_i)=0
+\]
+has \(a_i=t,\ b_j=-t,\ c=2t\) for an integer \(t\).
+\end{theorem}
+\begin{proof}
+The extreme factor ratios give \(0\le m-\alpha n\le(\alpha-1)(k-1)<2\).
+Write \(A=\sum_i a_i\). Taking logarithms and using balance and \(\log(1+x)\le x\) for nonnegative \(x\) gives
+\[
+ |(2A/k-c)\log2|\le 3Hk^2/n.
+\]
+If \(3Hk^3/n<\log2\), as is ensured by the stated lower bound with sufficiently large \(C\), then integrality forces \(2A=ck\). In particular \(|c|\le2H\). Define \(a'_i=2a_i-c,\ b'_j=2b_j+c\). Their separate sums are zero, their coefficients are bounded by \(4H\), and their multiplicative relation has right side one by the full quotient-four equation.
+
+For a nonzero vector \(u=(u_0,\ldots,u_{k-1})\) of integers with separate sum zero, write \(M_j(u)=\sum_i u_i i^j\), and let \(\ell(u)\) be the first nonzero moment order. This equals the order at one of the polynomial \(\sum_i u_i Z^i\), since ordinary powers and falling factorials are related by a triangular invertible change of basis. Removing initial zero coefficients multiplies by a power of \(Z\), leaving that order unchanged. The resulting constant coefficient has absolute value at least one and all others at most \(4H\). The Borwein--Erdelyi--Kos multiplicity upper bound for constrained coefficients gives
+\[
+ 1\le\ell(u)\le J=C_1\sqrt{kQ}
+\]
+for an absolute \(C_1\). Choose \(c_0\) sufficiently small that \(J<k/\gcd(k,2)\). For \(t\ge2k\), the convergent logarithmic expansion gives
+\[
+ \sum_i u_i\log(t+i)
+ =\frac{(-1)^{\ell+1}M_\ell(u)}{\ell t^\ell}
+   +E_u(t),\qquad
+ |E_u(t)|\le 8H k^{\ell+2}t^{-\ell-1},\qquad
+ 1\le|M_\ell(u)|\le4H k^{\ell+1}.
+\]
+The lower bound on \(L\) implies that these tails have absolute value less than half their respective leading terms, uniformly for \(t=m,n\).
+
+If just one centered vector is nonzero, its logarithmic relation cannot vanish by this estimate. If both are nonzero and their first orders differ, comparing the lower bound \(1/(2\ell m^\ell)\) or \(1/(2\ell n^\ell)\) for the smaller order with the upper bound for the larger order, using \(m/n\le3\), gives \(L=O(Q+JK)\), a contradiction. Thus their common order \(\ell\) lies between one and \(J\). The leading moments have opposite signs. Multiplying the logarithmic relation by \(\ell m^\ell\), bounding the two tails and using
+\(|(m/n)^\ell-\alpha^\ell|\le2\ell\,3^{\ell-1}/n\), gives for the positive rational \(q=-M_\ell(a')/M_\ell(b')\)
+\[
+ |q-\alpha^\ell|\le C_2\ell H3^\ell k^{\ell+2}/n .
+\]
+The logarithmic height of \(q\) is at most \(\log(4H)+(\ell+1)\log k\).
+The number \(\alpha^\ell=2^{2\ell/k}\) is irrational because \(0<\ell<k/\gcd(k,2)\) and a nonzero rational number has integer two-adic valuation. In particular \(\Lambda=k\log q-2\ell\log2\ne0\). For the stated height, \(q\) is bounded below by \(1/2\), so taking logarithms of the last approximation gives \(\log|\Lambda|\le -L+O(Q+(\ell+1)K)\).
+The real rational two-logarithm specialization of Matveev's theorem gives
+\[
+ \log|\Lambda|\ge -C_3\bigl(Q+(\ell+1)K\bigr)K.
+\]
+Here the height of the rational \(q\) has the preceding bound, the height of two is fixed, and the absolute values of the coefficients of the logarithmic form are at most \(2k\). The case \(q=1\) follows directly. Comparing these bounds gives \(L=O(QK+\sqrt{kQ}K^2)\), contradicting the hypothesis for sufficiently large \(C\). Both centered vectors must therefore be identically zero. It follows that \(c\) is even and \(t=c/2\) has the asserted properties.
+\end{proof}
+For a relation with right side one, the balance condition is automatic if additionally \(L>2H\log2+1\) and \(3Hk^2/n<1\): the same first expansion without balance gives \(|\sum_i(a_i+b_i)L|\le2H\log2+3Hk^2/n<L\). This yields the bounded-exponent multiplicative independence statement in that smaller range, not independence for arbitrary unbounded exponents.
+
+\section{Odd-prime valuation rank}
+Let \(\mathcal V\) be the matrix with \(2k\) columns corresponding to the original terms \(m+i,n+j\). Its rows are their valuations at all odd primes occurring in the terms, plus a row of ones. Every entry is at most \(M=\max(1,\lceil\log(m+k)/\log2\rceil)\). The known relation vector with the first \(k\) coordinates one and the last \(k\) coordinates minus one lies in its kernel.
+
+\begin{corollary}
+Under the theorem's conditions, for every proper nonempty subset of \(s\) columns of \(\mathcal V\), its rational rank \(r_s\) satisfies
+\[
+ r_s\ge \frac{s\log(H+1)}{\log(s M H+1)},\qquad
+ s-r_s\le \frac{s\log(s M+1)}{\log(H+1)} .
+\]
+In particular the full rank is at least
+\[
+ \operatorname{rank}\mathcal V\ \ge\
+ 2k-1-\frac{(2k-1)\log((2k-1)M+1)}{\log(H+1)}.
+\]
+\end{corollary}
+\begin{proof}
+A collision of the valuation images of two distinct points of the integer box \(\{0,\ldots,H\}^s\), extended by zero outside the selected columns, would give a balanced relation with odd-prime valuations zero, hence value a power of two. By the theorem it would be a multiple of the known relation vector. Since at least one coordinate is zero, that multiple is zero, contrary to the distinct points. Thus the box map is injective. Selecting \(r_s\) independent rows does not affect injectivity, and their images belong to \(\{0,\ldots,s M H\}^{r_s}\). Counting yields \((H+1)^s\le(s M H+1)^{r_s}\). The second bound follows since \(sMH+1\le(sM+1)(H+1)\). Apply this to \(s=2k-1\) for the full-rank assertion.
+\end{proof}
+
+For fixed constants \(0<c_1<c_2\), suppose \(c_1 kK\le L\le c_2 kK\) and \(k\) tends to infinity. Take \(H=\lfloor\exp(\eta k/K^2)\rfloor\) with sufficiently small fixed \(\eta>0\) depending on \(c_1\) and the theorem's constants. Its hypotheses hold eventually; moreover \(\log M=O_{c_2}(K)\). Consequently
+\[
+ \boxed{\operatorname{rank}\mathcal V\ge2k-O_{c_1,c_2}(K^3).}
+\]
+Removing the balance row reduces rank by at most one. More generally every proper subset of \(s\) terms has odd-prime valuation rank at least \(s-1-O_{c_1,c_2}(sK^3/k)\). These are necessary restrictions on an actual prime-valuation matrix. They do not show that its rank is small. In particular a connected bipartite rough-prime graph can already yield rank \(2k-1\): after a column sign change, its rough-prime rows are multiples of edge differences, whose span for a connected graph is the hyperplane of vectors of coordinate sum zero. Thus mere graph connectivity is fully consistent with the new bound.
+
+\section{Simultaneous separation of balanced cuts}
+Use any exact prime transport \(t_{ij}\) from Part XXIII with row slack \(2^{a_i^*}\), \(\sum_i a_i^*=2\). For a balanced cut \(Z=(I,J)\), \(|I|=|J|=s\), \(1\le s<k\), let
+\[
+ c_Z=\frac{\prod_{i\in I}(m+i)}{\prod_{j\in J}(n+j)},\quad
+ U_Z=\prod_{i\in I,j\notin J}t_{ij},\quad
+ V_Z=\prod_{i\notin I,j\in J}t_{ij}.
+\]
+Then \(1<c_Z<4\) and \(c_Z=2^{\sum_{i\in I}a_i^*}U_Z/V_Z\). At heights satisfying the rigidity theorem for \(H=1\), the ratios \(c_Z\) for distinct balanced cuts are distinct: equality gives a balanced exponent vector of size one with value one, hence all its coordinates zero.
+
+For an integer \(q\ge1\), group the cuts of size \(s\) by the two moment vectors
+\[
+ \left(\sum_{i\in I}i^j,\ \sum_{j'\in J}(j')^j\right)_{1\le j<q}.
+\]
+There are at most \(T_q=\prod_{j=1}^{q-1}(1+k^{j+1})^2\) classes, with \(T_1=1\). For two distinct cuts \(Z,Z'\) in one class, the differences of the two indicator vectors have vanishing moments through \(q-1\) and coefficients bounded by one. The logarithmic series for \(n\ge2k\) gives
+\[
+ |\log c_Z-\log c_{Z'}|\le 4k^{q+1}/n^q,
+ \qquad |c_Z-c_{Z'}|\le16 k^{q+1}/n^q.
+\]
+The last inequality is the mean value theorem on the logarithm coordinate, since \(c_Z,c_{Z'}<4\). The analogous reciprocal difference is at most \(4k^{q+1}/n^q\), because both ratios exceed one.
+
+\begin{theorem}
+For two distinct cuts in a single moment class,
+\[
+ \boxed{V_ZV_{Z'}\ge n^q/(16k^{q+1}),\qquad
+ U_ZU_{Z'}\ge n^q/(64k^{q+1}).}
+\]
+Moreover for any real \(D\ge1\) the number of balanced cuts of size \(s\) with \(\min(U_Z,V_Z)\le D\) is at most
+\[
+ \boxed{T_q\left(1+256 k^{q+1}D^2/n^q\right).}
+\]
+\end{theorem}
+\begin{proof}
+Distinct rationals with integer denominators \(v,v'\) differ by at least \(1/(vv')\). Use denominators \(V_Z,V_{Z'}\) for the ratios, and denominators \(2^{\sum_{i\in I}a_i^*}U_Z\le4U_Z\) for their reciprocals, giving the first two inequalities. Since \(1/4<U_Z/V_Z<4\), a cut with \(\min(U_Z,V_Z)\le D\) has \(V_Z\le4D\). Its ratio therefore lies at distance at least \(1/(16D^2)\) from the ratio of every other such cut in the class. Their real interval diameter is at most \(16k^{q+1}/n^q\). Counting separated points in that interval and multiplying by \(T_q\) proves the claim.
+\end{proof}
+For \(q=1\), at most one cut of each size can have \(\min(U_Z,V_Z)<\sqrt n/(16k)\). For fixed \(q\), cuts with crossing products below \(n^{q/2}/(16k^{(q+1)/2})\) number at most \(T_q=k^{O(q^2)}\); the integer count within each class is at most one. These restrictions strengthen the earlier separate cut estimates in that they constrain a whole family of cut ratios at once. They do not give an upper bound on the minimum cut mass; a sufficiently well connected weighted graph may have none of these low-mass cuts. No inference of uniform impossibility from the count is justified.
+
+\paragraph{Verification.}
+The companion Python program was run locally and passed 700 signed moment and finite-tail checks, 395 centering controls, 2340 irrational-slope-power exponent checks, 150 integer-box rank controls (including 48 actual collision witnesses), 2680 moment-class diameter checks and 2680 rational spacing checks. The last controls use consecutive blocks with starts rounded near the real slope, not genuine ratio-four solutions; their ratio upper bound is five rather than four, so the corresponding diameter constant is twenty rather than sixteen. Counts overlap. No new global solutions, finite-length exclusions, independently certified literature priority, or Lean verification are claimed.
+
+\paragraph{External inputs.}
+P. Borwein, T. Erdelyi, G. Kos, \emph{The multiplicity of the zero at 1 of polynomials with constrained coefficients}, Acta Arith. 159 (2013), 387--395, \url{https://doi.org/10.4064/aa159-4-7}, introductory upper bound for the infinity-norm coefficient condition with constant-to-other-coefficient ratio in \((0,1]\). E. M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izv. Math. 64 (2000), 1217--1269, \url{https://doi.org/10.1070/IM2000v064n06ABEH000314}. These results are used in their stated ranges, not independently proved here. The integer-box and spacing deductions are elementary. The specific application is an extension of the previous balanced-cut note and is not asserted novel relative to the entire literature. Uniform ratio-four impossibility remains open.
+\end{document}
