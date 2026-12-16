@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Quotient-space contact interpolation and near-unit exceptional energy}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We remove the exceptional-factor obstruction from a
+specified coefficient space by taking standard monomials for its
+principal ideal. This gives a new degree-sensitive contact capacity,
+an absolute exceptional energy bound at the original degree budget,
+and an asymptotically sharp upper bound of one for the normalized
+energy on the small exceptional curve after enlarging the auxiliary
+degree. The latter is not a bound on the entire grid. No uniform
+impossibility, new length exclusion, or literature priority is claimed.
+
+\section{Setup and quotient interpolation}
+Use the positive zero-based convention \(F(T)=\prod_{i=0}^{k-1}(T+i)\),
+\(F(m)=4F(n)\), \(m\ge n+k,\ n\ge1\).
+Put \(L=\log n,\ K=\log(2k),\ M=\operatorname{lcm}(1,\ldots,k)\),
+\(Y_0=n+k-1,\ L_0=\log(2Y_0)\), and
+\[
+ q_{ij}=\frac{\gcd(m+i,n+j)}{\gcd(\gcd(m+i,n+j),M)},\qquad
+ \widehat q_{ij}=\frac{q_{ij}}{\gcd(q_{ij},M)},\qquad
+ z_{ij}=\frac{\log\widehat q_{ij}}{L_0}\in[0,1].
+\]
+As established in Simultaneous-Star-Contact.tex, the labels are
+pairwise coprime, contact order \(t_{ij}\) of an integral polynomial
+along the curve at \((-i,-j)\) gives divisibility by
+\(\widehat q_{ij}^{t_{ij}}\) at \(P=(m,n)\), and
+\[
+ \prod_{ij}(q_{ij}/\widehat q_{ij})\mid M,\qquad
+ \frac{m+i}{\prod_j\widehat q_{ij}}\mid4M^3,\quad
+ \frac{n+j}{\prod_i\widehat q_{ij}}\mid M^3.                 \tag{1}
+\]
+Use the same integral scaled branches and the entry bound
+\(k^d Q^\ell\) for a monomial of degree at most \(d\) and
+jet order \(\ell\), where \(Q=32k^2M2^{k-1}\).
+In particular \(\log Q=O(k)\).
+
+Fix \(r\ge1,\ k>8r,\ D=4r\).
+The unique short exceptional polynomial \(E\), if any, is the
+primitive rationally irreducible integer polynomial of degree at most
+\(D\) and logarithmic coefficient one-norm at most \(U_0=C_0kr\)
+vanishing at \(P\), as in Common-Star-Contact.tex.
+Choose the absolute constant \(C_0\) large enough to include the
+short witnesses and their irreducible factors constructed below
+at degree at most \(D\) and contact orders at most \(6r\) with
+at most three quarters of the available coefficient dimensions
+used. This merely enlarges the constant in the hypothesis
+\(L>Ckr^2\) ensuring uniqueness.
+The same note shows that, provided
+\[
+ L>C\max(kr^2,r^6\log(2r)K^2),                            \tag{2}
+\]
+the exceptional grid zero set has at most \(f^2\) points, where
+\(f=\deg E\). This latter fact uses the Part VII Matveev separation
+lemma after recovering a primitive polynomial from more than \(f^2\)
+grid points. We take that previously written proof as an input,
+rather than claim to have independently verified its analytic theorem.
+
+Fix a graded monomial order with leading monomial
+\(X^aY^b\) of \(E\), \(a+b=f\).
+For any \(d\ge f\) take the monomials of total degree at most \(d\)
+not divisible by \(X^aY^b\).
+Their number is
+\[
+ N_E(d)=\binom{d+2}{2}-\binom{d-f+2}{2}
+       =f(2d-f+3)/2 .
+\]
+No nonzero linear combination of these monomials is divisible by
+\(E\): the leading monomial of a product is the product of the
+leading monomials.
+
+For nonnegative integral orders \(t_{ij}\) with total
+\(R=\sum t_{ij}<N_E(d)\) and maximum \(T\ge1\), the specified contacts
+are \(R\) homogeneous integer equations on these monomials with
+entries bounded by \(B=k^dQ^{T-1}\). If \(R\le(1-\eta)N_E(d)\),
+where \(0<\eta<1\), take
+\(J=(3N_E(d)B)^{\lceil1/\eta\rceil}+1\).
+The box of coefficient vectors from zero to \(J\) has more elements
+than its possible images, since each image coordinate has at most
+\(3N_E(d)BJ\) choices and
+\(J^{N_E(d)-R}>(3N_E(d)B)^R\).
+Subtracting a collision yields a nonzero integral \(H\), not
+divisible by \(E\), of degree at most \(d\), with all the specified
+contacts and
+\[
+ \log\|H\|_1=O\big(\eta^{-1}(kT+d\log(2k)+\log(2d))\big). \tag{3}
+\]
+For \(R=0\) a constant works directly. This is an existence bound,
+not a bound on arbitrary nullspace vectors.
+In particular, if \(d\le D,\ T\le6r,\ R\le3N_E(d)/4\), then
+\(H(P)\ne0\) under (2), by uniqueness of the short irreducible
+factor and the Mahler-measure factor bound in Common-Star-Contact.tex.
+Consequently
+\[
+ \boxed{\sum t_{ij}z_{ij}\le d+O(kr/L_0).}                \tag{4}
+\]
+Unlike the earlier removal argument, the cells need not avoid \(E=0\).
+
+\section{Degree of an exceptional curve supporting a low-degree star}
+\begin{theorem}
+Assume (2) with a sufficiently large absolute constant. A clipped
+matching vertex of degree \(1\le s\le r\) requires the existence
+of an exceptional curve with \(f<2s\).
+\end{theorem}
+\begin{proof}
+Existence follows already from the previous simultaneous contact
+argument applied to the occupied star (the nonzero evaluation would
+contradict its mass lower bound). Suppose \(f\ge2s\).
+For \(d=D=4r\), set \(t=\lceil9D/8\rceil\le6r\) at each cell
+in the star. Since \(f\le D\), \(N_E(D)\) is nondecreasing in \(f\);
+therefore \(N_E(D)\ge 2sD-2s^2+3s\ge 3sD/2+3s\).
+It follows that \(st\le3N_E(D)/4\).
+Equation (4), after multiplication by \(L_0/t\), gives
+\(\sum_{\rm star}\log\widehat q_{ij}\le(8/9)L_0+O(k)\).
+But (1) gives \(\sum_{\rm star}\log\widehat q_{ij}\ge L-O(k)\).
+Since \(L_0=L+O(1)\) for \(n\ge k\), this is a contradiction.
+\end{proof}
+In particular, with the earlier nonlinearity conclusion, a surviving
+degree-two vertex requires \(f=2\) or \(3\), rather than any
+\(2\le f\le4r\). This does not eliminate those degrees.
+
+\section{Absolute bound at the original degree budget}
+Suppose \(E\) exists, and consider all cells with \(z_{ij}\ge8/f\).
+If their squared mass is at least four, choose a subset \(S\) with
+\(4\le e=\sum_S z_{ij}^2\le5\) by stopping the accumulation on
+first reaching four. Then \(\sum_S z_{ij}\le5f/8\).
+Choose \(d=D,\ t_{ij}=\lfloor Dz_{ij}/2\rfloor\) on \(S\) and
+zero outside. The constraint count is at most \(5Df/16\), hence
+at most \(3N_E(D)/4\) as \(N_E(D)\ge fD/2\).
+On the other hand
+\[
+ \sum_S t_{ij}z_{ij}\ge De/2-\sum_S z_{ij}\ge11D/8.
+\]
+This contradicts (4) for (2) with a sufficiently large constant.
+Thus the squared mass of those heavy cells (anywhere on the grid)
+is less than four. Since the exceptional zero set has at most \(f^2\)
+cells, the other cells on that set have squared mass at most \(64\).
+In particular
+\[
+ \sum_{E(-i,-j)=0}z_{ij}^2<68.
+\]
+This bound is independent of \(f\), but can be sharpened substantially.
+
+\section{Near-unit exceptional energy via asymmetric separation}
+\begin{theorem}
+Let \(0<\delta\le1\). With sufficiently large absolute \(C\), assume
+\[
+ k>8r,\qquad
+ L>C\max\{kr^2/\delta^2,\ r^6\log(2r)K^2\}.
+\]
+Then for the exceptional curve \(E\) of the original degree-\(D\)
+budget, if it exists,
+\[
+ \boxed{\sum_{E(-i,-j)=0}(\log q_{ij}/L)^2
+         \le1+\delta+O(k/L).}                            \tag{5}
+\]
+The implicit constant is absolute.
+\end{theorem}
+\begin{proof}
+Suppose the sum of \(z_{ij}^2\) on \(E\) is at least \(1+\delta\).
+Choose a subset \(S\) of these at most \(f^2\) cells with squared
+mass \(1+\delta\le e\le2+\delta\le3\). By Cauchy--Schwarz
+\(W_S=\sum_S z_{ij}\le f\sqrt e\).
+Set \(d=\lceil64D/\delta\rceil\) and prescribe
+\[
+ t_{ij}=\left\lfloor\frac{(1+\delta/8)d z_{ij}}{e}\right\rfloor
+ \quad((i,j)\in S),
+\]
+zero elsewhere. In particular \(t_{ij}\le d\). The number of
+constraints satisfies
+\[
+ R\le \frac{(1+\delta/8)df}{\sqrt{1+\delta}}
+     \le(1-\delta/8)df
+     \le(1-\delta/16)N_E(d).
+\]
+For the middle inequality use
+\(\sqrt{1+\delta}\ge1+\delta/3\) for \(0<\delta\le1\);
+for the last use \(N_E(d)\ge fd(1-\delta/128)\).
+The gain is
+\[
+ \sum_S t_{ij}z_{ij}\ge(1+\delta/8)d-W_S
+ \ge(1+\delta/16)d,
+\]
+since \(W_S\le2f\le\delta d/32\).
+The quotient-space pigeonhole argument with \(\eta=\delta/16\)
+gives a nonzero integral polynomial \(H\), coprime to the
+rationally irreducible \(E\), with the stated contacts and
+logarithmic norm \(U_1=O(kd/\delta)\).
+If \(H(P)\ne0\), the local divisibility implies
+\((1+\delta/16)d L_0\le dL_0+U_1\), impossible under the height
+hypothesis for sufficiently large \(C\).
+
+Thus \(H(P)=0\). There is no need for uniqueness among polynomials
+of the enlarged degree \(d\): use the resultant directly between
+\(H\) and \(E\). The Sylvester determinant one-norm bound is
+\(\|\operatorname{Res}_X(H,E)\|_1\le
+\|H\|_1^{\deg_X E}\|E\|_1^{\deg_X H}\).
+If both are independent of \(X\) they cannot share a root by
+coprimality; otherwise the resultant is a nonzero integer
+polynomial with root \(n\).
+Its root bound gives \(L\le fU_1+dU_0+\log2=O(kr^2/\delta^2)\),
+again impossible. This excludes the assumed \(z\)-energy.
+
+Finally \(\sum_{ij}(\log q_{ij}-\log\widehat q_{ij})\le\log M=O(k)\),
+and each \(\log q_{ij}/L_0\le1\).
+Replacing \(z\) by these larger normalized weights increases
+the sum of squares by at most \(2\log M/L_0\).
+Since \(L_0=L+O(1)\), this proves (5).
+\end{proof}
+For example, at Runge-scale height \(L\ge c kK\), fixed \(c>0\),
+take \(r=\lfloor K^{1/3}\rfloor,\ \delta=K^{-1/12}\).
+Both height conditions hold eventually:
+\(kr^2/\delta^2=O(kK^{5/6})\) and
+\(r^6\log(2r)K^2=O(K^4\log(2K))=o(kK)\).
+Hence the exceptional curve carries at most \((1+o(1))L^2\)
+of squared logarithmic mass.
+The result can be combined with the previous off-exceptional
+subset capacity, but the total mass on light off-exceptional
+cells remains uncontrolled at constant energy scale.
+The earlier Part VIII bound of order \(\sqrt{k}L^2\) for the
+full rough graph is not improved by this argument.
+In particular (5) is not the needed \(E_{\rm full}<(4-\varepsilon)L^2\)
+or \(E_{\rm full}<(8-\varepsilon)L^2\) even-length criterion.
+
+\paragraph{Verification and external inputs.}
+The locally executed companion program passed 5430 dimension
+identities, 39 jet row majorants, five explicit nondivisible
+contact witnesses (all within their coefficient budgets), 36
+local prime-power evaluations, 604 heavy-tail controls, 128775
+star dimension inequalities and 1182 adaptive energy controls.
+The synthetic weights and local branch examples are not global
+solutions. The elementary standard-monomial observation and
+asymmetric resultant are classical; no exhaustive priority
+comparison is claimed. The bound on exceptional grid points
+uses the earlier Part VII separation theorem derived from
+E. M. Matveev, Izv. Math. 64 (2000), 1217--1269,
+\url{https://doi.org/10.1070/IM2000v064n06ABEH000314}.
+No new Lean replay or block-length exclusion is claimed.
+Uniform ratio-four impossibility remains open.
+\end{document}
