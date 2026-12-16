@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Finite-degree approximation to the split two-adic factors}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We replace the qualitative splitting obstruction of
+Odd-Prime-Norm-and-Split-Barrier.tex and Dense-Grid-and-Universal-Local-Splitting.tex
+by an explicit finite-degree bound for arbitrary primitive polynomial witnesses.
+For every even length the largest two-adic exponent of the complete
+complementary-grid projection is bounded, polynomially in length and auxiliary
+degree, under the earlier positive omitted-grid margin. The bound is much
+larger than the desired \(O_\delta(e)\) bound. For integral monic witnesses of
+half the block degree, a separate argument gives \(O_\delta(e)\), conditional
+on the written prime-power factor theorem in
+Quantitative-Prime-Power-Irreducibility.tex. No new length exclusion, all-prime
+bound, short-section spanning result, uniform impossibility, or literature
+priority is claimed.
+
+\section{Rational local factors with controlled coefficients}
+Let \(k=2r\ge2\), \(F(T)=\prod_{i=0}^{k-1}(T+i)\), and
+\[
+ G(T,Z)=\prod_{i=0}^{k-1}(T+iZ)-4\prod_{i=0}^{k-1}(1+iZ).
+\]
+The monic factorization of \(G(T,0)=T^k-4\) into \(T^r-2,T^r+2\)
+lifts uniquely over \(\mathbb Q[[Z]]\):
+\[
+ P_-=T^r-2+\sum_{n\ge1}p_n(T)Z^n,\qquad
+ P_+=T^r+2+\sum_{n\ge1}q_n(T)Z^n,\qquad G=P_-P_+ .
+\]
+Every \(p_n,q_n\) has \(T\)-degree less than \(r\).
+\begin{lemma}
+The coefficients of \(p_n,q_n\) belong to \(\mathbb Z[1/2]\), and
+\[
+ v_2(p_n),v_2(q_n)\ge2-4n,\qquad
+ \|p_n\|_1,\|q_n\|_1\le(100k^2)^n,
+\]
+where the valuation of a polynomial means the minimum coefficient valuation.
+\end{lemma}
+\begin{proof}
+Let \(a_n\) be the elementary symmetric coefficient of order \(n\) of the
+offsets \(0,\ldots,k-1\). The order-\(n\) coefficient of \(G\) is
+\(g_n=a_n(T^{k-n}-4)\) for \(1\le n\le k\), and zero thereafter.
+For \(n\ge1\) subtract \(\sum_{i=1}^{n-1}p_iq_{n-i}\) from \(g_n\)
+and write the result as \(E_0+T^r E_1\), with both \(E_j\) of degree
+less than \(r\). The unique corrections are
+\[
+ p_n=(2E_1+E_0)/4,\qquad q_n=(2E_1-E_0)/4.
+\]
+The first inequality follows inductively, since each product at order
+\(n\) has valuation at least \(4-4n\), and the inverse linear map loses
+at most two. In particular the coefficients are dyadic rationals.
+
+For the second inequality let \(b_n=\max(\|p_n\|_1,\|q_n\|_1)\).
+The inverse linear map has norm at most \(1/2\) in each output with
+respect to the input coefficient one-norm. Also \(\|g_n\|_1\le5k^{2n}\).
+With \(R=(100k^2)^{-1}\), set \(A_N=\sum_{n=1}^N b_nR^n\).
+Then
+\[
+ A_N\le \tfrac12\sum_{n\ge1}5(k^2R)^n+\tfrac12 A_{N-1}^2
+ =5/198+\tfrac12 A_{N-1}^2 .
+\]
+Induction gives \(A_N\le1/10\). Thus \(b_nR^n\le1/10\), which
+implies the asserted bound.
+\end{proof}
+
+Take the Gauss valuation \(\nu(Y)=-5\) on \(\mathbb Q_2(Y)\);
+\(Z=1/Y\), \(T=X/Y\), and \(z=Z/32\) has valuation zero and
+transcendental residue. In the following, coefficients of the factors
+are evaluated at \(Z=32z\). The above valuation bound makes these
+restricted series with integral coefficients and tails of valuation
+at least \(n+2\) at order \(n\ge1\). For every root \(X\) of the
+ratio-four equation one has \(\nu(X)=-5+1/r\), by monicity and
+integrality of \(F\). Hence \(\nu(T)=1/r\).
+The two formal factors are irreducible over the Gauss completion:
+the fractional valuations \(i/r\), \(0\le i<r\), are distinct modulo
+the base value group \(\mathbb Z\), so a root has degree at least
+\(r\), the degree of either factor. No assertion about global
+factorization over \(\mathbb Q_2(Y)\) is made.
+
+\section{A finite rational coefficient matrix}
+Fix \(e\ge1\), and consider the ordinary polynomial space with
+\(X\)-degree \(<k\), total degree \(\le e\). Its dimension is
+\[
+ N=\sum_{i=0}^{\min(k-1,e)}(e-i+1)\le k(e+1).
+\]
+For \(H=\sum h_{ij}X^iY^j\) put
+\[
+ H^\sharp(T,Z)=Z^eH(T/Z,1/Z)=\sum h_{ij}T^iZ^{e-i-j}.
+\]
+Divide by either monic \(P_\pm\) over \(\mathbb Q[[Z]][T]\),
+and take the coefficients of the remainder at orders \(0,\ldots,J\)
+where \(J=ke\), after substituting \(Z=32z\).
+Let \(A_\pm(k,e)\) be this matrix in the ordinary monomial basis of \(H\).
+
+\begin{lemma}
+The matrices \(A_\pm(k,e)\) are integral and of full column rank over
+\(\mathbb Q\). Every entry at order \(n\) has absolute value at most
+\[
+ 5^k(3200k^2)^n.
+\]
+\end{lemma}
+\begin{proof}
+The scaled factors have integer coefficients, by the preceding
+denominator bound. Monic division in \(T\) therefore has integer
+coefficients in the scaled formal parameter \(z\), proving integrality.
+
+For rank, use the characteristic-zero irreducibility of
+\(F(X)-4F(Y)\), as proved by the real-root orthogonal trace argument in
+Orthogonal-Grid-Irreducibility.tex (also covered by the classical
+Beukers--Shorey--Tijdeman theorem for consecutive products). The
+invertible change \(X=T/Z,\ Y=1/Z\) over the rational function field
+gives irreducibility of \(G\) over \(\mathbb Q(Z)\). If \(H\ne0\),
+then \(\deg_T H^\sharp<k\), so
+\(\mathcal R(Z)=\operatorname{Res}_T(G,H^\sharp)\ne0\).
+This polynomial has degree at most \(ke\): at complex infinity the
+roots of the monic degree-\(k\), total-degree-\(k\) polynomial \(G\)
+have size \(O(|Z|)\), so each evaluation of the total-degree-\(e\)
+polynomial \(H^\sharp\) is \(O(|Z|^e)\).
+If the remainder modulo one factor vanished through order \(J\),
+the resultant with that monic factor would be divisible by
+\(Z^{J+1}\) in \(\mathbb Q[[Z]]\); the other resultant is integral in
+\(Z\), so their product \(\mathcal R(Z)\) would have order \(>ke\).
+This is impossible. Thus the truncated map is injective.
+
+For the entry bound, equip \(\mathbb Q[[Z]][T]\) with the sum of
+coefficient absolute values weighted by \(R^n\) in order \(n\).
+The norm of either monic factor is at most \(3+1/10<4\).
+Multiplying a remainder of \(T\)-degree \(<r\) by \(T\), then reducing
+by the monic factor, increases this norm by at most a factor five.
+Inducting for \(T^i\) with \(i<k\), and multiplying by \(Z^{e-i-j}\)
+of norm at most one, bounds the coefficient of order \(n\) in each
+monomial remainder by \(5^k R^{-n}\). Substitution \(Z=32z\) gives
+the claimed bound.
+\end{proof}
+
+Let \(s_\pm(k,e)\) be the two-adic valuation of the largest Smith
+factor of \(A_\pm(k,e)\), and put \(s=\max(s_-,s_+)\). In particular
+these are effectively computable, without knowing any hypothetical
+positive ratio-four point.
+\begin{theorem}[Arbitrary primitive witness bound]
+For an ordinary polynomial \(H\) of the preceding degrees, with
+coefficients in \(\mathbb Q_2\) and at least one coefficient of
+valuation at most zero, at every root of the ratio-four equation in
+the chosen Gauss completion one has
+\[
+ \nu(H)\le s+1-5e .
+\]
+Moreover
+\[
+ s\le
+ N\bigl(k\log_2 5+ke\log_2(3200k^2)+\tfrac12\log_2 N\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Scale \(H\) by the inverse of a power of two so that the smallest
+coefficient valuation becomes zero. This does not decrease the
+upper bound needed for the original \(H\). Its coefficient vector is
+now integral and primitive. At a root of \(P_\pm\) write the
+remainder of \(H^\sharp\) as \(\sum_{i<r}R_i(z)T^i\).
+The Gauss valuation of \(R_i\) is the minimum valuation of its
+coefficients (the variable \(z\) has transcendental residue and the
+series is restricted). Distinct fractional valuations yield
+\[
+ \nu(H^\sharp)=\min_{i<r}\bigl(\nu(R_i)+i/r\bigr).
+\]
+If this minimum exceeded \(s_\pm+(r-1)/r\), every coefficient of
+every remainder term would have valuation greater than \(s_\pm\).
+This contradicts Smith normal form applied to a primitive input
+vector and the truncated integer matrix. Since
+\(\nu(H^\sharp)=5e+\nu(H)\), the first assertion follows.
+For the second, take any nonzero \(N\)-rowed minor, whose determinant
+is divisible by the largest Smith factor. Hadamard's inequality
+with the proved entry bound bounds its absolute value by
+\((\sqrt N\,5^k(3200k^2)^{ke})^N\). Its two-adic valuation is at
+most the binary logarithm of its absolute value.
+\end{proof}
+
+\section{Consequence for the complete grid projection}
+Use \(M=\operatorname{lcm}(1,\ldots,k)\), \(K_0=k!M\),
+\(w=F(Y)/K_0\), and the scaled integral basis
+\[
+ \binom{-X}{i}\binom{-Y}{j}w^v,\quad
+ 0\le i,j<k,\quad 0\le v<L,\quad i+j+kv\le e.
+\]
+Let \(\tau\) denote the largest Smith factor of the complementary
+projection to all first \(L\) local jets in the omitted cells \(O\).
+Assume \(h=|O|-\lfloor ke/L\rfloor>0\).
+\begin{corollary}
+For every even \(k\), including \(8\mid k\),
+\[
+ h\,v_2(\tau)\le (v_2(K_0)+5k)ke+
+ k^2\max(0,s+1-5e).
+\]
+In particular, when \(h\ge\delta k^2\),
+\[
+ v_2(\tau)\le \frac{7e+\max(0,s+1-5e)}{\delta}
+ =O_\delta(k^2e^2\log(2k)).
+\]
+\end{corollary}
+\begin{proof}
+A primitive scaled coefficient vector has an ordinary coefficient
+of valuation at most zero, by monic division in \(Y\) by \(F(Y)\),
+replacement of powers of \(F(Y)\) by \(K_0w\), and the integral
+conversion of ordinary monomials to the binomial basis. The
+resulting polynomial has \(X\)-degree \(<k\).
+The full grid norm
+\[
+ N_H(w)=\prod_{i,j}H(X_i(w),Y_j(w))
+\]
+has degree at most \(ke\), integral coefficients by the scaled local
+series, and is nonzero by global irreducibility. When the selected
+jets are divisible by \(2^b\), every coefficient of \(N_H\) is
+divisible by \(2^{bh}\): among products contributing to any order
+at most \(ke\), at most \(\lfloor ke/L\rfloor\) of the omitted
+factors can contribute a term of order at least \(L\).
+In the Gauss valuation \(\nu(w)=-v_2(K_0)-5k=-D\) each \(Y\)-root
+has valuation \(-5\) and \(Y/2^{-5}\) has transcendental residue
+by the monic equation \(F(Y)=K_0w\). The restriction is therefore
+the Gauss valuation of the theorem. Each of the \(k^2\) evaluations
+has valuation at most \(U=\max(0,s+1-5e)\). Consequently
+\[
+ bh-Dke\le \nu(N_H)\le k^2U.
+\]
+Exact zero jets would force order \(>ke\) of the nonzero norm, so
+the projection is injective. Smith normal form supplies a primitive
+vector realizing the largest exponent. Finally \(v_2(K_0)\le2k\)
+and the determinant estimate above complete the proof.
+\end{proof}
+This is a polynomial bound for the largest factor, rather than the
+earlier bound on at least half the factors. At \(e=O(k)\) its
+uniform asymptotic is \(O_\delta(k^4\log k)\), not the required
+\(O_\delta(k)\). The finite coefficient matrices make the remaining
+conditioning problem explicit. The bound concerns the complete
+projection, not the span of short sections.
+
+\section{A sharp-scale bound for half-degree monic witnesses}
+The following argument additionally invokes the written all-prime
+factor-precision theorem of Quantitative-Prime-Power-Irreducibility.tex,
+whose bound at two for multiplier four is
+\(C_2=10v_2((2k)!)+4\). It excludes factorizations modulo
+\(2^b\) with \(b>C_2\) into monic positive-degree factors whose
+total degrees do not exceed their \(X\)-degrees.
+\begin{theorem}
+Suppose \(H\in\mathbb Z_2[X,Y]\) is monic of \(X\)-degree exactly
+\(r=k/2\), with no restriction on its \(Y\)-degree.
+At every root in the same Gauss completion,
+\[
+ \nu(H)\le C_2+5r+1.
+\]
+The assertion also applies after multiplying by a constant unit.
+\end{theorem}
+\begin{proof}
+Normalize by \(Z^r\) instead of \(Z^e\) and write
+\(H^*(T,Z)=Z^rH(T/Z,1/Z)\), which is monic in \(T\) and has
+Laurent-polynomial coefficients. At a root of \(P_\pm\) the
+difference \(H^*-P_\pm\) has \(T\)-degree below \(r\); distinct
+fractional valuations show that if
+\(\nu(H^*)>C_2+5k+1\), all of its coefficient series have Gauss
+valuation greater than \(C_2+5k\).
+Delete the negative powers of \(Z\) in \(H^*\), equivalently
+delete ordinary monomials of total degree \(>r\) in \(H\).
+This yields \(H_0\) monic of total degree \(r\), and the same
+coefficient closeness to \(P_\pm\) holds, since the latter is a
+power series with no negative powers.
+Divide \(G\) by the normalized \(H_0^*\) in \(T\). Because
+\(G=P_-P_+\), and the other factor has integral Gauss coefficients,
+the monic remainder has Gauss valuation greater than \(C_2+5k\).
+Equivalently, perform ordinary monic division of
+\(F(X)-4F(Y)\) by \(H_0\). Its quotient has total degree at most
+\(r\), and its remainder \(R(X,Y)\) has total degree at most \(k\)
+(the monic divisor has total degree equal to its \(X\)-degree).
+The normalized remainder is \(Z^kR(T/Z,1/Z)\), whose \(Z\)-orders
+are between zero and \(k\). Thus every ordinary remainder
+coefficient has valuation greater than \(C_2+5k-5k=C_2\).
+The resulting approximate polynomial factorization contradicts
+the quoted prime-power theorem. Hence
+\(\nu(H^*)\le C_2+5k+1\); subtract \(5r\).
+\end{proof}
+If an integral monic witness of this degree also belongs to the
+scaled grid space and satisfies the same jet divisibilities,
+the norm argument now yields \(b\le(7e+C_2+5r+1)/\delta
+=O_\delta(e)\), since \(e\ge r\).
+This does not cover a general Smith witness: its leading coefficient
+can be a nonconstant polynomial, and its \(X\)-degree can exceed
+\(r\).
+
+\paragraph{Exact optimal monic precision at a fixed length.}
+Write \(P_{\pm,n,i}\) for the coefficient of \(T^iZ^n\) of the
+chosen local factor, \(0\le i<r\). The optimal value of \(\nu(H^*)\)
+over integral monic \(H\) of \(X\)-degree \(r\) is exactly
+\[
+ \min_{\substack{i<r,\ n\ge0\\
+          n>r-i\ \text{or}\ v_2(P_{\pm,n,i})<0}}
+       \bigl(v_2(P_{\pm,n,i})+5n+i/r\bigr),
+\]
+ignoring zero coefficients. Indeed terms \(n>r-i\) cannot occur
+in \(H^*\), and nonintegral factor coefficients cannot be matched
+by integral ones. All other terms can be matched exactly and
+negative powers can be set to zero. The tail bound \(n+2\) makes
+this a finite calculation after any obstruction is found and
+the lift order exceeds its valuation. A finite obstruction exists
+by global irreducibility: if there were none, the factor itself
+would be a normalized ordinary polynomial of degree \(r\).
+This characterization is independent of the preceding
+quantitative factor theorem.
+
+\paragraph{Checks and literature.}
+The accompanying standard-library Python script was executed in
+a completed reduced run. It verified both local factors and exact
+optimal monic precision at \(k=8,16,24,32\) (eight sign cases).
+It also checked fourteen truncated coefficient matrices at
+\(k=8,16\), with full column rank and stable two-adic Smith
+exponents computed at two adjacent precisions. The test uses
+\(J=\min(ke,3e+8)\), a shorter experimental truncation than the
+general proof; its largest exponent bounds that for the full
+matrix from above. At \(k=8,e=12\) the short matrix's largest
+exponent is 109 for either sign; at \(k=16,e=8\) it is 61.
+An earlier larger run timed out after six pairs of monic controls;
+the latter extra cases are not included in the completed-run
+counts. No general linear bound for \(s\) is inferred from them.
+Lean/Lake were unavailable; the proof is not kernel-verified.
+Formal Hensel lifting, factor recombination, resultant degree
+estimates and determinant bounds are classical; compare Lecerf,
+\emph{New recombination algorithms for bivariate polynomial
+factorization based on Hensel lifting}, and van Hoeij's
+factorization work. The specific normalized factor matrices
+and their conversion into unrestricted grid-jet exponent bounds
+are specialized to the present curve. A targeted search did
+not establish priority. No general arithmetic tensor comparison
+theorem is invoked. Uniform ratio-four impossibility remains open.
+\end{document}
