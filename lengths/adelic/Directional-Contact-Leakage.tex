@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Directional contact degree and diagonal mass leakage}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We couple the all-prime diagonal-cover theorem with restrictions of auxiliary polynomials to the individual diagonals. The result is an exact, height-independent obstruction to low transverse degree, applicable both to ambient multiplicities and to the preceding curve-contact normal derivative lifts. Assuming the written Part LXVII projection theorem and Part VIII energy bound, it implies a growing lower bound on the transverse degree at Runge-scale logarithmic heights, and excludes complete near-\(k\)-line covers using a positive fraction of nonaxis lines in any fixed finite family of directions. These imported research-draft results are not independently reproved here. The argument does not prove existence of a prohibited cover, or uniform ratio-four impossibility.
+
+\section{Exact weighted fiber inequality}
+Use positive starts \(P=(m,n)\), \(m\ge n+k\), \(n\ge1\), and \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(F(m)=4F(n)\).
+Choose an all-prime assignment as in All-Prime-Diagonal-Covers.tex:
+\(B=F(n)/k!\), and for each \(p^e\Vert B\) choose one cell
+\((i,j)\) with \(p^e\mid m+i,n+j\). The product of the assigned powers at that cell is \(q_{ij}\); the labels are pairwise coprime and \(\prod q_{ij}=B\).
+More generally the theorem below holds for any nonnegative weights \(w_{ij}\), including just the rough-prime logarithms. Put
+\[
+ W=\sum w_{ij},\quad W_u=\sum_{j-i=u}w_{ij},\quad
+ T=\sum_{u=1-k}^{k-1}\max_{j-i=u}w_{ij}.
+\]
+For \(0\le x\le 2k-1\) let \(G(x)\) be the sum of the largest \(x\) diagonal weights, interpolated linearly between integers; extend it constantly for \(x\ge2k-1\). Set \(U=X-Y,V=Y\), so the grid cell \((-i,-j)\) is \((j-i,-j)\).
+\begin{theorem}[Ambient multiplicity]
+Let \(H(U,V)\ne0\) have total degree \(D\) and \(V\)-degree \(r\).
+Suppose its ambient multiplicity is at least \(a\ge1\) at every cell of positive weight. Then
+\[
+ \boxed{rT\ge a\bigl(W-G((D-r)/a)\bigr).}                 \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Factor \(H=\prod_u(U-u)^{b_u}R\), taking all such factors for the \(2k-1\) grid levels. Then each \(R(u,V)\) is a nonzero polynomial of degree at most \(r\); also \(\sum b_u\le D-r\) by additivity of total degree and preservation of \(V\)-degree. At every occupied cell of that diagonal the multiplicity of \(R\) is at least \((a-b_u)_+\), hence the same is true on restriction to the line. Distinct \(V\) coordinates yield
+\(\sum_{j-i=u,\ w_{ij}>0}(a-b_u)_+\le r\).
+After weighting, summing and writing \(b'_u=\min(a,b_u)\), we have \(aW\le rT+\sum_u b'_uW_u\).
+The last sum is at most \(aG((D-r)/a)\): a linear objective on the box \(0\le b'_u\le a\) with total budget \(D-r\) is maximized by filling the largest weights first. This proves (1).
+\end{proof}
+This is a direction-sensitive weighted version of the elementary multiplicity restriction argument underlying the multiplicity Schwartz--Zippel lemma. It involves no coefficient-height estimate.
+
+With the all-prime weights \(w_{ij}=\log q_{ij}\), \(W=\log B\), the earlier exact gap comparison and lcm theorem give, for \(k\ge11\) and every integer \(0\le j\le k\),
+\[
+ W-G(j)\ge(k-j)\log(m-n)+k\log c_k,\qquad
+ c_k=201/200\ (k<32),\quad c_k=49/45\ (k\ge32).
+\]
+These inequalities extend by interpolation. The earlier asymptotic sieve theorem also gives \(W-G(k)\ge k\log c_k+(k/100)\log k\) for sufficiently large \(k\).
+Thus whenever \(D\le ak\), (1) implies
+\[
+ \boxed{r\,(T-\log(m-n))\ge
+    (ak-D)\log(m-n)+ak\log c_k.}                         \tag{2}
+\]
+For sufficiently large \(k\) we also have \(rT\ge a(k/100)\log k\). If \((D-r)/a\ge\lceil99k/100\rceil\), the two losses add: the right side of (2) gains \(ak\log k/100\), by the same lcm estimate at both adjacent integer arguments. These are unconditional all-height implications of the previously written elementary cover lemmas. They do not assume a uniform distribution theorem.
+
+\section{Curve contact and controlled normal derivatives}
+In these coordinates the defining polynomial is \(C(U,V)=F(U+V)-4F(V)\).
+Call a grid cell tangent to its displacement line if \(C_V=0\) there, and let \(W_{\rm tan}\) be the sum of its weight over all such cells. Since
+\(C_V(-i,-j)=F'(-i)-4F'(-j)\) in the original coordinates,
+for a fixed \(j\) there are at most two possible \(i\): the absolute values of \(F'(-i)\) are \(i!(k-1-i)!\), decreasing then increasing (allowing a central pair). Hence there are at most \(2k\) tangent cells.
+\begin{theorem}
+Suppose \(H\) and its pure \(V\) derivatives of orders \(0\le h\le t<a\) have contact order at least \(a-h\) on \(C=0\) at every occupied cell. (A restriction identically zero may be assigned infinite order.) Then
+\[
+ \boxed{rT\ge(t+1)\bigl(W-G((D-r)/a)-W_{\rm tan}\bigr).} \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Factor the same displacement lines. At a non-tangent cell, the line \(U-u\) has curve contact exactly one because the grid is smooth and \(C_V\ne0\). Other line factors are units there. The \(V\) derivative does not differentiate the line factors. Therefore \(\partial_V^h R\) vanishes at the cell for every \(h\le t\) with \(h<a-b_u\). Its restriction \(R(u,V)\) has a zero of multiplicity at least \(\min(t+1,(a-b_u)_+)\). Sum these multiplicities over the non-tangent cells on each line and weight by the maximum weight of that line. For \(0\le x\le a\), \(\min(t+1,x)\ge (t+1)x/a\). Summing over all lines gives
+\[
+ rT\ge (t+1)(W-W_{\rm tan})-(t+1)a^{-1}\sum b'_u W_u.
+\]
+Apply the same budget bound as in (1).
+\end{proof}
+Here \(\partial_V\) in the new coordinates is \(\partial_X+\partial_Y\) in the original coordinates. Thus the mixed contacts in Normal-Derivative-Lifts.tex imply the hypotheses of (3). Ambient order \(a\) gives (1) without removing any tangent cells. Curve contact alone is weaker, so setting \(t=0\) in (3) does not recover the stronger multiplicity factor \(a\) in (1).
+
+\section{Consequences at Runge-scale height}
+This section uses two prior written results as inputs. Fix \(c>0\) and suppose \(L=\log(n+k-1)\ge c k\log(2k)\) along a sequence of hypothetical solutions with \(k\to\infty\).
+Use \(w_{ij}\) equal to the log of the part of the matching gcd supported on primes greater than \(k\); this is the same as the rough part of the all-prime labels. Its total \(W=(1-o(1))kL\): the omitted contribution from small primes in the binomial mass is at most \(\pi(k)L=o(kL)\), and \(\log B=kL-O(k\log k)\).
+
+Assume Part LXVII, Lattice-Projections.tex, Theorem 1 (arbitrary residue selections, including separate cuts by a bounded number of half-planes). Applied to the index-\(k\) lattice of the difference map modulo \(k\), and splitting the difference levels into two intervals on which reduction modulo \(k\) is injective, this gives uniform \(o(1)\) mass discrepancy for every union of displacement lines, after division by \(kL\). The same holds for reflected lines and axes. The largest \(j\) diagonal lengths in the square grid sum to exactly \(kj-\lfloor j^2/4\rfloor\), since the lengths are \(k,k-1,k-1,\ldots,1,1\). In particular
+\[
+ G(k)\le (3/4+o(1))kL .
+\]
+Assume also the Part VIII Common-Component-Energy.tex estimate
+\(\sum w_{ij}^2=O_c(k^{1/2}L^2)\). Cauchy--Schwarz gives both
+\[
+ T\le\sqrt{(2k-1)\sum w_{ij}^2}=O_c(k^{3/4}L),\qquad
+ W_{\rm tan}\le\sqrt{2k\sum w_{ij}^2}=o(kL).
+\]
+Consequently (1) and (3), for \(D\le ak\), respectively give
+\[
+ \boxed{r\gg_c a k^{1/4},\qquad
+        r\gg_c (t+1)k^{1/4}.}                            \tag{4}
+\]
+These hold uniformly in \(a,t,D\) and the contact polynomial. In particular a construction of fixed transverse degree, even with unbounded degree in the displacement variable, cannot succeed within this degree budget at Runge-scale heights. The exponent \(1/4\) is a consequence of the imported energy estimate, not a new energy theorem.
+The same calculation with actual normalized energy \(E=\sum w_{ij}^2/L^2\) gives \(r\gg a\sqrt{k/E}\) in the ambient case (and \((t+1)\sqrt{k/E}\) in the curve-contact case when \(E=o(k)\)). At even larger heights the earlier Part XLVII full-grid total-variation theorem, when applicable, can be used directly to improve incidence bounds for thin masks. None of these deductions constructs a forbidden short polynomial, nor provides the sharp short-section height estimate.
+
+\section{Near-minimal line covers in fixed directions}
+Retain the hypotheses of the preceding section, but only the Part LXVII distribution input is needed here.
+Take any fixed finite family of primitive integral normal vectors \((a,b)\), up to sign, and allow arbitrary offsets for the chosen lines \(ai+bj=u\).
+For each normal vector the reduction of \(ai+bj\) modulo \(k\) defines a sublattice of index \(k\) because \(\gcd(a,b)=1\).
+Partition its integer offset range into \(O(|a|+|b|+1)\) intervals of length at most \(k\), each injective modulo \(k\). Each interval is a strip defined by two half-planes, so Part LXVII gives uniform \(o(1)\) discrepancy between the normalized rough mass and uniform-grid mass of any selection of lines of that direction. There are finitely many fixed directions.
+
+Suppose a union has \(R\) lines in total, of which \(u,v\) are the difference and reflected diagonals, \(z\) are the other nonaxis directions, and the remainder are axis-parallel. For an axis family each line has \(k\) points. For the two diagonals the exact maximum point counts were given above. Every primitive direction with nonzero coordinates and \(\max(|a|,|b|)\ge2\) has at most \(\lfloor(k-1)/2\rfloor+1\) grid points on a line, since consecutive lattice points differ by a multiple of \((b,-a)\).
+Thus a complete cover of the rough support satisfies
+\[
+ \boxed{
+ R\ \ge\ k+\frac{\lfloor u^2/4\rfloor+\lfloor v^2/4\rfloor}{k}
+              +\frac z2-O(z/k)-o(k).}                  \tag{5}
+\]
+We used the union bound, not an independence assumption on the different line families. In particular \(R=k+o(k)\) forces \(u+v+z=o(k)\).
+This extends the preceding all-height sieve obstruction for almost-all-displacement covers to \emph{any positive fraction of nonaxis lines} in a fixed family at these heights. It does not prove that the arithmetic support admits a \(k+o(k)\)-line cover.
+
+The argument also applies to weighted line covers. Suppose positive integer line multiplicities give total multiplicity at least \(a\) at each occupied cell. Cap the multiplicities at \(a\) (coverage is preserved). Let \(D_{\rm lines}\) be the resulting total, \(U_-,U_+\) the total multiplicities in the two diagonal families and \(Z\) that in the other nonaxis families. At each of the \(a\) layers, apply the per-family point-count estimate and use the uniform discrepancy for each family; sum the resulting mass bounds. By Cauchy--Schwarz \(\sum_{\ell=1}^a u_\ell^2\ge U_-^2/a\), likewise for the reflected family. The floor losses are \(O(a)\). Hence
+\[
+ D_{\rm lines}\ge ak+
+       \frac{U_-^2+U_+^2}{4ak}
+       +\frac Z2-O(Z/k+a/k)-o(ak).
+\]
+This is a degree obstruction for an ambient contact polynomial split into bounded-direction line factors. Neither the original arithmetic assignment nor the auxiliary space is known to force such a factorization. Families with coefficients growing unboundedly with \(k\) are not covered by this proof.
+
+\paragraph{Verification and scope.}
+The reduced exact Python run passed 40 ambient polynomials (286 individual fiber inequalities), nine curve polynomials (97 directional derivative identities), 9,898 exact top-diagonal counts and 57 mixed line union checks. The data are synthetic, not claimed global solutions. A larger symbolic run timed out and is not counted. The checks support the elementary directional estimates; the asymptotic consequences use the earlier stated analytic distribution and energy theorems and have not been separately formally verified. Lean/Lake were not available. The multiplicity restriction is a standard polynomial method technique (compare Dvir--Kopparty--Saraf--Sudan's multiplicity Schwartz--Zippel lemma); no literature priority is claimed. No new individual block length or uniform impossibility result follows. In particular the current interpolation construction does not force transverse degree below (4), or a complete cover as in (5). That missing implication is the remaining obstacle for this particular strategy.
+\end{document}
