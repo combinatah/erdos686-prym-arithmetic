@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Second-order matching: weighted larger sieve, spacing and translated-signature separation}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.}
+We use prime-power matching congruences to bound a list of
+modularly admissible later starts, with the earlier start fixed.
+A complementary pointwise calculation bounds the overlap of
+two such starts' congruence signatures, including the difficult
+case of overlapping shifted blocks. We also prove a local
+separation result for all eight adjacent translates of an
+actual ratio-four point. The results do not require the previous
+near-primorial or critical-energy proximity hypotheses. They do
+not bound the number of unknown earlier starts by a constant,
+exclude an isolated candidate, or improve the existing full
+candidate-list algorithms for even lengths. No new block-length
+exclusion or literature priority is claimed.
+
+\section{Weighted larger sieve at prime-power precision}
+Write \(F_k(T)=\prod_{i=0}^{k-1}(T+i)\), \(k\ge2\), and
+fix an integer earlier start \(n\ge1\).
+Let \(\mathcal B\) be any nonempty subset of the primes \(p>k\)
+dividing \(F_k(n)\), set \(e_p=v_p(F_k(n))\), and put
+\[
+ S_{\mathcal B}=\sum_{p\in\mathcal B}e_p\log p.
+\]
+For an integer precision \(t\ge2\) and real \(0<\eta\le1\),
+call a positive integer \(m\le N\) admissible if
+\[
+ \sum_{\substack{p\in\mathcal B\\
+       F_k(m)\equiv4F_k(n)\bmod p^{t e_p}}}e_p\log p
+       \ \ge\ \eta S_{\mathcal B}.
+\]
+No exact equality or disjointness is required for an admissible start.
+
+At a prime \(p\in\mathcal B\), \(F_k(X)-4F_k(n)\) has precisely
+the \(k\) roots \(-i\bmod p,\ 0\le i<k\), with nonzero
+derivative since \(p>k\). Each root has exactly one lift at
+every precision, by the elementary Taylor expansion in the
+next base-\(p\) digit. Thus the congruence modulo \(p^{t e_p}\)
+has exactly \(k\) residue classes. Moreover every lift has
+\(v_p(F_k(m))=e_p\), since \(t\ge2\) and \(p>k\ge2\).
+
+\begin{theorem}[Error-tolerant larger sieve]
+For \(N\ge2\), if \(t\eta^2 S_{\mathcal B}/k>\log N\), the
+number \(R\) of admissible starts satisfies
+\[
+ \boxed{R\le
+ \frac{t S_{\mathcal B}-\log N}
+      {t\eta^2 S_{\mathcal B}/k-\log N}.}                 \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+If the set is empty there is nothing to prove. Otherwise
+let \(R_p\) count its members satisfying the congruence at \(p\).
+Partition these \(R_p\) points into the at most \(k\) allowed
+classes modulo \(p^{t e_p}\). By Cauchy--Schwarz the number
+of pairs in a common class is at least
+\((R_p^2/k-R_p)/2\). Each such pair has difference divisible
+by \(p^{t e_p}\); for distinct primes the moduli are coprime.
+Consequently the product of all positive pair differences,
+which is at most \(N^{R(R-1)/2}\), has logarithm at least
+\[
+ \frac t2\sum_{p\in\mathcal B}e_p\log p
+                 (R_p^2/k-R_p).
+\]
+The admissibility of every member yields
+\(\sum e_p\log p\,R_p\ge\eta R S_{\mathcal B}\),
+while \(R_p\le R\). Weighted Cauchy--Schwarz therefore
+gives
+\[
+ R(R-1)\log N\ge t S_{\mathcal B}
+                   (\eta^2 R^2/k-R).
+\]
+Divide by \(R\) and rearrange, using the positive denominator.
+\end{proof}
+This is the usual Vandermonde proof of Gallagher's larger
+sieve, retaining the weights of prime powers and permitting
+each member to miss a different collection of primes.
+It is included in full rather than invoked as a black box.
+
+For the full rough-prime set, or just the primes \(p>2k\)
+dividing \(F_k(n)\), put \(L=\log(n+k-1)\).
+The familiar maximal-valuation deletion estimate gives
+\[
+ k\log n-\log((k-1)!)-\pi(2k)L
+       \le S_{\mathcal B}\le kL                         \tag{2}
+\]
+for either of those two choices. At every prime at most one
+maximal-valuation term needs to be discarded: the other terms'
+valuation sum is at most \(v_p((k-1)!)\).
+The product of the discarded contributions has logarithm at
+most \(\pi(2k)L\). Thus if \(k\to\infty\),
+\(L\asymp k\log k\), and \(\log N\sim L\), then
+\(S_{\mathcal B}\sim kL\), by \(\pi(2k)=o(k)\).
+For fixed \(t\ge2\) and \(\eta>1/\sqrt t\), (1) gives
+\[
+ \boxed{R\le \left(\frac{t}{t\eta^2-1}+o(1)\right)k.}     \tag{3}
+\]
+In particular \(t=2,\eta=1\) gives \((2+o(1))k\).
+No factorization hypothesis on the rough labels is needed.
+
+For comparison with Light-Prime-Stability.tex, the same
+argument can use only the known prime band of a fine-stability
+configuration. If \(L/(k\log k)\to c>0\) and that note's
+fine-stability hypothesis holds, then all but \(o(k^2)\)
+primes in \([a k^2\log k,b k^2\log k]\), with \(0<a<b<c\),
+divide \(F_k(n)\); the repeated primes are also \(o(k^2)\).
+Using just the primes from this band with \(e_p=1\),
+one has \(S_{\mathcal B}\sim(b-a)k^2\log k\) by the
+prime number theorem. For \(t=2\) the list bound becomes
+\[
+ R\le\left(\frac{2(b-a)}{2\eta^2(b-a)-c}+o(1)\right)k
+ \quad\text{if }2\eta^2(b-a)>c.                          \tag{4}
+\]
+This version avoids assuming the full rough factorization
+is known. Neither (3) nor (4) is a search over all earlier
+starts. In fact, if the original equality is imposed, its
+later start is already unique for fixed \(n,k\), by monotonicity.
+The content is the compression of a much weaker modular list.
+
+\section{Pointwise overlap and spacing}
+Use precision \(t=2\) and a prime subset \(\mathcal B\) with
+\(p>2k\) throughout. Let \(1\le m_1<m_2\le N\) and
+\(a=m_2-m_1\). Denote by \(\mathcal C\) the primes in
+\(\mathcal B\) at which both later starts satisfy the
+second-order congruence, and set
+\(Q=\prod_{p\in\mathcal C}p^{e_p}\).
+For each such prime there are unique indices \(i,i'\in[0,k-1]\)
+with \(p^{e_p}\mid m_1+i,m_2+i'\), both valuations exactly
+\(e_p\). Hence \(p^{e_p}\mid a+i'-i\).
+
+\begin{theorem}[Overlap divisibility]
+If \(a\ge k\), then
+\[
+ \boxed{Q\mid\prod_{u=1-k}^{k-1}(a+u).}                 \tag{5}
+\]
+If \(1\le a<k\), put
+\[
+ D_{i,a}=(-1)^a\binom{i}{a}-\binom{k-1-i+a}{a}
+       \quad(a\le i<k).
+\]
+Then
+\[
+ \boxed{Q\mid
+ \left(\prod_{\substack{a\le i<k\\D_{i,a}\ne0}}|D_{i,a}|\right)
+ \left(\prod_{\substack{a\le i<k\\D_{i,a}=0}}(m_1+i)\right).} \tag{6}
+\]
+In particular \(\log Q\le k^2\log2+\log(N+k-1)\)
+in the second case. If \(a=1\), then \(Q=1\).
+\end{theorem}
+\begin{proof}
+Equation (5) follows from the nonzero differences above
+and coprimality of the prime powers. If \(a<k\), the
+difference has absolute value less than \(2k<p\), so must
+be zero: \(i'=i-a\), and \(m_1+i=m_2+i'\).
+Write \(c_i=F'_k(-i)=(-1)^i i!(k-1-i)!\).
+Expansion to first order at each of these roots and equality
+of the two values modulo \(p^{2e_p}\) show
+\[
+ (c_i-c_{i-a})(m_1+i)\equiv0\bmod p^{2e_p}.
+\]
+Since the second factor has valuation exactly \(e_p\),
+\(p^{e_p}\mid c_i-c_{i-a}\). The ratio
+\[
+ \frac{c_i}{c_{i-a}}
+  =(-1)^a\frac{\binom{i}{a}}{\binom{k-1-i+a}{a}}
+\]
+has numerator and denominator prime to \(p\).
+Thus \(p^{e_p}\mid D_{i,a}\) if nonzero, and otherwise
+\(p^{e_p}\mid m_1+i\). This proves (6).
+The binomial values are bounded by \(\binom{k-1}{a}\);
+so \(|D_{i,a}|\le2\binom{k-1}{a}\le2^k\).
+There is at most one zero \(D_{i,a}\):
+the sign requires \(a\) even and strict monotonicity of
+\(\binom{j}{a}\) for \(j\ge a\) requires \(2i=k-1+a\).
+For even \(k\) there is none. Finally \(D_{i,1}=-k\),
+prime to \(p\). This proves every assertion.
+\end{proof}
+
+\begin{corollary}[Spacing of the modular list]
+If the two starts are both \(\eta\)-admissible for
+\(\eta>1/2\), then \(\log Q\ge(2\eta-1)S_{\mathcal B}\),
+by inclusion-exclusion for weighted sets.
+If
+\[
+ (2\eta-1)S_{\mathcal B}>k^2\log2+\log(N+k-1),
+\]
+the short-shift case in (6) is impossible, and (5) gives
+\[
+ \boxed{m_2-m_1+k-1
+          \ge \exp((2\eta-1)S_{\mathcal B}/(2k-1)).}     \tag{7}
+\]
+In the full-prime setting of (2) at \(L\asymp k\log k\),
+\(\log N\sim L\), the strict condition holds eventually for
+fixed \(\eta>1/2\). The spacing is then
+\(m_2-m_1\ge N^{\,\eta-1/2+o(1)}\).
+\end{corollary}
+This is a separation result for modular starts, not a
+separation theorem for two exact solutions with different
+earlier starts. The full precision congruence, rather than
+first-order matching, is essential to (6).
+
+\section{Adjacent translations of a single matched point}
+For this section suppose \(m,n\) are an actual positive
+disjoint ratio-four point, with \(m\ge n+k\).
+Consider a prime \(p>2k\) with matching exponent \(e>0\)
+and original cell \((i,j)\).
+Let \(a,b\in\{-1,0,1\}\), not both zero.
+Say the translated pair \((m+a,n+b)\) preserves this signature
+if both translated products have valuation \(e\) and their
+ratio-four discrepancy is zero modulo \(p^{2e}\).
+Any such preservation must retain the original divisible
+terms because the shifted index difference is less than \(p\).
+The new cell is \((i-a,j-b)\), with both indices in range.
+Let \(A=m+i\), \(B=n+j\), both of valuation \(e\).
+The original and shifted first-order Taylor identities imply
+\[
+ c_i A\equiv4c_j B\bmod p^{2e},\qquad
+ c_{i-a} A\equiv4c_{j-b} B\bmod p^{2e}.
+\]
+Since \(A/p^e,B/p^e,c_i,c_j\) are units at \(p\), preservation
+is equivalent, when the cell is retained, to
+\[
+ \frac{c_{i-a}}{c_i}\equiv\frac{c_{j-b}}{c_j}\bmod p^e. \tag{8}
+\]
+Here the two nontrivial adjacent ratios are
+\(c_{i-1}/c_i=-(k-i)/i\) and
+\(c_{i+1}/c_i=-(i+1)/(k-1-i)\).
+All denominators appearing at retained cells are units.
+
+If one of \(a,b\) is zero and the other is nonzero,
+(8) would require \(p^e\mid k\), impossible.
+If \(a=b\ne0\), (8) is equivalent to \(p^e\mid k(i-j)\),
+hence to \(i=j\).
+If \(a=-b\ne0\), it is equivalent to
+\(p^e\mid k(i+j-(k-1))\), hence to \(i+j=k-1\).
+The reverse implications hold whenever the corresponding
+translated cell is retained.
+
+\begin{theorem}[Adjacent signature isolation]
+Let \(W_{a,b}\) be the logarithmic mass of the original
+prime powers \(p^e\), \(p>2k\), preserved by this adjacent
+translation. Then
+\[
+ \boxed{
+ W_{a,b}\le
+ \begin{cases}
+ 0,&ab=0,\\
+ \log(m-n),&a=b\ne0,\\
+ \log(m+n+k-1),&a=-b\ne0.
+ \end{cases}}
+\]
+\end{theorem}
+Indeed the main-diagonal prime powers divide \(m-n\),
+and the reflected-diagonal ones divide \(m+n+k-1\);
+distinct primes are coprime. On the other hand, every
+original matching prime power at a retained cell is
+automatically preserved at first-order precision \(p^e\).
+An adjacent translation loses at most one row and one
+column of the original matching grid, of total logarithmic
+mass at most \(\log(m+k-1)+\log(n+k-1)=O(L)\);
+the factor ratio bound \(m\le2(n+k-1)\) follows from
+the full equation. Thus at Runge-scale heights, where
+the rough mass is \((1-o(1))kL\), the adjacent translations
+preserve \(1-o(1)\) of the original mass at first-order
+precision, but at most \(O(1/k)\) of it at second-order
+precision. This contrasts two arithmetic sieves on the
+same point. It does not exclude that point.
+
+\paragraph{Verification and limitations.}
+The companion program was executed locally using exact integer
+or rational arithmetic. It passed 7263 Hensel digit-lift
+checks, 240 initial root-set controls (including 5 exhaustive
+modulus checks), 2400 short one-axis translation checks,
+3200 adjacent-shift checks, 179 Vandermonde collision checks,
+300 overlap divisibility controls and 79 constructed nonempty
+modular lists, 41 of which exercise a positive list-bound
+denominator. The ordinary-interval lists additionally include
+11 nonempty controls. These overlapping counts are constituent
+checks, not positive disjoint ratio-four solutions; the
+constructed lists are generated by local CRT only.
+No Lean verification was run.
+The second-order matching congruence itself was already proved
+in Part IX; the new application is the weighted list bound,
+the overlap divisor and the comparison under adjacent shifts.
+The classical larger sieve is due to Gallagher; see
+P. X. Gallagher, \emph{A larger sieve}, Acta Arith. 18 (1971),
+77--81. We have supplied the elementary argument above.
+No uniform upper bound on full matching energy, no pointwise
+exclusion of the near-primorial configuration, and no new
+block length exclusion are established.
+\end{document}
