@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Prime-supply defects and stability of critical diffuse matching energy}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We quantify the excess above the existing Part V energy lower bound by separating weight variance, the use of extra distinct primes, repeated prime powers, and exchange of small primes for larger ones. In the critical bounded-energy regime this forces nearly all occupied cells to carry single primes of size \(k^{2+o(1)}\). A finer, finite prime-supply threshold pins down almost the entire prime set when the energy gap is \(o(L^2/\log k)\). No such energy upper bound or pointwise exclusion of the resulting near-primorial pattern is established. The earlier second-order endpoint improvement at 8 and 4 is not claimed as new. No additional length exclusion or priority is asserted.
+
+\section{Exact defect identity}
+Use \(F_k(T)=\prod_{i=0}^{k-1}(T+i)\), \(F_k(m)=4F_k(n)\), positive starts \(m\ge n+k\), \(n\ge1\). Put \(L=\log(n+k-1)\), and let \(r_{ij}\) be the part of \(\gcd(m+i,n+j)\) supported on primes \(p>k\). These labels are pairwise coprime and their product is exactly the part of \(F_k(n)\) supported on \(p>k\), since each such prime occurs in a unique term per block with equal exponents.
+Let \(T\) count nontrivial labels, \(P\) the number of distinct primes dividing their product, and \(A\) the number with multiplicity. For \(T>0\), put
+\[
+ w_{ij}=\log r_{ij},\quad S=\sum w_{ij},\quad E=\sum w_{ij}^2,\quad
+ \mu=S/T,\quad V=\sum_{r_{ij}>1}(w_{ij}-\mu)^2 .
+\]
+Write \(b_j=p_{\pi(k)+j}\), the \(j\)-th prime greater than \(k\), and \(\Theta_k(t)=\sum_{j=1}^t\log b_j\), including \(\Theta_k(0)=0\). Denote the actual prime set by \(\mathcal P\) and its exponents by \(e_p\). Define
+\[
+ D_{\rm ex}=\sum_{p\in\mathcal P}\log p-\Theta_k(P),\qquad
+ D_{\rm pow}=\sum_{p\in\mathcal P}(e_p-1)\log p .
+\]
+The first is nonnegative because the \(P\) smallest available primes minimize their product; the second is nonnegative by definition. Also \(A\ge P\ge T\). The exact identity is
+\[
+ \boxed{E=\mu\Theta_k(T)+V+
+   \mu\bigl[\Theta_k(P)-\Theta_k(T)+D_{\rm ex}+D_{\rm pow}\bigr].} \tag{1}
+\]
+Indeed \(E=S^2/T+V\) by expansion, and \(S-\Theta_k(T)\) is precisely the bracketed quantity. In particular
+\[
+ E-\mu\Theta_k(T)\ge V+\mu(A-T)\log k+\mu D_{\rm ex}.       \tag{2}
+\]
+Here \(\Theta_k(P)-\Theta_k(T)\ge(P-T)\log k\) and \(D_{\rm pow}\ge(A-P)\log k\). This inequality detects composites even when the labels are small compared with \(n\); it does not use a local contact-order estimate.
+
+\section{Critical energy stability}
+Suppose along a sequence of hypothetical points \(k\to\infty\), \(L/(k\log k)\to c\in(0,\infty)\). The familiar deletion bound for small primes gives
+\[
+ k\log n-\log((k-1)!)-\pi(k)L\le S\le kL .
+\]
+For each \(p\le k\), deleting one maximal-valuation term leaves valuation at most \(v_p((k-1)!)\); the deleted prime part is at most \(n+k-1\). The prime number theorem (in particular \(\pi(k)=o(k)\)) gives \(S=(1-o(1))kL\).
+
+\begin{theorem}
+If in addition \(E/L^2\le2/c+o(1)\), then
+\[
+ T=(c/2+o(1))k^2,\quad \mu=(2+o(1))\log k,\quad
+ V=o(L^2),\quad A-T=o(k^2).
+\]
+For every fixed \(\epsilon>0\), all but \(o(k^2)\) occupied cells have label equal to a single prime in \([k^{2-\epsilon},k^{2+\epsilon}]\). The other cells carry total mass \(o(kL)\).
+\end{theorem}
+\begin{proof}
+Cauchy--Schwarz gives \(T\ge S^2/E\ge(c/2-o(1))k^2\). The elementary prime product bound \(S\ge\log(T!)\), with Stirling, gives \(T\le(c/2+o(1))k^2\). (If \(c/2>1\), these necessary bounds already contradict \(T\le k^2\).) The first two assertions follow. Thus \(S^2/(TL^2)=2/c+o(1)\), and subtraction gives \(V=o(L^2)\).
+The classical prime number theorem \(p_j\sim j\log j\) gives \(\Theta_k(T)=(2+o(1))T\log k\) when \(T\asymp k^2\); this also follows from the factorial lower bound and \(b_T=k^{2+o(1)}\). Hence \(\mu\Theta_k(T)/L^2=2/c+o(1)\). Equation (2) now implies \(A-T=o(k^2)\), since \(\mu\log k\asymp(\log k)^2\).
+Each occupied label that is not a single prime uses at least one additional prime factor counted with multiplicity. There are at most \(A-T\) such labels. For the remaining single-prime labels, being outside the specified band forces \(|w_{ij}-\mu|\ge(\epsilon/2)\log k\) eventually. The variance bound gives \(o(k^2)\) such cells. Cauchy--Schwarz bounds their combined weight, including the composite cells, by \(\sqrt{o(k^2)E}=o(kL)\).
+\end{proof}
+By the same mass bound and Markov's inequality, all but \(o(k)\) vertices have at most \(o(L)\) mass on these bad cells: choose a vanishing threshold slowly enough relative to the total bad mass divided by \(kL\). The small-prime mass removed from the original factors is also \(o(kL)\) in each block. Thus all but \(o(k)\) of the \(2k\) factors have \(1-o(1)\) of their logarithmic size carried by single-prime labels in the indicated band. No claim is made that this holds at every vertex.
+
+\paragraph{Projection of the unweighted support.} Define two measures on the grid by \(u_{ij}=w_{ij}/(kL)\) and \(v_{ij}=\mathbf 1_{r_{ij}>1}/T\). Then
+\[
+ \sum_{ij}|u_{ij}-v_{ij}|
+ \le \frac{\sqrt{TV}}{kL}+\left|\frac{S}{kL}-1\right|=o(1).
+\]
+For any partition of the grid, pushforward decreases this absolute difference. In particular, using the written Part LXVII theorem on varying sublattices of index \(O(L/\log(2k))\), the \emph{counts of occupied cells}, divided by \(T\), have the same asymptotic total-variation uniformity in those projections and in the per-coset bounded-half-plane restrictions. This last consequence uses the earlier written projection theorem, not an independent proof of it. It does not give uniformity for individual cells at Runge-scale heights.
+
+\section{Fine prime-set pinning at the exact finite supply bound}
+For the same height regime define
+\[
+ t_*=\max\{t\ge0:\Theta_k(t)\le S\}.
+\]
+This number is a function of the actual available rough mass, not a chosen cutoff on prime magnitude. It satisfies \(T\le P\le t_*\) by the prime product inequality, and \(t_*=(c/2+o(1))k^2\), from the prime number theorem and \(S=(c+o(1))k^2\log k\). In particular \(b_{t_*}\sim c k^2\log k\). The finite supply lower bound is \(E\ge S^2/t_*\). It is not asserted to be attainable, since equality would require equal weights.
+
+\begin{lemma}[Exchange lower bound]
+If a set of \(P\) distinct primes greater than \(k\) omits \(h\) of \(b_1,\ldots,b_P\), then
+\[
+ D_{\rm ex}\ge
+ \log\frac{\prod_{j=P+1}^{P+h}b_j}{\prod_{j=P-h+1}^{P}b_j}.
+                                                               \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+The \(h\) replacements are outside the first \(P\) and their product is at least the product of the next \(h\) primes. The omitted primes have product at most that of the largest \(h\) primes among the first \(P\). Divide the two products.
+\end{proof}
+When \(P\asymp k^2\), if \(h\ge\epsilon P\) for fixed \(0<\epsilon<1\), (3) is \(\gg_\epsilon P\). For example, pair the factors in reverse order as \(b_{P+j}/b_{P-j+1}\), and retain the indices \(\epsilon P/4\le j\le\epsilon P/2\). The prime number theorem gives uniformly there \(b_{P+j}/b_{P-j+1}=(1+j/P)/(1-j/P)+o(1)\), bounded below by \(1+\epsilon/3\) for sufficiently large \(k\), since \(\pi(k)=o(P)\). There are \(\gg_\epsilon P\) such factors and every other factor is greater than one. More precisely, if \(h/P\to\delta<1\), the lower bound divided by \(P\) tends to
+\[
+ \int_0^\delta\log\frac{1+x}{1-x}\,dx
+ =(1+\delta)\log(1+\delta)+(1-\delta)\log(1-\delta).
+\]
+The simpler uniform lower bound suffices for the theorem.
+
+\begin{theorem}[Fine stability]
+If \(L/(k\log k)\to c\in(0,\infty)\) and
+\[
+ E-S^2/t_*=o(L^2/\log k),
+\]
+then
+\[
+ t_*-T=o(k^2/\log k),\quad
+ A-T=o(k^2/\log k),\quad
+ V=o(L^2/\log k),
+\]
+and
+\[
+ \boxed{\bigl|\mathcal P\triangle\{b_1,\ldots,b_{t_*}\}\bigr|
+          =o(k^2).}
+\]
+In particular, for fixed \(0<a<b<c\), all but \(o(k^2)\) primes in
+\([a k^2\log k,b k^2\log k]\) divide both consecutive block products.
+Conversely, omission of at least \(\epsilon t_*\) primes of the initial segment, for fixed \(\epsilon>0\), forces
+\(E-S^2/t_*\gg_{c,\epsilon} L^2/\log k\).
+\end{theorem}
+\begin{proof}
+Use the exact decomposition
+\[
+ E-S^2/t_*=\frac{S^2(t_*-T)}{Tt_*}+V.
+\]
+Since \(T\le t_*\asymp k^2\) and \(S\asymp kL\), the gap assumption yields \(t_*-T=o(k^2/\log k)\), \(T\asymp k^2\), and the variance bound. Also
+\[
+ 0\le S-\Theta_k(T)<\Theta_k(t_*+1)-\Theta_k(T)
+ \le (t_*+1-T)\log b_{t_*+1}=o(k^2).
+\]
+All three nonnegative terms in the bracket of (1) are bounded by this quantity, hence \(A-T=o(k^2/\log k)\) and \(D_{\rm ex}=o(k^2)\). Since \(P\asymp k^2\), (3) implies \(h=o(P)\). The symmetric difference with the first \(P\) primes has size \(2h\), and \(0\le t_*-P\le t_*-T\); the desired estimate follows. The prime number theorem locates \(b_{t_*}\), proving the band claim. Such primes divide both block products by the rough matching property.
+
+For the converse, if \(t_*-T\ge\epsilon t_*/2\), the displayed energy difference is already \(\gg_{c,\epsilon}L^2\). Otherwise \(t_*-P<\epsilon t_*/2\), so at least \(\epsilon t_*/2\) of the first \(P\) primes are omitted. If \(0<\epsilon\le1\), this also implies \(P\ge (1-\epsilon/2)t_*\asymp k^2\). Equation (3) gives \(D_{\rm ex}\gg_{c,\epsilon} k^2\). Therefore \(S-\Theta_k(T)\gg_{c,\epsilon}k^2\), while it is less than \((t_*+1-T)O_c(\log k)\). This yields \(t_*-T\gg_{c,\epsilon} k^2/\log k\), and the energy gap bound follows again from the exact decomposition. The case \(\epsilon>1\) cannot occur.
+\end{proof}
+The first-order theorem requires only proximity to the critical constant \(2/c\). The fine theorem assumes a much stronger proximity to the \emph{actual finite} supply bound; the first-order condition does not imply it. The fine conclusion is a pointwise necessary arithmetic pattern, not a proof that this pattern cannot occur.
+
+\paragraph{Limitations and reproducibility.}
+At the even Runge constants \(c=1/4,1/2\) the critical first-order energies are 8 and 4. The repository already records the second-order Rosser improvement showing that upper bounds at those endpoints would suffice under the written Runge height caps. Neither such an upper bound nor the fine energy hypothesis has been proved here. Sparse diffuse arrays with assigned distinct primes can still satisfy the first-order stability constraints without being realizable by consecutive integers. To use the fine result one needs a quantitative pointwise obstruction to near-primorial divisibility of two consecutive blocks at the height under consideration, or another way to obtain an incompatible upper bound. The earlier lattice projection theorem and the current local congruences do not supply that implication. No additional length exclusion is claimed.
+
+The companion script was executed locally: 800 integer-product defect controls, 800 exact exchange lower bounds, 800 additive energy identities with rational surrogate weights, 800 Cauchy projection controls, and 300 checks of prime-support disjointness on actual independent disjoint consecutive blocks. These are 3500 constituent checks, not positive ratio-four solutions or exact evaluations of logarithms. The script uses no floating approximation to logarithms for its exact tests. Lean was not run. Classical external input is the prime number theorem in its equivalent form \(p_j\sim j\log j\) (see NIST DLMF, \url{https://dlmf.nist.gov/27.12}). Part V's energy criterion and Part LXVII's written projection theorem are credited explicitly. Publication priority and uniform ratio-four impossibility remain open.
+\end{document}
