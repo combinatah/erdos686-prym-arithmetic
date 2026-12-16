@@ -23,6 +23,7 @@ def binom(n,r):
     return prod(n-i for i in range(r))//factorial(r)
 
 def binom_series(z, M, U, r, L):
+    # binom(z - M U,r) = sum binom(z,r-j)binom(-M U,j).
     out=[0]*L
     for j in range(r+1):
         if j==0: term=[1]+[0]*(L-1)
@@ -35,6 +36,7 @@ def binom_series(z, M, U, r, L):
     return out
 
 def branch(k,i,M,mult,L):
+    # U prod(1+M U/(l-i)) = mult*k!/F'(-i) w.
     c=prod(l-i for l in range(k) if l!=i)
     C=mult*factorial(k)//c
     U=[0]*L
@@ -63,6 +65,7 @@ counts=dict(grid_maps=0,grid_columns=0,matched_blocks=0,other_blocks=0,nonmatchi
 for k in range(2,8):
     M=lcm(*range(1,k+1)); cells=[(i,j) for i in range(k) for j in range(k)]; n=k*k
     for L in range(2,6):
+        # E_s maps binomial tensor coordinates to coefficient w^s at all cells.
         X=[ [binom_series(i,M,branch(k,i,M,4,L),a,L) for a in range(k)] for i in range(k)]
         Y=[ [binom_series(j,M,branch(k,j,M,1,L),b,L) for b in range(k)] for j in range(k)]
         E=[[[0]*n for _ in range(n)] for _ in range(L)]
@@ -73,6 +76,7 @@ for k in range(2,8):
         E=list(map(Matrix,E))
         Einv=E[0].inv()
         assert all(v.q==1 for v in Einv)
+        # Block inverse of triangular Toeplitz evaluation matrix.
         B=[Einv]
         for s in range(1,L): B.append(-Einv*sum((E[h]*B[s-h] for h in range(1,s+1)),Matrix.zeros(n,n)))
         for s in range(L):
@@ -81,6 +85,9 @@ for k in range(2,8):
             assert all(v.q==1 for v in B[s])
             counts['grid_columns']+=n
         counts['grid_maps']+=1
+        # Target block from interpolation basis H_{z,a+h} has exactly w^(a+h).
+        # For a matched point use B(Y)-B(n)=M(w-w0); for other cells
+        # use a separating binomial function minus its value at the local point.
         a=rng.randrange(1,L); t=L-a
         for p in [2,3,5,7,11]:
             c=vp(M,p); b=rng.randint(1,3); w0=p**b*rng.choice([u for u in range(1,6) if u%p]); target=rng.choice(cells)
@@ -91,6 +98,7 @@ for k in range(2,8):
             assert sm_exp(A,p)==[L*c]*(t-1)+[L*c+t*b]
             assert sm_exp(A.applyfunc(lambda x: x//p**(L*c)),p)==[0]*(t-1)+[t*b]
             counts['matched_blocks']+=1
+            # Check actual formal selectors evaluated at a finite-precision local point.
             for zz in rng.sample([z for z in cells if z!=target],min(4,n-1)):
                 r,s=zz
                 if r!=i:
