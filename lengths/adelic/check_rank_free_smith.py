@@ -1,6 +1,6 @@
 from math import gcd, prod
 from random import Random
-from sympy import Matrix, ZZ, nextprime
+from sympy import Matrix, ZZ, eye, nextprime
 from sympy.matrices.normalforms import smith_normal_decomp, smith_normal_form
 
 rng=Random(686)
@@ -20,9 +20,9 @@ def check(A,blocks):
     C=T.inv()[:r,:]
     assert all(x.q==1 for x in C)
     assert D[:,:r]*C==S*A
-    target=1; refined=1; zero=0; G=1; R=1
+    target=1; refined=1; zero=0; G=1; R=1; total_t=0
     for start,t,p,b,w in blocks:
-        q=p**b; R*=q**t
+        q=p**b; R*=q**t; total_t+=t
         assert vp(w,p)==b
         assert all(sum(int(A[i,start+j])*w**j for j in range(t))%q**t==0 for i in range(A.rows))
         h=next((j for j in range(t) if any(C[i,start+j] for i in range(r))),t)
@@ -39,6 +39,7 @@ def check(A,blocks):
             counts['local_sharp']+=1
     assert zero<=A.cols-r
     assert last%target==0 and last%refined==0
+    # Stronger product bound without replacing the omitted weights by N.
     lost=1
     for start,t,p,b,w in blocks:
         h=next((j for j in range(t) if any(C[i,start+j] for i in range(r))),t)
@@ -64,6 +65,7 @@ for _ in range(700):
     A=Matrix(rows,n,lambda i,j:cols[j][i])
     check(A,blocks)
 
+# Saturated codimension-one short-generator countermodel with exact local jet kernels.
 for s in range(1,10):
     for t in range(1,5):
         n=s*t; A=Matrix.zeros(n,n); extra=Matrix.zeros(n,1); P=[]
@@ -84,6 +86,7 @@ for s in range(1,10):
 for k,v in counts.items(): print(k,v)
 print('total independent matrix cases:',counts['rank_free']+counts['barrier'])
 
+# Check the basis-independent minor formula on small rectangular matrices.
 from itertools import combinations
 for _ in range(100):
     d=rng.randint(1,4); v=rng.randint(1,5)
