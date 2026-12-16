@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Localized partition entropy and nearly linear arithmetic fragmentation}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.}
+We improve the quadratic mass dependence in Transport-Fragmentation-Entropy.tex by applying its common-denominator idea to small groups of cheap components. A second argument gives a linear estimate above the square-root component scale. The result applies to the exact transport and, with an explicit factorial loss, to the pairwise coprime clipped matching labels. It uses the preceding bounded-relation rigidity theorem, not an independent proof of that theorem. No new length exclusion, forced separator, literature priority, or uniform impossibility is claimed.
+
+\section{Notation and local denominator}
+Suppose \(F_k(m)=4F_k(n)\), \(F_k(t)=\prod_{i=0}^{k-1}(t+i)\), \(m\ge n+k\), \(n\ge2k\). Put \(L=\log n\), \(K=\log(2k)\). Use any exact transport \(t_{ij}\) of Part XXIII, so its column products equal \(n+j\), row products equal \((m+i)/2^{a_i}\), and \(a_i\ge0\), \(\sum a_i=2\).
+Partition the \(2k\) vertices into \(c\) nonempty parts \(P_\nu\). Let \(s_\nu=|P_\nu|\), \(Q_\nu\) the product of all crossing edge labels incident to \(P_\nu\), and \(w_\nu=\log Q_\nu\). Let \(W\) be the logarithm of the product of all edges crossing the partition, each counted once. Then
+\[
+ \sum_\nu s_\nu=2k,\qquad \sum_\nu w_\nu=2W.
+\]
+For a group \(G\) of parts let \(Q_G\) be the product of the crossing labels incident to at least one part in \(G\), counted once. Thus \(\log Q_G\le\sum_{\nu\in G}w_\nu\).
+For any union \(S\) of parts of \(G\), write \(R_S\) for the ratio of the selected later-block product to the selected earlier-block product. The transport identity expresses it as \(2^{a_S}U_S/V_S\), where both \(U_S,V_S\) divide \(Q_G\). Therefore the reduced denominators of \(R_S\) and \(1/R_S\) divide \(4Q_G\). This uses exact transport, not coprimality of labels.
+
+Assume henceforth the height and length hypotheses of Bounded-Relation-Rigidity.tex at exponent bound one. In particular for sufficiently large \(k\) it suffices to have \(L>C\sqrt{k}K^2\) with sufficiently large absolute \(C\). In that range distinct unions with the same row count and column count have distinct ratios: equality would give a balanced relation to one of exponent bound one, and the rigidity theorem makes every exponent zero. Nonempty disjoint parts ensure that the corresponding unions were then identical.
+
+For fixed row and column counts \(a,b\), use \(f_S=R_S^{-1}\) if \(a\ge b\), and \(f_S=R_S\) otherwise. If \(a\ge b\) then \(R_S\ge1\), by pairing \(b\) later factors with the earlier factors and retaining the remaining later factors. If \(a<b\), discard \(b-a\) earlier factors; the equal-size ratio is at most four (its complementary equal-size ratio is at least one). In fact \(R_S\le4n^{-(b-a)}\). Hence \(0<f_S\le4\). For two unions in one count class, their logarithmic ratio difference has absolute value at most \(4k^2/n\) by the convergent logarithmic expansion, or by bounding the shifted logarithms after the common constant terms cancel. The same is true for the logarithms of \(f_S\). Since \(f_S\le4\), their ordinary difference is at most \(16k^2/n\).
+Thus if two distinct unions in one count class occur inside \(G\), their distinct \(f_S\) values on the common lattice of mesh \(1/(4Q_G)\) imply
+\[
+ \boxed{\log Q_G\ge L-\log(64k^2).}                       \tag{1}
+\]
+The collision is a collision of counts, not of ratios.
+
+\section{Localize to cheap parts}
+\begin{theorem}
+With
+\[
+ h=16\left\lceil\log_2(2+8k/c)\right\rceil,\qquad
+ L_0=L-\log(64k^2)>0,
+\]
+every partition as above satisfies
+\[
+ \boxed{c\le\max\{2h,\ 8hW/L_0\}.}                       \tag{2}
+\]
+Consequently, at the preceding rigidity heights,
+\[
+ \boxed{c\ll(1+W/L)\log(2+k/c).}                        \tag{3}
+\]
+The constants in (3) are absolute.
+\end{theorem}
+\begin{proof}
+At least half the parts have both \(s_\nu\le8k/c\) and \(w_\nu\le8W/c\), by summing the sizes and incident masses (the assertion for \(W=0\) is immediate). If \(c<2h\), the first alternative of (2) holds. Otherwise choose \(h\) of these cheap parts as \(G\).
+Their unions have at most \((1+8kh/c)^2\) possible row and column count signatures. There are \(2^h\) unions. The chosen \(h\) guarantees
+\[
+ 2^h>(1+8kh/c)^2.
+\]
+Indeed with \(x=2+8k/c\ge6\), one has \(h\le32\log_2 x\le32x\), so the right side is at most \(1089x^4<x^{16}\le2^h\).
+Some two distinct unions therefore share counts. Apply (1) and the cheap-part bound to obtain \(L_0\le\log Q_G\le8hW/c\). This proves (2); (3) follows since \(h=O(\log(2+k/c))\) and \(L_0\ge L/2\) at sufficiently large rigidity heights.
+\end{proof}
+In particular this replaces the quadratic dependence of the preceding global partition-entropy estimate by essentially linear dependence. If edges of total logarithmic mass \(W'\) are deleted, take the partition into remaining components: every crossing edge was deleted, so \(W\le W'\).
+
+\section{A second linear bound}
+\begin{theorem}
+At the same heights, with \(L_1=L-\log(16k^2)>0\),
+\[
+ \boxed{c\le\left\lfloor\frac{\sqrt{8k+1}-1}{2}\right\rfloor
+                    +4W/L_1.}                          \tag{4}
+\]
+\end{theorem}
+\begin{proof}
+Write \(a_\nu,b_\nu\) for the row and column counts of a part. If unequal, its ratio or reciprocal is at least \(n^{|a_\nu-b_\nu|}/4\) by the preceding product comparison. Its numerator and denominator divide \(4Q_\nu\) (more precisely the numerator divides \(4Q_\nu\) and denominator divides \(Q_\nu\)), and the cut identity also gives \(R_\nu\le4Q_\nu\), \(1/R_\nu\le Q_\nu\).
+Using \(R_\nu\ge n^{a_\nu-b_\nu}\) when \(a_\nu>b_\nu\), and \(1/R_\nu\ge n^{b_\nu-a_\nu}/4\) otherwise, gives \(w_\nu\ge |a_\nu-b_\nu|L-\log4\ge L_1/2\).
+Call a part cheap if \(w_\nu<L_1/2\). It is consequently balanced, with a positive common size \(a_\nu=b_\nu\). Two cheap parts of equal size have distinct ratios in \([1,4]\) by rigidity, differing by at most \(16k^2/n\) as above. Their reduced denominators divide \(Q_\nu,Q_{\nu'}\), respectively, so the difference is at least \(1/(Q_\nu Q_{\nu'})\). This forces \(w_\nu+w_{\nu'}\ge L_1\), a contradiction. Therefore all cheap parts have distinct positive common sizes. If there are \(r\), then \(r(r+1)/2\le k\), since their rows are disjoint. Each of the other parts contributes at least \(L_1/2\) to the total \(2W\). This proves (4).
+\end{proof}
+The two bounds are complementary: (3) is useful for small separators, (4) gives a fixed linear cost per component beyond the square-root scale. For example a partition with \(c/\sqrt k\to\infty\) requires \(W\ge(1/4-o(1))cL\).
+
+\section{Clipped labels and displacement deletions}
+Let \(M=\operatorname{lcm}(1,\ldots,k)\), and put \(g_{ij}=\gcd(m+i,n+j)\), \(b_{ij}=g_{ij}/\gcd(g_{ij},M)\). These clipped labels are pairwise coprime since any power exceeding \(M\)'s local exponent exceeds \(k\), and can occur in at most one factor on either side. In the canonical maximum-first transport of Transport-Fragmentation-Entropy.tex, \(b_{ij}\mid t_{ij}\) everywhere: for each prime, the only possible positive clipped exponent lies at the unique maximum cell and is no larger than the valuation sent there. Removing one maximal-valuation term from the earlier block leaves total valuation at most \(v_p((k-1)!)\), and the same is true for the later block. Since the total later valuation is at least the total earlier valuation, the minimum of the two maxima is at least \(v_p(F_k(n))-v_p((k-1)!)\). Subtracting the local clipping exponent therefore gives
+\[
+ \prod_{i,j}(t_{ij}/b_{ij})\mid (k-1)!M.
+\]
+This remainder bound is for the clipped graph, not the graph that discards all primes at most \(k\); high powers of small primes must not be discarded at zero cost.
+
+Delete all clipped edges on \(u\) displacement diagonals in a set \(D\). Their product divides \(\operatorname{lcm}_{v\in D}(m-n+v)\) since the labels are pairwise coprime. The partition into surviving clipped connected components has exact transport crossing mass at most
+\[
+ W\le \log((k-1)!M)+\log\operatorname{lcm}_{v\in D}(m-n+v).
+\]
+For exact transport itself the analogous bound with \(((k-1)!)^2\) was proved in the preceding note. The elementary factor-ratio estimate \(m-n\le(4^{1/k}-1)(n+k-1)\) gives \(\log(m-n+k-1)\le L+O(1)\).
+At \(L\ge c_0 kK\) with fixed \(c_0>0\), the remainder budget is \(O_{c_0}(L)\). Equations (2)--(4) now give, for either the exact or clipped graph,
+\[
+ \boxed{c\ll_{c_0}(u+1)\log(2+k/c),\qquad
+         c\ll_{c_0}\sqrt k+u+1.}
+\]
+In particular deleting \(u\) diagonals leaves \(O_{c_0}((u+1)\log(2k))\) components, improving the previous quadratic dependence. A deletion of all edges incident to a set of \(u\) vertices likewise costs at most \(u\log(m+k)\) in exact transport, and the same clipped-remainder budget applies. These are necessary separator constraints. No proof forces a graph to admit a separator violating them: a dense connected graph can satisfy both estimates.
+
+\paragraph{Verification.}
+The accompanying standard-library script completed 500 exact group-size inequalities, 250 cheap-part selection tests, 1786 common-denominator controls for selected groups of synthetic transport parts, 2159 imbalance comparisons and 1121 local-diameter checks on rounded-slope consecutive blocks, 1000 balanced-size bounds, and 250 clipped remainder checks for arbitrary partial transports. The rounded-slope controls allow full ratio five instead of four. They are constituent checks, not actual ratio-four solutions or independent verification of the external bounded-relation rigidity input. No Lean replay was performed. This research note does not establish priority, exclude another length, or prove uniform ratio-four impossibility.
+\end{document}
