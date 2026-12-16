@@ -22,6 +22,7 @@
 | [Quantitative-Prime-Power-Irreducibility](Quantitative-Prime-Power-Irreducibility.tex) | Factor-precision theorem, conditional resultant-content bound. |
 | [Even-Ramified-Norm](Even-Ramified-Norm.tex) | Explicit valuation basis for \(k\equiv2\bmod4\), extending the general 2-adic jet bound to \(4\nmid k\). |
 | [Quartic-Ramified-Norm](Quartic-Ramified-Norm.tex) | Mixed ramification and Artin–Schreier residue degree at \(k\equiv4\bmod8\); unrestricted 2-adic norm bound for \(8\nmid k\). |
+| [Odd-Prime-Norm-and-Split-Barrier](Odd-Prime-Norm-and-Split-Barrier.tex) | Weighted odd-prime valuation bases and aggregate Smith bound for covered primes; exact two-factor obstruction in the negative-coordinate 2-adic region at \(8\mid k\); restricted 2-adic spectrum. |
 
 All of these are research notes, not independently refereed or fully formalized proofs. Literature priority is not established. Classical techniques and earlier literature are distinguished within the manuscripts. No general arithmetic tensor comparison theorem is claimed to have been applied.
 
@@ -36,4 +37,4 @@ The 54 local source and raw-certificate files synchronized from the recent resea
 
 ## Open gaps
 
-The complete complementary projection has no torsion above \(k\) in the indicated degree range, and its two-part has a quantitative bound for \(8\nmid k\). The general odd small-prime bounds, the case \(8\mid k\), the short-section coefficient-height theorem, and the elimination of a singleton residual rational point are unresolved. Neither the new finite exclusions nor the exact lattice saturation results imply uniform ratio-four impossibility.
+The complete complementary projection has no torsion above \(k\) in the indicated degree range, and its two-part has a quantitative bound for \(8\nmid k\). A class of odd primes now has an aggregate \(O(e\log k)\) bound. The unrestricted odd-prime bounds and the largest 2-adic factor at \(8\mid k\) remain open. The latter has a proven two-factor splitting throughout the negative-coordinate Gauss region, so it requires a different norm estimate. The short-section coefficient-height theorem and elimination of a singleton residual rational point also remain unresolved. Neither the new finite exclusions nor the exact lattice saturation results imply uniform ratio-four impossibility.
