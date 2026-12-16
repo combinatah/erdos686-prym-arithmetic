@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Degree amplification by polynomial multiplication: arithmetic and real conditioning of the grid projection}
+\author{AI-assisted research for Elijah Jasper}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.}
+We couple the coefficient directions by multiplication in the curve's
+coordinate ring, rather than by ordinary tensor powers. This yields
+an all-prime quadratic-scale bound for the largest Smith factor in the
+forcing range, and a matching quadratic-scale bound for the inverse
+smallest real singular value. A reduction-rank condition gives the desired
+logarithmic scale at the covered primes. The condition is not automatic.
+These results concern complete complementary-grid projections; they do not
+prove the required short-section spanning theorem, exclude an additional
+length, or establish uniform ratio-four impossibility. The matrix form
+of adelic comparison has an elementary proof. No general higher-order
+tensor-functional identity, publication priority, or Lean verification is claimed.
+
+\section{Setup and coefficient conversion}
+Let \(k\ge2\), \(F(T)=\prod_{i=0}^{k-1}(T+i)\),
+\(C(X,Y)=F(X)-4F(Y)\), \(M=\operatorname{lcm}(1,\ldots,k)\),
+\(K=k!M\), and \(w=F(Y)/K\).
+Write \(A_e\) for the integer matrix taking the first \(L\) scaled
+\(w\)-jets at every cell of an omitted mask \(O\) of the basis
+\[
+ b_{i,j,v}=\binom{-X}{i}\binom{-Y}{j}w^v,\quad
+ i,j<k,\quad v<L,\quad i+j+kv\le e .
+\]
+Assume \(L|O|>ke\), so the matrix is injective by characteristic-zero
+irreducibility and Bezout, as in Row-Hermite-Spectrum.tex.
+Choose an integer \(\Delta\ge0\) such that \(kE<L|O|\), where \(E=e+\Delta\).
+Put \(t=\lfloor kE/|O|\rfloor+1\le L\).
+The extended matrix \(A'_E\) uses degree \(E\) and only the first \(t\)
+jets on the same mask. It too is injective, and its basis agrees with
+that at degree \(E\) and jet order \(L\), since \(E<kt\).
+Let \(N_d\) be the number of basis elements of degree at most \(d\)
+for \(d=e,E\); \(N_d\le k(d+1)\).
+In ordinary coordinates these spaces are the normal polynomials
+\(\deg_X H<k,\ \deg H\le d\). Monic division by \(C\) in \(X\)
+preserves the total-degree bound and integral coefficients.
+
+Put
+\[
+ D_d=((k-1)!)^2K^{\lfloor d/k\rfloor}.
+\]
+Every scaled basis polynomial has ordinary coefficient one-norm at
+most one and ordinary denominators dividing \(D_d\).
+Indeed the two binomial polynomials have coefficient one-norm one,
+and \(F(Y)/K\) has one-norm \(1/M\).
+Conversely every ordinary integral normal polynomial has integral
+scaled coordinates. More quantitatively, writing \({\rm sc}_d\) for
+conversion from ordinary to scaled coordinates,
+\[
+ \|{\rm sc}_d(H)\|_1\le D_d(k+1)^d\|H\|_1.                 \tag{1}
+\]
+To see this, use the monic Newton bases in \(X,Y\) with nodes
+\(0,-1,\ldots,-(k-1)\), repeated periodically for \(Y\).
+Their elements in \(Y\) are \(F(Y)^v\prod_{a<j}(Y+a)\).
+Multiplication by a variable in its monic Newton basis has coefficient
+one-norm at most \(k+1\) per step, by
+\(T N_s=N_{s+1}+\alpha_s N_s\), with \(|\alpha_s|\le k-1\).
+Expand an ordinary monomial of total degree at most \(d\) in the two
+bases. Conversion to the scaled basis only multiplies the individual
+coefficients by signed integers \(i!j!K^v\) dividing \(D_d\).
+This proves (1) and integrality.
+
+\section{Arithmetic amplification}
+Let the Smith factors of \(A'_E\) be \(d_1\mid\cdots\mid d_{N_E}\),
+and let \(\tau_e\) be the largest factor of \(A_e\).
+Fix a prime \(p\), \(b=v_p(\tau_e)\), and select a primitive scaled
+vector attaining precision \(p^b\) under \(A_e\), by Smith normal form.
+Its ordinary polynomial has at least one coefficient of valuation at
+most zero, by integral conversion (1). Multiply it by a nonnegative
+power of \(p\) to make its ordinary coefficient content exactly a unit.
+Call the resulting ordinary integral normal polynomial \(H\).
+Its first \(L\) jets still have valuation at least \(b\).
+Let bars denote coefficient reduction modulo \(p\), and set
+\[
+ r_p(H)=k-\deg_X\gcd_{\mathbb F_p(Y)[X]}(\bar H,\bar C),\qquad
+ m(r,\Delta)=\sum_{i=0}^{\min(r-1,\Delta)}(\Delta-i+1).
+\]
+Thus \(1\le r_p(H)\le k\); equivalently \(r_p(H)\) is the rank of
+multiplication by \(\bar H\) in the \(k\)-dimensional algebra
+\(\mathbb F_p(Y)[X]/(\bar C)\).
+
+\begin{theorem}[Rank-sensitive degree amplification]
+For every such primitive witness,
+\[
+ \boxed{\quad b\le v_p(D_E)+
+ v_p(d_{N_E-m(r_p(H),\Delta)+1}).\quad}                    \tag{2}
+\]
+In particular, globally
+\[
+ \boxed{\tau_e\mid D_E d_{N_E-\Delta}.}                   \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Take the multiplier space of polynomials \(B\) of total degree at most
+\(\Delta\) and \(X\)-degree less than \(r=r_p(H)\). It has dimension
+\(m=m(r,\Delta)\). Reduce \(HB\) by monic division by \(C\), obtaining
+a normal polynomial \(R\) of degree at most \(E\).
+If \(B\) has integral coefficients and unit content, so does \(R\):
+otherwise \(\bar C\mid\bar H\bar B\) over \(\mathbb F_p(Y)\), forcing
+\(\bar C/\gcd(\bar C,\bar H)\mid\bar B\). This is impossible since
+the former polynomial has degree \(r\), while the latter is nonzero
+of degree less than \(r\). This argument does not require separability
+or irreducibility modulo \(p\).
+Therefore \(B\mapsto R\) is injective over \(\mathbb Q_p\)
+(by normalizing any alleged nonzero kernel element).
+By (1) the scaled coordinates of \(R\) are integral, and at least one
+has valuation at most \(c=v_p(D_E)\); otherwise \(R\) would have
+all ordinary coefficients divisible by \(p\).
+Its jets through order \(t-1\) have valuation at least \(b\), since
+the branches satisfy \(C=0\), \(H\)'s jets have that precision, and
+ordinary integral polynomials \(B\) have integral series on the
+scaled branches.
+
+Suppose fewer than \(m\) Smith exponents of \(A'_E\) are at least \(b-c\)
+(the assertion is immediate when \(b\le c\)).
+The low-exponent subspace in the Smith input basis then has dimension
+greater than \(N_E-m\). It intersects the \(m\)-dimensional
+multiplication subspace nontrivially.
+Normalize the corresponding multiplier \(B\) to be integral primitive.
+Its image vector in scaled coordinates has minimum valuation at most
+\(c\), and the same holds in Smith coordinates because the basis
+change is unimodular. Since it lies in the low-exponent subspace,
+at least one nonzero output coordinate in the Smith output basis
+has valuation at most \(c+(b-c-1)=b-1\), a contradiction.
+This proves (2). Since \(m(r,\Delta)\ge\Delta+1\), (3) follows
+at every prime.
+\end{proof}
+
+\section{Consequences for adelic comparison}
+Use \(Q=32k^2 M^2 2^{k-1}\) and
+\[
+ B_E=(2k+2)\log3+(t-1)\log Q+
+ \tfrac12\log(t|O|N_E).
+\]
+By Row-Hermite-Spectrum.tex, \(\log\|A'_E\|_{\rm F}\le B_E\).
+The matrix specialization of the December 14 simultaneous adelic
+comparison, as used in ATG-Spectral-Comparison.tex, gives
+\[
+ \log d_{N_E-m+1}\le N_E B_E/m,\qquad 1\le m\le N_E.       \tag{4}
+\]
+It also follows directly from the gcd of maximal minors and Hadamard's
+inequality. Combining (3) and (4) gives
+\[
+ \boxed{\log\tau_e\le\log D_E+\frac{N_E B_E}{\Delta+1}.}   \tag{5}
+\]
+Assume \(e\ge k\) and \(h=|O|-\lfloor ke/L\rfloor\ge\delta k^2\),
+where \(\delta>0\) is fixed. Choose
+\[
+ \Delta=\min(e,\lfloor(L|O|-ke-1)/k\rfloor).
+\]
+For sufficiently large \(k\) depending on \(\delta\),
+\(L|O|-ke\ge L(h-1)+1\ge \delta k^2 L/2+1
+>\delta ke/2\), since \(e<kL\).
+Thus \(\Delta+1\gg_\delta e\), \(E\le2e\), and \(E\asymp e\).
+The Chebyshev estimate \(\log M=O(k)\) gives
+\(B_E=O_\delta(e)\), since \(t-1\le E/(\delta k)\).
+Also \(\log D_E=O(e\log(2k))\) and \(N_E\le k(E+1)\).
+Consequently
+\[
+ \boxed{\log\tau_e=O_\delta(ke).}                         \tag{6}
+\]
+At \(e\asymp k\) this is \(O_\delta(k^2)\) instead of the previous
+\(O_\delta(k^3)\) all-prime bound. Small bounded \(k\) can be absorbed
+by enlarging the constant depending on \(\delta\), using (5).
+
+More strongly, fix \(\eta>0\) and let \(\mathcal P_\eta\) consist
+of the primes for which at least one maximizing primitive witness
+as above has \(r_p(H)\ge\eta k\). Put \(r_0=\lceil\eta k\rceil\)
+(for \(0<\eta\le1\)) and \(m_0=m(r_0,\Delta)\).
+Then the part of \(\tau_e\) supported on these primes divides
+\(D_E d_{N_E-m_0+1}\), by (2). Since \(m_0\gg_{\delta,\eta} ke\),
+\[
+ \boxed{\sum_{p\in\mathcal P_\eta}v_p(\tau_e)\log p
+       =O_{\delta,\eta}(e\log(2k)).}                     \tag{7}
+\]
+Thus the desired scale is obtained on this rank class,
+simultaneously at all its primes.
+The condition cannot simply be imposed on arbitrary witnesses:
+at \(p=2\) the normal integral polynomial \(F(X)/X\) reduces to
+a polynomial of multiplication rank one, since \(\bar C=\bar F(X)\).
+This is not a high-precision counterexample to (7), which is conditional,
+nor a hypothetical ratio-four solution. The issue is whether the
+maximizing witnesses can be replaced, or their high precision ruled
+out by further curve-specific structure, when their reduction ranks
+are small.
+
+\section{Real-place amplification}
+Use the Euclidean norms on scaled coefficient vectors and jet vectors.
+Let \(\sigma_e>0\) denote the least singular value of \(A_e\),
+and put \(m=\Delta+1\).
+Choose a real normal polynomial \(H\) whose scaled coefficient vector
+has Euclidean norm one and whose jet vector has norm \(\sigma_e\).
+Multiplying by an arbitrary real polynomial \(B(Y)\) of degree at most
+\(\Delta\) gives an \(m\)-dimensional subspace at degree \(E\);
+no reduction in \(X\) is needed.
+
+Let \(\|P\|_{\max}\) denote the maximum absolute ordinary coefficient.
+From (1) we have
+\(\|H\|_{\max}\ge1/(N_eD_e(k+1)^e)\).
+Choose a coefficient polynomial \(H_i(Y)\) of \(X^i\) with this
+maximum. For a one-variable complex polynomial \(P\), its Mahler
+measure \(M(P)\) satisfies
+\[
+ \|P\|_{\max}\le2^{\deg P}M(P),\qquad
+ M(P)\le\sqrt{\deg P+1}\|P\|_{\max}.
+\]
+The first follows by expressing coefficients in terms of roots
+and the second by Jensen's inequality on the unit circle.
+Multiplicativity therefore yields
+\[
+ \|HB\|_{\max}\ge
+ \frac{2^{-E}}{\sqrt{E+1}}\|H\|_{\max}\|B\|_{\max}.
+\]
+Since each scaled basis element has ordinary one-norm at most one,
+\(\|{\rm sc}_E(HB)\|_2\ge\|HB\|_{\max}/\sqrt{N_E}\).
+
+The weighted series norm used in Row-Hermite-Spectrum.tex gives
+\(\|Y_j(w)\|_{Q^{-1}}\le k\). Hence the sum of absolute coefficients
+of the first \(t\) jets of \(B(Y_j(w))\) is at most
+\(Q^{t-1}(\Delta+1) k^\Delta\|B\|_{\max}\).
+Blockwise convolution (the triangle inequality for shifted jet vectors)
+bounds the Euclidean norm of \(A'_E{\rm sc}_E(HB)\) by this same
+factor times \(\sigma_e\).
+Combining the two inequalities, every vector in the multiplication
+subspace has output-to-input norm ratio at most \(R\sigma_e\), where
+one can take the integer
+\[
+ R=N_e D_e(k+1)^e\,2^E(E+1)N_E
+       Q^{t-1}(\Delta+1)k^\Delta .
+\]
+By the min-max characterization of singular values, at least \(m\)
+singular values of \(A'_E\) are at most \(R\sigma_e\).
+Their full product is \(\sqrt{\det((A'_E)^T A'_E)}\ge1\)
+by integrality and injectivity. All remaining singular values
+are at most \(\exp(B_E)\). We obtain the explicit estimate
+\[
+ \boxed{\log(1/\sigma_e)\le
+       \log R+\frac{N_E-m}{m}B_E.}                       \tag{8}
+\]
+Under the same positive-margin assumptions and choice of \(\Delta\),
+\(\log R=O_\delta(e\log(2k))\), so
+\(\log(1/\sigma_e)=O_\delta(ke)\) as an upper bound.
+This concerns the real conditioning of the complete complementary
+projection, not a bounded-height integral right inverse or a basis
+of short contact sections.
+
+\section{Why conditioning alone does not solve the singleton}
+For arbitrary integer matrices, even an ideal largest Smith factor
+and ideal real conditioning do not imply small kernel generators.
+Let \(D\ge2\) and let \(B_N\) be the \(N\)-by-\(N\) upper bidiagonal
+matrix with diagonal \(D\) and superdiagonal one.
+Adjoin the last coordinate vector \(e_N\) as an additional column:
+\(J=[B_N\mid e_N]\).
+The minor on columns \(2,\ldots,N+1\) has determinant one.
+Thus all nonzero Smith factors of \(J\) are one.
+Its least nonzero singular value is at least \(D-1\), since
+\(\|B_N^T v\|_2\ge(D-1)\|v\|_2\).
+Nevertheless the primitive generator of its rank-one integral kernel
+is \((1,-D,\ldots,(-D)^N)\), of length at least \(D^N\).
+This explicit abstract obstruction means that a curve-specific short
+kernel spanning argument remains essential, even if the sharp
+arithmetic and real conditioning bounds are ultimately proved.
+It is not a counterexample on the consecutive-product curve itself.
+
+\paragraph{Verification and literature.}
+The companion script check_multiplication_amplification.py passed
+18 grid-mask configurations, 54 prime-by-prime quantile comparisons
+(34 positive original exponents, three exceeding the denominator
+budget), 157 directly reconstructed product witnesses,
+54 inverse-conversion bounds, 31 explicit rank-one controls, and
+six exact positive-definiteness checks for a conservative rational
+real singular-value threshold. The tests overlap.
+Among the 54 prime cases, 29 normalized witnesses had reduction rank
+less than \(k\), and 11 had rank one; these do not establish that
+every maximizing witness at those primes has low rank.
+An initial implementation accidentally used a floating-point
+unit in a symbolic polynomial basis; the completed run uses exact
+rational coefficients throughout.
+Lean/Lake are not available locally.
+The comparison invoked is the matrix case of OpenAI,
+\emph{Simultaneous adelic comparison and arithmetic tensor geometry},
+14 December 2026, Theorem 1.3
+(\url{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}).
+The proof here has an elementary independent form using Smith
+normal form, monic division, Mahler measure and the min-max theorem.
+No external general tensor claim is necessary for (2)--(8).
+A targeted search did not establish literature priority for this
+specific degree-amplification comparison. No new length is excluded.
+Uniform ratio-four impossibility remains open.
+\end{document}
