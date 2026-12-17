@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Row-sensitive partial characteristic norms and unequal Hermite precision}
+\author{AI-assisted research for Elijah Jasper}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.} We refine Partial-Characteristic-Norms.tex by taking elementary symmetric functions over the \(X\)-roots only, and interpolating their coefficient polynomials across the \(Y\)-rows with unequal multiplicities. The result controls the largest dyadic Smith factor at the linear scale for some masks having more than half their cells removed and no complete retained row. A corresponding result holds for odd primes of large minimum residue-factor degree. The row-profile condition is strictly weaker than the earlier cardinality-only condition, but does not follow from Bezout injectivity in general. The eventual ratio-four impossibility, short-section spanning, low-residue-degree primes and publication priority remain open. No new block length is excluded. The proof uses classical local valuation theory and Hermite interpolation, not an unproved higher-order tensor comparison.
+
+\section{Notation and row coefficient polynomials}
+Let \(F(T)=\prod_{i=0}^{k-1}(T+i)\), \(k\ge3\),
+\(M=\operatorname{lcm}(1,\ldots,k)\), \(K=k!M\), and \(w=F(Y)/K\) on \(F(X)=4F(Y)\). Use the scaled binomial coefficient lattice of degree at most \(e<kL\) in Row-Hermite-Spectrum.tex. Its ordinary normal polynomials have \(X\)-degree less than \(k\). Let \(O\) be the retained cells of the complementary projection \(A\) onto the first \(L\) \(w\)-jets there. Write
+\[
+ s_j=k-\#\{i:(i,j)\in O\},\qquad s=\sum_{j=0}^{k-1}s_j.
+\]
+When \(L|O|>ke\), the earlier characteristic-zero irreducibility and Bezout argument gives injectivity and we write \(\tau\) for the largest Smith factor.
+
+Suppose a primitive scaled coefficient vector at \(p\) has jets in \(p^b\mathbb Z_p\) on \(O\). Integral Newton conversion from ordinary integral polynomials to the scaled basis implies that at least one ordinary coefficient has valuation at most zero. Multiplying by a nonnegative power of \(p\) produces an ordinary primitive \(H\in\mathbb Z_p[X,Y]\) with the same degree bounds and at least the original precision \(b\).
+
+For this polynomial define \(P_q(Y)\), \(0\le q\le k\), by
+\[
+ \operatorname{Res}_X(F(X)-4F(Y),U-H(X,Y))
+ =\sum_{q=0}^k(-1)^q P_q(Y)U^{k-q}.
+\]
+These are elementary symmetric invariants of multiplication by \(H\) in the degree-\(k\) algebra over \(\mathbb Q_p(Y)\). Monicity gives \(P_q\in\mathbb Z_p[Y]\). At the trivial-constant valuation at infinity of \(Y\), every \(X\)-root has pole order one, hence
+\[
+ \deg_Y P_q\le eq.
+\]
+At \(Y=Y_j(w)\), the row coefficient equals the elementary symmetric sum over the \(k\) branches \(H(X_i(w),Y_j(w))\). All the series are integral in \(w\). For an integer \(a\ge1\), let
+\[
+ T_j(q,a)=L(q-s_j-a+1)_+.
+\]
+Every coefficient of \(P_q(Y_j(w))\) of order \(h<T_j(q,a)\) has valuation at least \(ab\). Indeed every term in the symmetric sum selects at least \(q-s_j\) retained branches, and at most \(\lfloor h/L\rfloor\) of these can supply a coefficient beyond the available depth. Thus at least \(a\) factors supply \(p^b\). This is a termwise, cancellation-free assertion.
+
+\section{An exact unequal-multiplicity precision bound}
+Take integers \(0\le t_j\le T_j(q,a)\) such that
+\(\sum_jt_j>eq\), and let \(J=\{j:t_j>0\}\).
+Put \(c=v_p(M)\), and
+\[
+ d_j=v_p(K)-v_p(F'(-j)),\qquad
+ C_p(\mathbf t)=
+ \max_{j\in J}\left\{
+ \sum_{\substack{\ell\in J\\\ell\ne j}}t_\ell v_p(\ell-j)
+ +(t_j-1)d_j\right\}.
+\]
+Here \(c\le d_j\le3c\) because
+\(k!/F'(-j)=(-1)^j k\binom{k-1}{j}\), and the binomial coefficient divides \(M\) by the factorial valuation formula.
+\begin{lemma}
+Every ordinary coefficient of \(P_q(Y)\) has valuation at least
+\(ab-C_p(\mathbf t)\).
+\end{lemma}
+\begin{proof}
+For \(u=Y+j\), the inverse parameter is
+\[
+ w(u)=\frac{F'(-j)}K\,u\prod_{\ell\ne j}(1+u/(\ell-j)).
+\]
+The coefficient of \(u^h\) in \(w(u)^v\), \(1\le v\le h\), has valuation at least
+\(-vd_j-(h-v)c\ge-hd_j\). Hence the first \(t_j\) ordinary Taylor coefficients of \(P_q(-j+u)\) have valuations at least \(ab-hd_j\) at order \(h\).
+
+Set \(Q_j(Y)=\prod_{\ell\in J,\ell\ne j}(Y+\ell)^{t_\ell}\).
+The order-\(h\) coefficient of \(Q_j(-j+u)^{-1}\) has valuation at least
+\[
+ -D_j-hc,\qquad D_j=\sum_{\ell\in J,\ell\ne j}t_\ell v_p(\ell-j).
+\]
+This follows by expanding each \((1+u/(\ell-j))^{-t_\ell}\).
+Let \(R_j(u)\) be the truncation to degree below \(t_j\) of
+\(P_q(-j+u)/Q_j(-j+u)\). At order \(h<t_j\), every convolution term in this quotient has valuation at least
+\(ab-D_j-hd_j\), because \(d_j\ge c\).
+The Hermite identity
+\[
+ P_q(Y)=\sum_{j\in J}Q_j(Y)R_j(Y+j)
+\]
+holds: both sides have degree below \(\sum_jt_j\) and their first \(t_j\) Taylor coefficients agree at each node. The multipliers and substitutions have integral coefficients, giving the stated bound.
+\end{proof}
+In particular one may trim the multiplicities to have sum exactly \(eq+1\), and optimize the displayed denominator cost. This is sharper than paying the worst inverse-parameter and Hermite losses separately.
+
+\section{Local orbit lower bound}
+For \(p=2\), take the Gauss valuation on \(\mathbb Q_2(Y)\) with \(\nu(Y)=-1\), completed, and put
+\(r=k/\gcd(k,2)\), \(\beta=1\).
+At any \(X\)-root, \(\nu(X)=-1+2/k\) by monicity, so \(T=X/Y\) is integral and has valuation \(2/k\). Every orbit over the base field has size at least \(r\) by the denominator of that valuation.
+For odd \(p\), take the Gauss valuation \(\nu(Y)=-1/k\), put \(\beta=1/k\), and let \(r\) be the least degree of an irreducible factor of \(T^k-4\) over \(\mathbb F_p\), ignoring repetitions. The residue field of the completed base is \(\mathbb F_p(\overline{pY^k})\), by grouping exponents modulo \(k\) in a polynomial. The \(X\)-roots have valuation \(-1/k\), and the residue of \(X/Y\) is a root of \(T^k-4\). Irreducibility over a finite field persists over a purely transcendental extension, so again every orbit has size at least \(r\).
+
+In both cases the integral \(T\)-roots satisfy the monic polynomial
+\[
+ G(T,Z)=\prod_{i=0}^{k-1}(T+iZ)-4\prod_{i=0}^{k-1}(1+iZ),\quad Z=1/Y.
+\]
+Its discriminant at \(Z=0\) is up to sign \(k^k4^{k-1}\).
+The Gauss property bounds the discriminant valuation by
+\(C=k v_p(k)+(k-1)v_p(4)\). The derivative valuations are nonnegative and constant on each orbit; their sum is the discriminant valuation, so each is at most \(B=C/r\).
+Since \(H\) is ordinary primitive and \(X\)-degree below \(k\), some coefficient of \(H(TY,Y)\) as a polynomial in \(T\) has valuation at most zero. Lagrange interpolation at the integral roots \(T\) shows at least one evaluation has valuation at most \(B\), since all inverse derivative denominators cost at most \(B\).
+The number \(q\) of these low values is at least \(r\) by Galois invariance. For even \(k\) at two, \(q\in\{k/2,k\}\), since each orbit has size a multiple of \(k/2\). Their product is the unique minimum-valuation term in \(P_q(Y)\): replacing any of these values by an excluded one strictly increases its valuation. Thus \(P_q\ne0\) and \(\nu(P_q)\le qB\).
+
+\begin{theorem}[Row-adaptive largest Smith exponent]
+For every possible \(q\) just described suppose one can choose \(a=a(q)\ge1\) and multiplicities \(\mathbf t=\mathbf t(q)\) with
+\[
+ 0\le t_j\le L(q-s_j-a+1)_+,\qquad \sum_jt_j>eq.
+\]
+Then
+\[
+ \boxed{v_p(\tau)\le
+ \max_q\frac{qB+\beta eq+C_p(\mathbf t(q))}{a(q)}.}
+\]
+The maximum can be taken over all \(r\le q\le k\); at two and even length it suffices to take \(q=r,k\). For each \(q\) one may minimize over all valid choices.
+\end{theorem}
+\begin{proof}
+The lemma gives coefficient valuation at least \(ab-C_p\).
+The Gauss valuation of \(P_q\) is thus at least \(ab-C_p-\beta eq\), which must be at most \(qB\) by the preceding noncancelling invariant. The bound follows for each primitive witness, and Smith form supplies one realizing the largest exponent. The profile hypothesis also implies \(L|O|>ke\): because \(q\le k\), \((q-s_j)_+\le(q/k)(k-s_j)\), and the strict inequality on the total multiplicity yields the desired strict Bezout inequality.
+\end{proof}
+
+\section{Uniform row-profile margin and aggregate cost}
+Define the profile
+\[
+ \rho_r=\frac1{kr}\sum_j(r-s_j)_+ .
+\]
+Assume \(e\ge k\), and \(\rho_r-e/(kL)\ge\delta>0\).
+Use the effective depth \(L_0=\min(L,\lceil2e/(\delta k)\rceil)\); its margin is at least \(\delta/2\).
+Set \(a=1+\lfloor\delta r/4\rfloor\).
+The normalized profile for any \(q\ge r\) is no smaller than that at \(r\), since \((q-s_j)_+/q\) is nondecreasing in \(q\). Subtracting \(a-1\) from each summand decreases the normalized profile by at most \((a-1)/q\le\delta/4\). Hence
+\(\sum_j L_0(q-s_j-a+1)_+>eq\) as required. Use these depths or trim to exactly \(eq+1\).
+Since \(\max_jt_j\le L_0q=O_\delta(eq/k)\), Legendre's formula and \(d_j\le3v_p(M)\) give
+\[
+ C_p(\mathbf t)\le\max_jt_j\big(v_p((k-1)!)+3v_p(M)\big)
+ =O_\delta(eq/(p-1)).
+\]
+As \(a\ge\delta r/4\), this proves:
+\begin{corollary}
+At two and even \(k\ge4\), with \(r=k/2\),
+\[
+ \rho_r-\frac e{kL}\ge\delta>0
+ \quad\Longrightarrow\quad v_2(\tau)=O_\delta(e).
+\]
+At odd primes satisfying \(r\ge\eta k\) and the same margin, the bound is
+\[
+ v_p(\tau)=O_{\delta,\eta}(v_p(k)+e/k+e/(p-1)).
+\]
+Summing over any such primes \(p\le k\) gives
+\(O_{\delta,\eta}(e\log(2k)+\log k)\), using the classical Chebyshev estimates and partial summation.
+\end{corollary}
+The earlier global margin is a sufficient special case:
+\(\rho_r\ge1-s/(kr)\). The improvement is strict. For large \(k\) divisible by ten take \(2k/5\) rows with \(s_j=1\) and \(3k/5\) rows with \(s_j=k-1\). With \(e=k,L=4,r=k/2\), the earlier margin tends to \(-9/20\) whereas the new one tends to \(3/20\). No row is complete. More generally the present result can apply to row-concentrated masks even if more than half the cells are removed. For row-regular masks with \(s_j<r\) the two conditions coincide; there is no claim to remove the margin for arbitrary masks.
+
+\section{Connection to the residual cokernel}
+In the notation of Partial-Grid-Integral-Duality.tex, for \(d=(L+1)k-3-e\), the earlier integral filtered duality gives
+\(\sigma_S(d)\mid M^2\tau_O(e)\), with \(S\) complementary to \(O\).
+Consequently the new bound gives
+\(v_2(\sigma_S(d))=O_\delta(e+\log k)\)
+under the row margin. Using the earlier one-degree residual saturation estimate
+\(\sigma_{\rm res}\mid M^3\sigma_S(d)R_S^t\)
+then gives \(v_2(\sigma_{\rm res}/R_S^t)=O_\delta(e+\log k)\).
+These conclusions use the previous written duality and saturation theorems; no independent reproof of them is offered. They constrain full residual lattices rather than their short-section spans. They neither contradict the existence of an isolated integral point nor establish the uniform ratio-four theorem.
+
+\paragraph{Checks and literature.}
+The companion script was run with Python and SymPy 1.14.0. It passed 72 characteristic-degree checks, 7182 row-precision checks (1632 of positive depth), 50 exact unequal-multiplicity Hermite reconstructions, and eight dyadic Smith-spectrum tests at lengths 6, 8, 10, 12, each repeated at two adjacent modular precisions. All eight masks are outside the old margin and have no complete retained row. The observed largest exponents are respectively 7,3; 6,6; 8,10; 8,8, and the new upper-bound floors are 116,112; 251,251; 317,335; 275,260. An initial Hermite equality comparison failed because SymPy distinguished polynomial coefficient domains; the completed run compares the difference polynomial to zero. No Lean executable was available. These tests check constituents and finite masks, not uniform impossibility or the valuation proof. A classical reference for quantitative p-adic Hermite interpolation is A. J. van der Poorten, J. Austral. Math. Soc. A 22 (1976), 12--26, DOI \href{https://doi.org/10.1017/S144678870001332X}{10.1017/S144678870001332X}. The specific adaptive characteristic-norm construction is a proposed project refinement; priority is not established. The remaining target is to control balanced masks outside this margin and primes with small residue-factor degree, and ultimately prove short-section spanning or a separate contradiction.
+\end{document}
