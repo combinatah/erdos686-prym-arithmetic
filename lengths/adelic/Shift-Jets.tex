@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\title{Short translations and second-order fibers for quotient four}
+\author{AI-assisted research for Elijah Jasper}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\noindent
+We bound the number of grid branches sharing two Taylor coefficients.
+This is an independent argument using classical plane B\'ezout and the earlier
+shift framework. Priority is unassessed. The application to congruences
+needs a size condition because two terms of different orders can cancel.
+
+\section{A uniform fiber estimate}
+Let $k\ge2$, $p>\max(k,5)$ prime and $0\le i,j<k$. Write
+\[
+ F(X)=\prod_{l=0}^{k-1}(X+l),\quad B_i=(-1)^i\binom{k-1}{i},
+ \quad h_i=H_{k-1-i}-H_i,\qquad H_s=\sum_{r=1}^s1/r .
+\]
+Since $F(-i+u)=(k-1)!\,u(1+h_i u+O(u^2))/B_i$, the branch
+$F(-i+u)=4F(-j+v)$ has $u=\alpha v+\alpha c v^2+O(v^3)$, with
+\[
+ \alpha=4B_i/B_j,\qquad c=h_j-\alpha h_i.
+\]
+All denominators here are units at $p$.
+\begin{theorem}
+For fixed $(\alpha,c)\in\F_p^\times\times\F_p$ the fiber size $M$ satisfies
+$M\le(p-k)^2$. For $1\le d\le k/2$ and $p-k\ge d-1$,
+\[
+ M^2\le \lceil k/d\rceil^2(M+16d^4+2d^2(\lceil k/d\rceil+d^2)).
+\]
+In particular $M=O(k^{4/3})$ uniformly in $p$.
+\end{theorem}
+\begin{proof}
+Put $t=p-k$, $G(X)=\prod_{s=1}^t(X+s)$. Modulo $p$,
+$B_i=G(i)/t!$ by the binomial recurrence and $h_i=G'(i)/G(i)$
+by $H_{p-1-r}=H_r$. Thus with $D=\alpha\partial_X+\partial_Y$ and
+$A=4G(X)-\alpha G(Y)$ we require
+\[
+ A=0,\qquad DA+4cG(X)=0 .
+\]
+For $c\ne0$ their highest forms have no common projective direction,
+so B\'ezout gives $t^2$. For $c=0$, $A$ is squarefree by its squarefree
+leading form. Any common irreducible component over the algebraic closure
+has equation $W$ with $W\mid DW$, hence $DW=0$. Since $\deg W<p$,
+in coordinates $X-\alpha Y,Y$ this makes $W$ a line $X=\alpha Y+b$.
+If $t=1$ leading coefficients would give $4\alpha=\alpha$.
+For $t\ge2$ the affine map permutes the roots of $G$. Their sum of squared
+deviations from their mean is $t(t^2-1)/12\ne0$ in $\F_p$,
+so $\alpha^2=1$. But $4\alpha^t=\alpha$ is impossible for $p>5$.
+This proves the first bound (indeed $t(t-1)$ when $c=0$).
+
+For the second bound fix a nonzero displacement $(a,b)$ with
+$|a|,|b|<d$. Define
+\[
+ R_s(X)=\prod_{r=1}^s\frac{X-k+r}{X+r}\quad(s\ge0),\qquad
+ R_{-s}(X)=R_s(k-1-X)\quad(s>0).
+\]
+At valid indices $R_a(i)=B_{i+a}/B_i$ and
+$R_a'(i)/R_a(i)=h_{i+a}-h_i$ by summation and reflection.
+The zero and pole sets are disjoint since $|a|\le\min(k,t)$,
+and likewise for $b$. Two cells in the fiber separated by $(a,b)$
+therefore satisfy
+\[
+ R_a(i)=R_b(j),\qquad \alpha R'_a(i)=R'_b(j).
+\]
+Clear denominators in $R_a(X)-R_b(Y)$ to get $P$ of degree
+$\le |a|+|b|<p$. We need $P=DP=0$ away from poles.
+
+If one shift is zero, the univariate numerator of $R_s-1$ for
+$s>0$ has degree $s-1$ and could a priori have repeated roots.
+Here we count these displacements separately below.
+For two nonzero shifts $P$ has no vertical or horizontal factors by
+coprimality. It is squarefree since a repeated component would force
+$R'_a(X)=0$ on it, impossible for a nonconstant rational function
+of degree less than $p$ on a component with nonconstant $X$.
+Thus every common component is again a line $X=\alpha Y+b_0$.
+Reflect each negative shift to make both positive. In these coordinates
+the line identifies two rational functions of equal degree $s$,
+so their pole sets $\{-1,\ldots,-s\}$ and zero sets
+$\{k-1,\ldots,k-s\}$ are each preserved. Their means differ by $k\ne0$,
+forcing the identity map. In original coordinates this is the diagonal
+or antidiagonal, with slope $1$ or $-1$. Neither contains a fiber point
+with the required slope, since there $4B_i/B_j$ is $4$ or $\pm4$.
+Remove common components from both polynomials before applying B\'ezout.
+There are at most $4d^2$ pairs per such displacement.
+
+For an axis displacement $(a,0)$ there are at most $|a|-1$ possible
+first indices, by the degree just noted (the next-to-leading
+coefficient difference is $-|a|k$). For each, $B_j$ is prescribed.
+Any prescribed value occurs at most $\lceil k/d\rceil+d^2$ times.
+Indeed, divide the index range into consecutive blocks of size at most $d$.
+Beyond one occurrence per block each additional occurrence gives a pair
+at positive distance $s<d$, and for each $s$ at most $s-1$ starting
+indices solve $R_s(j)=1$. The same argument applies to $(0,b)$.
+Summing over signs and axes costs at most
+$2d^2(\lceil k/d\rceil+d^2)$ pairs.
+Partition the grid into the corresponding boxes. The sum of squares
+of occupancies counts at most $M$ self-pairs plus the two estimates above.
+Cauchy--Schwarz proves the claim. Take $d=\lfloor k^{1/3}\rfloor$,
+using the first bound if $t<d-1$.
+\end{proof}
+
+\section{From congruences to fibers}
+Fix integers $u,v$ of valuation $e\ge1$ at $p$ and put $q=p^e$.
+Count cells satisfying
+\[
+ F(-i+u)\equiv4F(-j+v)\pmod{q^3}.
+\]
+These are precisely retained translations for a fixed local offset pair,
+including the original cell if it qualifies.
+\begin{theorem}
+For $1\le d\le k/2$, suppose
+$q>2\binom{k-1}{d-1}^2$. If $p-k\ge d-1$, the count satisfies
+the same displayed quadratic inequality as in Theorem 1.
+If $p-k<d-1$, the count is at most
+$\lceil k/d\rceil^2(p-k)^2$, and also at most $k(p-k)$.
+Consequently for $d=\lfloor k^{1/3}\rfloor$ the count is
+$O(k^{4/3})$ under the stated size condition.
+\end{theorem}
+\begin{proof}
+Within each box the rational slopes $A_{ij}=4B_i/B_j$ are congruent
+modulo $q$ to $u/v$, by the expansion after division by $v$.
+For two cells in that box this gives $R_a(i)\equiv R_b(j)\pmod q$.
+For $s>0$,
+\[
+ R_s(i)=(-1)^s\binom{k-1-i}{s}\big/\binom{i+s}{s}.
+\]
+Reflection handles negative shifts. Each numerator and denominator
+has absolute value at most $\binom{k-1}{d-1}$ and is a unit at $p$.
+Thus the cross difference vanishes over the integers by the size condition.
+The slopes coincide exactly inside the box. Now
+\[
+ u/v\equiv A_{ij}+A_{ij}(h_j-A_{ij}h_i)v\pmod{q^2}
+\]
+forces the second signatures to agree modulo $p$ inside that box.
+Crucially the first signature modulo $p$ is common to \emph{all} boxes.
+The short-pair proof only uses equality of second signatures within
+each pair and a globally fixed first signature, so it applies unchanged.
+For small $p-k$ apply the first bound of Theorem 1 boxwise, or use
+$4G(i)=\alpha G(j)$ with at most $p-k$ choices per row.
+\end{proof}
+\paragraph{Limitation.}
+At $q$ of order $k^2$ the size hypothesis does not permit the optimizing
+box width for large $k$. The congruence alone fixes the slope modulo $q$,
+not its next digit. Nor does a global solution require many translations
+to survive. These estimates do not exclude a length or prove impossibility.
+\end{document}
