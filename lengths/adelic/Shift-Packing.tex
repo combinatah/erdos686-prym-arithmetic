@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\title{Packing translated interpolation obstructions\\for the ratio-four equation}
+\author{AI-assisted research for Elijah Jasper}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One short polynomial can have many translated zeros. We use the entire
+short subspace and charge its missing dimensions only once. Minimal
+dependencies involving several translated points force curves rich in grid
+points. Translating those curves back gives a second incidence bound.
+In a fixed-margin regime at most $O(k/\log k)$ translations can preserve
+both enough prime mass and nearly all occupied cells. This does not
+exclude the identity translation. No length exclusion or priority is claimed.
+\end{abstract}
+
+\section{A restriction at a single point}
+Let $P=(m,n)$ with $n\ge1$, $m\ge n+k$, and
+$F(m)=4F(n)$ for $F(X)=\prod_{i=0}^{k-1}(X+i)$.
+Let $L=\log(n+k)$, $K=\log(2k)$, with natural logarithms.
+For $z=(-i,-j)$ in the negative grid let $r_z$ be the part of
+$\gcd(m+i,n+j)$ supported on primes greater than $k$.
+Set $S=\{z:r_z>1\}$, $q=|S|$. Each such prime occurs in just one
+factor on either side, to the same exponent. Thus the labels are
+pairwise coprime and
+\[
+ q\log k\le\sum_{z\in S}\log r_z\le kL .
+\]
+For $t\in\Z^2$, $\|t\|_\infty\le k/16$, write
+\[
+ W(t)=\sum_{z\in S,\ z+t\in S}\log r_z,\qquad
+ E(t)=|S\setminus(S+t)|.
+\]
+These measure different losses. A few cells can carry a great deal of mass.
+
+\begin{theorem}\label{main}
+Fix $0<\rho<1/4$ and $2\sqrt\rho<\tau<1$. Suppose $q\le\rho k^2$.
+There is an absolute $B$ such that
+\[
+ \#\{t: W(t)\ge\tau kL,\ E(t)\le k^2/K^B\}
+       \ll_{\rho,\tau} q/L+K^{2\kappa}
+       \ll_{\rho,\tau} k/\log k .
+\]
+Here and below shifts are restricted to the box above. More precisely,
+apart from $O_{\rho,\tau}(q/L)$ shifts, all shifts meeting the mass test
+lie on a union of $O_{\rho,\tau}(K^\kappa)$ curves in the $t$-plane,
+where $\kappa\ge1$ is an exponent in \cite{bcn}.
+Only $O_{\rho,\tau}(K^{2\kappa})$ of these remaining shifts can meet
+the cell-loss test.
+\end{theorem}
+
+\paragraph{A concrete reading.}
+If $q\le 0.13 k^2$ one may take $\tau=0.75$.
+The bound concerns arbitrary sets of shifts, without a condition on
+the size of their difference set. Part LXVI \cite{old} instead estimates
+zeros of one polynomial and includes a difference-set term.
+Part XLIX \cite{old} uses one additional point in an evaluation circuit.
+The steps here are the simultaneous rank estimate and a packing argument
+on both sides of the translation. We give the details to separate these
+steps from the earlier circuit lemma.
+
+\section{The coefficient budget}
+Put $D=(2\sqrt\rho+\tau)/2$, $d=\lfloor Dk\rfloor$, and let
+$T$ consist of all shifts meeting the mass test. Use the
+$N=\binom{d+2}2$ polynomials $\binom{-X}a\binom{-Y}b$, $a+b\le d$.
+These are integer valued and span the polynomials of degree at most $d$
+over $\Q$. Let $A$ be their evaluation matrix on $S$ and let $A'$ append
+the evaluations at all $P+t$, $t\in T$.
+\begin{lemma}\label{rank}
+For large $k$,
+\[
+ h=\operatorname{rank}A'-\operatorname{rank} A
+ \le \frac{q\log(3N4^k)}{\log(J+1)},\qquad
+ J=\lfloor\exp((\tau-D)kL/4)\rfloor .
+\]
+\end{lemma}
+\begin{proof}
+Write $r=\operatorname{rank}A$. In the integer box $[0,J]^N$
+the images on $r$ independent rows have at most $(3N4^k J)^r$
+possibilities. Two vectors with identical images give a difference
+polynomial $H$ vanishing on $S$. For any $t\in T$, $P+t$ is congruent
+to $z+t$ modulo $r_z$ for each retained $z$. The factorial denominators
+are units modulo $r_z$. Hence the integer $H(P+t)$ is divisible by
+the product of the retained labels. On the other hand $m\le2(n+k)$
+by the product equation. Consequently
+\[
+ |H(P+t)|\le NJ(4(n+k))^d<\exp(\tau kL)
+\]
+for large $k$. Thus all differences in one fiber belong to $\ker A'$.
+A translate of this kernel contains at most $(J+1)^{N-r-h}$ box points
+by projection onto free coordinates. Counting box points proves the bound.
+\end{proof}
+In particular $h\ll q/((\tau-D)L)\ll k/((\tau-D)\log k)$.
+This is a bound on missing directions, not on the height of the last one.
+
+\section{Incidence and packing}
+We recall the plane circuit argument of Part XLIX.
+A circuit is a minimally dependent set of degree-$d$ evaluation rows.
+If $4|C|<d^2$ for such a circuit $C$, a least-degree curve through it
+has degree $s\le d/2$ and each geometric irreducible component of
+degree $g$ contains at least $g(d+3-s)$ points of $C$.
+
+Indeed, on a set with an all-nonzero relation in degree $b$, the
+evaluation ranks in degrees $j,b-j$ sum to at most the cardinality,
+by orthogonality for the diagonal pairing with the relation coefficients.
+Taking $j=\lfloor d/2\rfloor$ gives $s\le d/2$ by the dimension of
+plane forms. The minimal curve is reduced. Multiply the relation by
+the product of all components other than the chosen one. This gives
+a relation in degree $b=d-s+g$ on its exclusive points.
+Any form of degree $e\le\lceil b/2\rceil$ through these points must
+contain the component. Otherwise the two coprime curves allow arbitrary
+interpolation on their distinct intersections in degree $g+e-2\le b$.
+For this last fact move infinity off the intersection. The coprime
+leading forms span every binary form in degrees at least $g+e-1$
+by their multiples, by dimension counting. Repeated reduction proves
+the assertion. The ranks at both halves of $b$ are therefore
+$\binom{e+2}2-\binom{e-g+2}2$ with $e$ the corresponding half.
+Their sum gives $g(d+3-s)$.
+
+\begin{lemma}[Packing]\label{pack}
+Let $U$ be a set of at most $\rho k^2$ points. Distinct absolutely
+irreducible curves of degrees $g_i$ meeting $U$ in at least $a k g_i$
+points each, $a>\sqrt\rho$, satisfy
+\[
+ \sum_i g_i\le \frac{\rho a}{a^2-\rho}k .
+\]
+\end{lemma}
+\begin{proof}
+Write $G=\sum g_i$ and $I$ for total incidences.
+Cauchy--Schwarz and B\'ezout give $I^2\le\rho k^2(I+G^2)$.
+Divide by $I$ and use $I\ge akG$ on both sides after division.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Choose $h$ appended rows completing the original row span. Each
+remaining appended row belongs to a circuit with at most $q+h+1$
+points, of which at most $h+1$ are off the grid. Since $D^2>4\rho$,
+the circuit argument applies. Choose a component through the
+specified point $P+t$. For constants
+$\sqrt\rho<a_2<a_1<D/2$, it contains at least
+\[
+ g(d+3-s)-(h+1)\ge a_1kg
+\]
+points of $S$ for large $k$.
+All distinct chosen components together have degree $O(k)$ by
+Lemma \ref{pack}. They are defined over $\Q$: more than $g^2$
+rational points determine the degree-$g$ equation up to scalar by
+B\'ezout, since $g\le d/2$ and the original bound is
+$g(d+3-s)-(h+1)>g^2$ (use $s(d+3-s)\le q+h+1$, hence $d-2s\gg k$).
+
+There is no line among them. A line with $\gg k$ grid points has
+bounded primitive direction, whereas the slope ratio of the first
+to the second coordinate from any such point to $P+t$ tends to one.
+Indeed $k\le m-n\le (4^{1/k}-1)(n+k-1)$ implies $n\gg k^2$.
+Thus the only possible direction is $(1,1)$. Its grid intercept
+would force $m-n\le 9k/8$, whence $n=O(k^2)$ by
+$m-n\ge (4^{1/k}-1)n$. On that diagonal every label divides
+the same positive integer $m-n+i-j=O(k)$, impossible for $\gg k$
+pairwise coprime labels exceeding $k$.
+
+An absolutely irreducible conic has $O(k^{2/3})$ grid points:
+split into boundedly many strictly convex or concave monotone arcs
+by cutting at boundary intersections and horizontal and vertical
+tangencies. Successive lattice chords on an arc have distinct slopes
+and total one-norm at most $2k$. At most $O(k^{2/3})$ vectors have
+length at most $k^{1/3}$ and at most $2k^{2/3}$ chords are longer.
+For $g\ge3$ the rational point bound of Binyamini, Cluckers and
+Novikov \cite{bcn} gives $kg\ll g^2 k^{2/g}K^\kappa$.
+Degrees up to $K$ are impossible for large $k$, and thereafter
+$g\gg k/K^\kappa$. Thus there are $O(K^\kappa)$ components.
+
+Now fix one component $V$. For each assigned shift with
+$E(t)\le k^2/K^{\kappa+2}$, the translated curve $V-t$ contains
+$P$ and meets $S$ in at least $a_1kg-E(t)\ge a_2kg$ points.
+These translates are distinct: invariance under a nonzero translation
+in characteristic zero would make the irreducible equation univariate
+after a linear change of variables, hence a line over the algebraic
+closure. A second application of Lemma \ref{pack} gives $O(k/g)$
+shifts per component. This proves the result with $B=\kappa+2$.
+\end{proof}
+
+\section{The edge of the quarter-density range}
+The same proof gives a version with shrinking margins. Put
+$\eta=\log\log k/\log k$. If
+\[
+ q\le \tfrac14(1-\eta/2+O(1/\log k))k^2 ,
+\]
+then
+\[
+ \#\{t: W(t)\ge (1-\eta/16)kL,\quad
+ E(t)\le k^2/K^{\kappa+2}\}\ll k/\log\log k .
+\]
+Indeed take $d=\lfloor(1-\eta/8)k\rfloor$.
+Lemma \ref{rank} still applies since $\eta L\to\infty$ and
+$h=O(k/\log\log k)=o(k)$. We have $d^2-4(q+h+1)\gg\eta k^2$,
+so $d-2s\gg k\sqrt\eta$. Each chosen component has at least
+$0.4kg$ grid points. To justify rationality before using the
+point bound, if $g\le k/3$ this already exceeds $g^2$;
+otherwise $g(d+3-s-g)\gg k^2\sqrt\eta>h+1$.
+The same line, conic and rational point arguments therefore give
+$g\gg k/K^\kappa$. Now $(h+1)/(kg)=o(\sqrt\eta)$ and
+$E(t)/(kg)=o(\sqrt\eta)$ for the shifts counted. Both packing
+steps work with $a=1/2+c\sqrt\eta$ for sufficiently small absolute
+$c>0$ and $\rho=1/4$. They leave $O(K^{2\kappa}/\eta)$ shifts
+beyond the $h$ basis rows, which is $o(k/\log\log k)$.
+The displayed support hypothesis is the one derived for even
+lengths in Part XLIX under the earlier Runge bound. The implication
+here does not require that external-to-this-note height estimate.
+
+\section{A sparse regime without a cell-loss test}
+\begin{corollary}
+Fix any $0<\tau<1$. Along a sequence with $q=o(k^2/K^\kappa)$,
+\[
+ \#\{t: W(t)\ge \tau kL\}\ll_\tau q/L .
+\]
+In particular the hypothesis holds if $L=o(k/K^{\kappa-1})$.
+\end{corollary}
+\begin{proof}
+Use $\rho=\tau^2/16$ in the fixed-margin proof. A single circuit
+component would require at least $a_1kg\gg_\tau k^2/K^\kappa$
+points of $S$, impossible. Only the basis rows remain. The last
+assertion follows from $q\log k\le kL$.
+\end{proof}
+
+\paragraph{Checks.}
+The companion script \texttt{check\_shift\_packing.py} tests 42,925
+component rank identities, 110 synthetic box examples (89 with
+positive rank gain), 9,375 translated loss comparisons and finite
+incidence controls. The computations do not test hypothetical positive
+solutions or verify the asymptotic proof. No formal verification was run.
+
+\paragraph{Limit.}
+A support with no nontrivial near periods can pass these tests.
+The proof gives no lower bound on the number of qualifying shifts.
+In particular it does not control the final missing coefficient
+direction at the identity or establish uniform impossibility.
+
+\begin{thebibliography}{2}
+\bibitem{old} Project manuscripts, Part XLIX,
+\texttt{lengths/part49/Circuits.tex}, and Part LXVI,
+\texttt{lengths/part66/Translated-Grid.tex}. The circuit proof and
+small-degree exclusions above adapt Part XLIX.
+\bibitem{bcn} G. Binyamini, R. Cluckers and D. Novikov,
+\emph{Bounds for rational points on algebraic curves, optimal in the
+degree, and dimension growth}, Theorem 1, arXiv:2302.04209.
+\end{thebibliography}
+\end{document}
