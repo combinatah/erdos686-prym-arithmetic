@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Ambient multiplicity certificates and the repeated-component obstruction}
+\author{AI-assisted research for Elijah Jasper}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Scope.}
+We formulate a sufficient one-polynomial certificate for
+contradicting a hypothetical ratio-four representation at the original
+point. Ambient multiplicities, rather than orders of contact along
+the original curve, allow divided partial derivatives to decrease
+degree. Combining the forced high-point multiplicity with Bezout
+gives an explicit lower bound on the repeated-factor degree of every
+short witness, and rules out two coprime short witnesses in the same
+parameter range. This does not construct a sufficiently short
+squarefree witness, and some masks impose repeated components even
+before the high-point conditions. No uniform exclusion is claimed.
+Separately, the next ten even lengths 16432--16450 have passed the
+previous exact interval replays, conditional on their written
+analytic inputs.
+
+\section{Setup}
+Suppose \(F_k(m)=4F_k(n)\), with
+\(F_k(T)=\prod_{i=0}^{k-1}(T+i)\), \(m\ge n+k,\ n\ge1,\ k\ge10\).
+Put \(Y_0=n+k-1,\ L_0=\log(2Y_0)\), and let
+\(r_{ij}=\gcd(m+i,n+j)_{>k}\) denote the part supported on
+primes greater than \(k\). Their prime supports are disjoint,
+and every such prime occurs in exactly one matched cell.
+Let \(S\) be the set of occupied grid points \((-i,-j)\),
+\(s=|S|\), \(R=\prod_{ij}r_{ij}\), and \(P=(m,n)\).
+We assume
+\[
+ 1\le s\le 3k^2/10,\qquad \log R\ge(9/10)kL_0,\qquad L_0\ge40.
+\]
+For hypothetical growing even lengths with
+\(\log n\asymp k\log k\), these conditions follow eventually
+from the prime counting and rough mass estimates of Part V
+and the written Part IX Runge bound (support at most
+\((1/4+o(1))k^2\) in either even class).
+The result below itself requires only the displayed inequalities.
+
+Set
+\[
+ a=256(s+1),\quad \mu=a/4,\quad
+ d=\left\lceil\sqrt{s a(a+1)+a^2/128}\right\rceil+1.
+\]
+Here the square root argument is an integer. The elementary
+parameter estimates used below are
+\[
+ \begin{split}
+ d&\le(14/25)ak,\\
+ \binom{d+2}{2}-s\binom{a+1}{2}&\ge a^2/256,\\
+ s a(a-1)+\mu(\mu-1)-d(d-1)&\ge a^2/64,\\
+ s a^2+\mu^2&>d^2 .
+ \end{split}                                             \tag{1}
+\]
+For details, write \(T=s a(a+1)+a^2/128\). Then
+\(d\le\sqrt T+2\), \(s/a<1/256\), and
+\(\sqrt T/a\le\sqrt{s+3/256}\le\sqrt s+3/512\).
+Since \(k\ge10\), \(s\le3k^2/10\), and \(a\ge512\),
+the first inequality follows. The second follows from
+\(d^2\ge T\).
+Also \(d(d-1)\le T+3\sqrt T+2\), where
+\(3\sqrt T\le4a(s+1)=a^2/64\) and \(2sa<a^2/128\).
+Subtracting gives a gap at least \(a^2/32-a/4-2\ge a^2/64\).
+Finally \(d^2\le T+4\sqrt T+4\), where
+\(4\sqrt T\le5a(s+1)=5a^2/256\). Using
+\(sa<a^2/256\) gives \(s a^2+\mu^2-d^2\ge a^2/32-4>0\).
+
+\section{Forced ambient multiplicity}
+For a polynomial \(H\) let \(\operatorname{mult}_z H\) denote
+ordinary ambient multiplicity, the least nonzero total degree
+of its Taylor expansion at \(z\). Suppose \(H\in\mathbb Z[X,Y]\)
+is nonzero with
+\[
+ \deg H\le d,\quad \operatorname{mult}_z H\ge a\ (z\in S),
+ \qquad \log\|H\|_1\le akL_0/10.                         \tag{2}
+\]
+A divided partial derivative \(H^{[\alpha]}\) of total order
+\(j=|\alpha|\) has integer coefficients, degree at most \(d-j\),
+coefficient norm at most \(2^d\|H\|_1\), and multiplicity
+at least \(a-j\) at each \(z\in S\).
+For \(j<\mu\), integer Taylor expansion about the matched
+cell gives \(r_{ij}^{a-j}\mid H^{[\alpha]}(P)\).
+Coprimality gives \(R^{a-j}\mid H^{[\alpha]}(P)\).
+If the value is nonzero its logarithm is at least
+\[
+ (a-j)\log R\ge(27/40)akL_0.
+\]
+But \(m\le2Y_0\), and the logarithm of its absolute value
+is at most
+\[
+ (d-j)L_0+d\log2+\log\|H\|_1
+ \le \left(\frac{14}{25}+\frac1{10}
+              +\frac{14\log2}{25 L_0}\right)akL_0
+ < (27/40)akL_0.
+\]
+Here the strict inequality uses \(L_0\ge40\).
+All divided derivatives of order less than \(\mu\) must
+vanish at \(P\). Thus
+\[
+                 \operatorname{mult}_P H\ge\mu.         \tag{3}
+\]
+This uses no translation of \(P\), no curve-jet denominators,
+and no logarithmic-form separation theorem.
+
+\section{Repeated components and independent witnesses}
+\begin{lemma}
+For any nonzero polynomial \(G\) of degree \(r\) over
+\(\mathbb C\),
+\[
+ \sum_{0\le i,j<k}\operatorname{mult}_{(-i,-j)}G\le kr.
+\]
+\end{lemma}
+\begin{proof}
+Factor all powers of the \(k\) vertical grid lines, of
+total degree \(b\). They contribute exactly \(kb\) to
+the sum. The remaining polynomial is not identically zero
+on any of the \(k\) vertical lines; on each line the sum of
+its ambient orders is at most the univariate restricted
+degree \(r-b\). Sum these estimates.
+\end{proof}
+
+\begin{theorem}
+Every nonzero \(H\) satisfying (2) at a hypothetical
+solution under the stated mass and support hypotheses
+has repeated-component degree
+\[
+ \boxed{\deg H-\deg(\operatorname{rad}H)\ge a/(160k).}
+\]
+Here \(\operatorname{rad}H\) is the product of its distinct
+irreducible factors, with multiplicity one.
+In particular no squarefree \(H\) satisfies (2).
+Moreover two coprime nonzero integer polynomials cannot
+both satisfy (2).
+\end{theorem}
+\begin{proof}
+Take a constant directional derivative \(\partial\) which
+does not annihilate any of the finitely many irreducible
+factors of \(H\) over \(\mathbb C\); a generic rational
+direction works. In characteristic zero, \(G=\gcd(H,\partial H)\)
+is precisely the product of repeated factors with exponent
+one less than their original exponent, up to a scalar.
+Indeed for each irreducible factor \(f\) of multiplicity
+\(v\), the derivative has valuation exactly \(v-1\) along
+\(f\), since \(\partial f\ne0\) and has smaller degree.
+Write \(r=\deg G\), and \(d'=\deg H\le d\).
+The two polynomials \(H/G,(\partial H)/G\) are coprime,
+of respective degrees \(d'-r\) and at most \(d'-1-r\).
+For \(g_z=\operatorname{mult}_z G\) the product of their
+multiplicities at a prescribed grid point is at least
+\[
+ (a-g_z)_+(a-1-g_z)_+
+ \ge a(a-1)-(2a-1)g_z .
+\]
+The analogous bound at \(P\) uses \(\mu\) instead of \(a\)
+by (3). Bezout and the local intersection multiplicity
+lower bound by the product of ambient orders give
+\[
+ \begin{split}
+ d(d-1)&\ge (d'-r)(d'-1-r)\\
+ &\ge s a(a-1)+\mu(\mu-1)
+        -\big((2a-1)k+2\mu-1\big)r .
+ \end{split}
+\]
+We used the grid multiplicity lemma and \(g_P\le r\).
+The high point \(P\) is distinct from all grid points.
+By (1) the deficit is at least \(a^2/64\), and the
+coefficient of \(r\) is at most \(5ak/2\).
+This proves the bound \(r\ge a/(160k)\).
+For two coprime witnesses, apply Bezout directly to
+their degrees at most \(d\), grid multiplicities at least
+\(a\), and the forced high-point multiplicities at least
+\(\mu\). This gives \(d^2\ge s a^2+\mu^2\), contrary to (1).
+\end{proof}
+
+\section{Certificate existence is still an open obligation}
+The linear space of ordinary polynomials of degree at most
+\(d\) and grid multiplicities at least \(a\) has rational
+dimension at least \(a^2/256\), by (1). Its defining
+integer divided-jet matrix has entries bounded by
+\((2k)^d\). The elementary integer-box pigeonhole argument
+gives a nonzero witness with
+\[
+ \log\|H\|_1\ll (s+1)d\log(2k).
+\]
+Indeed the ratio of the number of constraints to the
+guaranteed dimension slack is \(O(s+1)\).
+For \(s\asymp k^2\), the crude bound is
+\(O(a k^3\log k)\), whereas (2) at Runge-scale heights
+permits only a constant times \(a k^2\log k\).
+The ordinary dimension count is therefore insufficient by
+a factor of order \(k\) in logarithmic height.
+Moreover it does not guarantee a squarefree witness, even
+without the height restriction. For example, if a line
+contains \(\ell\) of the prescribed points and
+\((a-1)\ell>d-1\), every witness has that line as a
+repeated factor whenever \(a\ell>d\): restrict first
+the polynomial and then its quotient by the line.
+Thus squarefree existence must be addressed on the
+arithmetically admissible masks, not assumed for every mask.
+This is an alternative sufficient certificate target, not
+a solution of the earlier sharp short-section problem.
+A pair of independent linear-algebra vectors is also not
+necessarily a pair of coprime polynomials.
+
+\paragraph{Verification and sources.}
+The accompanying standard-library script completed 415295
+exact parameter controls (every eligible support size through
+\(k=160\) and 2000 larger samples), 10000 local product
+inequalities, and 300 synthetic line-product grid multiplicity
+controls. These check constituent inequalities only and
+do not exhibit certificates for actual hypothetical points.
+The geometric input is the classical plane Bezout theorem
+and its local intersection multiplicity inequality; see
+W. Fulton, \emph{Algebraic Curves}, Chapters 3 and 5,
+\url{https://dept.math.lsa.umich.edu/~wfulton/CurveBook.pdf}.
+Ambient interpolation and translated derivatives already
+occur in Parts LXVI--LXVII; the present criterion combines
+ambient derivative forcing at the original point with a
+repeated-degree deficit. Related earlier one-section targets
+appear in Residual-Multiplicity-Certificates.tex and
+Normal-Derivative-Lifts.tex. No independent literature
+priority comparison or Lean replay is claimed.
+
+In addition, the raw certificates for ten new even lengths
+16432--16450 were generated and independently replayed
+using the existing lower and upper checkers. All 30 lower
+and 135 upper intervals passed. The coverage record is
+even-extension/coverage\_16432\_16450.txt; raw streams,
+scripts and hashes are supplied in a separate downloadable
+archive. The all-height exclusion inference remains
+conditional on the previously written Part IX and LXIV
+analytic proofs, which are not re-established here.
+Uniform ratio-four impossibility remains open.
+\end{document}
