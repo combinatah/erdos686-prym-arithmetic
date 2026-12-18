@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{mult}}
+\newcommand{\ee}{\mathrm e}
+\setlength{\emergencystretch}{2em}
+\title{A multiplicity gap on the integer square grid\\
+\large Prime differences and ambient interpolation for Erd\H os problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any fixed $c<1/3$, an irreducible complex plane curve of degree
+$2\le g\le ck$ has total multiplicity at most $(1-\delta_c)kg$
+on the $k$ by $k$ integer grid for large $k$. We compare nearly
+saturated parallel slices modulo primes between $k/2$ and $k$.
+A prime-difference mixing argument and two nested central strips
+give a contradiction to the polar intersection bound.
+On subsets of density strictly below $5/18$ this gives a gap in
+every degree for nonlinear components. With a line condition it
+yields surjectivity of ordinary plane jet evaluation below the
+degree that forces vanishing in the ratio-four problem.
+The integral coefficient bound needed for impossibility remains open.
+This is a proof draft. Literature priority is unassessed.
+\end{abstract}
+
+\section{The grid statement}
+Write $I_k=\{0,\ldots,k-1\}$, $\mathcal G=I_k^2$.
+For an irreducible complex affine plane curve $V$ let
+$m_{ij}=\ord_{(i,j)}V$, zero off the curve. We count ordinary
+plane multiplicity, not contact along a chosen branch.
+
+\begin{theorem}\label{gap}
+Fix $0<c<1/3$. There exist $\delta>0$ and $k_0$, depending only on
+$c$, such that for $k\ge k_0$ and $2\le g=\deg V\le ck$,
+\[
+             \sum_{\mathcal G}m_{ij}\le (1-\delta)kg .
+\]
+\end{theorem}
+The linear exception is essential, as the diagonal shows.
+The proof uses classical prime exponential sum estimates, not
+a conjecture on pairs of primes. Constants are not evaluated.
+
+\begin{corollary}\label{mask}
+Fix $0<\rho<5/18$. If $S\subset\mathcal G$ and $|S|\le \rho k^2$,
+then for some $\delta_\rho>0$ and all sufficiently large $k$,
+\[
+            \sum_{z\in S}\ord_z V\le(1-\delta_\rho)k\deg V
+\]
+for every irreducible $V$ of degree at least two, without a degree
+cutoff. If every line meets $S$ in at most $(1-\xi)k$ points for
+fixed $\xi>0$, the conclusion holds for all nonconstant plane
+polynomials with gap $\min(\xi,\delta_\rho)$, by factorization.
+\end{corollary}
+
+\paragraph{Elementary bounds.}
+For $g\ge2$ each row or column has multiplicity sum at most $g$ by
+restriction. Also
+\begin{equation}\label{polar}
+ \sum_{\mathcal G} m_{ij}(m_{ij}-1)\le g(g-1),\qquad
+ \sum_{\mathcal G} m_{ij}^2\le g(g-1)+kg .
+\end{equation}
+Indeed intersect the curve with a nonzero first partial derivative.
+They have no common component and local intersection numbers
+dominate the products of multiplicities.
+
+\begin{proof}[Proof of Corollary \ref{mask} from Theorem \ref{gap}]
+Suppose $A=\sum_S m_{ij}=(1-o(1))kg$ along a sequence $k\to\infty$.
+By Cauchy--Schwarz, $A^2\le \rho k^2(g^2+kg)$, so
+$g/k\le \rho/(1-\rho)+o(1)<1$. Take a subsequential limit $u$ of
+$g/k$. Since $2(A-|S|)\le g(g-1)$ by \eqref{polar},
+$2(u-\rho)\le u^2$. Thus $u\le 1-\sqrt{1-2\rho}<1/3$.
+Theorem \ref{gap} gives the contradiction.
+\end{proof}
+
+\begin{lemma}\label{small}
+If $g\ge2$ and $g=o(k)$, then $\sum_{\mathcal G}m_{ij}=o(kg)$.
+More generally $\sum m_{ij}\ge bkg$ for fixed $b>0$ forces
+$g\gg_b k$.
+\end{lemma}
+\begin{proof}
+Partition the square into boxes with sides at most $B$ using
+$O(1+k/B)$ horizontal and vertical lines, for a fixed positive
+integer $B$. Boxes whose boundary meets the real locus number
+$O(g(1+k/B))$ by restriction. If the equation is not proportional
+to its conjugate, there are at most $g^2$ real points by B\'ezout.
+Otherwise take a real equation. Each remaining occupied box contains
+a point of the real locus extremal in the first coordinate, since
+the locus in the closed box is compact and avoids its boundary.
+Such a point is singular or has vertical tangent, hence lies on
+the $Y$-partial. There are at most $g(g-1)$ of them.
+Count one grid zero per occupied box and charge the others to
+ordered pairs separated by a nonzero integer vector of sup norm
+at most $B$. Each vector gives at most $g^2$ pairs by intersecting
+with a translate. A nontrivial translation preserving the curve
+would make its equation univariate after a linear change, since
+its top part fixes the scalar and a periodic polynomial in one
+variable is constant. This would give a line. The excess of
+multiplicity over the distinct count is at most $g(g-1)/2$ by
+\eqref{polar}. We obtain $O(gk/B+g+B^2g^2)$ with an absolute
+constant. First take $B$ sufficiently large, then $g/k$ small.
+\end{proof}
+
+\section{A prime-difference mixing lemma}
+Let $\vartheta(n)=\log n$ for positive primes, zero otherwise.
+For $w\ge3$ fixed put $W=\prod_{p\le w}p$ and
+$D_W(n)=W{\bf1}_{(n,W)=1}/\varphi(W)$. Write $\ee(t)=\exp(2\pi i t)$.
+We record the analytic input with its normalization.
+
+\begin{lemma}\label{fourier}
+For arbitrary $U,V\subset I_k$ with every member of $U$ less than
+every member of $V$,
+\[
+ \left|\sum_{x\in U,y\in V}\big(\vartheta(y-x)-D_W(y-x)\big)\right|
+ \le \left(\frac1{w-1}+o_w(1)\right) k^2 ,
+\]
+where $o_w(1)$ tends to zero as $k\to\infty$ for fixed $w$.
+\end{lemma}
+\begin{proof}
+It suffices by Fourier inversion, Cauchy--Schwarz and Parseval
+to bound the sup norm of the exponential sum of the difference
+on $1\le n\le k$ by $(1/(w-1)+o_w(1))k$.
+Put $R=(\log k)^{16}$. For each frequency choose coprime $a,q$ by
+Dirichlet with $1\le q\le k/R$ and
+$|\beta|=|\alpha-a/q|\le 2R/(qk)$, using the usual
+$1/(q\lfloor k/R\rfloor)$ bound, in particular $|\beta|\le q^{-2}$.
+If $q>R$, the Vinogradov--Vaughan estimate \cite{vaughan}
+\[
+ \left|\sum_{p\le k}(\log p)\ee(\alpha p)\right|
+ \ll (\log k)^4(kq^{-1/2}+k^{4/5}+(kq)^{1/2})
+\]
+gives $o(k)$. The periodic sum is $o_w(k)$ too: each frequency
+with denominator dividing $W$ has distance modulo one at least
+$1/(2Wq)$ from $\alpha$ for large $k$, by separation from $a/q$.
+
+For $q\le R$, Siegel--Walfisz in reduced classes and partial
+summation give
+\[
+ \sum_{p\le k}(\log p)\ee(\alpha p)=
+ \frac{\mu(q)}{\varphi(q)}\sum_{n=1}^k\ee(\beta n)+o(k)
+\]
+uniformly. Indeed the initial range up to $\sqrt k$ is negligible,
+and above it the prime number theorem in classes has error
+$O_A(x/(\log x)^A)$ for any fixed $A$ in this range of moduli.
+Prime powers are negligible. Sum the errors over at most $R$
+classes with partial summation cost $O(1+R)$ and use the
+Ramanujan sum over the reduced classes. Replacing the integral
+by the displayed sum costs $O(1+R)$.
+For $D_W$, averaging $D_W(n)\ee(an/q)$ over its period gives
+the same coefficient when $q\mid W$, and zero otherwise, by
+the finite Fourier expansion of $D_W$. The partial summation
+error is $O_W(q(1+R))=o_w(k)$. If $q\nmid W$ and $\mu(q)\ne0$,
+some prime $>w$ divides $q$, so $1/\varphi(q)\le1/(w-1)$.
+This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{row}
+Fix $0<\eta<1/10$. Let $b_i\in\{0,1\}$ on $I_k$, with
+$\sum b_i\le k/3$. If
+\[
+ \sum_{y-x>(1/2+\eta)k}\vartheta(y-x)|b_x-b_y|=o(k^2)
+ \qquad(x,y\in I_k),
+\]
+then $\sum_{|i/k-1/2|>\eta} b_i=o(k)$.
+\end{lemma}
+\begin{proof}
+First restrict to two fixed positive-length scaled intervals $I,J$
+inside $[0,1]$, with $\min J-\max I>1/2+\eta$, meaning that
+$x/k\in I,y/k\in J$. Take one parity on $I$ and the opposite one
+on $J$. Let $u,v$ be the respective proportions of ones.
+We claim $u+v-2uv=o(1)$.
+
+Replace the prime weight by $D_W$ using Lemma \ref{fourier} on the
+two rectangles of disagreement. After dividing by the number of
+pairs the cost is $O_{I,J}(1/(w-1))+o_w(1)$. On these parities
+$D_W$ is twice the kernel on residues modulo $W/2$ with normalized
+uniform measure
+\[
+             K(a,b)=\prod_{2<p\le w}
+                  \frac{p}{p-1}{\bf1}_{a\not\equiv b\bmod p}.
+\]
+The corresponding averaging operator fixes constants and has norm
+at most $1/2$ on the mean-zero subspace. Indeed each prime factor
+has nonconstant eigenvalue $-1/(p-1)$ and the operator is their
+tensor product. Residues in the parity-restricted intervals are
+uniform up to $o_w(1)$. Apply this bound to the two functions of
+residue giving the conditional proportions of ones, with variances
+at most $u(1-u),v(1-v)$ up to $o_w(1)$. The normalized disagreement
+with weight $D_W$ is at least
+\[
+  2\big(u+v-2uv-\sqrt{u(1-u)v(1-v)}\big)-o_w(1)
+  \ \ge\ u+v-2uv-o_w(1).
+\]
+Take $k\to\infty$ then $w\to\infty$. This proves the claim, so
+any subsequential limiting proportions are both zero or both one.
+
+Put $b=1/2-\eta$ and choose arbitrarily small $\epsilon>0$
+with $b-\epsilon>1/3$. Use the two interval pairs
+\[
+ ([0,b-\epsilon],[1-\epsilon/2,1]),\qquad
+ ([0,\epsilon/2],[1-b+\epsilon,1]).
+\]
+For each choice of left parity, nesting forces the same zero or one
+limit on all four pieces, with opposite parity on the right.
+The one limit would already require $(b-\epsilon+o(1))k$ entries
+from the two longer intervals alone. This exceeds $k/3$.
+Both parity choices therefore have zero limit. Let $\epsilon$
+decrease to zero.
+\end{proof}
+
+\section{Nearly saturated slices modulo large primes}
+\begin{proof}[Proof of Theorem \ref{gap}]
+Suppose to the contrary that $\sum m_{ij}=kg-o(kg)$ along a
+sequence. Lemma \ref{small} gives $g\gg k$.
+Write the column and row defects as
+\[
+ d_i=g-\sum_j m_{ij},\qquad f_j=g-\sum_i m_{ij},\qquad
+ D=\sum_i d_i=\sum_j f_j=o(k^2).
+\]
+The equation can be chosen primitive integral. In fact rational
+linear conditions prescribe at least these multiplicities in
+degree at most $g$. Any independent polynomial satisfying them
+would intersect $V$ with total multiplicity at least
+$\sum m_{ij}^2\ge kg-o(k^2)>g^2$, impossible by B\'ezout.
+Thus the kernel is a rational line. Write $G$ for its primitive
+integral generator.
+
+Fix any prime $k/2<p<k$. Let $v,h$ count residues $a$ such that
+$G(a,Y)$, respectively $G(X,a)$, is identically zero modulo $p$.
+We have $v+h\le g$ by factoring the corresponding lines out of
+the nonzero reduction. For each integer row $j$ that does not
+reduce to such a horizontal line,
+\[
+         G(X,j)=U_j(X)\prod_{i\in I_k}(X-i)^{m_{ij}},
+   \qquad U_j\in\Z[X],\quad \deg U_j\le f_j .
+\]
+Its reduction has at least the $v$ specified vertical roots.
+Those not accounted for by a factor in the product use a root
+of the nonzero reduction of $U_j$. Over all these rows, each
+vertical root can be accounted for by at most $2g$ grid
+incidences, since it lifts to at most two columns. Thus
+\[
+ v(k-2h)\le 2gv+D,\qquad h(k-2v)\le 2gh+D .
+\]
+If $v\ge h$ then $2h\le g$, so $v(k-3g)\le D$.
+Interchanging the roles covers the other case. In particular
+$v+h=o(k)$ uniformly in $p$.
+
+For $0\le i<k-p$ outside the exceptional vertical residues,
+$G(i,Y)$ and $G(i+p,Y)$ have the same nonzero reduction.
+The two lists of prescribed roots, folded modulo $p$ with
+multiplicities added, have respective totals $g-d_i$ and
+$g-d_{i+p}$. Their coordinatewise maximum has total at most $g$,
+so their one-norm difference is at most $d_i+d_{i+p}$.
+Set $b_{ij}={\bf1}_{m_{ij}>0}$. Each $j$ in $[k-p,p)$ is
+the unique representative of its residue in $I_k$. It follows that
+\begin{equation}\label{fold}
+ \sum_{i=0}^{k-p-1}\ \sum_{k-p\le j<p}
+        |b_{ij}-b_{i+p,j}|\le D+kv=o(k^2)
+\end{equation}
+uniformly. We use indicators in this step so that an entire
+exceptional column costs at most $k$.
+
+Fix $0<\eta<1/10$ and let $J_\eta=\{j:|j/k-1/2|\le\eta\}$.
+For all primes $p>(1/2+\eta)k$ below $k$, these rows are singletons
+modulo $p$. Multiply \eqref{fold} by $\log p$ and sum.
+Since $\sum_{p\le k}\log p=O(k)$, the total is $o(k^3)$.
+By Lemma \ref{row},
+\[
+     \sum_{j\in J_\eta,\ i\notin J_\eta} b_{ij}=o(k^2).
+\]
+Indeed if this failed, a positive proportion of rows would have
+a positive proportion of outer ones. Among those rows one could
+choose a sequence with disagreement $o(k^2)$, a contradiction
+since every row has at most $g\le k/3$ ones.
+By \eqref{polar} and Cauchy--Schwarz the same $o(k^2)$ bound holds
+with $m_{ij}$ in place of $b_{ij}$.
+
+Finally take fixed $0<\eta<\min(1/20,\liminf(g/k)/10)$ and $\eta'=\eta/10$.
+The inner square $J_{\eta'}^2$ carries at least
+$|J_{\eta'}|g-o(k^2)$ multiplicity by the row defect bound.
+The disjoint rectangle $J_\eta\times(J_\eta\setminus J_{\eta'})$
+carries at least $(|J_\eta|-|J_{\eta'}|)g-o(k^2)$.
+Cauchy--Schwarz on these two sets gives
+\[
+ \sum_{J_\eta^2}m_{ij}^2
+ \ \ge\ (1+1-\eta'/\eta-o(1))g^2=(1.9-o(1))g^2 .
+\]
+On the other hand $\sum_{J_\eta^2}m_{ij}\le |J_\eta|g\le(0.2+o(1))g^2$.
+This contradicts \eqref{polar}.
+\end{proof}
+
+\section{Interpolation off the grid}
+Work equally on the reflected grid $-\mathcal G$. At distinct
+affine points $z$, a jet of order $b_z$ means all Taylor coefficients
+of total degree strictly below $b_z$. An order of zero imposes nothing.
+Let $e_z(V)$ denote ordinary multiplicity at $z$.
+
+\begin{lemma}\label{kodaira}
+For finitely many positive orders $b_z$, suppose
+\[
+ \|(b_z+1)_z\|_2<d+3,\qquad
+ \sum_z(b_z+1)e_z(V)<(d+3)\deg V
+\]
+for every irreducible plane curve $V$. Then all the prescribed jets
+are independent in total degree at most $d$.
+\end{lemma}
+\begin{proof}
+On the complex projective plane blown up at these points write $H$
+for the pullback of a line and $E_z$ for the exceptional curves.
+The divisor $(d+3)H-\sum(b_z+1)E_z$ has positive square and
+positive intersection with every strict transform and every
+exceptional curve. It is ample by Nakai--Moishezon.
+Adding the canonical divisor $-3H+\sum E_z$, Kodaira vanishing
+gives $H^1(dH-\sum b_zE_z)=0$ \cite{ag}. The pushforward of this
+line bundle is the ideal sheaf of the specified fat points twisted
+by $d$, by the blowup construction. Its $H^1$ injects into the
+upstairs $H^1$ by the low-degree Leray sequence. The evaluation
+exact sequence gives surjectivity. For rational points the matrix
+has the same rank over $\Q$ and $\C$.
+\end{proof}
+
+\begin{theorem}\label{jets}
+Fix $\rho<5/18$ and $\xi>0$. For $|S|\le\rho k^2$, $S\subset-\mathcal G$,
+with at most $(1-\xi)k$ points on each line, there are constants
+$\epsilon>0$ and an integer $a\ge2$ depending only on $\rho,\xi$
+such that, for large $k$, degree
+\[
+                 d=\lfloor(1-2\epsilon)ak\rfloor
+\]
+allows arbitrary jets of order $a$ on $S$ simultaneously with
+arbitrary values on any $k$ distinct points outside $S$.
+\end{theorem}
+\begin{proof}
+Choose $\epsilon$ sufficiently small that
+$\max(\sqrt{\rho},1-\delta_\rho,1-\xi)<1-4\epsilon$.
+For any curve of degree $g$ the left side of the curve test in
+Lemma \ref{kodaira} is at most $(a+1)(1-4\epsilon)kg+2kg$.
+The norm test costs at most $(a+1)\sqrt\rho k+2\sqrt k$.
+Both are sufficient on choosing $a>4/\epsilon$.
+\end{proof}
+
+\section{How many translates can the arithmetic force?}
+Let $F(X)=\prod_{i=0}^{k-1}(X+i)$ and assume
+$P=(m,n)\in\Z^2$, $m\ge n+k$, $n\ge1$, $F(m)=4F(n)$.
+Write $L=\log(n+k)$.
+Let $r_z$ be the part of $\gcd(m+i,n+j)$ supported on primes $>k$
+at $z=(-i,-j)$. Write $S=\{z:r_z>1\}$ and $q=|S|$.
+The labels are pairwise coprime and their product $R$ is exactly
+the part of $F(n)$ supported on primes $>k$. Thus
+\[
+ q\log k\le\log R\le kL,\qquad
+ W(t)=\sum_{z\in S,\ z+t\in S}\log r_z,\quad
+ t\in\Z^2,\quad \|t\|_\infty\le k/16 .
+\]
+The shifted point $P+t$ is outside $S$. The following adapts the
+rank argument of \cite{project} to fixed higher orders.
+
+\begin{lemma}\label{box}
+For fixed $a\ge1$ and $0<\beta<\tau\le1$, put $d=\lfloor\beta ak\rfloor$.
+Let $A$ evaluate order-$a$ jets on $S$. Append evaluations at
+$P+t$ for all $W(t)\ge\tau kL$, obtaining $A'$. Then for large $k$
+\[
+ h=\operatorname{rank} A'-\operatorname{rank} A
+       \ll_{a,\tau-\beta}q/L .
+\]
+\end{lemma}
+\begin{proof}
+Use the $N=\binom{d+2}2$ basis polynomials
+$\binom{-X}u\binom{-Y}v$, $u+v\le d$.
+After multiplying each jet row by a common denominator,
+the entries are integers of size at most $\exp(O_a(k))$.
+Indeed
+\[
+ \binom{i+T}u=\sum_{l=0}^u\binom{i}{u-l}\binom Tl,\qquad
+ \binom Tl=\frac{(-1)^{l-1}T}{l}
+               \prod_{j=1}^{l-1}(1-T/j)\quad(l\ge1).
+\]
+The coefficient one-norm in the second formula is one, and a
+coefficient of order $b$ has denominator dividing
+$\operatorname{lcm}(1,\ldots,d)^b$. Use the elementary Chebyshev
+bound $\log\operatorname{lcm}(1,\ldots,d)=O(d)$.
+
+Set $J=\lfloor\exp((\tau-\beta)akL/4)\rfloor$.
+A difference $H$ of two integer coefficient vectors in $[0,J]^N$
+having the same jets vanishes to order at least $a$ on $S$.
+Its values at integral arguments are integral. Also $d!H$ has
+ordinary integer coefficients since $u!v!\mid d!$.
+At each retained cell $z+t$ we have $P+t\equiv z+t\bmod r_z$.
+Taylor expansion and coprimality give
+\[
+   \prod_{z\in S,\ z+t\in S} r_z^a\mid d!H(P+t).
+\]
+Only the part $B$ of $d!$ supported on primes $>k$ is needed
+on the right. For large $k$ it has $\log B=O_a(k)$ since $d<k^2$
+and each such exponent is at most $a$. Since $m\le2(n+k)$ by
+the product equation,
+\[
+    B|H(P+t)|\le BNJ(4(n+k))^d < \exp(a\tau kL)
+\]
+for large $k$. It follows that each such difference vanishes at
+all the appended points.
+
+If $r=\operatorname{rank} A$, the box has at most
+$((J+1)\exp(O_a(k)))^r$ images on $r$ independent cleared rows.
+A fiber contains at most $(J+1)^{N-r-h}$ vectors by projection
+onto free coordinates of $\ker A'$. Counting gives
+$h\log(J+1)\ll_a rk$. Use $r\le q\binom{a+1}2$.
+\end{proof}
+
+\begin{corollary}\label{high}
+Under the size and line hypotheses of Theorem \ref{jets}, with
+its $\epsilon$, one has
+\[
+ \#\{t:W(t)\ge(1-\epsilon)kL\}
+      \ll_{\rho,\xi} q/L\ll_{\rho,\xi} k/\log k .
+\]
+There is no separate condition on the number of lost cells.
+\end{corollary}
+\begin{proof}
+Use $\beta=1-2\epsilon$ and $\tau=1-\epsilon$ in Lemma \ref{box}.
+Since $h=o(k)$, Theorem \ref{jets} applied to any at most $k$
+appended points shows that their total number equals $h$.
+\end{proof}
+
+\paragraph{Even lengths.}
+The following application uses the written Part IX Runge estimate
+\cite{project} as an input, $L\le(1/2+o(1))k\log k$ for even lengths.
+Then $q!\le R$ by distinctness of the labels, so
+$q\le(1/4+o(1))k^2$ by Stirling, considering separately $q=o(k^2)$.
+Any line with more than $(k+1)/2$ grid points has a primitive
+direction of sup norm one. On such a line the product of the labels
+divides one term of a block or a fixed positive sum or difference of
+two terms, of size at most $4(n+k)$. Hence its occupied count is
+at most $(L+\log 4)/\log k$. Thus the hypotheses apply, for example
+with $\rho=0.26,\xi=1/3$, at every sufficiently large even length.
+No odd-length upper height bound is used or asserted.
+
+\paragraph{The remaining integral obstruction.}
+If $W(0)\ge(1-\epsilon)kL$, the evaluation at $P$ is independent
+of the prescribed jets, but every integral vector in the binomial
+basis in the jet kernel with nonzero value at $P$ has sup norm
+at least
+\[
+ \frac{\exp(aW(0))}{BN(4(n+k))^d}
+       \ge \exp\big((\epsilon a-o(1))kL\big).
+\]
+Such vectors exist by rational interpolation and clearing denominators.
+In particular the last successive minimum for the sup norm is at
+least this large. This implication gives no upper estimate for that
+minimum. The mass hypothesis holds when $L/\log k\to\infty$:
+for each $p\le k$ remove one term of maximal $p$-valuation from
+the lower block. At level $p^b$ at most $\lfloor(k-1)/p^b\rfloor$
+multiples remain. Consequently the log mass lost to small primes is
+at most $\log((k-1)!)+\pi(k)L$, and
+$\log F(n)=kL-O(k^2/n)$ with $n\gg k^2$ by disjointness and the
+extreme factor ratios. The identity can still be the only large shift.
+
+\section{A lower threshold when few cells are lost}
+The next argument needs neither the prime estimates nor the line
+hypothesis. It replaces the earlier fixed-margin condition
+$\tau>2\sqrt\rho$ of \cite{project} by $\tau>\sqrt\rho$ and
+allows a small fixed fraction of lost cells.
+
+\begin{theorem}\label{root}
+Fix $0<\rho<1$, $\sqrt\rho<\tau<1$. For some constant
+$\gamma=\gamma(\rho,\tau)>0$, if $q\le\rho k^2$ and $E(t)=|S\setminus(S+t)|$ then
+\[
+ \#\{t: W(t)\ge\tau kL,\quad E(t)\le\gamma k^2\}
+        \ll_{\rho,\tau} 1+q/L .
+\]
+\end{theorem}
+
+\begin{proof}
+Choose $\sqrt\rho<\beta<\tau$ and $\theta<1$ positive sufficiently
+close to one that $\sqrt\rho/\theta<\beta$. Fix small $\sigma>0$
+with $\sqrt\rho+\sigma<\beta$. Write $e(V)$ for the vector of
+multiplicities of a complex irreducible curve $V$ of degree $g_V$
+on the indicated set. With coordinates on $S$, maximize
+\[
+  \langle{\bf1}_S,w\rangle-\frac{\sigma k}{2}\|w\|_2^2
+  \quad\text{subject to}\quad
+  w\ge0,\quad\|w\|_2\le\theta,\quad
+  \langle w,e(V)\rangle\le g_V\quad\text{for every }V .
+\]
+Only finitely many constraints are needed. Indeed
+$\|e(V)\|_2^2\le g_V^2+kg_V$ by \eqref{polar} and the grid
+bound for lines. Thus large degrees are automatic and only
+finitely many patterns occur in bounded degree.
+Extension by zero to a larger finite set preserves the unique
+optimum since setting added coordinates to zero improves the
+objective and preserves feasibility. On $S\cup(S+t)$ the optimum
+$w_t$ for input $\mathbf{1}_{S+t}$ is the translate of $w$. Both
+are Euclidean projections of the respective inputs divided by
+$\sigma k$ onto the same closed convex set. Nonexpansiveness gives
+\begin{equation}\label{lip}
+              \|w_t-w\|_2\le \sqrt{2E(t)}/(\sigma k).
+\end{equation}
+
+Taking small positive entries gives strict feasibility on $S$,
+the empty case being immediate. The convex multiplier conditions give
+\[
+ {\bf1}_S=\lambda w+\sum_V c_V e(V)-u,\qquad
+ u\ge0,\quad \langle u,w\rangle=0,\quad \lambda\ge\sigma k .
+\]
+The sum is finite over distinct curves with $c_V>0$ and
+$\langle w,e(V)\rangle=g_V$. Also $\lambda=\sigma k$ unless
+$\|w\|_2=\theta$. Take the inner product with $w$ to get
+\[
+ \lambda+\sum_V c_Vg_V
+ =\langle{\bf1}_S,w\rangle+\lambda(1-\|w\|_2^2)
+ \le k\max\{\sqrt\rho+\sigma,\sqrt\rho/\theta\}=:\beta_0 k .
+\]
+In the norm-active case use $\lambda\theta\le\sqrt q$.
+Also $w_z\le1/(\sigma k)$ since $u_z=0$ wherever $w_z>0$.
+
+\paragraph{Packing.}
+For any distinct irreducible curves of total degree $G$,
+B\'ezout and \eqref{polar} give
+$\|\sum_V e(V)\|_2^2\le G^2+kG$ on $S$.
+If each satisfies $\langle w,e(V)\rangle\ge b g_V$
+for $b>\theta$, then $b^2 G^2\le\theta^2(G^2+kG)$, so
+$G\le\theta^2 k/(b^2-\theta^2)$. In particular the selected
+curves have total degree $O_{\rho,\tau}(k)$, using $b=1$.
+Each contains at least $\sigma k g_V$ multiplicity on $S$.
+
+Suppose one selected $V$ is nonlinear. Its degree is
+$\gg_\sigma k$ by Lemma \ref{small}. On the union of the two
+grids one has $\|e(V)\|_2^2\le g_V^2+2kg_V$ by the polar bound.
+For $E(t)\le\gamma k^2$, \eqref{lip} gives
+\[
+ \langle w,e(V-t)\rangle=\langle w_t,e(V)\rangle
+ \ge g_V-\frac{\sqrt{2\gamma}}{\sigma}
+                  \sqrt{g_V^2+2kg_V}\ge\frac{1+\theta}{2}g_V
+\]
+for sufficiently small $\gamma$. Distinct translates are distinct
+curves as in Lemma \ref{small}. Packing on $S$ again with
+$b=(1+\theta)/2$ gives $O_{\rho,\tau}(1)$ such translations,
+even without the mass test. This settles the nonlinear case.
+
+\paragraph{Lines and residual interpolation.}
+It remains to treat the case where only lines are selected, including
+an empty selection. No selected line contains $P+t$ for large $k$.
+Its $\gg k$ grid points give a bounded primitive direction, whereas
+the ratio of the two coordinate differences from a grid point to
+$P+t$ tends to one since
+\[
+ (4^{1/k}-1)n\le m-n\le(4^{1/k}-1)(n+k-1),\qquad n\gg k^2 .
+\]
+Hence it would have direction $(1,1)$. This forces $m-n\le9k/8$
+and then $n=O(k^2)$. The product of the labels along that line
+would divide the fixed positive integer $m-n+i-j=O(k)$, impossible.
+
+Choose a sufficiently large fixed integer $a$ and form
+$B_0=\prod_V G_V^{\lceil a c_V\rceil}$, where $G_V$ defines $V$.
+On $S$ set $m_z=\lceil a\lambda w_z\rceil$.
+By the multiplier equality, $B_0$ times any polynomial vanishing
+to orders $m_z$ has order at least $a$ at every point of $S$.
+The degree of $B_0$ is at most $a\sum c_Vg_V+O_{\rho,\tau}(k)$.
+For the positive residual orders and any $k$ simple evaluations
+outside $S$, degree $d'=\lceil a\lambda\rceil+5k$ suffices in
+Lemma \ref{kodaira}. Indeed the norm test costs at most
+$a\lambda\theta+2k+2\sqrt k$ and the curve test costs at most
+$(a\lambda+2k+2k)g$ by feasibility and the grid row bound,
+valid also for lines. Thus
+\[
+ \deg B_0+d'\le a\beta_0 k+O_{\rho,\tau}(k)
+             \le\lfloor a\beta k\rfloor
+\]
+for the chosen large $a$.
+At points $P+t$ multiplication by $B_0$ preserves independence
+of the evaluations modulo the order-$a$ jet rows.
+Lemma \ref{box} bounds the number of mass-qualified shifts by
+$O_{\rho,\tau}(q/L)=o(k)$, since any at most $k$ appended rows
+are independent modulo those jet rows. This proves Theorem \ref{root}.
+\end{proof}
+
+\paragraph{Sparse masks.}
+For $q=o(k^2)$ and fixed $0<\tau<1$, choose fixed $\rho<\tau^2$.
+The cell-loss condition is automatic eventually.
+In fact the count is $O_\tau(q/L)$, since a selected nonlinear
+curve would have $g\gg_\sigma k$ and multiplicity at least
+$\sigma kg$ on $S$, contradicting Cauchy--Schwarz and
+\eqref{polar} for $q=o(k^2)$.
+
+\section{Why the local information does not force many shifts}
+Here is a limitation on the proposed converse. Fix $0<r<1/4$.
+There exist sets $S\subset-\mathcal G$ with $(r+o(1))k^2$ cells,
+each bearing a distinct prime $p_z>k$, such that all row and column
+log sums are $(1+o(1))L_*$, where $L_*=2rk\log k$, yet
+\[
+ W(0)=(1+o(1))kL_*,\qquad
+ \max_{0<\|t\|_\infty\le k/16}W(t)\le (r+o(1))kL_* .
+\]
+Here $W$ uses $r_z=p_z$ on $S$. At the chosen primes one can
+simultaneously realize these cell locations, valuation one in
+each corresponding factor, and the equation modulo $p_z^b$
+for any prescribed finite $b\ge2$.
+
+Indeed, keep each cell independently with probability $r$.
+Every row and column has $rk+O(\sqrt{k\log k})$ entries with
+probability tending to one. For any nonzero shift, the edges
+$z\to z+t$ with both ends in the grid form disjoint paths.
+Split their edges alternately into two matchings. In each matching
+the indicators that both endpoints survive are independent
+Bernoulli variables of mean $r^2$. The standard bounded-variable
+tail estimate and a union bound over $O(k^2)$ shifts give at most
+$r^2 k^2+O(k\sqrt{\log k})$ surviving edges per shift, simultaneously.
+Choose distinct primes in $[k^2,k^2(\log k)^2]$, available by the
+prime number theorem. Their logarithms are uniformly
+$(2+o(1))\log k$, proving the estimates.
+
+For $z=(-i,-j)$ and $p=p_z$, set $n=p-j$ locally. Lift $m=-i$
+modulo $p$ to a solution of $F(m)=4F(n)$ modulo $p^b$ by the
+simple root criterion, since $p>k$ and $F'(-i)$ is a unit.
+The valuation of $m+i$ is exactly one since $b\ge2$ and $p$ is odd.
+The Chinese remainder theorem combines the choices for both coordinates.
+These local controls impose no upper height on the resulting integers.
+In particular $L_*$ is a model parameter, not their log height.
+Other primes are uncontrolled and exact equality over the integers
+is not obtained. This rules out an inference from the stated
+local conditions and row and column sizes alone.
+
+\paragraph{Finite controls.}
+The standard-library script \texttt{check\_grid\_multiplicity\_gap.py}
+tested 600 modular slice examples, including 120 with exceptional
+lines on both axes, 2,462 comparisons of nonzero reductions,
+2,112 parity kernel inequalities, 21,580 denominator checks and
+30,406 Taylor divisibilities. It also verified 40 small jet matrices
+of full row rank modulo a prime and 72 local lifts in nine CRT
+systems. Counts overlap. Some slice controls are reducible or
+nonreduced to stress the local argument. The tests do not certify
+the asymptotic estimates or produce a global point.
+
+\section{Scope}
+A bound on the number of shifts does not give a lower bound on
+that number. In particular none of these arguments prevents a
+single large evaluation direction at the identity. No uniform
+ratio-four impossibility, new length exclusion, or formal proof
+is claimed. The prime-difference proof, the two interpolation
+arguments and their applications are proposed here for review.
+
+\begin{thebibliography}{9}
+\bibitem{vaughan} R. C. Vaughan, \emph{The Hardy--Littlewood Method},
+second edition, Cambridge University Press, 1997, Chapter 3.
+We use the Vinogradov--Vaughan prime sum estimate and the classical
+Siegel--Walfisz theorem for arithmetic progressions, with log weights.
+\bibitem{ag} R. Hartshorne, \emph{Algebraic Geometry}, Springer,
+1977, Chapters III and V, for standard surface and blowup theory.
+For the vanishing input see M. Popa,
+\href{https://people.math.harvard.edu/~mpopa/271/Kodaira-posted.pdf}
+{notes on Kodaira vanishing}, Theorem 1.6.1.
+\bibitem{project} \raggedright Project manuscripts include
+\texttt{lengths/part9/Positive-Runge-Tails.tex} (even height input),
+\texttt{lengths/part49/Circuits.tex} (earlier rank alternative),
+\texttt{lengths/part66/Translated-Grid.tex} (translated vanishing),
+\texttt{lengths/adelic/Shift-Packing.tex} (box count and incidence packing).
+The grid gap and the interpolation statements for abstract sets do
+not use the even height input.
+\end{thebibliography}
+\end{document}
