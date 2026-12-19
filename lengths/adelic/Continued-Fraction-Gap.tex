@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A continued-fraction test for large shared divisors},pdfauthor={AI-assisted research for Elijah Jasper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\al}{\alpha}
+\newcommand{\tht}{\theta_k}
+\newcommand{\Mn}{n_{\min}(k)}
+\setlength{\emergencystretch}{2em}
+\title{A continued-fraction test for large shared divisors\\
+\large Prime powers and the ratio four in Erd\H os problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A large shared divisor puts the ratio of a pair of terms close
+to $4^{1/k}$. We use the difference divided by the sum to obtain
+a prescribed second-order error in a rational approximation to
+$\log 2$. One continued fraction handles a range of lengths.
+A computer-assisted bound excludes every prime-power term at
+lengths through $2^{65536}$ above an explicit starting height.
+Separately, at every $k\ge64$ and every height, elementary
+valuation counts exclude powers of two in the earlier block
+and powers of any odd prime dividing $k$ in either block.
+The argument allows solutions with sufficiently dispersed factors.
+\end{abstract}
+
+\section{Two restrictions on a single solution}
+
+Use positive starts $n,m$ and suppose
+\[
+ F_k(m)=4F_k(n),\qquad F_k(z)=\prod_{i=0}^{k-1}(z+i),
+ \qquad m\ge n+k,\quad k\ge 2 .
+\]
+For $0\le i,j<k$ put $g_{ij}=\gcd(m+i,n+j)$ and
+$G=\max_{i,j}g_{ij}$. All logarithms are natural.
+
+\begin{theorem}[Elementary, at every height]\label{all}
+For every $k\ge64$ we have $G<3n/k$. Let $p$ be a prime,
+$h=\lfloor\log_p k\rfloor$, $r=v_p(k)$ and $f=v_p(4)$.
+The largest powers of $p$ dividing individual terms in the
+later and earlier blocks, respectively, satisfy
+\[
+ P_m\le p^{h-r+f}G,\qquad
+ P_n\le p^{\max(0,h-r-f)}G .
+\]
+In particular the earlier block contains no power of two.
+Neither block contains a power of an odd prime dividing $k$.
+When $16\mid k$ the later block also contains no power of two.
+\end{theorem}
+
+\begin{theorem}[Computer-assisted]\label{finite}
+For $3\le k\le 2^{65536}$ put
+\[
+ \Mn=
+ \begin{cases}
+ 2^{100},&3\le k<2^{14},\\
+ k^4\min(k,10^9),&2^{14}\le k\le 2^{65536}.
+ \end{cases}
+\]
+If $n\ge\Mn$, every pair satisfies
+\[
+                    \boxed{\displaystyle g_{ij}<\frac{n}{23k}}.
+\]
+In particular neither block contains any prime-power term.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+Set $\lambda=4^{1/k}$ and $\delta=\lambda-1$. Taking the two
+extreme ratios among the factors gives
+\begin{equation}\label{arch}
+             \delta n\le m-n\le\delta(n+k-1).
+\end{equation}
+Disjointness implies $k\le\delta(n+k-1)$, hence
+$n+k-1\le n/(1-\delta)$ for $k\ge64$. Every $g_{ij}$
+divides a positive difference of size at most
+$2\delta n/(1-\delta)$. Since $\log4<1.388$ and
+$\delta\le 1.388/(k-1.388)$, this is less than $3n/k$.
+
+For each block choose a term attaining its largest $p$-adic
+valuation $e_m,e_n$. Both are at least $h$. For $s\le h$
+let $N_x(s)$ count terms divisible by $p^s$ in the block
+starting at $x$. Above $h$ there is at most one such term.
+Taking valuations gives
+\begin{equation}\label{carry}
+       e_m-e_n=f+\sum_{s=1}^{h}(N_n(s)-N_m(s)).
+\end{equation}
+Each summand has absolute value at most one, and the first $r$
+are zero. The two chosen terms share $p^{\min(e_m,e_n)}\le G$,
+which gives the asserted bounds. If $p\mid k$ is odd, then
+$p^{h-r}\le k/3$. For $p=2$ the earlier multiplier is at
+most $k/4$, and so is the later one when $16\mid k$.
+The corresponding maximal powers are strictly smaller than $n$.
+\end{proof}
+
+The valuation argument holds also for the small lengths in
+Theorem~\ref{finite}. In that theorem, every power of an odd prime
+dividing a term is $<n/23$, and so is every power of two dividing
+an earlier term. A power of two dividing a later term is $<4n/23$.
+For a prime $p>k$ the bound is $n/(23k)$ for both blocks.
+Thus after removing the entire power of any one odd prime,
+the remaining cofactor is at least 24. All these statements use
+only the gcd bound and \eqref{carry}.
+
+\section{The second-order error}
+
+Put $\al=\log 2$. Reduce one pair by its gcd and write
+\[
+  a=(m+i)/g_{ij},\quad b=(n+j)/g_{ij},\quad
+  c=a-b>0,\quad Q=a+b,\quad
+  \tht=\tanh(\al/k)=\frac{\lambda-1}{\lambda+1}.
+\]
+There is a useful uniform error bound
+\begin{equation}\label{near}
+ \left|\frac{c}{Q}-\tht\right|
+ =\frac{2|(m+i)-\lambda(n+j)|}{(\lambda+1)(m+i+n+j)}
+ \le \frac{k}{n}.
+\end{equation}
+Indeed \eqref{arch} implies $0\le m-\lambda n\le\delta(k-1)$.
+For $k\ge256$ and $n\ge k^4\min(k,10^9)$, \eqref{arch}
+and $\delta<1.4/k$ give
+\[
+        0<(m+i)-(n+j)<1.41n/k .
+\]
+Thus any violation of Theorem~\ref{finite} gives $c\le32$ there.
+For $3\le k<256$ and $n\ge2^{100}$, the inequality
+$\delta\le 2/k$ gives $c\le46$. The latter inequality follows
+by retaining the first three terms of $(1+2/k)^k$.
+
+\begin{lemma}\label{curv}
+Let $k\ge256$, $256\le H\le k$, and $n\ge Hk^4$.
+With $A=kc$ and $E=Q^2(\al-A/Q)$, one has
+\begin{equation}\label{window}
+ kc<Q<\tfrac32 kc,\qquad
+ \left|\frac{E}{c^2}-\frac{\al}{3}\right|<\frac{3}{H},
+ \qquad 0<E<c^2/4 .
+\end{equation}
+In particular the approximation is from below.
+\end{lemma}
+\begin{proof}
+For $0\le z\le1$,
+\[
+       0\le\tanh z-z+z^3/3\le2z^5/15.
+\]
+Integrate $1-\tanh^2 z$ using $\tanh z\le z$ for the lower
+bound, then use the lower bound in the same identity for the upper.
+Put $x=A/Q$. From \eqref{near} and $0.69<\al<0.694$,
+\[
+ \left|k^2(\al-x)-\al^3/3\right|
+                 \le 0.022/k^2 + k^4/n \le 1.022/H .
+\]
+Consequently $2/3<x<\al$ and $|\al-x|\le0.12/k^2$.
+As $E/c^2=k^2(\al-x)/x^2$, the required error is at most
+\[
+ \frac{1.022/H+(\al/3)(\al+x)\,0.12/k^2}{x^2}<3/H .
+\]
+The other assertions follow since $\al/3+3/256<1/4$.
+\end{proof}
+
+The prescribed error is essential. Merely asking for a
+rational approximation within a constant times $Q^{-2}$
+would admit ordinary convergents with no constraint on their
+next partial quotient.
+
+
+\section{Which convergents could work?}
+
+Write $p_i/q_i$ for the simple continued-fraction convergents
+of $\al$, starting with $p_{-1}=1,q_{-1}=0,p_0=0,q_0=1$.
+Let $d_{i+1}$ be the next partial quotient. The recurrence
+$(p_{i+1},q_{i+1})=d_{i+1}(p_i,q_i)+(p_{i-1},q_{i-1})$
+gives $p_{i-1}q_i-p_iq_{i-1}=(-1)^i$.
+The successive errors alternate. In particular
+$0<(-1)^i(q_i\al-p_i)<1/q_{i+1}$, since the errors
+at $i$ and $i+1$ have opposite signs and their determinant
+has modulus one. These facts also follow directly by the
+Euclidean algorithm on the pair $(1,\al)$.
+
+Choose the unique $i$ with $q_i\le2Q<q_{i+1}$ and set
+\[
+ (A,Q)=u(p_i,q_i)+v(p_{i-1},q_{i-1}),\qquad
+ \rho=\frac{q_{i-1}}{q_i},\quad
+ \beta=q_i|q_i\al-p_i|,\quad t=u+v\rho .
+\]
+The integers $u,v$ exist even if $A,Q$ have a common divisor.
+The determinant identity gives the exact formula
+\begin{equation}\label{form}
+ E=(-1)^i t(t\beta-v),\qquad
+ \tfrac12\le t<\tfrac12(d_{i+1}+\rho),\qquad 0<t\beta<\tfrac12 .
+\end{equation}
+Indeed $q_i(Q\al-A)=Q(q_i\al-p_i)-(-1)^i v$.
+
+For $1\le c\le D$, conditions \eqref{window} and \eqref{form}
+restrict $v$ to be nonpositive at even $i$ and positive at odd
+$i$. If $v\ne0$, they imply
+\begin{equation}\label{finitev}
+ |v|<(D^2+1)/2,\qquad t<\frac{D^2}{4|v|-2}.
+\end{equation}
+For $v=0$, $u^2\beta<D^2/4$. These bounds give a finite
+enumeration for each index using only the one continued fraction.
+
+\begin{corollary}[No upper limit on the length]\label{one}
+For $k\ge256$ and $n\ge k^5$, if a pair has $c=1$, then
+for an even index $i$ and an odd positive integer $u$,
+\[
+ k=u p_i,\qquad Q=u q_i,\qquad
+     \left|u^2 q_i|q_i\al-p_i|-\frac{\al}{3}\right|<3/k .
+\]
+Thus in particular $q_i$ is odd.
+\end{corollary}
+\begin{proof}
+Use $D=1$ in \eqref{finitev}, which forces $v=0$.
+Since $Q=2b+1$, both $u$ and $q_i$ are odd. Use $H=k$.
+\end{proof}
+
+\paragraph{Consequences for prime powers.}
+Suppose $k\ge256$ and $n\ge k^5$. If a term is a power of
+an odd prime $p$, choose that position and one of maximum
+$p$-adic valuation in the other block. The pure term is maximal
+in its block because it exceeds $k$. Its reduced factor $a$ or
+$b$ is a power of $p$ at most $p^{h-r}$ by \eqref{carry}.
+Both reduced factors exceed $ck/1.41$ by the bound after
+\eqref{near}. Hence $c=1$, $p\nmid k$, and the reduced
+prime power equals $p^h$, since $p^{h-1}\le k/3$.
+In Corollary~\ref{one} this gives
+\[
+ u q_i=
+ \begin{cases}
+   2p^h-1 &\text{if the later term is the prime power},\\
+   2p^h+1 &\text{if the earlier term is the prime power}.
+ \end{cases}
+\]
+Furthermore every one of the $h$ count differences in
+\eqref{carry} must equal $+1$ in the first case and $-1$ in
+the second. This gives position tests at all powers of $p$
+through $k$.
+
+For a later power of two, $a$ is a power of two exceeding
+$k/1.41$ and at most $2^{h-r+2}$, and $c$ is odd by coprimality.
+If $a=2^h$ then $c=1$. If $a=2^{h+1}$ then $c<2.82$,
+so again $c=1$, contradicting $a=(Q+1)/2<k$.
+The sole other possibility is $a=2^{h+2}$, forcing odd $k$
+and $c=3$ or 5 by $c<5.64$ and $a>k$. Thus every
+prime-power exception at even length in this range must
+satisfy Corollary~\ref{one}. The statement allows $u>1$.
+Cancelling $u$ without retaining its square in the approximation
+error would invalidate the test.
+
+\section{Proof and replay of the finite bound}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+For $3\le k<256$, check $1\le c\le46$ by finding the two
+consecutive positive integers $Q$ straddling $c/\tht$.
+The function $c/Q$ decreases in $Q$. Thus it suffices to
+exclude these two choices in \eqref{near} with $n=2^{100}$.
+The comparison $c/Q>\tht$ is just
+$(Q+c)^k>4(Q-c)^k$ for $Q>c$. The same test at
+$c/Q\pm k/2^{100}$ gives a strict exclusion. The initial
+bracket is $kc$ to $\lceil3kc/2\rceil$ and the endpoint
+inequalities are checked explicitly.
+
+For $256\le k\le 2^{65536}$ take $D=32$ and
+$H=\min(k,10^9)$. The lower bound on $n$ in the theorem
+implies $n\ge Hk^4$. By \eqref{window},
+\[
+   q_i\le 2Q < 3D\cdot2^{65536},\qquad
+   H\ge H_i:=\min\big(10^9,\max(256,\lfloor q_i/(3D)\rfloor)\big).
+\]
+Enumerate the pairs in \eqref{form}--\eqref{finitev}.
+Compare the interval for $E$ with
+$c^2(\al/3+[-3/H_i,3/H_i])$ for $1\le c\le32$.
+For an overlap require $c\mid A$ and reconstruct $k=A/c$. Test
+\[
+ kc<Q<3kc/2,\quad
+ q_i\le2Q<q_{i+1},\quad Q\equiv c\pmod 2,\quad
+ \gcd((Q+c)/2,(Q-c)/2)=1 ,
+\]
+including the length bounds. Repeat \eqref{window} with the
+actual $H$. For survivors with $k<2^{14}$ use the direct test
+at $2^{100}$ above. The integer calculation gives the counts
+below. No pair remains. Hence $G\ge n/(23k)$ is impossible.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Stage of the main verification & Count\\ \hline
+Small $(k,c)$ cases checked by bisection & 11,638\\
+Convergent indices in the larger calculation & 38,072\\
+Coefficient pairs $(u,v)$ inspected & 13,910,586\\
+Interval overlaps, counted with $c$ & 4,407\\
+Passing the exact integer conditions & 13\\
+Rejected upon using the actual $H$ & 9\\
+Rejected by the direct small-length test & 4\\
+Remaining & 0\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Enclosures in the main verification.}
+Run \texttt{python check\_continued\_fraction\_gap.py} with
+assertions enabled. Set $M=2^{2\cdot65536+160}$ and
+$W=2^{60}$. For the enclosure $[L,U]$ of $M\al$ sum
+\[
+        2M\sum_{j\ge0}\frac{1}{(2j+1)3^{2j+1}}
+\]
+with each term rounded down. Stop when the numerator
+$\lfloor 2M/3^{2j+1}\rfloor$ becomes zero. The remaining
+tail is below $9/8$, so the number of included terms plus two
+bounds the total loss. Run the Euclidean algorithm on $(M,L)$.
+At each required stage the remainder $R_i=|q_iL-p_iM|$
+exceeds $q_i(U-L)$, also checked one index ahead. This
+certifies the signs throughout the interval. Indeed
+$R_{i-1}=d_{i+1}R_i+R_{i+1}$ holds for the signed-alternating
+remainders at any point of the interval. Positivity through the
+next remainder proves the error bound used in \eqref{form}
+directly by the determinant, even at the final index.
+
+Use consecutive integers bracketing $W\rho$. To enclose
+$W\beta$, replace $R_i$ by its truncation to a multiple of
+$2^s$ with $q_i2^s W/M\le1/32$. Let $y$ be the floor of
+$Wq_i/M$ times this truncated remainder, with the floor taken
+after multiplication. The code checks $W q_i^2(U-L)/M<1/2$
+by bit lengths. Thus $[y-1,y+2]$ contains $W\beta$.
+The resulting interval products in \eqref{form} are evaluated
+in units of $W^{-3}$. At odd indices, if the lower endpoint
+of $v-t\beta$ is negative, zero is a valid lower bound for
+admissible pairs, and the program's nonpositive lower endpoint
+is also valid. Integer square roots restrict $c$ to the positive
+integers for which the two error intervals can overlap.
+
+
+\paragraph{Second calculation for $2^{14}\le k\le2^{65536}$.}
+Run \texttt{python replay\_continued\_fraction\_gap.py}.
+This uses
+$\al=2(\operatorname{artanh}(1/5)+\operatorname{artanh}(1/7))$,
+the upper endpoint of an independent rational enclosure,
+and $q_i\le Q<q_{i+1}$. Put
+$z=|q_i\al-p_i|/|q_{i-1}\al-p_{i-1}|$. Now
+$1\le t<d_{i+1}+1$, $0<t\beta<1$ and
+\[
+ E=(-1)^i\frac{(u+v\rho)(uz-v)}{1+\rho z}.
+\]
+Before the sign, this function decreases in $\rho$ and
+increases in $z$, with partial derivatives
+$-(uz-v)^2/(1+\rho z)^2$ and $(u+v\rho)^2/(1+\rho z)^2$.
+Opposite corners of a rational rectangle therefore suffice.
+Write $v=-j$ for even $i$ and $v=1+j$ for odd $i$. In either
+case $j\ge0$ and $jt<E<256$. The calculation uses
+$k>q_i/48$ and checks 38,071 indices and 28,943,589
+coefficient pairs. All 123 interval overlaps fail the integer
+conditions. The two enumerations share Lemma~\ref{curv} and
+the convergent identity, and use different arithmetic enclosures
+and partitions of the denominator range.
+
+\clearpage
+
+\section{A second convergent at even lengths}
+
+The same candidate constrains a second, much larger denominator.
+This argument uses no finite verification. In the following
+statement $c,Q$ always refer to the same pair of terms.
+
+\begin{theorem}\label{second}
+Suppose $k\ge256$, $n\ge k^7$, $c=1$. Put
+\[
+  B=3Q^2-1,\qquad g=\gcd(k,B).
+\]
+If $g\ge2$, the reduced fractions
+\[
+              \frac{k}{Q},\qquad \frac{3kQ}{B}
+\]
+are distinct convergents to $\log 2$ from below. The second
+has denominator $B/g>4Q$, and its next partial quotient is at
+least $g^2-1$. In particular these conditions are necessary
+for a prime-power term at \emph{every even length} in this
+height range. There is no upper cutoff on $k$.
+\end{theorem}
+
+\begin{proof}
+The first assertion for $k/Q$ follows from
+Corollary~\ref{one}. Both $1/Q$ and $\tht$ are below $1/k$,
+so the derivative of $\operatorname{artanh}$ between them is
+less than two. Hence
+\[
+ \left|\al-k\operatorname{artanh}(1/Q)\right|\le 2k^2/n .
+\]
+The rational function $3Q/(3Q^2-1)$ agrees with this inverse
+hyperbolic tangent through $Q^{-3}$. The remaining series has
+positive coefficients, since $3^j>2j+1$ for $j\ge2$. Thus
+\[
+ \frac4{45}\le
+ Q^5\left(\operatorname{artanh}(1/Q)-\frac{3Q}{3Q^2-1}\right)
+ \le\frac4{45}+\frac1{Q^2-1}.
+\]
+After multiplication by $kB^2/Q^5=(k/Q)(3-Q^{-2})^2$ the
+bounds lie between $0.53$ and $0.56$ because
+$2/3<k/Q<0.694$ and $Q>256$.
+The uncertainty from \eqref{near} costs at most
+$2k^2B^2/n < 92/k$. It follows that
+\[
+                   0<B^2\left(\al-\frac{3kQ}{B}\right)<1.
+\]
+As $\gcd(3Q,B)=1$, the common factor is exactly $g$.
+Reduction leaves a positive scaled error $<1/g^2\le1/4$.
+The argument of \eqref{form}--\eqref{finitev} with $D=1$
+forces this reduced fraction to be an even-indexed convergent.
+Moreover $g\le k<0.694Q$ gives $B/g>4Q$.
+
+For a convergent of index $j$, the reciprocal of its scaled
+error in absolute value is
+$d_{j+1}+q_{j-1}/q_j+|q_{j+1}\al-p_{j+1}|/|q_j\al-p_j|$,
+by the determinant and recurrence. The two added quantities
+sum to less than two here. This gives $d_{j+1}>g^2-2$.
+For even $k$ and a prime-power term the earlier classification
+gives $c=1$, so $Q$ is odd and $g\ge2$ as required.
+\end{proof}
+
+
+\clearpage
+
+\section{More convergents when the length has small divisors}
+
+The second fraction is part of a classical Pad\'e construction
+using orthogonal polynomials \cite{pade}. Its arithmetic at odd
+$Q$ gives the following conditional restriction on a single pair.
+
+\begin{theorem}\label{chain}
+Suppose $k\ge256$, $c=1$, $s\ge1$ and
+\[
+       \operatorname{lcm}(1,\ldots,s)\mid k,\qquad
+       n\ge 100(2s+1) k^2(3k)^{2s}.
+\]
+There are $s$ distinct convergents to $\log 2$ from below,
+specified by this same $k,Q$. Let $P_j$ be the Legendre polynomial
+with $P_j(1)=1$, and set
+\[
+ R_j(Q)=\frac12\int_{-1}^1\frac{P_j(Q)-P_j(t)}{Q-t}\,dt,\qquad
+         z_j=\frac{kR_j(Q)}{P_j(Q)}\qquad (1\le j\le s).
+\]
+Both displayed numerator and denominator of $z_j$ are integers.
+With $g_j=\gcd(kR_j(Q),P_j(Q))$, the partial quotient following
+the reduced $z_j$ is greater than
+$(2j+1)g_j^2/0.72-2$. Moreover $g_{j-1}g_j\mid k/j$ for
+$2\le j\le s$.
+\end{theorem}
+
+\begin{proof}
+Rodrigues' formula $P_j(t)=(2^j j!)^{-1}(d/dt)^j(t^2-1)^j$
+gives orthogonality to degrees below $j$ by integration by
+parts, and $\frac12\int_{-1}^1 P_j^2=1/(2j+1)$ by the same
+calculation using $\int_{-1}^1(1-t^2)^jdt=2^{2j+1}(j!)^2/(2j+1)!$.
+Expanding the formula at $1$ yields
+\[
+ P_j(1+2x)=\sum_{l=0}^j\binom{j+l}{2l}\binom{2l}{l} x^l .
+\]
+As $Q$ is odd, $P_j(Q)$ is integral. In $R_j$ substitute
+$t=1+2x$, $Q=1+2a$. All nonconstant coefficients in the
+last display are even, cancelling the two in $Q-t=2(a-x)$.
+After division we integrate an integer polynomial of degree
+at most $j-1$ over $[-1,0]$. This proves integrality of
+$kR_j(Q)$.
+
+The three-term recurrence
+$(j+1)P_{j+1}=(2j+1)QP_j-jP_{j-1}$ follows by coefficient
+comparison. It gives $Q P_j\le P_{j+1}\le 2Q P_j$ for $Q>1$
+by induction. The same recurrence holds for $R_j$ when $j\ge1$
+by orthogonality to constants. From $R_0=0,R_1=1$ it follows
+that $R_jP_{j-1}-R_{j-1}P_j=1/j$. Thus the $z_j$ increase
+strictly, and the determinant of consecutive integer columns
+has modulus $k/j$, proving the divisibility.
+
+Finally orthogonality to $(P_j(Q)-P_j(t))/(Q-t)$ yields
+\[
+ P_j(Q)^2\left(\operatorname{artanh}(1/Q)-
+          \frac{R_j(Q)}{P_j(Q)}\right)
+     =\frac12\int_{-1}^1\frac{P_j(t)^2}{Q-t}\,dt .
+\]
+Multiply by $k$. The integral with its factor lies between
+$k/((2j+1)(Q+1))$ and $k/((2j+1)(Q-1))$. By \eqref{near}
+and $P_j(Q)\le(3k)^j$, replacing $k\operatorname{artanh}(1/Q)$
+by $\al$ costs at most $0.02/(2s+1)$ after scaling. Since
+$2/3<k/Q<0.694$ and $Q>256$,
+\[
+        0<P_j(Q)^2(\al-z_j)<\frac{0.72}{2j+1}<\frac14 .
+\]
+Reduce by $g_j$ and use \eqref{form} and the partial-quotient
+argument of Theorem~\ref{second}.
+\end{proof}
+
+
+\clearpage
+\section{Scope}
+
+The valuation count refines the maximum-term deletion in
+Part LXII \cite{fib} by retaining all the levels dividing $k$.
+That work already obtains slope restrictions and an asymptotic
+bound on the number of exceptional lengths. The present finite
+test uses the specified quadratic approximation error to $\log2$.
+It needs no external theorem on prime distribution, no Runge
+height bound and no upper bound on $n$.
+
+For $5\le k\le16383$ odd, Part LXV \cite{prior} gives a
+stronger all-height estimate using Part LXIV \cite{early}.
+That earlier work is separate from the checks here. The main
+new range relative to those computations starts at $2^{14}$
+and is restricted to $n\ge k^4\min(k,10^9)$.
+The exponent $65536$ in the present upper bound applies to
+the \emph{length}. In the earlier odd-length computation it
+applied to the doubled centre. These are different parameters.
+
+The remaining cases include configurations with every
+$g_{ij}<n/(23k)$. The test does not establish that a large
+shared divisor must occur. In particular it excludes no new
+length outright. These are research drafts with reproducible
+integer calculations. They have not been formally verified,
+and no priority claim is made.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{fib} Project Part LXII,
+\texttt{lengths/part62/Sparse-Fibres.tex},
+transport and the prime-power case.
+\bibitem{prior} Project Part LXV,
+\texttt{lengths/part65/Finite-Separation.tex}, Theorem 1(3).
+\bibitem{early} Project Part LXIV,
+\texttt{lengths/part64/Quadratic-Recovery.tex}, Theorem 1.
+\bibitem{pade} G. D. Allen, C. K. Chui, W. R. Madych,
+F. J. Narcowich and P. W. Smith, \emph{Pad\'e approximation and
+orthogonal polynomials}, Bull. Austral. Math. Soc. 10 (1974),
+263--270. See Theorem 2 for the general Stieltjes construction.
+\end{thebibliography}
+\end{document}
