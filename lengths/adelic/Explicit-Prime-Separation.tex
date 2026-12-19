@@ -1,0 +1,913 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Explicit separation by primes near twice the block length},pdfauthor={AI-assisted research for Elijah Jasper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\II}{\mathcal I}
+\newcommand{\ep}{\mathrm e}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\raw}[1]{\left[ #1\right]_k}
+\newcommand{\tv}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\del}{\delta}
+\setlength{\emergencystretch}{2em}
+\title{Explicit separation by primes near twice the block length\\
+\large Consequences at every starting height for the ratio four in Erd\H os problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite trigonometric test for two disjoint blocks
+to have the same prime divisors. A bound for sums of
+$\exp(2\pi i N/p)$ over primes makes the test explicit across a
+growing range of heights. In particular for $k\ge2^{40960}$,
+a representation of four must start above $2^{-54}k^{4+1/128}$.
+This range overlaps the earlier continued-fraction computation.
+Together the two results imply that for every length
+$2^{40960}\le k\le2^{65536}$ and every start, no term of a
+representation of four can be a prime power. We also extend
+the calculation to arbitrary equal-size subproducts using
+rational values of the effective length. For fixed length,
+we construct inexact ratios passing the subproduct tests and
+agreeing with four to any prescribed precision at finitely many
+primes, with real error of order $n^{-2}$. The impossibility
+of exact equality remains open.
+\end{abstract}
+
+\section{Results}
+
+Use positive integer starts, $F_k(x)=\prod_{i=0}^{k-1}(x+i)$
+and $m\ge n+k$. Write $\log$ for the natural logarithm,
+$L=\log_2 k$ and $e(t)=\exp(2\pi i t)$. Take an integer $R\ge3$
+and put
+\[
+ A=(R+1)/2,\qquad Z=k^{1/2^{R+1}},\qquad
+ \mathcal{Y}=2^{-R-45}Z^2k^A .
+\]
+Our size condition is
+\begin{equation}\label{size}
+     L\ge2048,\qquad L\ge 2^{R+2}(34+3\log_2 L).
+\end{equation}
+
+\begin{theorem}[Two-sided separation]\label{prime}
+Assume \eqref{size} and
+\[
+                2k^{6/5}\le n,\qquad m\le \mathcal{Y} .
+\]
+For the primes $p$ in $\II=(50k/27,50k/23]$,
+put $\chi_p(x)=\one_{p\mid F_k(x)}$. Then
+\[
+ \sum_{\substack{p\in\II\\\chi_p(n)=1,\ \chi_p(m)=0}}\log p
+      >\frac{k}{25000},\qquad
+ \sum_{\substack{p\in\II\\\chi_p(n)=0,\ \chi_p(m)=1}}\log p
+      >\frac{k}{25000}.
+\]
+In particular the reduced numerator and denominator of
+$F_k(m)/F_k(n)$ both exceed $\exp(k/25000)$.
+\end{theorem}
+
+\begin{corollary}\label{height}
+If $F_k(m)=4 F_k(n)$ and \eqref{size} holds then
+$n>\mathcal{Y}/4=2^{-R-47}k^{A+2^{-R}}$. The following rows are sufficient.
+\[
+\begin{array}{c|rrrrr}
+ R&3&4&5&6&7\\\hline
+ \text{lower bound on }L&2304&4608&9728&19968&40960\\
+ A&2&5/2&3&7/2&4
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+With $\delta=4^{1/k}-1\le2/k$, the extreme factor ratios
+imply $k\le m-n\le\delta(n+k-1)$. Thus $n\ge k^2/3$
+in this range. Since $\log_2 Z^2\ge4(34+3\log_2 L)$
+and $\log_2 L\ge R+2$, we have $\mathcal{Y}\ge2^{148}k^A$.
+Hence $n\le \mathcal{Y}/4$ would give $m\le2(n+k)\le \mathcal{Y}$. This contradicts
+Theorem~\ref{prime}. The function $L/(34+3\log_2 L)$ is increasing
+here, and the table follows by substitution.
+\end{proof}
+
+\begin{corollary}[Using the earlier computer-assisted bound]\label{overlap}
+For any ratio-four representation with
+\[
+                         2^{40960}\le k\le2^{65536},
+\]
+at any height, all $0\le i,j<k$ satisfy
+\[
+                  \gcd(m+i,n+j)<\frac{n}{23k}.
+\]
+No term of either block can be a prime power.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{height} with $R=7$ gives $n>2^{-54}k^{4+1/128}>10^9 k^4$.
+This meets the lower limit in \cite[Theorem 2]{cf}.
+For clarity on the last assertion, let $h=\lfloor\log_p k\rfloor$
+and let $e_m,e_n$ be the highest exponents of $p$ among individual
+terms of the respective blocks. At levels $\le h$ their two counts
+of multiples differ by at most one. Above $h$ only a maximal term
+can contribute. Hence $|e_m-e_n|\le h+v_p(4)$. The two maximizing
+terms have common divisor $p^{\min(e_m,e_n)}$. Every prime power
+in an individual term is therefore below $4k\cdot n/(23k)<n$.
+\end{proof}
+
+\paragraph{What is different from earlier separation results.}
+The project's Part LXIV addendum \cite{sep} proves stronger asymptotic
+height coverage using Matom\"aki et al.\ \cite{mrtst}.
+Its sufficiently-large-length threshold was left unspecified.
+Here the main objective is a numerical threshold that meets
+the continued-fraction calculation. We use the single fixed
+prime interval $\II$ and a nonnegative weight depending on
+the sum of the two centres. The weight leaves just one potentially
+slow phase from the difference of the starts. This will also give
+a necessary condition with no upper bound on either start.
+
+\section{A finite test for shared prime divisors}
+
+For $p\in\II$ put $u=k/p$, so $a_0=0.46\le u<0.54=b_0$.
+Define two positive averages and a complex sum by
+\[
+ \raw{f}=\frac1k\sum_{p\in\II}(\log p)f(p),\quad
+ \av{f}=\raw{u^2 f},\qquad T(N)=\av{e(N/p)} .
+\]
+These averages are not normalized to have mass one.
+Throughout the proof we use the explicit estimate
+\begin{equation}\label{theta}
+ |\vartheta(x)-x|\le 0.0244\,x/(\log x)^3\qquad(x\ge e^{30}),
+ \quad \vartheta(x)=\sum_{p\le x}\log p
+\end{equation}
+from Broadbent et al.\ \cite[Theorem 1, discussion of Table 4]{theta}.
+In $\II$, $L\ge2048$ makes the relative error $<10^{-11}$.
+For $|f|\le1$ continuously differentiable on $[a_0,b_0]$
+with $|f'|\le3200$, partial summation gives
+\begin{equation}\label{pnt}
+ \left|\av{f(u)}-\int_{a_0}^{b_0} f(u)\,du\right|<10^{-8},
+ \qquad \raw{1}<0.33 .
+\end{equation}
+Indeed the continuous measure $k\,dx/x^2$ becomes $-du$.
+The two endpoint terms and total variation of $u^2 f(u)$
+cost at most $3\cdot10^{-11}(2+0.08(2+3200))$.
+The raw bound uses $50/23-50/27<0.33$.
+
+Set $s=m+n+k-1$, $d=m-n$, $t=d/k$, $\phi=\pi s/p$,
+$\psi=\pi d/p$, and
+\[
+ C_x=\cos(2\pi(x+(k-1)/2)/p),\quad a=\cos(\pi u),\quad
+ W=\sin^{256}\phi,\quad w=2^{-256}\binom{256}{128}>0.049 .
+\]
+Since $p>k$, $\chi_p(x)=1$ precisely when $C_x>a$.
+The nearest multiple of $p$ to the centre must be at distance
+less than $k/2$, and equality is impossible by parity.
+Thus the quantity
+\[
+                       B=\av{W(C_m-a)(C_n-a)}
+\]
+is nonnegative if the two blocks have the same prime divisors
+in $\II$. More generally, writing $M=\raw{|\chi_p(m)-\chi_p(n)|}$,
+\begin{equation}\label{sign}
+                      B\ge -0.54^2 M ,
+\end{equation}
+since the product is bounded below by $-(1-a^2)$.
+
+\begin{lemma}\label{trig}
+There is a fixed finite frequency test
+\begin{equation}\label{test}
+ \left|B-w\left(\frac{\av{1}}{258}+\av{a^2}
+                  -\av{\sin^2(\pi t u)}\right)\right|
+       \le 5\max_{N\in\mathcal H}|T(N)|.
+\end{equation}
+Here $\mathcal H$ consists of the absolute values of
+\[
+ \begin{array}{ll}
+ js,\ js\pm d,\ js\pm k  & 1\le j\le129,\\
+ js\pm(x-1/2),\ js\pm(x+k-1/2) & 0\le j\le128,\quad x=m,n .
+ \end{array}
+\]
+Every element lies between $n-1/2$ and $130s$.
+\end{lemma}
+\begin{proof}
+We have $C_m C_n=\cos^2\phi-\sin^2\psi$.
+In the variable $e(s/p)$, the sum of the absolute Fourier
+coefficients of $W$ is one and the constant coefficient is $w$.
+The corresponding norm of $W\cos^2\phi$ is at most one,
+and its constant coefficient is $w/258$, by the ratio of the
+central binomial coefficients for powers 256 and 258.
+In $W\sin^2\psi$ and $Wa^2$ retain the contribution of the
+constant coefficient of $W$. The two remaining norms are each
+at most one by expanding the other factor as well.
+Finally $aW(C_m+C_n)$ has norm at most two, with the indicated
+half-integer shifts by the product formula for cosines.
+This proves \eqref{test}. For the lower endpoint use $s-d=2n+k-1$
+and $s-(m+k-1/2)=n-1/2$.
+\end{proof}
+
+From \eqref{pnt}, $\cos^2(\pi u)\le\pi^2(u-1/2)^2$ gives
+\begin{equation}\label{tiny}
+       \frac{\av{1}}{258}+\av{a^2}<0.00074 .
+\end{equation}
+Consequently, already at $L\ge2048$, with no size restriction
+on $m,n$, equality of the prime indicators forces
+\begin{equation}\label{alternative}
+ \boxed{\ \Re T(d)>0.04\quad\text{or}\quad
+             \max_{N\in\mathcal H}|T(N)|>0.00018\ } .
+\end{equation}
+Indeed $\av{\sin^2\psi}=(\av{1}-\Re T(d))/2$ would otherwise
+be at least $0.01999$, making $B<0$ by \eqref{test}.
+No assertion of cancellation at arbitrary frequencies is made.
+
+
+\section{Reciprocal sums over integers}
+
+We give the constants for the derivative estimate to make the
+threshold in \eqref{size} reproducible. Recall that
+$Z^{2^R}=\sqrt{k}$.
+
+\begin{lemma}\label{vd}
+Let $X\ge\sqrt k/2$ and $J\subset[X,2X]$ be an interval.
+For real $C$ with
+\[
+          Z^2\le F:=|C|/X\le 2^{-R}Z^2 k^{(R-1)/2}
+\]
+one has
+\[
+               \left|\sum_{x\in J\cap\Z} e(C/x)\right|
+                            \le 512 X/Z .
+\]
+\end{lemma}
+
+\begin{proof}
+We first record the elementary second derivative bound, for a
+real $C^2$ phase on an interval of length at most $X$,
+$X\ge1$, and $0<\lambda\le |f''|\le B_0\lambda$,
+\begin{equation}\label{second}
+       \left|\sum e(f(x))\right|
+        \le16\big(B_0X\sqrt\lambda+1/\sqrt\lambda\big).
+\end{equation}
+For $\sqrt\lambda\ge1/4$ the trivial bound suffices.
+Otherwise split at distance $\sqrt\lambda$ from the integers
+in the monotone derivative $f'$. There are at most
+$B_0\lambda X+2$ bad intervals, each with at most
+$3/\sqrt\lambda$ integer points. On each of at most
+$B_0\lambda X+3$ good intervals, consecutive phase increments
+are monotone in one interval $[m+\sqrt\lambda,m+1-\sqrt\lambda]$
+for some integer $m$. The sum there has modulus at most
+$2/\sqrt\lambda$. Indeed telescope consecutive differences
+of $e(f(x))$ using the multiplier $(1-e(f(x+1)-f(x)))^{-1}$.
+Its modulus is at most $1/(4\sqrt\lambda)$ and its total
+variation at most $1/(2\sqrt\lambda)$, by the cotangent formula.
+Allow the final term separately. This proves \eqref{second}.
+
+Choose an integer $2\le r\le R$ with
+\begin{equation}\label{order}
+     X^{r-2} Z^2\le F\le X^r Z^{-(2^r-2)} .
+\end{equation}
+The intervals overlap because $X\ge Z^{2^r}$ for $r<R$.
+The last right endpoint is at least
+$2^{-R}k^{(R-1)/2}Z^2$, as needed.
+
+Apply $r-2$ successive forward differences to $C/x$,
+at step $j=0,\ldots,r-3$ taking
+$1\le h_j\le H_j=\lfloor Z^{2^{j+1}}\rfloor$.
+After each difference, intersect the summation interval with
+the required translate, so all arguments of the phase stay
+in $[X,2X]$. Let $M_j$ denote the average of the absolute
+values of the resulting sums after $j$ steps divided by $X$,
+over all preceding shifts. Then
+\begin{equation}\label{vdc}
+                  M_j^2\le 4/H_j+4 M_{j+1}.
+\end{equation}
+To see this, extend the summands by zero and average the
+sum over $H_j$ consecutive shifts. Cauchy--Schwarz costs at
+most $2X$ positions as $H_j\le X/2$. On expanding the square,
+there are $H_j$ diagonal sums of length at most $2X$ and
+at most $2H_j$ copies for each positive difference. Including
+the unused last difference in the upper bound and applying
+Jensen to the preceding shifts gives \eqref{vdc}.
+
+For the final phase let $P=\prod_j h_j$ and $D=r! FP/X^r$,
+using empty products when $r=2$. Its second derivative in
+modulus is between $D/2^{r+1}$ and $D$, by integrating
+the original $r$th derivative over the shift box.
+The average of $h^{-1/2}$ for $1\le h\le H_j$ is at most
+$2H_j^{-1/2}$. Since
+$\sum_{j=0}^{r-3}2^{j+1}=2^{r-1}-2$, \eqref{second}
+and \eqref{order} give
+\[
+ M_{r-2}\le16\cdot 2^{(r+1)/2}
+ \left(\sqrt{r!}+\frac{(2\sqrt2)^{r-2}}{\sqrt{r!}}\right)
+                         Z^{-2^{r-2}} .
+\]
+Here the upper bound for $F$ treats $\sqrt D$ and the lower
+bound treats $1/(X\sqrt D)$. The coefficient is at most
+$C_{r-2}$ for $C_j=2^{6\cdot2^j+3}$, using $r!\le2^{r(r-1)/2}$
+and $r\ge2$. Since $8+4C_{j+1}\le C_j^2$, \eqref{vdc} gives
+$M_j\le C_j Z^{-2^j}$ backwards, proving the claim at $j=0$.
+\end{proof}
+
+\section{Reciprocal sums over primes}
+
+\begin{lemma}\label{vaughan}
+Under \eqref{size}, for any subinterval $J\subset\II$ and
+any real $N$ with $k^{6/5}\le |N|\le 2^{43}\mathcal{Y}$,
+\begin{equation}\label{primebound}
+ \left|\sum_{p\in J}(\log p)e(N/p)\right|
+         \le 2^{13} L^3 k/\sqrt Z\le 2^{-21} k .
+\end{equation}
+In particular $|T(N)|\le 2^{-21}$ by partial summation.
+\end{lemma}
+\begin{proof}
+Write $\mu,\Lambda$ for the M\"obius and von Mangoldt functions,
+$*$ for Dirichlet convolution, $\mathbf 1$ for the constant
+one function and $U=k^{1/8}$. Subscripts truncate the argument.
+Use Vaughan's identity in the form
+\[
+ \Lambda=\mu_{\le U}*\log
+   -\mu_{\le U}*\mathbf 1*\Lambda_{\le U}
+   +\Lambda_{\le U}+\mu_{>U}*\mathbf 1*\Lambda_{>U}.
+\]
+It follows by expanding $\mu*\mathbf1$ and
+$\mathbf1*\Lambda=\log$. The third term is absent on $J$.
+
+\paragraph{The first two terms.}
+For a fixed outer product $b\le U^2$ the inner variable
+lies in $[X,2X]$ with $X=3k/(2b)$. Its phase is $N/(bx)$
+and $F=2|N|/(3k)$ satisfies Lemma~\ref{vd} since
+$Z^2\le k^{1/8}$. In the first term remove the inner logarithm
+by partial summation at cost at most $2L$. In the second, group
+the $\mu$ and $\Lambda$ variables into $b$, with coefficient
+bounded by $\sum_{a\mid b}\Lambda(a)=\log b\le L$.
+Since $\sum_{b\le U^2}1/b\le L$, the combined cost is
+at most $2^{12} L^2 k/Z$.
+
+\paragraph{The last term.}
+Group into products of two variables both exceeding $U$,
+with coefficients $(\mu_{>U}*\mathbf 1)(x)$ and $\Lambda(y)$.
+Use dyadic intervals of lengths $X,Y$, relabelling so
+$X\ge Y$ and calling the coefficients $a_x,b_y$. Restrict
+to $xy\in J$. For every contributing box,
+\[
+ k/4< XY<3k,\qquad X\ge\sqrt{k}/2,\qquad Y>U/2,\qquad
+ \|a\|_2^2\|b\|_2^2\le 8XY L^4 .
+\]
+Indeed $|\mu_{>U}*\mathbf 1|\le\tau$, the divisor function.
+The elementary estimate
+$\sum_{j\le H}\tau(j)^2\le H(1+\log H)^3$
+follows by summing over two divisors, grouping by their gcd,
+and bounding the resulting three harmonic sums.
+Also $\sum_{j\le H}\Lambda(j)^2\le2H\log H$ in the
+range $U\le H\le6k$, since \eqref{theta} and the higher
+prime powers give $\sum_{j\le H}\Lambda(j)\le2H$.
+For the latter powers one can use
+$\sqrt H(\log_2 H)\log H$. We have $1+\log(6k)<L$.
+
+Apply Cauchy--Schwarz in $x$ and expand the squared inner sum.
+For fixed $y,y'$ the $x$-interval is the intersection of the
+dyadic interval and the two product restrictions. If
+$|y-y'|\ge Y k^{-1/16}$ then its phase has parameter
+\[
+ F=\frac{|N|\,|y-y'|}{Xyy'},\qquad
+     k^{1/5-1/16}/12\le F\le4|N|/k .
+\]
+This lies in the range of Lemma~\ref{vd} since
+$k^{1/80}>12$ and $Z^2\le k^{1/8}$.
+For fixed $y$ at most $3Y/Z$ choices of $y'$ are closer,
+including the diagonal. Use the trivial bound $X$ on the
+integer dyadic interval in this case. Thus the sum of the
+absolute kernel entries in any row is at most $515 XY/Z$.
+Symmetry and $2|b_y b_{y'}|\le |b_y|^2+|b_{y'}|^2$ bound
+the squared box sum by
+\[
+              \|a\|_2^2\|b\|_2^2\,515XY/Z .
+\]
+At most $6L$ dyadic boxes contribute. For each first dyadic
+scale there are at most five choices of the other, by the range
+of $XY$, and at most $L+3$ first scales. Hence the last term
+costs at most $18\sqrt{8\cdot515}\,L^3 k/\sqrt Z$.
+
+Removing higher prime powers costs at most
+$\sqrt{3k}\log_2(3k)\log(3k)$. Combining all three bounds
+gives the first inequality in \eqref{primebound}. The second
+is exactly the condition on $L$ in \eqref{size}. The weight
+$u^2$ is decreasing and at most one, so the last assertion
+follows.
+\end{proof}
+
+
+\section{The gap phase and the two directions}
+
+\begin{lemma}\label{slow}
+For $1\le t=d/k\le\mathcal{Y}/k$ under \eqref{size},
+\begin{equation}\label{slowval}
+                     \av{\sin^2(\pi t u)}>0.00144 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $t\ge k^{1/5}$ this is immediate from Lemma~\ref{vaughan}
+at $N=d$ and \eqref{pnt}.
+For $1\le t\le1000$ the derivative is bounded by $3200$.
+The ordinary integral in \eqref{pnt} is
+\[
+        0.04\left(1-\cos(\pi t)
+                    \frac{\sin(0.08\pi t)}{0.08\pi t}\right).
+\]
+For $t\le1.9$ the product being subtracted is at most
+$\cos(\pi/10)<0.952$. For $t\ge1.9$ it is at most $0.963$
+since $\sin z/z$ decreases on $(0,\pi]$, its value at
+$0.152\pi$ is below $0.963$, and beyond $\pi$ its modulus
+is at most $1/\pi$. This proves the claim in that range.
+
+Now suppose $1000<t<k^{1/5}$. Remove the intervals
+$\operatorname{dist}(tu,\Z)<0.08$ in $[0.46,0.54]$.
+There are at most $0.08t+2$ of them and their total length
+is at most $0.16(0.08+2/t)\le0.01312$.
+We give the needed short-interval sieve estimate explicitly.
+For $z=\lfloor k^{3/8}\rfloor$ the number of primes larger
+than $z$ in any real interval of length $H$ is at most
+\begin{equation}\label{sieve}
+                         H/\log z+z^2 .
+\end{equation}
+Indeed set $G_z=\sum_{d\le z}\mu(d)^2/\varphi(d)$ and define
+\[
+ \frac{\lambda_d}{d}
+ =\sum_{\substack{j\le z\\d\mid j}}
+            \frac{\mu(j/d)\mu(j)}{\varphi(j)G_z}.
+\]
+Here $\lambda_1=1$ and $|\lambda_d|\le1$.
+For squarefree $d$, this last claim follows by including in $G_z$
+all products $am$ with $a\mid d,\ (m,d)=1,\ m\le z/d$ and
+using $\sum_{a\mid d}1/\varphi(a)=d/\varphi(d)$.
+For nonsquarefree $d$ the weight is zero. Expanding the square
+of $\sum_{d\mid n,\,d\le z}\lambda_d$ over the interval gives
+a main term $H/G_z$ and error at most $z^2$.
+Indeed the main coefficient is
+$\sum_{r\le z}\varphi(r)(\sum_{r\mid d,\,d\le z}\lambda_d/d)^2$
+by the gcd identity, and inversion gives $1/G_z$.
+Finally $G_z\ge\sum_{j\le z}1/j>\log z$ by grouping integers
+by their radicals and extending each group to infinity.
+This proves \eqref{sieve}.
+
+The change $p=k/u$ expands length by at most $k/0.46^2$.
+Using $\log(3k)/\log z<2.8$, the removed mass in $\av{1}$
+is bounded by
+\[
+  2.8(0.54/0.46)^2\cdot0.01312+
+    0.54^2(0.08t+2)z^2\log(3k)/k<0.051 .
+\]
+Indeed the second term is $< Lk^{-1/20}<10^{-6}$.
+On the rest $\sin^2(\pi tu)\ge\sin^2(0.08\pi)>0.06$.
+The remaining mass exceeds $0.07999-0.051$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prime}]
+The frequencies in Lemma~\ref{trig} lie in the range
+of Lemma~\ref{vaughan}. Combining \eqref{test}, \eqref{tiny}
+and \eqref{slowval} gives
+\[
+ B< -0.049(0.00144-0.00074)+5\cdot2^{-21}.
+\]
+Hence $M>0.000109$ by \eqref{sign}. This counts both signs.
+
+We bound the imbalance separately. For $x=m,n$ the indicator
+$\chi_p(x)$ tests whether $(x+(k-1)/2)/p$ on the circle belongs
+to the arc centred at zero of length $u$. Take $\epsilon=2^{-19}$.
+Enlarge or shrink this arc by $\epsilon$ at each end, then
+convolve with the uniform probability on $[-\epsilon,\epsilon]$.
+The results bound the indicator from above and below, including
+at all its possible arguments. Their constant coefficients are
+$u\pm2\epsilon$ and the $j$th coefficients for $j\ne0$ are
+\[
+ \frac{\sin(\pi j (u\pm 2\epsilon))}{\pi j}
+              \frac{\sin(2\pi j\epsilon)}{2\pi j\epsilon}.
+\]
+Expand the first sine into exponentials. After evaluating at the
+specified centre, the frequencies in $1/p$ are
+$j(x-1/2)$ and $j(x+k-1/2)$. For $1\le |j|\le H=2^{40}$
+these have absolute value between $k^{6/5}$ and $2^{43}\mathcal{Y}$.
+The two coefficients together cost at most $1/(\pi|j|)$.
+The absolutely convergent tail costs at most
+$1/(\pi^2\epsilon H)$ pointwise. Thus by \eqref{primebound}
+and \eqref{pnt},
+\[
+ \big|\raw{\chi_p(x)}-\raw{u}\big|
+ \le 0.33\left(2\epsilon+\frac1{\pi^2\epsilon H}\right)
+       +\frac{2(1+\log H)}{\pi}\,2^{-21}<0.000011 .
+\]
+The two directional masses have sum $M$ and difference of
+modulus below $0.000022$. Each therefore exceeds
+$(0.000109-0.000022)/2>1/25000$, proving the theorem.
+\end{proof}
+
+
+\section{Equal numbers of terms with arbitrary indices}
+
+When selecting $r$ terms in each block the natural approximation is
+$4^{r/k}$. The parameter $K=k/r$ need not be an integer.
+Clearing its denominator \emph{before} applying continued fractions
+lets us handle these cases in one computation.
+
+\begin{theorem}[Subproducts and signed exponents]\label{sub}
+Suppose $F_k(m)=4F_k(n)$, $k\ge2^{40960}$. For an integer $r>0$
+let
+\[
+     3\le K=\frac{k}{r}\le 2^{65536},\qquad
+     D=\frac r{\gcd(k,r)} .
+\]
+Choose integers $u_i,v_i$ for $0\le i<k$ such that
+\[
+   \sum u_i=\sum v_i=r,\qquad
+   B_1=\sum (|u_i|+|v_i|)\le \frac{10^{-20}n}{kK^3}.
+\]
+In particular $B_1\le r^3 k^{1/256}$ always suffices.
+Write in lowest terms with $a,b>0$
+\[
+          \frac ab=\prod_{i=0}^{k-1}
+                       \frac{(m+i)^{u_i}}{(n+i)^{v_i}} .
+\]
+Then
+\begin{equation}\label{subclaim}
+ D(a-b)\ge33,\qquad b>\frac{18K}{D},\qquad
+      b>\frac{23K}{D}\quad\text{if } K\ge64 .
+\end{equation}
+For example let $U$ and $V$ be products of any $r$ terms
+in the later and earlier blocks, respectively. If $K\ge64$,
+\[
+       \gcd(U,V)<\frac{r^2}{23 k\gcd(k,r)}\, V .
+\]
+\end{theorem}
+
+The extra restriction on $a-b$ improves on mere positivity when
+$D\le32$. This includes all $r\le32$ in the stated range
+and all divisors $r$ of $k$ with $3\le k/r\le2^{65536}$.
+For example if $r=2$, the reduced difference is at least 33
+for even $k$ and at least 17 for odd $k$. In particular this
+tests joint cancellation across several terms even when no
+individual pair shares a large divisor.
+
+\begin{lemma}[Rational parameters, computer-assisted]\label{rat}
+Put $\alpha=\log2$. For integers $P,Q,C$ with $1\le C\le32$,
+$Q>C$, $3\le K=P/C\le2^{65536}$, one has
+\begin{equation}\label{scalar}
+         \left|K\operatorname{artanh}(C/Q)-\alpha\right|
+                         >10^{-20}/K^2.
+\end{equation}
+No coprimality or parity assumptions are required.
+\end{lemma}
+
+\begin{proof}[Deduction of Theorem~\ref{sub} from Lemma~\ref{rat}]
+From $0\le m-4^{1/k}n\le(4^{1/k}-1)(k-1)$, the logs of
+$(m+i)/(4^{1/k}n)$ and $(n+i)/n$ lie in $[0,k/n]$.
+By Corollary~\ref{height} with $R=7$,
+$10^{-20}n/(kK^3)>10^{-20}2^{-54}r^3 k^{1/128}
+>r^3 k^{1/256}$ since $k^{1/256}\ge 2^{160}$. Thus
+\[
+ \left|\frac K2\log(a/b)-\alpha\right|
+ \le\frac{K B_1 k}{2n}
+ \le\frac{10^{-20}}{2 K^2}.
+\]
+Hence $a>b$. If $C=D(a-b)\le32$, take $Q=D(a+b)$ and
+$P=KC$, an integer. Since $\operatorname{artanh}(C/Q)=
+\frac12\log(a/b)$, this contradicts Lemma~\ref{rat}.
+Finally $\log(a/b)<1.388/K$. The function
+$K(\exp(1.388/K)-1)$ decreases in $K$ and is below $1.8$
+at $3$ and below $1.43$ at $64$. Use $b=(a-b)/(a/b-1)$
+to obtain \eqref{subclaim}. For ordinary subproducts
+$B_1=2r$ and $b=V/\gcd(U,V)$.
+\end{proof}
+
+\subsection*{Proof of the rational parameter bound}
+
+Suppose \eqref{scalar} fails. Write $z=C/Q$, $x=Kz=P/Q$,
+$\eta=K\operatorname{artanh}z-\alpha$, and $E=Q^2(\alpha-x)$.
+Using $z=\tanh((\alpha+\eta)/K)$ and
+$w-w^3/3\le\tanh w\le w$ for $w>0$ gives
+$2/3<x<0.694$ and $P<Q<3P/2$. Expanding the inverse
+hyperbolic tangent gives the exact identity
+\[
+ \frac E{C^2}-\frac{\alpha}{3}
+  = x\sum_{j\ge1}
+     \left(\frac1{2j+3}-\frac1{3(2j+1)}\right)z^{2j}
+       +\eta\left(\frac13-\frac1{z^2}\right).
+\]
+The series term including $x$ lies between zero and
+$x^3/(5K^2(1-z^2))$. The other term is bounded by
+$10^{-20}/x^2$. Consequently
+\begin{equation}\label{rattarget}
+ \left|\frac E{C^2}-\frac{\alpha}{3}\right|
+ <\frac1{12K^2}+10^{-18},\qquad 0<E<C^2/4\le256.
+\end{equation}
+This form permits $K$ as small as three.
+
+Let $p_i/q_i$ be the convergents of $\alpha$, starting with
+$(p_{-1},q_{-1})=(1,0)$ and $(p_0,q_0)=(0,1)$.
+Write $d$ for the next digit. Choose $q_i\le Q<q_{i+1}$.
+The determinant is a unit, so
+\[
+ (P,Q)=a'(p_i,q_i)+b'(p_{i-1},q_{i-1}),\quad
+ \rho=q_{i-1}/q_i,\quad t=a'+b'\rho=Q/q_i .
+\]
+With $\beta=q_i|q_i\alpha-p_i|$ we have
+$1\le t<d+\rho$, $0<t\beta<1$ and by the determinant
+\[
+            E=(-1)^i t(t\beta-b').
+\]
+Thus $b'=-j$ for even $i$ and $b'=j+1$ for odd $i$,
+where $j\ge0$ and $jt<256$. Also $q_i<48\cdot 2^{65536}$ and
+$K>q_i/48$. The script \texttt{check\_rational\_gap.py}
+enumerates the indicated integers with outward rounding,
+using $H=\max(3,\min(10^{12},\lfloor q_i/48\rfloor))$
+in place of $K$ in the upper bound in \eqref{rattarget}.
+It checks all $C$ by comparing the resulting interval times
+$C^2$ with the interval for $E$ using integer square roots.
+
+\paragraph{Enclosures.}
+Set $M=2^{131072}10^{50}$. Enclose $M\alpha$ between integers
+by summing $2M(\operatorname{artanh}(1/5)+\operatorname{artanh}(1/7))$.
+Round each term down and stop each series at the first odd
+power $j$ with $2M/b^j<1$ for $b=5,7$. The error per
+series is below the number of included terms plus two.
+Compute the continued fraction at the upper endpoint divided
+by $M$. At each stage the program checks that the uncertainty
+times the relevant denominator is smaller than the scaled
+remainder, including at the next convergent. Thus the signs
+alternate throughout the enclosure, certifying the digits
+by the Euclidean recurrence.
+
+Set $y=|q_i\alpha-p_i|/|q_{i-1}\alpha-p_{i-1}|$.
+The intervals for $\rho,y$ are rounded out to a mesh of
+$10^{-24}$. By the determinant,
+\[
+       (-1)^i E=\frac{(a'+b'\rho)(a'y-b')}{1+\rho y}.
+\]
+The partial derivatives in $\rho,y$ have numerators
+$-(a'y-b')^2$ and $(a'+b'\rho)^2$ over $(1+\rho y)^2$.
+Opposite corners therefore suffice. After the exact range
+tests the largest $P$ requiring refinement is 2670.
+Use the first 24 terms for $\operatorname{artanh}z$ with
+remaining tail bounded by $z^{49}/(49(1-z^2))$ and the
+certified 24-place interval for $\alpha$. Every remaining
+triple satisfies \eqref{scalar} strictly.
+This proves the lemma. \hfill$\square$
+
+\paragraph{Second calculation.}
+The script \texttt{replay\_rational\_gap.py} uses
+$q_i\le2Q<q_{i+1}$ and $K>q_i/96$ in the method of
+\cite[Sections 3--4]{cf}. Now $1/2\le t<(d+\rho)/2$ and
+$0<t\beta<1/2$. For $b'\ne0$ we have
+$t<32^2/(4|b'|-2)$ and $|b'|\le512$.
+It encloses $\alpha$ via $2\operatorname{artanh}(1/3)$,
+using binary precision $2\cdot65536+160$ and rounding
+$\rho,\beta$ out on a $2^{-60}$ mesh as in \cite{cf}.
+The error allowance $10^{-18}$ in \eqref{rattarget} is
+rounded up to $2\cdot2^{-60}$. For refinements it proves
+$|C/Q-\tanh(\alpha C/P)|>10^{-20}/K^3$ by testing the
+two endpoints $v=C/Q\pm10^{-20}/K^3$ using
+$(1+v)^P$ and $4^C(1-v)^P$. This suffices since $\tanh$
+is 1-Lipschitz. Both calculations share \eqref{rattarget}.
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Denominator partition & $Q$ & $2Q$\\ \hline
+Convergent indices & 38,071 & 38,072\\
+Coefficient pairs & 28,943,589 & 13,910,586\\
+Interval overlaps, counted with $C$ & 2,364 & 2,020\\
+Exact range tests passed & 284 & 315\\
+Largest $P$ at refinement & 2,670 & 1,136\\
+Survivors & 0 & 0\\ \hline
+\end{tabular}
+\end{center}
+
+
+
+\section{The limit of the prime interval test}
+
+The alternatives in \eqref{alternative} hold at every height.
+A cancellation bound for arbitrarily large frequencies would be false even for
+pairs close to the required real ratio. We record a simple
+example to delimit this approach.
+
+Fix an integer $b\ge1$ and let $k$ grow through even lengths.
+Set $P=\prod_{p\in\II}p$, $D=P^b$, $h=k/2-1$ and
+$\lambda=4^{1/k}$. Choose integers $a,q$ with
+$1\le q\le D k^3$ and $|a-\lambda q|\le1/(D k^3)$
+by applying the pigeonhole principle to multiples of $\lambda$
+modulo one. Put
+\[
+                      m=Da-h,\qquad n=Dq-h .
+\]
+Here $\log P$ lies between $0.32k$ and $0.33k$ by \eqref{theta}.
+Thus $a>q$, $m-n\ge k$, and $\log n\le0.66bk+3\log k$.
+Every prime in the band divides both products, even to depth
+at least $b$, and $T(m-n)=\av{1}>0.07999$.
+In particular $F_k(m)\equiv4F_k(n)\pmod{P^b}$.
+
+Put $X=Da+1/2$, $Y=Dq+1/2$. The centres satisfy
+$X-\lambda Y=-(\lambda-1)/2+O(k^{-3})$.
+For every positive half-integer $\ell\le(k-1)/2$,
+\[
+ X^2-\ell^2-\lambda^2(Y^2-\ell^2)
+   \le -(\lambda-1)Y/4 + (\lambda^2-1)k^2/4 <0
+\]
+for large $k$. Pairing the factors gives $F_k(m)/F_k(n)<4$.
+The same calculation gives a relative error $O(1/(kY))$
+per pair and hence $F_k(m)/F_k(n)=4+O(1/n)$.
+These pairs demonstrate exactly why the prime test on this
+one interval, combined with that level of real accuracy,
+leaves open the higher starts. Similar local constructions
+with different precision targets appear in Part LXIII \cite{fake}.
+
+
+
+\subsection*{The quotient itself at any fixed finite set of primes}
+
+A stronger construction shows why the preceding restrictions,
+even taken together, do not suffice. It adapts the congruences
+of Part LXIII \cite{fake}. That result allows a growing set of
+tests with real error $O(Y^{-2+\epsilon})$. Here the modulus
+is fixed and we retain the exponent two. The implicit constant
+depends on the modulus.
+
+\begin{theorem}\label{endpoint}
+Fix $k\ge3$, an integer $b\ge1$, a finite set of primes $S$
+and a nonnegative function $B_0(n)=o(n)$. Put $\lambda=4^{1/k}$. There exist
+arbitrarily large positive starts $m\ge n+k$ for which
+$R_0=F_k(m)/F_k(n)$ satisfies
+\[
+       0<4-R_0\asymp_{k,S,b} n^{-2},\qquad
+       \frac{m+k-1}{n+k-1}<\lambda<\frac mn .
+\]
+All $p\in S$ divide $m-n$ and both products, and
+$v_p(R_0-4)\ge b$. Each individual term in both blocks
+has at least two distinct prime factors.
+
+These pairs can simultaneously satisfy $g_{ij}=\gcd(m+i,n+j)
+<n/(23k)$ everywhere and \eqref{subclaim} for \emph{every}
+signed choice with $B_1\le B_0(n)$ and $1\le r\le k/3$.
+In particular, for a fixed $k$ in the interval of
+Corollary~\ref{overlap}, we can impose all of Theorem~\ref{sub}'s
+inequalities, even for its full linear bound on $B_1$.
+\end{theorem}
+
+\begin{proof}
+Increase $b$ to at least three. Enlarge $S$ to include the primes
+in $\II$ and two fresh primes above $3k$ per position $0\le h<k$.
+Assign those primes to their positions and use $h=0$ for
+others. At each $p$ with assigned $h$ set
+$f=\lfloor\log_p k\rfloor$, $a=f+b$, and require
+\[
+          n\equiv-h+p^a,\qquad m\equiv-h+4p^a
+                                  \pmod{p^{a+b}}.
+\]
+In the $p$-adic sense the ratio at $h$ is $4$ modulo $p^b$.
+For $i\ne h$, $v_p(n+i)=v_p(i-h)\le f$ and $p^a\mid m-n$,
+so each other ratio is $1$ modulo $p^b$. This proves the
+local assertions, including those at $2$. The assigned primes
+ensure the claim about distinct factors.
+
+Put $M=2\prod_{p\in S}p^{\lfloor\log_p k\rfloor+2b}\ge10k$.
+The Chinese remainder theorem prescribes one residue class
+modulo $M$ for each doubled centre
+$X=2m+k-1$ and $Y=2n+k-1$.
+Take successive convergents $x'/y',x/y$ to $\lambda$ with
+$x/y<\lambda<x'/y'$. Such pairs occur infinitely often since
+$\lambda$ is irrational by the valuation of $4$ at $2$.
+By the unit determinant we can attain both prescribed classes
+with
+\[
+ (X,Y)=u(x,y)+v(x',y'),\qquad
+              3M\le u<4M,\quad -2M\le v<-M .
+\]
+Indeed each coefficient is prescribed modulo $M$.
+Thus $My<Y<4My$. Since
+$1/(2y)<x'-\lambda y'<1/y$ and $0<\lambda y-x<1/y$,
+\begin{equation}\label{endpointcentres}
+               \frac{M^2}{2Y}<\lambda Y-X<\frac{24M^2}{Y}.
+\end{equation}
+As $y$ grows, the extreme ratios straddle $\lambda$ and
+$m\ge n+k$ eventually.
+
+Pair the terms symmetrically. For every positive shift
+$\ell=k-1,k-3,\ldots$ the relative deficit is
+\[
+ 1-\frac{X^2-\ell^2}{\lambda^2(Y^2-\ell^2)}
+   =\frac{(\lambda Y-X)(\lambda Y+X)-(\lambda^2-1)\ell^2}
+          {\lambda^2(Y^2-\ell^2)} .
+\]
+By \eqref{endpointcentres}, $1<\lambda<2$, $M\ge10k$
+and $X>Y>2k$ eventually, this lies between
+$M^2/(5Y^2)$ and $128M^2/Y^2$. The same bounds hold for
+$1-X/(\lambda Y)$ if $k$ is odd. Multiplying the paired
+ratios, or bounding the total relative deficit between its
+largest summand and their sum, gives
+\[
+                  \frac{M^2}{2Y^2}<4-R_0
+                            \le\frac{512kM^2}{Y^2}.
+\]
+
+Finally, by the two extreme ratios, every signed ratio
+$a/b'$ as in Theorem~\ref{sub} satisfies
+$|\log(a/b')-r\log\lambda|\le B_1 k/n$. For $B_1\le B_0(n)$
+this tends to zero uniformly. The finitely many limits
+$\lambda^r$ are irrational since $0<2r/k<1$.
+Thus the minimum reduced denominator tends to infinity,
+as does the minimum reduced difference. Indeed only finitely
+many rationals in a bounded interval have bounded denominator.
+Taking individual pairs also gives $g_{ij}/n\to0$.
+For the stated linear allowance in Theorem~\ref{sub}, the
+same logarithmic bound and Lemma~\ref{rat} give \eqref{subclaim}
+directly, just as in that theorem's proof.
+\end{proof}
+
+In these examples $T(m-n)=\av{1}$ for the prime interval
+in Section 2. Their simultaneous congruences and small real
+error leave a nonzero discrepancy. The dependence on $M$
+in \eqref{endpointcentres} prevents this argument from
+giving an arbitrarily small constant in front of $Y^{-2}$.
+
+
+\paragraph{What exact equality still imposes.}
+For $k\ge3$ use the doubled centres $X,Y$ above. For
+$j=0,\ldots,k-1$ set $a_j=(2j-k+1)^2$ and define
+\[
+ W(t)=\frac{\sum_j a_j/(t-a_j)}{\sum_j 1/(t-a_j)},
+ \qquad H(v)=\frac{X^2-v}{Y^2-v}.
+\]
+Every true solution satisfies the strict rational bounds
+\begin{equation}\label{pinch}
+ H(W(X^2))<\lambda^2<H(W(Y^2)),\qquad
+ H(W(Y^2))-H(W(X^2))<29 k^2/Y^4 .
+\end{equation}
+Indeed, the geometric mean of the $k$ values $H(a_j)$
+equals $(F_k(m)/F_k(n))^{2/k}$ by pairing symmetric factors.
+Their harmonic and arithmetic means are the two endpoints
+in \eqref{pinch}. They differ strictly since $k\ge3$.
+In particular $X<\lambda Y$ and
+\[
+   0<Y(\lambda Y-X)
+      <(\lambda-1)(k-1)^2<2k ,
+\]
+using $\lambda^2<H((k-1)^2)$ and $X>Y$. This already separates
+the examples in Theorem~\ref{endpoint} by \eqref{endpointcentres}.
+
+For the width, let $w_j=1/(t-a_j)$, with mean $\bar w$.
+Then $W(t)=t-1/\bar w$ and
+\[
+       -W'(t)=\frac{\overline{w^2}-\bar w^2}{\bar w^2}
+       \le\frac{(k-1)^4}{4(t-(k-1)^2)^2}
+\]
+by bounding the variance by one quarter of the squared range
+and using $\bar w\ge1/t$. The extreme ratios give
+$n+k-1\ge k^2/2$, hence $Y\ge2k$. Applying the derivative
+bounds for $H,W$ and $X^2-Y^2<6Y^2/k$ gives a width at most
+\[
+          \frac{(X^2-Y^2)^2(k-1)^4}{4(Y^2-(k-1)^2)^4}
+                          <29 k^2/Y^4 .
+\]
+The bracket isolates a precision requirement. A proof still
+needs to exclude points inside it.
+
+\paragraph{Audit and scope.}
+The script \texttt{check\_explicit\_prime\_separation.py} checks
+the constants by rational bounds and integer inequalities, the
+finite Fourier identity, the sieve weights, the convolution
+identity and both constructions. Its default run includes
+144 checks of the rational endpoints and their width, and
+14 examples for Theorem~\ref{endpoint} with $3\le k\le9$.
+The latter cover 264 tests of the quotient at primes and
+20,164 comparisons of subproducts. The option
+\texttt{-{}-full} extends these examples through $k=12$.
+The two earlier continued-fraction
+programs were run again for Corollary~\ref{overlap}.
+Only that corollary uses their earlier computational exclusion.
+Theorem~\ref{sub} uses the two new calculations above.
+Run all scripts with Python 3.10 or newer and assertions enabled.
+The analytic estimates use \eqref{theta} as an external input.
+The proofs are research drafts. There is no claim of formal
+verification, literature priority or a new exclusion of a whole
+length at every height.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\raggedright
+\bibitem{theta} S. Broadbent, H. Kadiri, A. Lumley, N. Ng
+and K. Wilk, \emph{Sharper bounds for the Chebyshev function
+$\vartheta(x)$}, \href{https://arxiv.org/abs/2002.11068}{arXiv:2002.11068v2},
+Theorem 1 and text following Table 4, p.~5.
+\bibitem{cf} Project, \texttt{lengths/adelic/Continued-Fraction-Gap.tex},
+Theorem 2. The main script and the second calculation use
+different partitions of the denominator range.
+\bibitem{sep} Project Part LXIV, \texttt{lengths/part64/Separating-Primes.tex},
+Theorem 1. Use starts $m-1,n-1$ there.
+\bibitem{mrtst} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao
+and J. Ter\"av\"ainen, \emph{Singmaster's conjecture in the interior
+of Pascal's triangle}, \href{https://arxiv.org/abs/2106.03335}{arXiv:2106.03335},
+Proposition 1.12(i).
+\bibitem{fake} Project Part LXIII,
+\texttt{lengths/part63/Inexact-Ratios.tex}.
+\end{thebibliography}
+\end{document}
