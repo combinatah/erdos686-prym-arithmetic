@@ -1,0 +1,880 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Transferring contact without losing a prime power},pdfauthor={AI-assisted research for Elijah Jasper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\G}{\mathcal G}
+\setlength{\emergencystretch}{2em}
+\title{Transferring contact without losing a prime power\\
+\large A sub-$k$ degree test and higher Taylor coefficients for Erd\H os problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Once an auxiliary polynomial vanishes at a hypothetical quotient-four
+point, its first nonzero Taylor coefficient along the curve retains
+the full divisibility supplied by grid contacts. We prove a sharp
+denominator bound for that coefficient on a general integral plane
+curve. At sufficiently large even lengths, using the project's
+Runge bound, double contact on the occupied cells transfers to
+double contact at the candidate for an entire family of small
+polynomials of degree strictly below $k$. This yields a
+support-dependent exclusion test. With that input, an explicit
+version covers multiples of four from $2^{14}$ and all even
+lengths from $2^{23}$. We also compute the leading
+logarithms of successive minima when the residual condition in
+the earlier curve lattice is a single point of possibly growing
+multiplicity. The tests do not yet exclude every support.
+\end{abstract}
+
+\section{The problem and the main restriction}
+Throughout take
+\[
+ F(T)=\prod_{i=0}^{k-1}(T+i),\quad C(X,Y)=F(X)-4F(Y),\quad
+ P=(m,n),\quad C(P)=0,\quad m\ge n+k,\quad n\ge1,
+\]
+with integral starts and $k\ge2$. Write $L=\log(n+k)$ and
+$H=L-\log k$ with natural logarithms. At $z=(-i,-j)$,
+$0\le i,j<k$, set
+\[
+ r_z=\gcd(m+i,n+j)_{>k},\quad S=\{z:r_z>1\},\quad
+ q=|S|,\quad R=\prod_{z\in S}r_z .
+\]
+The subscript retains all powers of primes $p>k$. Such primes
+divide at most one factor on either side, with matching exponents,
+so the labels are pairwise coprime and $R=F(n)_{>k}$.
+The grid points and $P$ are smooth on $C=0$ and $Y$ is a
+local parameter up to translation. Write $\ord^C_Q G$ for
+the vanishing order of the restriction of $G$ to the curve at $Q$,
+allowing infinity. For the first five sections we use integral
+coordinates in the Newton basis
+\[
+       E_{uv}=\binom{-X}{u}\binom{-Y}{v},\qquad u+v\le d ,
+       \qquad \|G\|_\infty=\max_{u,v}|[E_{uv}]G| .
+\]
+Here $[E_{uv}]G$ denotes the coordinate in this basis.
+
+\clearpage
+\begin{theorem}\label{main}
+Consider any sequence of representations with $k\to\infty$ and
+\begin{equation}\label{cap}
+                       L\le \tfrac12 k\log k+O(k).
+\end{equation}
+Set
+\[
+ \eta=\frac{\log\log k}{\log k},\quad
+ d=\left\lfloor(1-\eta/8)k\right\rfloor,\quad
+ J=\left\lfloor\exp\big((k+q)\log\log k/100\big)\right\rfloor .
+\]
+Let $\W$ be the rational span of \emph{all} Newton-integral
+polynomials of degree at most $d$ and norm at most $J$ with
+$\ord^C_zG\ge2$ at every $z\in S$. Then
+\[
+ \dim\W\ge (1/8-o(1))\eta k^2,\qquad
+                  \ord^C_PG\ge2\quad(G\in\W).
+\]
+In the full rational space satisfying these same grid contacts,
+the codimension of $\W$ is $O(k/\log\log k)$.
+\end{theorem}
+The height cap is the explicit consequence of Part IX,
+Theorem 2, for even $k$ \cite{runge}. The argument applies
+to odd lengths whenever \eqref{cap} holds. It uses neither a
+rank conjecture for the grid nor a lower height theorem.
+In particular the only imposed conditions at each cell are
+one value and one tangent derivative. A gradient at $P$ may
+be nonzero. In that case it is parallel to the actual normal
+of $C$ there.
+
+\paragraph{Why dimension alone is insufficient.}
+The previous common-tangent result \cite{ambient} concerned
+\emph{plane} triple zeros on $S$, degree
+$d_0=\lfloor7k/4\rfloor$, $q\le(1/4+o(1))k^2$ and Euclidean
+Newton norm at most $\exp(k\sqrt{\log k})$. At this same budget
+one can additionally prescribe plane zeros of orders $b_i$ at
+\emph{arbitrary} integral points of coordinate logarithmic size
+$O(k\log k)$, provided $\sum_i b_i^2=o(k/\sqrt{\log k})$,
+and still obtain $(1/32-o(1))k^2$ independent polynomials.
+
+Indeed use the coefficient box of side
+$\lfloor\exp(k\sqrt{\log k})/\sqrt{N}\rfloor$,
+$N=\binom{d_0+2}{2}$. The $6q$ grid rows have integral
+clearings of log size $O(k)$ by the binomial identity below.
+Each additional Taylor row costs log size $O(k^2\log k)$,
+including clearing by $d_0!$, by expansion at the given point.
+If $T$ is the logarithm of the side plus one, the largest
+fiber therefore has log cardinality at least
+\[
+ (N-6q)T-O(qk)-O\big((T+k^2\log k)\sum_i b_i^2\big).
+\]
+Its differences have the required norm. A fiber of affine
+dimension $u$ injects into $u$ coefficient coordinates, so
+division by $T$ gives the claim. In particular a prescribed
+triple zero at any such point already satisfies the quadratic
+restriction with all quadratics zero. This observation concerns
+existence of a large subfamily. It does not prescribe the base
+points of the span of \emph{all} short polynomials.
+
+\section{A local identity and its arithmetic consequence}
+\begin{lemma}\label{transfer}
+Let $p$ be a prime, $t_0\in p\Z_p$ nonzero and
+$f(t)=t^a B(t)$ with $B\in\Z_p[[t]]$. If the coefficients
+of $u^j$ in $f(t_0+u)$ vanish for $0\le j<s$, then
+\[
+  [u^s] f(t_0+u)=t_0^a [u^s]B(t_0+u),\qquad
+                         B(0)\in t_0^s\Z_p .
+\]
+\end{lemma}
+\begin{proof}
+All shifted coefficients converge in $\Z_p$. Since $(t_0+u)^a$
+has nonzero constant over $\Q_p$, $B(t_0+u)$ has order at least
+$s$. Compare the coefficient of $u^s$, then substitute $u=-t_0$
+in the shifted series for $B$.
+\end{proof}
+
+Write $g=\gcd(F'(m),4F'(n))$, and take the primitive tangent
+\[
+       v=(4F'(n),F'(m))/g,\qquad h=\|v\|_\infty .
+\]
+A parameter with velocity $v$ is any rational formal
+parametrization at $P$ whose linear term is $v t$. If $G$
+has order at least $s$ on the curve there, the coefficient
+$c_s(G)$ of $t^s$ is independent of all higher choices, by
+composition. Let $A_d=(d!)_{>k}$.
+
+\begin{lemma}\label{div}
+Suppose $G$ is Newton-integral through degree $d$, and
+$\ord^C_z G\ge a_z$ on $S$. If $\ord^C_P G\ge s$, then
+for each $p>k$ and $p\mid r_z$,
+\begin{equation}\label{preserve}
+              v_p(A_d c_s(G))\ \ge\ a_z v_p(r_z).
+\end{equation}
+For $s>0$, if $G_z(t)$ is the restriction in $t=Y+j$
+at $z$, then also
+\[
+              v_p\big(A_d[t^{a_z}]G_z(t)\big)\ge s v_p(r_z).
+\]
+\end{lemma}
+\begin{proof}
+The polynomial $A_dG$ is $p$-integral since $u!v!$ divides
+$d!$ for every basis index. The derivative $F'(-i)$ is a
+$p$-unit, so the implicit equation solves recursively for
+$X$ as an integral series at $z$ in $t$. At $t_0=n+j$ it
+gives $m$ by uniqueness of the root in $-i+p\Z_p$. The
+shifted series is the local branch at $P$ by the same
+uniqueness of formal coefficients. Both $F'(m)$ and $4F'(n)$
+are units, so $v_Y$ is a unit. Taking $Y=n+v_Y u$ multiplies
+the leading coefficient by that unit to the power $s$.
+Apply Lemma~\ref{transfer} with $a=a_z$.
+\end{proof}
+
+For $s=1$ the conclusion is particularly simple. If $d<k$,
+$G(P)=0$, and $G$ has double curve contact on $S$, then
+$G_X(P)v_X+G_Y(P)v_Y$ has valuation at least $2v_p(R)$ at
+every $p\mid R$. Merely differentiating the grid contacts
+before using $G(P)=0$ would give only $v_p(R)$.
+
+
+\section{Denominators of the first surviving coefficient}
+The following bound is independent of the product problem.
+Here integrality means ordinary integral polynomial coefficients.
+
+\begin{theorem}\label{den}
+Let $B=0$ be an integral plane equation smooth over $\Q$ at
+an integer point $Q$. Write $g_B>0$ for the gcd of the two
+gradient entries there and parametrize with a primitive integer
+tangent as velocity. Let $r\ge2$ be the order of the restriction
+of $B$ to its tangent line at $Q$. If $G\in\Z[X,Y]$ vanishes
+to order at least $s$ on the branch, its coefficient $c_s$ satisfies
+\[
+                         g_B^{\lfloor s/r\rfloor} c_s\in\Z.
+\]
+For a line component take $r=\infty$ and exponent zero.
+The exponent is best possible in general, for each $r$ and $s$.
+\end{theorem}
+\begin{proof}
+Translate $Q$ to the origin and extend the primitive tangent
+to a unimodular basis. Changing a sign if necessary, write
+\[
+                 B=x^r A(x)+y D(x,y),\qquad D(0,0)=g_B .
+\]
+The branch $y=y(x)$ is $O(x^r)$, and $x$ is a parameter with
+the required velocity. When $s<r$ the coefficient is already
+integral. For $s\ge r$, vanishing through degree $r-1$ gives
+$G=x^r a(x)+y b(x,y)$ with integral $a,b$. On the branch
+\begin{equation}\label{drop}
+                     G=\frac{x^r}{D}\,(aD-Ab).
+\end{equation}
+The polynomial in parentheses is integral and has order at
+least $s-r$. Its coefficient of order $s-r$ divided by $g_B$
+is $c_s$. Induct. If $B$ vanishes on the line the branch is
+the line and the claim is immediate. For sharpness take
+$B=g_B y-x^r$ at zero and
+$G=x^{s\bmod r}y^{\lfloor s/r\rfloor}$.
+\end{proof}
+
+For later use let $D_s$ be the positive integer such that the
+image of the integral polynomials of curve order at least $s$
+under $c_s$ is $D_s^{-1}\Z$. It exists by Theorem~\ref{den}
+and contains one by taking $x^s$ in the proof. It is computable
+using monomials through degree $s$ only, since higher terms at
+$Q$ do not contribute. In particular
+\begin{equation}\label{Ds}
+      D_0=D_1=1,\qquad D_s\mid D_{s+1},\qquad
+      D_s\mid g_B^{\lfloor s/r\rfloor},\qquad
+      D_2=\frac{g_B}{\gcd(g_B,B_2(v))}.
+\end{equation}
+Here $B_2$ is the quadratic Taylor part at $Q$.
+Multiplication by $x$ proves nesting, and
+$[x^2]y(x)=-B_2(v)/g_B$ proves the last formula.
+
+\subsection*{An explicit test for a single pair}
+Return to $C,P$. Put
+\[
+ M=\lcm(1,\dots,\max(k,d)),\qquad \gamma=Mg/k!,\qquad
+ E_d=\sum_{w=0}^d\frac{(2(m+n+d+1))^w}{w!}.
+\]
+The integer $\gamma$ is the gradient gcd at zero of
+$C(m+MU,n+MV)/k!$. Indeed this polynomial and
+$G(m+MU,n+MV)$ have ordinary integer coefficients for
+Newton-integral $G$, by
+\begin{equation}\label{bin}
+ \binom{w+T}{u}=\sum_{\ell=0}^u\binom{w}{u-\ell}\binom T\ell ,
+ \qquad \binom T\ell=\frac{(-1)^{\ell-1}T}{\ell}
+                 \prod_{j=1}^{\ell-1}(1-T/j)\quad(\ell>0).
+\end{equation}
+The series for the scaled equation with velocity $v$ gives
+the coefficient $M^s c_s(G)$ for the scaled polynomial.
+In particular
+\begin{equation}\label{int}
+                 \gamma^{\lfloor s/2\rfloor} M^s c_s(G)\in\Z
+                      \quad\text{when }\ord^C_PG\ge s.
+\end{equation}
+
+\begin{theorem}\label{test}
+For $n\ge k$ let $G$ be as in Lemma~\ref{div}, of
+$\ord^C_PG=s<\infty$. Then
+\begin{equation}\label{inequality}
+ \prod_{z\in S} r_z^{a_z}\le
+ A_d\|G\|_\infty E_d
+ \left(\frac{16k M h}{n}\right)^s
+                \gamma^{\lfloor s/2\rfloor}.
+\end{equation}
+Consequently if the left side is greater than the maximum of
+the right sides for $0\le s\le b$, the order is at least $b+1$.
+\end{theorem}
+\begin{proof}
+The log derivatives $F'(x)/F(x)=\sum_i(x+i)^{-1}$ decrease on
+the positive real axis. Hence $4F'(n)>F'(m)$ and $v_X=h$.
+Set $X=m+ht$. For $|t|\le n/(16kh)$ we have
+\[
+ |F(X)/F(m)-1|\le e^{1/16}-1 .
+\]
+On $|Y-n|=n/(4k)$ the linear term of $F(Y)/F(n)-1$
+has modulus at least $1/8$, and all higher terms together
+have modulus at most $e^{1/4}-1-1/4$. The sum of this last
+bound and $e^{1/16}-1$ is less than $1/8$. By Rouch\'e's
+theorem there is exactly one root in this disk of
+$F(Y)/F(n)=F(X)/F(m)$, counted with multiplicity. It is simple,
+thus holomorphic in $t$, and its derivative at zero is $v_Y$.
+Bounding the basis elements on the disk by
+$(m+n+d+1)^{u+v}/(u!v!)$ gives
+\[
+           |c_s(G)|\le\|G\|_\infty E_d (16kh/n)^s
+\]
+by Cauchy's inequality. The nonzero integer in \eqref{int}
+multiplied by $A_d$ is divisible by the left side of
+\eqref{inequality} by Lemma~\ref{div}. Combine the bounds.
+\end{proof}
+
+\paragraph{Comparison with a residual-root test.}
+The rough-prime version of the earlier derivative argument
+\cite{residual} spent a power of each label for each differentiation.
+The left side of \eqref{inequality} never decreases with $s$.
+One may replace $h,\gamma$ on the right using
+$h\gamma=4M F'(n)/k!$ and $\gamma\ge1$. For fixed $a,s$,
+uniform contact $a_z=a$, $d=O(k)$ and
+$\log^+\|G\|_\infty=o(kH)$, the necessary condition becomes
+\begin{equation}\label{slope}
+       a\le d/k+\lfloor s/2\rfloor+
+         \lceil s/2\rceil\,\frac{\log h}{kH}+o(1).
+\end{equation}
+In particular $a\le d/k+s+o(1)$. These estimates follow from
+the height bounds below. The stronger version \eqref{slope}
+retains information when the primitive tangent has small height.
+
+\section{Proof of Theorem~\ref{main}}
+The extreme factor ratios give
+$m\le2(n+k)$ and $k\le(4^{1/k}-1)(n+k-1)$, whence
+$n\gg k^2$, $H\ge\log k-O(1)$ and $L=O(H)$.
+For each prime $p\le k$ remove a term of maximum valuation from
+$F(n)$. At level $p^e$ at most $\lfloor(k-1)/p^e\rfloor$ multiples
+remain. Also $k!\mid F(n)$, so
+\begin{equation}\label{mass}
+ q\log k\le\log R,\qquad
+ \log R=kH+O(k+\pi(k)L)=kH+O(kH/\log k).
+\end{equation}
+Indeed $\log F(n)=kL-O(k^2/n)$ and the small-prime part lies
+between $k!$ and $(k-1)!(n+k)^{\pi(k)}$.
+For $d=O(k)$, $\log M+\log A_d=O(k)$ by the elementary
+Chebyshev bounds. Factorial estimates give
+\[
+ \log E_d\le dH+O(k),\qquad
+       \log(h\gamma)=\log(4M F'(n)/k!)=(k-1)H+O(k).
+\]
+This proves the stated deductions from Theorem~\ref{test}.
+
+For $G$ in the defining set of $\W$, if $s=0$ or $1$,
+\eqref{inequality} would imply
+\[
+  2kH\le(d+k)H+\log J+O(kH/\log k).
+\]
+But $(k+q)\log k\le(2+o(1))kH$ by \eqref{mass}, whence
+$\log J\le(1/50+o(1))\eta kH$. The gap
+$(k-d)H\ge\eta kH/8$ gives a contradiction.
+The same vanishing holds on the span by linearity.
+
+For the dimension, each occupied cell uses a distinct prime
+above $k$. If $q\gg k^2$, the estimate $p_i\gg i\log i$ for
+the $i$th prime gives
+\[
+        q(2\log k+\log\log k-O(1))\le\log R\le kL.
+\]
+Indeed sum the logarithms of the first $q$ primes using Stirling
+and $\log\log i\ge\log\log q-O(1)$ for $i\ge\sqrt q$.
+Applying \eqref{cap}, and treating $q<k^2/8$ trivially, gives
+\[
+ q\le\frac{k^2}{4}(1-\eta/2+O(1/\log k)),\qquad
+ N-2q\ge(1/8-o(1))\eta k^2,\qquad N=\binom{d+2}{2}.
+\]
+The prime estimates used here follow from the binomial bound
+$\prod_{u<p\le2u}p\le4^u$ at integral $u$, by dyadic summation,
+separating primes below $\sqrt{x}$ in $\pi(x)$, and summing over
+prime powers for $\log M$. The extra $\log\log k$ in the
+prime count is essential for the shrinking degree margin.
+
+At $z=(-i,-j)$ set $B_i=(-1)^i\binom{k-1}{i}$.
+Since $F'(-i)=(k-1)!/B_i$, the contact rows are the value
+and the derivative along $(4B_i,B_j)$. Multiplication by $M$
+makes them integral of size $\exp(O(k))$ by \eqref{bin}.
+Let $r$ be their rank over $\Q$. The box $\{0,\ldots,J\}^N$
+has at most $(J+1)^r\exp(O(kr))$ images on independent rows.
+Differences in any fiber lie in $\W$. A largest fiber injects
+into $\dim\W$ suitable coordinates, giving
+\[
+      \dim\W\ge N-r-O(kr/\log(J+1))
+              \ge N-r-O(k/\log\log k).
+\]
+Since $r\le2q$, this completes the proof.
+
+
+\subsection*{How the true tangent constrains the earlier common tangent}
+The degree gap gives a dichotomy for ordinary gradients. In the
+notation of Theorem~\ref{main} use $M=M_k$ and
+$\gamma=M_k g/k!$, where $M_j=\lcm(1,\ldots,j)$.
+For all sufficiently large $k$,
+\begin{align*}
+ \gamma\le R^{\eta/12}
+ &\ \Longrightarrow\ \nabla G(P)=0\quad(G\in\W),\\
+ h\le R^{\eta/12}
+ &\ \Longrightarrow\ \ord^C_PG\ge3\quad(G\in\W).
+\end{align*}
+For the first implication, a nonzero gradient of one generator,
+multiplied by $M$, is a nonzero integer multiple of
+$w=(F'(m),-4F'(n))/g$ by Theorem~\ref{main} and \eqref{bin}.
+Its norm is at most $M J E_d$ by Cauchy's estimate on the
+unit bidisc. Hence
+\[
+      \log h\le (1-(1/8-1/50-o(1))\eta)kH.
+\]
+But $\log(h\gamma)=(1+o(\eta))kH$ and $1/8-1/50>1/12$.
+For the second implication, use \eqref{inequality} at $s=2$
+with $h^2\gamma=h(h\gamma)$. The same strict gap excludes
+order exactly two. Both conclusions extend linearly from the
+generators.
+
+Now suppose a nonzero quadratic part occurs in the
+\emph{different} plane family of \cite{ambient}, Theorem 1,
+at degree $\lfloor7k/4\rfloor$. Let $\ell$ be its common
+linear form, taken from the rank-two lattice
+\[
+ \mathcal T=\{(u_1,u_2)\in\Z^2:
+ r_z^2\mid u_1(m+i)+u_2(n+j)\text{ for every }z\in S\}.
+\]
+The earlier result gives $\|\ell\|\le R^{3/8+o(1)}$.
+The true primitive normal $w$ belongs to $\mathcal T$ by
+Taylor expansion of $C$ at $P$, since $g$ is a unit at every
+assigned prime. The lattice has determinant $R$ by dividing
+each congruence by $r_z$ and using the Chinese remainder theorem.
+Thus there are just two alternatives.
+\begin{enumerate}
+\item If $\ell$ is parallel to $w$, then $h\le R^{3/8+o(1)}$
+by primitivity. Every member of the earlier plane family
+has curve contact at least three at $P$.
+\item Otherwise $R\le|\det(\ell,w)|$, so
+$h\ge R^{5/8-o(1)}$. A nonzero quadratic in that family
+gives curve contact exactly two.
+\end{enumerate}
+In the intervening range $R^{3/8+\epsilon}\le h\le R^{5/8-\epsilon}$
+for any fixed $\epsilon>0$, \emph{all} quadratic parts of that
+plane family must therefore vanish for sufficiently large $k$.
+The argument allows this last possibility.
+
+\subsection*{An exclusion test using the support}
+For the $k,S$ of Theorem~\ref{main}, choose a basis of $\W$
+from the defining short polynomials. For each such polynomial
+form the resultant $\operatorname{Res}_X(C,G)$, divide out all
+powers of the grid factors $Y+j$, and take the monic gcd $B_S(Y)$
+of the remaining nonzero polynomials, assuming at least one
+is nonzero. Then
+\[
+                             (Y-n)^2\mid B_S(Y).
+\]
+In fact in $\Q[[Y-n]][X]$ the monic linear factor corresponding
+to the branch at $P$ contributes order at least two to each
+resultant by multiplicativity. The other factor gives an integral
+power series over $\Q$. In particular a squarefree gcd excludes
+the support in the stated range. This test does not require
+the residual polynomials to be individually squarefree.
+
+There is also a local test not requiring resultants. For each
+$z\in S$, in each basis polynomial take the first nonzero
+coefficient of $G_z(t)$ at the grid point, ignoring identically
+zero restrictions. Its numerator is divisible by $r_z^2$ by
+Lemma~\ref{div}, applied with its actual grid contact and $s=2$.
+Thus the gcd of these numerators, when defined, must have a
+prime-square divisor with prime $>k$. These are sufficient
+exclusion tests, with no assertion that either succeeds for
+every support. For finite applications one must verify the
+size inequality or supply an effective threshold.
+
+
+
+\section{Explicit ranges using all primes}
+Here is a finite version of the double-contact result. It
+uses a slightly enlarged set of grid points. Put
+\[
+ K=\log k,\quad M=\lcm(1,\ldots,k),\quad B=F(n)/k!,\qquad
+              R_*=\frac{B}{\gcd(B,M)}.
+\]
+For each $p$ with $b_p=v_p(B)>c_p=v_p(M)$, assign
+$p^{b_p-c_p}$ to the cell $(-i,-j)$ where
+$v_p(m+i)\ge b_p+v_p(4)$ and $v_p(n+j)\ge b_p$.
+Existence follows by deleting a term of maximum valuation as in
+\eqref{mass}, and uniqueness from $p^{b_p}>k$. Let $S_*$ be the
+set of cells receiving a power and put $Q=|S_*|$.
+This is the assignment of \cite{residual}. In particular
+$S\subseteq S_*$ and $R_*$ is the product of its labels.
+
+\begin{theorem}\label{explicit}
+Suppose $k\ge 2^{14}$. With $d,J$ from any applicable row in
+the table, let $\W_*$ be defined like $\W$ with $S_*$ in place
+of $S$. Then $\ord^C_P G\ge2$ for every $G\in\W_*$, and the
+last column is a lower bound on $\dim\W_*$. The degrees are
+rounded down.
+\[
+\begin{array}{c|c|c|c}
+ \text{condition}& d\ \text{before rounding}& \log_2 J&
+                         \text{dimension}\\ \hline
+ Q\le k^2/2000 & k/10 & \lceil Q/4\rceil & k^2/1000\\
+ k^2/2000<Q\le 0.16k^2 & 0.85k & \lceil Q/4\rceil & k^2/1000\\
+ k\ge 2^{23},\ 0.16k^2<Q\le(1/4-0.01/K)k^2&
+ (1-0.01/K)k&\lceil Q/100\rceil&0.007k^2/K
+\end{array}
+\]
+Using the explicit Part IX input, these rows cover every
+hypothetical representation with $4\mid k$, $k\ge2^{14}$,
+and every even $k\ge2^{23}$. The rows themselves require no
+parity or height hypothesis beyond the stated tests.
+\end{theorem}
+
+\begin{proof}
+At an assigned prime use $w=F(Y)/(k!M)$ and $w_0=B/M\in p\Z_p$.
+The branch at the cell has $X=-i+M U(w)$ and $Y=-j+M V(w)$
+with $U,V\in w\Z[[w]]$ given by
+\[
+ U\prod_{\ell\ne i}\left(1+\frac{MU}{\ell-i}\right)
+        =\frac{4k!}{F'(-i)}w,\qquad
+ V\prod_{\ell\ne j}\left(1+\frac{MV}{\ell-j}\right)
+        =\frac{k!}{F'(-j)}w .
+\]
+The products run over the grid indices. The inversions have
+linear coefficient one on the left and integral right sides.
+The actual scaled displacements lie in $p\Z_p$ and solve these
+equations at $w_0$, so uniqueness in this disk identifies the
+branch. For $d<k$, substitution into $G$ gives an integral
+series by \eqref{bin}. Double contact gives
+$R_*^2\mid G(P)$. If $G(P)=0$, the first coefficient at $w_0$
+retains valuation $2(b_p-c_p)$ or greater by Lemma~\ref{transfer}.
+Converting the derivative to velocity $v$ multiplies it by
+$F'(n)v_Y/(k!M)$. Since $M F'(n)/k!$ is integral and
+$M c_1(G)$ is integral, this proves
+\begin{equation}\label{both}
+            G(P)=0\ \Longrightarrow\ R_*^2\mid M^2c_1(G).
+\end{equation}
+
+For $k\ge2^{14}$ we have $n\ge k^2/3$ by the extreme factor
+ratios and $4^{1/k}\le 1+2/k$. As $m\le 2(n+k)$ and $d<k$,
+$E_d\le(d+1)(12n)^d/d!$. Also
+\[
+             h\le4MF'(n)/k!\le4Mk B/n .
+\]
+If the order at $P$ were zero or one, the proof of
+Theorem~\ref{test} and \eqref{both} would give
+\[
+ (B/M)^2\le R_*^2\le
+      J\frac{(d+1)(12n)^d}{d!}\,\frac{64 k^2 M^3 B}{n^2}.
+\]
+The final factor is at least one since $B\ge n(n+1)/2$.
+Using $B\ge n^k/k!$ and $k!/d!\le k^{k-d}$, a sufficient
+condition for double contact is
+\begin{equation}\label{budget}
+ (k-d)\log(n/k)>
+      5\log M+d\log 12+\log(64 k^2(d+1))+\log J .
+\end{equation}
+Here we have even dropped $2\log n$ from the left.
+
+For the numerical margins,
+$\log M\le(2k+\lceil\log_2 k\rceil)\log 2<1.4 k$.
+Indeed $M_k/M_{\lceil k/2\rceil}$ divides
+$\binom{k}{\lfloor k/2\rfloor}$ by counting prime powers in
+the upper half, and we iterate. The coprime cell labels give
+$Q!\le R_*\le B\le(e(n+k)/k)^k$, where $e$ here is Euler's number.
+Thus, for $Q\ge1$,
+\[
+          \log(n/k)\ge
+        \max\left\{\log(k/3),\ \frac{Q(\log Q-1)}{k}-2\right\}.
+\]
+For $Q=0$ use just the first bound.
+The log term $\log(64k^2(d+1))$ is below $0.003k$.
+In row one the right side of \eqref{budget} is below
+$7.26k+0.174Q$. If $Q\le2k$, use
+$0.9\log(k/3)>7.74$. Otherwise the left side exceeds
+$0.9(8.70Q-2k)$. In row two, $Q>8k$ and $\log Q-1>10.8$,
+so the left side exceeds $0.15(10.8Q-2k)$ and the right side
+is below $9.13k+0.174Q$. In row three $K>15.9$ and
+$\log Q-1>2K-2.84$. The left side exceeds
+$0.018Q-0.002k$, larger than the upper bound
+$9.5k+0.007Q$ on the right since $Q>0.16k^2$.
+This proves double contact.
+
+For the dimension estimate the grid rows cleared by $M$
+have entries bounded by $C_*=5M 2^{3k}$ by \eqref{bin}.
+With $N=\binom{d+2}2$, $\log(1+2NC_*)<4k$.
+The fiber argument gives
+\[
+        \dim\W_*\ge N-2Q-\frac{8kQ}{\log(J+1)} .
+\]
+The loss after $2Q$ is at most $47k$ in rows one and two
+and $1160k$ in row three. For the first two rows use
+$N\ge0.005k^2$ and $N\ge0.85^2k^2/2$ respectively.
+In row three $N-2Q\ge0.01k^2/K$ and $1160K/k<0.003$.
+This proves the tabulated bounds.
+
+Finally Part IX, (4), gives, with $Y=2n+k-1$ and
+$\nu=2$ when $4\mid k$, $\nu=1$ for other even lengths,
+\[
+                Y^\nu<2^{k+1} k^{\nu-1}\sqrt{(k-1)!}.
+\]
+Since $\log((k-1)!)\le kK-k+1$ by integration and $n+k\le Y$,
+we have $L/k\le K/4+0.11$ when $\nu=2$, and
+$L/k\le K/2+0.20$ when $\nu=1$. The first gives $Q<0.16k^2$,
+since otherwise $\log(Q!)/k^2\ge0.16(2K-2.84)>K/4+0.11$,
+whereas $\log(Q!)\le kL$.
+
+In the remaining class suppose $k\ge2^{23}$ and
+$Q>(1/4-0.01/K)k^2$. Then $Q>0.249k^2$ and $U=\log Q>
+2K-1.4>30.4$. Select one assigned prime per occupied cell, ordered
+increasingly. The $i$th selected prime is at least the $i$th
+prime, which exceeds $i\log i$ \cite{rosser}.
+For $i\ge\sqrt Q$ use
+$\log\log i\ge\log U-2\log(Q/i)/U$.
+Since $\sum_{i=1}^Q\log(Q/i)\le Q$, we obtain
+\[
+ \log R_*\ge \log(Q!)+(Q-\sqrt Q)\log U-2Q/U
+             \ge Q(2K+0.93).
+\]
+Indeed $(1-1/\sqrt Q)\log U-2/U>3.33$.
+But $(1/4-0.01/K)(2K+0.93)>K/2+0.20$, contradicting
+$\log R_*\le kL$. This verifies the coverage.
+\end{proof}
+
+The resultant test of Section 4 applies to $\W_*$ in these
+explicit ranges. For its local counterpart at the smaller
+primes, take the leading coefficient in the scaled $w$ series. Lemma~\ref{transfer}
+then gives divisibility by the square of the assigned label.
+The theorem covers the \emph{test} at these lengths. It leaves
+the exclusion of the exceptional supports open.
+
+
+\clearpage
+\section{Successive minima at a point of higher multiplicity}
+For this section change to the precise curve lattice of
+Part LXVIII \cite{last}. The earlier simplicity assumption at
+the residual point can be relaxed. We give all estimates with
+natural logarithms. Set
+\[
+ d=\lfloor7k/4\rfloor,\quad e=d-\lfloor k/40\rfloor,\quad
+ D=d-\lfloor k/80\rfloor,\qquad
+                \E=q+k\log k+\pi(k)L .
+\]
+Take $Z=1-X$, $W=1-Y$ for the change of indexing. At degree
+$u\le d$ use the basis
+\[
+       \binom Zi\binom Wj\binom Wk^v,\quad
+ i,j<k,\quad i,j\ge0,\quad v\in\{0,1\},\quad i+j+kv\le u .
+\]
+It represents sections on $C=0$, where
+$\binom{Z-1}k=4\binom{W-1}k$. Let $\Lambda(u)$ be the
+integer coordinate lattice with double curve contact at $S$,
+and $\Lambda=\Lambda(d)$. Work in the Euclidean coordinate norm.
+Let $K_s$ denote the real subspace of $\Lambda\otimes\R$
+cut out by $\ord^C_P G\ge s$, and let $\Lambda_s=\Lambda\cap K_s$.
+The lattice of leading coefficients at level $s$ is
+$c_s(\Lambda_s)=g_s\Z$, where $g_s$ denotes a positive rational
+generator when the image is nonzero. Let $\delta_s$ be the
+spacing of the projection of $\Lambda_s$ onto
+$K_s\ominus K_{s+1}$ when this space is a line.
+The $D_s$ in \eqref{Ds} now refer to the unscaled equation $C$
+at $P$, in the primitive tangent parameter.
+
+\begin{theorem}\label{profile}
+Assume $3q\le k^2$ and rational rank $2q$ for the degree-$e$
+grid contact matrix in this basis. For any $1\le b=o(k)$ and
+$0\le s<b$, the indicated projections are one-dimensional and
+\begin{align}
+ \log g_s&=2\log R-\log D_s+O(\E),\label{g}\\
+ \log\delta_s&=(2k-d)H-s\log h-\log D_s+O(\E+sL).\label{sp}
+\end{align}
+Write $N=\operatorname{rank}\Lambda$. If in addition $K_b$
+is spanned by members of $\Lambda_b$ of norms at most
+$\exp(T)$, $T\ge0$, the Euclidean successive minima of
+$\Lambda$ satisfy
+\begin{equation}\label{mins}
+ \log\lambda_{N-s}=
+ \big[(2k-d)H-s\log h-\log D_s\big]_+
+                +O(\E+bL+T)\qquad(0\le s<b),
+\end{equation}
+where $[x]_+=\max(0,x)$. Sup-norm minima obey the same estimate.
+\end{theorem}
+
+\paragraph{Prior inputs for this theorem.}
+We use the following specific bounds from the proof of
+Theorem 8 in \cite{ambient}. Clear the value and tangent rows by
+$M_d=\lcm(1,\ldots,d)$. At degree $D$ the logarithm of the
+largest Smith factor is $O(q+k\log k)$, and the real contact
+matrix has a right inverse of norm $\exp(O(k+q))$.
+Conversion from full binomial coordinates in $Z,W$ to the
+curve basis through $d$ costs a common denominator dividing
+$M_d^2$ and real operator norm $\exp(O(k))$. The rank and degree margin are used for the two matrix
+estimates. For conversion one translates $Z$ to $Z-1$,
+uses the curve equation and the identity
+\[
+          \binom{U}{k+j}=\binom Uk
+                \binom{U-k}j\bigg/\binom{k+j}k ,
+\]
+and applies the identity once more for the $W$ degree.
+Each displayed denominator divides $M_d$ by the factorial
+valuation formula. No rank hypothesis is needed for conversion.
+
+\begin{proof}
+We first record two consequences for $u=d-s$, uniformly for
+$0\le s<b$. The degree-$D$ matrix is the same for every $u$,
+and $u-D\gg k$. If $g_0(u)$ generates the values at $P$ of
+$\Lambda(u)$, then
+\begin{equation}\label{base}
+ \log g_0(u)=2\log R+O(\E),\quad
+ \log\|\operatorname{ev}_P|_{\Lambda(u)\otimes\R}\|
+                                      =uH+O(k+q).
+\end{equation}
+For clarity, the first bound follows by taking the largest
+Smith factor $\tau$ at $D$. Lift the raw value $\tau$ at one
+cell and zero at the others, with zero tangent jets, to an
+integer coordinate polynomial $L_z$ at degree $D$. Add the
+complement $\tau-\sum L_z$ to get a partition summing to $\tau$.
+For each prime $p$ put
+$w_p=\max_{(-i,-j)\in S}\min(v_p(m+i),v_p(n+j))$.
+Multiply the $z$th member by $(X+i)^2$ or $(Y+j)^2$, choosing
+the smaller valuation at $P$, and scale by a $p$-integer
+to give the multiplier value $p^{2w_p}$ there.
+Use this constant for the complementary multiplier.
+The sum has double contact and value $\tau p^{2w_p}$.
+Its degree is at most $D+2$. After conversion and clearing by
+$M_d^2$ it belongs to $\Lambda(u)\otimes\Z_p$, by Smith form.
+Thus $v_p(g_0(u))\le v_p(M_d^2\tau)+2w_p$.
+Above $k$ we have $w_p=v_p(R)$ and $R^2$ divides all values
+by the unit-denominator grid expansion. The smaller primes
+contribute at most $O(\pi(k)L)$ beyond the common multiplier.
+
+For the second bound use $\binom Wk\binom W{u-k}$ with
+value $\exp(uH+O(k))$ in modulus. Cancel its grid contacts
+by a real degree-$D$ correction of norm $\exp(O(k+q))$ using
+the right inverse. The correction has value bounded by
+$\exp(DH+O(k+q))$, negligible by \eqref{mass}, since
+$q+k=o(kH)$. Normalize this vector. The matching upper bound
+follows directly by bounding each basis product using factorials.
+
+\smallskip\noindent\emph{The arithmetic part.}
+The polynomial $d!G$ has ordinary integer coefficients for
+$G\in\Lambda_s$, since the product of the factorial denominators
+divides $d!$. Thus $D_s d! c_s(G)$ is an integer. It is divisible
+by $R^2$ by the same branch proof as Lemma~\ref{div}. In the
+other direction choose an ordinary integral polynomial $B_s$
+of degree at most $s$, order $s$ at $P$ on the curve and
+$c_s(B_s)=1/D_s$. This is possible by truncation at $P$ in
+the definition of $D_s$. Multiply by an integral section of
+degree $u$ taking the value $g_0(u)$ at $P$. Ordinary integral
+polynomials and products of integral binomial polynomials
+expand integrally in the full binomial basis, by finite differences.
+Convert and clear by $M_d^2$. Hence
+\[
+       \frac{R^2}{d!D_s}\le g_s\le\frac{M_d^2 g_0(u)}{D_s}.
+\]
+This proves \eqref{g} and nonzero rank for each leading row.
+
+\smallskip\noindent\emph{The real part.}
+On $K_s$ the coefficient $c_s$ is a nonzero real functional.
+The disk estimate of Theorem~\ref{test} applied to the curve
+basis gives its norm at most
+$\exp(dH+O(k))(16kh/n)^s$, by bounding the three binomial
+factors separately. For a lower bound take the real unit
+section in degree $u$ from \eqref{base} and multiply by
+$(X-m)^s$. The leading coefficient has modulus
+$h^s\exp(uH+O(k+q))$.
+The converted product has norm at most $\exp(O(k+sL))$.
+Indeed evaluate on the integer nodes through degree $d$
+for the full binomial expansion. The original basis values
+are $\exp(O(k))$ there, the extra factor costs
+$\exp(O(sL))$, and finite differences and conversion cost
+$\exp(O(k))$. Therefore
+\[
+       \log\|c_s|_{K_s}\|=dH+s\log h+O(k+q+sL).
+\]
+Since $\delta_s=g_s/\|c_s|_{K_s}\|$, this proves \eqref{sp}.
+
+\clearpage
+\noindent\emph{From spacings to coefficients.}
+Any $N-s$ independent vectors include one outside $K_{s+1}$.
+It has first nonzero order $j\le s$ and length at least
+$\delta_j$. Also nonzero integral vectors have length at least
+one. The main terms of \eqref{sp} are nonincreasing by
+\eqref{Ds} and $h\ge1$. This gives the required lower bound.
+For the upper bound start with a basis of $K_b$ selected from
+the assumed short vectors. For $j=b-1,\ldots,s$, lift a
+generator of $g_j\Z$ in $\Lambda_j$. Its component perpendicular
+to $K_{j+1}$ has length $\delta_j$. Round the components in
+$K_{j+1}$ by subtracting integer multiples of the already
+chosen vectors, in reverse Gram--Schmidt order. Each coefficient
+along an orthogonalized vector then has absolute value at most
+$1/2$ in units of that vector. The orthogonalized lengths are
+at most $\exp(T)$ for the initial basis and exactly $\delta_i$
+for the subsequent lifts. Thus all lengths are at most
+\[
+                  (1+\sqrt N)\max(e^T,\max_{s\le i<b}\delta_i).
+\]
+This proves \eqref{mins}. The ambient coordinate count is
+$O(k^2)$, so the norm change costs only $O(\log k)$.
+\end{proof}
+
+
+\paragraph{When the extra hypothesis holds.}
+We invoke Part LXVIII \cite{last} only for this application.
+Take the span in degree $e$ at bit budget
+$\lceil\sqrt{\log k}(k+q)\rceil$. Its residual common zero
+scheme, after removing the prescribed grid contacts, has length
+$O(k/\sqrt{\log k})$ by that note. It contains $P$ since the
+value there is a multiple of $R^2$ and the upper bound is
+$\exp(eH+o(kH))$ by \eqref{mass}. If the whole scheme is
+supported at $P$, its length $b$ is the curve vanishing order
+there, because the local ring at $P$ is regular of dimension one.
+The product-span theorem of that note then supplies the
+spanning hypothesis in Theorem~\ref{profile} with
+$T=O(\sqrt{\log k}(k+q))=o(kH)$, as well as its rank input.
+When $L/\log k\to\infty$, $\E=o(kH)$, so in particular
+\[
+             \log\lambda_N=(1/4+o(1))kH
+\]
+for any such multiplicity. If $b\ge2$, then
+\[
+             \log\lambda_{N-1}=[kH/4-\log h]_++o(kH).
+\]
+The earlier separating-primes argument \cite{separate} implies
+$L/\log k\to\infty$ along hypothetical representations. The
+explicit error estimates above are independent of that input.
+
+\clearpage
+\section{Checks, dependencies and boundary of the result}
+The script \texttt{check\_tangent\_contact\_transfer.py} uses rational
+power series and integer Hermite normal form. It checked 1,120
+leading coefficient groups on 112 plane equations, including
+280 layers where the denominator bound is attained. It also
+checked 1,575 polynomial shifts at prime powers, including
+1,050 with equality in both directions. For nine comparison
+curves $F(X)=cF(Y)$ with other integral multipliers, it tested
+31 leading coefficient groups with curve contacts, the corresponding
+Gram identities and 74 prime-by-layer divisibilities. Counts
+overlap. No comparison pair has quotient four. Separate checks
+covered the scaled quotient-four branches at 102 local choices
+and the numerical margins for all three rows of Theorem~\ref{explicit}
+using rational logarithm enclosures. These finite controls leave
+the proofs and their asymptotic inputs subject to review.
+
+The order-preserving divisibility, the denominator descent
+\eqref{drop}, the degree and coefficient combination of
+Theorem~\ref{main}, the tangent alternatives and the higher
+successive minimum estimates are proposed here for review.
+The earlier work already gives the transfer back to a grid
+coefficient, the dimension obstruction for simple interpolation,
+the prime-count refinement, and the reduced-point projection
+calculation. The present proofs separate their roles.
+Literature priority is unassessed.
+
+The remaining issue in the degree-below-$k$ approach is to
+preclude a double base point off the grid for the \emph{entire}
+short space. The dimension bound does not do so. Even the
+matching last-minimum formula in the higher-multiplicity case
+is compatible with the known lower bound. No individual length
+or uniform impossibility is established in this note.
+
+\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{2pt}
+\bibitem{runge} Project Part IX,
+\texttt{lengths/part9/Positive-Runge-Tails.tex}, Theorem 2,
+especially its explicit inequality (4). Use starts $m-1,n-1$
+there. For the distinct-prime refinement see also Part XL,
+\texttt{lengths/part40/Supercritical-Energy.tex}.
+\bibitem{ambient} Project note,
+\texttt{lengths/adelic/Ambient-Jet-Heights.tex},
+Theorems 1, 4 and 8. For earlier simultaneous interpolation see
+\texttt{lengths/part41/Projected-Newton-Lattices.tex}.
+\bibitem{residual} Project notes,
+\texttt{lengths/adelic/Residual-Multiplicity-Certificates.tex}
+and \texttt{lengths/adelic/Multiplicity-Transfer.tex}.
+\bibitem{last} Project Part LXVIII,
+\texttt{lengths/part68/Last-Minimum.tex}, Theorem 1
+and its degree-$e$ rank input.
+\bibitem{separate} Project Part LXIV addendum,
+\texttt{lengths/part64/Separating-Primes.tex}, using
+K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao and J. Ter\"av\"ainen,
+\emph{Singmaster's conjecture in the interior of Pascal's triangle},
+\href{https://arxiv.org/abs/2106.03335}{arXiv:2106.03335},
+Proposition 1.12(i) of the arXiv text.
+\bibitem{rosser} J. B. Rosser and L. Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois J. Math. 6 (1962), 64--94,
+\href{https://doi.org/10.1215/ijm/1255631807}{Corollary (3.12), p.~69}.
+\end{thebibliography}
+\end{document}
+
