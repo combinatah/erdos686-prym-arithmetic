@@ -1,0 +1,932 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A common tangent for small auxiliary polynomials},
+pdfauthor={AI-assisted research for Elijah Jasper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\vol}{\operatorname{covol}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\T}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\title{A common tangent for small auxiliary polynomials\\
+\large Taylor coefficients and projected lattices in Erd\H os problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a hypothetical disjoint quotient-four point, a rank-two
+integer lattice controls the first nonzero Taylor forms of
+polynomials with prescribed plane multiplicity on the occupied
+grid. With at most $(1/4+o(1))k^2$ occupied cells we prove the existence of a
+space of dimension at least $(1/32-o(1))k^2$ spanned by small
+polynomials. They all vanish to order at least two at the candidate. Every
+quadratic term is a scalar multiple of the square of one common
+rational linear form, with zero scalars allowed. Separately, under interpolation
+with linear degree slack, we compute the leading logarithms of
+all projected successive minima in each fixed Taylor layer through
+the prescribed order. We bound the largest Smith factor and the
+real inverse norm by multiplying dual jet functionals. The integral
+lifting step remains open in general. For the double-contact lattice of
+Part LXVIII, if the only residual condition is a simple point,
+the actual last minimum has logarithm $(1/4+o(1))kH$, where
+$H=\log((n+k)/k)$, using the earlier height and spanning inputs.
+This proof draft makes no priority claim.
+\end{abstract}
+
+\section{The point and a concrete test}
+Use natural logarithms. Suppose along a sequence $k\to\infty$ that
+\begin{equation}\label{eq}
+ F(m)=4F(n),\qquad F(X)=\prod_{i=0}^{k-1}(X+i),\qquad
+ m\ge n+k,\quad n\ge1,\quad m,n\in\Z .
+\end{equation}
+Write $P=(m,n)$, $L=\log(n+k)$ and $H=L-\log k$.
+For $z=(-i,-j)$ with $0\le i,j<k$, put
+\[
+ r_z=\gcd(m+i,n+j)_{>k},\qquad S=\{z:r_z>1\},\qquad
+ q=|S|,\qquad R=\prod_{z\in S}r_z .
+\]
+The subscript retains precisely the powers of primes $p>k$.
+Each such prime dividing $F(n)$ occurs in one factor on each
+side to the same exponent. Thus the $r_z$ are pairwise coprime
+and $R=F(n)_{>k}$. Use the Euclidean coefficient norm through
+total degree $d$ in the basis
+\[
+                 E_{uv}=\binom{-X}u\binom{-Y}v,\qquad u+v\le d .
+\]
+Call a polynomial integral in this basis if these coordinates
+are integers. Write $[G]_{P,s}$ for the degree-$s$ homogeneous part
+of $G(m+U,n+V)$. A jet of order $b$ consists of all Taylor
+coefficients of degrees below $b$. Put $N_b=b(b+1)/2$.
+
+\newpage
+\begin{theorem}\label{case}
+Suppose $q\le(1/4+o(1))k^2$. Set $d=\lfloor 7k/4\rfloor$.
+Consider all polynomials $G$ integral in the displayed basis, of
+degree at most $d$, norm at most $\exp(k\sqrt{\log k})$ and
+vanishing to order at least three at every $z\in S$.
+For all sufficiently large $k$ the following hold.
+\begin{enumerate}
+\item Their rational span has dimension at least $(1/32-o(1))k^2$.
+\item Every member of the span has $[G]_{P,0}=[G]_{P,1}=0$.
+There is one nonzero integral linear form $\ell$ in $U,V$ such that
+\[
+                         [G]_{P,2}\in\Q\,\ell^2
+\]
+for the entire span. Every restriction to the line
+$\ell(X-m,Y-n)=0$ therefore has order at least three at $P$.
+\item If any such quadratic term is nonzero, one can take $\ell$
+from the lattice in \eqref{T} below with
+$\|\ell\|\le R^{3/8+o(1)}$.
+\end{enumerate}
+\end{theorem}
+This theorem needs no interpolation theorem for the grid.
+It applies to either parity under the density hypothesis.
+
+\paragraph{Height inputs.}
+The factor ratios give $m\le 2(n+k)$ and
+$k\le m-n\le(4^{1/k}-1)(n+k-1)$, hence $n\gg k^2$.
+We have
+\begin{equation}\label{heights}
+ q\log k\le\log R\le kL,\qquad
+ \log R=kH+O(k+\pi(k)L),\qquad H\ge\log k-O(1).
+\end{equation}
+Indeed $\log F(n)=kL-O(k^2/n)$. The small-prime part is a
+multiple of $k!$ since $F(n)/k!$ is integral. Removing one term
+of maximal valuation separately at each prime $p\le k$ leaves at
+most $\lfloor(k-1)/p^b\rfloor$ multiples of $p^b$ for each $b\ge1$.
+Thus this part has logarithm at most $\log((k-1)!)+\pi(k)L$.
+In particular $\log R=(1+o(1))kH$. If
+$L\le(1/2+o(1))k\log k$, the distinct labels give $q!\le R$,
+implying $q\le(1/4+o(1))k^2$ by Stirling on subsequences with
+$q\gg k^2$. This applies at sufficiently large even lengths
+using the written Part IX estimate \cite{earlier}.
+
+\section{A rank-two lattice}
+Identify $(u,v)$ with $uU+vV$. Define
+\begin{equation}\label{T}
+ \T=\{(u,v)\in\Z^2:\ r_z^2\mid u(m+i)+v(n+j)
+             \text{ for every }z=(-i,-j)\in S\}.
+\end{equation}
+After division by $r_z$, each condition is one surjective linear
+congruence modulo $r_z$. The Chinese remainder theorem gives
+$\vol\T=R$. Equivalently with $B_i=(-1)^i\binom{k-1}i$ require
+\[
+                    r_z\mid 4B_i u+B_j v .
+\]
+In fact $F'(-i)=(k-1)!/B_i$ and expansion of \eqref{eq} modulo
+$r_z^2$ gives $B_j(m+i)\equiv4B_i(n+j)\pmod{r_z^2}$.
+Both divided offsets are units modulo $r_z$ by equality of
+valuations. See also the first-order congruence in \cite{vertex}.
+
+Take a shortest vector $\ell$ of $\T$. It is primitive in $\T$.
+Extend it to a basis $\ell,h$ and subtract an integer multiple of
+$\ell$ from $h$ to make its parallel component at most
+$\|\ell\|/2$ in absolute value. The sine of the angle is at
+least $\sqrt3/2$. Thus
+\[
+ 1\le \lambda=\|\ell\|\le \nu=\|h\|,\qquad
+ R\le\lambda\nu\le 2R/\sqrt3.
+\]
+Write $\Sym^s\T$ for the lattice of binary forms spanned over
+$\Z$ by $\ell^{s-j}h^j$, $0\le j\le s$. Use the ordinary monomial
+coefficient norm on these forms. For real $c_j$,
+\begin{equation}\label{condition}
+ \left\|\sum_{j=0}^s c_j\ell^{s-j}h^j\right\|
+ \asymp_s \max_j |c_j|\lambda^{s-j}\nu^j .
+\end{equation}
+Indeed the matrix with normalized columns and its inverse have
+bounded norms, so the same holds on forms of fixed degree.
+
+\begin{lemma}\label{leading}
+Fix $a\ge1$, $0\le s\le a$, $d=O(k)$. Suppose $G$ is integral
+in the binomial basis and has orders at least $a$ on $S$ and
+at least $s$ at $P$. For an integer $B$ depending only on
+$k,d,s$ with $\log B=O_s(k)$ we have
+\begin{equation}\label{incl}
+               B[G]_{P,s}\ \in\ R^{a-s}\Sym^s\T .
+\end{equation}
+Moreover for fixed $s$, even without vanishing,
+\begin{equation}\label{size}
+                 \|[G]_{P,s}\|\le \|G\|\exp(dH+O_s(k)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $p>k$ dividing $r_z$ and put $e=v_p(r_z)$.
+After an invertible linear change over $\Z_p$, the displacement
+$P-z$ has coordinates $(p^e,0)$. In these coordinates $U,V$
+at $P$, the lattice $\T\otimes\Z_p$ has basis $p^e U,V$.
+The polynomial $d!G$ has ordinary integer coefficients and is
+in $(U+p^e,V)^a$ over $\Z_p$ by its vanishing at $z$.
+The coefficient polynomial of $V^j$, $j\le s$, is divisible
+by $(U+p^e)^{a-j}$ and by $U^{s-j}$. The former has nonzero
+constant term, so the quotient by the former is still divisible
+by the latter. Thus the coefficient of $U^{s-j}V^j$ in $d!G$
+is divisible by $p^{e(a-j)}$, precisely the required bound.
+The argument uses the vanishing of all lower Taylor layers at $P$.
+
+Write $M_d=\lcm(1,\ldots,d)$ with $M_0=1$. For integral $w$,
+\[
+ \binom{w+T}u=\sum_{l=0}^u\binom{w}{u-l}\binom Tl,\qquad
+ \binom Tl=\frac{(-1)^{l-1}T}{l}
+       \prod_{i=1}^{l-1}(1-T/i)\quad(l>0).
+\]
+This clears degree-$s$ Taylor denominators by $M_d^s$ at every
+integer point. Hence $B=(d!)_{>k}M_d^s$ works at every prime,
+including those not dividing $R$. Its logarithm is $O_s(k)$
+by the Chebyshev bound $\log M_d=O(d)$ and bounded exponents
+above $k$ for $d=O(k)$. On the complex unit bidisc about $P$
+each basis element has modulus at most
+$(C(n+k))^{u+v}/(u!v!)$ for a fixed $C$. With $w=u+v$ this is
+at most $\exp(wH+O(k))$ by $1/(u!v!)\le2^w/w!$ and Stirling.
+Cauchy's estimate and the polynomial number of basis elements
+give \eqref{size}.
+\end{proof}
+
+\section{Forcing a common factor}
+\begin{theorem}\label{factor}
+Fix $a\ge1$, $\beta>0$ and $d\le\beta k$. For polynomials of
+Lemma~\ref{leading} with $\log^+\|G\|=o(kH)$ uniformly, write
+$B[G]_{P,s}=R^{a-s}\sum_{j=0}^s c_j\ell^{s-j}h^j$.
+Every nonzero coefficient satisfies
+\begin{equation}\label{bound}
+ a-s+(s-j)\alpha+j(1-\alpha)\le\beta+o(1),\qquad
+ \alpha=\frac{\log\lambda}{\log R}\in[0,1/2+o(1)].
+\end{equation}
+In particular, if $\beta<(a+1)/2$, each polynomial either has
+order at least $a$ at $P$ or its first nonzero form is divisible
+by the same $\ell^{\lceil a/2\rceil}$ over $\Q$.
+All these polynomials vanish to order at least $\lceil a/2\rceil$
+at $P$.
+\end{theorem}
+\begin{proof}
+Since $c_j$ is integral, \eqref{condition} and Lemma~\ref{leading}
+give $R^{a-s}\lambda^{s-j}\nu^j\ll_s B\|[G]_{P,s}\|$ whenever
+$c_j\ne0$. Use \eqref{size} and \eqref{heights} to obtain
+\eqref{bound}. For $s\le a-1$ its left side is at least
+\[
+              \min\{a-s+j,\ a-s/2\}-o(1).
+\]
+The second alternative is at least $(a+1)/2$ before the error.
+Hence $s-j>(a-1)/2$ is necessary. Apply this to the first
+nonzero layer if it is below $a$.
+\end{proof}
+
+\paragraph{Counting independent small polynomials.}
+For $d=\lfloor\beta k\rfloor$ put
+$N=\binom{d+2}{2}$ and $r=N_a q$. Multiply the order-$a$ jet
+rows on $S$ by $M_d^a$. Entries are integral with absolute value
+at most $\exp(O_a(k))$ for fixed $\beta$ by the binomial identity in
+Lemma~\ref{leading}, since the coordinates of the grid have size
+at most $k$ and $\binom Tl$ has coefficient one-norm one for
+$l>0$. Take the box $\{0,\ldots,J\}^N$ with
+$J=\lfloor\exp(k\sqrt{\log k})/\sqrt{N}\rfloor$.
+There are at most $(J+1)^r\exp(O_a(kr))$ different images.
+Differences inside a largest fiber satisfy the grid conditions
+and the stated norm bound. If they span dimension $u$, projection
+onto $u$ suitable coordinates is injective on the fiber, giving
+\[
+       (J+1)^u\ge (J+1)^{N-r}\exp(-O_a(kr)),\qquad
+       u\ge N-r-O_a(k^2/\sqrt{\log k}).
+\]
+Thus for any $\rho<(a+1)/(4a)$ and $q\le\rho k^2$, one can take
+$\sqrt{a(a+1)\rho}<\beta<(a+1)/2$ and obtain $\gg k^2$ independent
+polynomials subject to Theorem~\ref{factor}. This uses no
+rank assumption on the grid.
+
+\begin{proof}[Proof of Theorem~\ref{case}]
+Take $a=3$, $\beta=7/4$. The dimension bound is
+$(49/32-6/4-o(1))k^2$. Theorem~\ref{factor} forces order
+at least two. In degree two the only possible term is a multiple
+of $\ell^2$. For that term to occur, \eqref{bound} gives
+$1+2\alpha\le 7/4+o(1)$. The vanishing and the quadratic
+restriction are linear conditions, so hold on the entire span.
+\end{proof}
+
+\paragraph{The Hessian condition.}
+For any two members $G_1,G_2$ of this span the Hessian at $P$
+of every pencil member $uG_1+vG_2$ has zero determinant.
+Indeed the possible Hessians are multiples of one matrix of
+rank one. Thus a single nondegenerate quadratic part, or two
+independent quadratic parts, would suffice to exclude a proposed
+point for sufficiently large $k$ under the stated hypotheses.
+The argument allows all quadratic terms to vanish.
+
+
+
+\subsection*{A version with no asymptotic cutoff}
+Here is an explicit test valid at every $k\ge2$. Keep
+\eqref{eq} for a single pair, take any $d\ge1$ and a positive
+integer $J$. Define
+\[
+ \begin{split}
+ B_*&=(d!)_{>k} M_d^2,\qquad
+ T_*= B_* J\sum_{w=0}^d\frac{(2(m+d+1))^w}{w!},\\
+ N&=\binom{d+2}2,\qquad C_*=4^{k-1}M_d^2 .
+ \end{split}
+\]
+Consider all binomial-integral $G$ of degree at most $d$ and
+coefficient \emph{sup} norm at most $J$ with order at least
+three on $S$. If
+\begin{equation}\label{finite}
+                             5T_*^2<R^4 ,
+\end{equation}
+their values and gradients vanish at $P$, and their quadratic
+parts are all rational multiples of the same square of a
+rational linear form. In particular, finding two such polynomials
+with independent quadratic parts excludes the proposed pair.
+The dimension of their rational span is at least
+\[
+       N-6q\,\frac{\log(1+2NJC_*)}{\log(J+1)} .
+\]
+The dimension lower bound may be vacuous. The test is still
+valid if $m$ in $T_*$ is replaced by $2(n+k)$ and the right
+side of \eqref{finite} uses the fourth power of the lower bound
+$F(n)/((k-1)!(n+k-1)^{\pi(k)})$ for $R$.
+
+\begin{proof}
+On the complex unit bidisc about $P$, each basis element has
+modulus at most $(m+d+1)^{u+v}/(u!v!)$. Summing and applying
+Cauchy's estimate bounds each Taylor coefficient of $B_* G$
+by $T_*$. The divisibilities in the proof of Lemma~\ref{leading}
+are exact for all $d,k$ with $B_*$ in degrees zero through two.
+The constant is a multiple of $R^3$ and hence zero, and then
+the linear coefficients are multiples of $R^2$ and hence zero.
+Now the quadratic parts of $B_*G$ belong to $R\Sym^2\T$.
+For two such forms $Q=aU^2+bUV+cV^2$ and $Q'$ write
+\[
+             D(Q,Q')=bb'-2(ac'+a'c).
+\]
+This is the polarization of the discriminant. A linear change
+of variables multiplies it by the square of the determinant,
+as follows by taking the determinant of the symmetric matrix
+of a quadratic and polarizing. Thus $D(Q,Q')$ is divisible by
+$R^4$, two powers from the scalar factors and two from the
+basis determinant of $\T$. Its modulus is at most $5T_*^2$.
+It vanishes for every pair, including identical forms. A nonzero
+one is therefore a scalar times a rational square. After changing
+coordinates to make it a multiple of $U^2$, pairing with it forces
+$c'=0$ for every other form and the individual discriminants
+then force $b'=0$. This also proves the claim when some forms
+are zero. If all are zero any line works.
+
+Finally the order-three grid entries cleared by $M_d^2$ are
+bounded by $C_*$ by the binomial expansion in Lemma~\ref{leading}.
+There are at most $(1+2NJC_*)^{6q}$ images of the coefficient
+box $\{0,\ldots,J\}^N$. The fiber argument above gives the
+dimension bound.
+\end{proof}
+
+\section{Controlling the grid interpolation matrices}
+We turn to upper bounds in the space of projected coefficients.
+They use additional hypotheses. Keep $a$ fixed and $S$ nonempty,
+and write $r=N_a q$. For $u\le d$ let $A_u$ be the matrix of
+jets of order $a$ on $S$ in the binomial basis through degree $u$,
+all multiplied by the same $C=M_d^a$. Let $r_*$ be the maximal
+number of points of $S$ on one horizontal row. Assume that for
+fixed $\eta>0$ and $C_0$,
+\begin{equation}\label{slack}
+ \operatorname{rank}_{\Q} A_e=r,\qquad
+ \max(e,ar_*)+\eta k\le D,\qquad D+\eta k\le d\le C_0 k .
+\end{equation}
+Constants may depend on $a,\eta,C_0$ and fixed Taylor orders.
+Equation \eqref{eq} is unnecessary for the next theorem.
+Denote the positive Smith factors in increasing divisibility
+order by $s_i(A)$.
+
+\begin{theorem}\label{dual}
+Under \eqref{slack}, the least positive singular value $\sigma$
+of $A_D$ and its largest Smith factor $\tau=s_r(A_D)$ satisfy
+\[
+      \log^+(1/\sigma)\ll k+q,\qquad
+      \log\tau\ll k\log k+q .
+\]
+\end{theorem}
+The key is to multiply a functional on jets before taking its
+transpose image. A functional giving very small output must
+already be substantial on linearly many distinct rows.
+
+\begin{proof}
+Take $t=\lfloor c k\rfloor$ with $c>0$ sufficiently small that
+$t<k$, $e+t\le D$ and $a(r_*+t)\le D$.
+Use the sup norm on vectors of jet functionals, allowing
+polynomial factors in $k$ when converting Euclidean norms.
+At each prime use the maximum $p$-adic absolute value with
+$|p|_p=p^{-1}$. Put $V_p=v_p((d+k)!)$.
+
+\smallskip\noindent\emph{Step 1. Testing a small set of rows.}
+Select at most $t$ horizontal rows and a point $z_0=(x_0,y_0)$
+of $S$ on them. There is a polynomial of degree $\le D$ with
+any one raw jet coordinate equal to one at $z_0$ and all other
+jet coordinates on the selected rows zero. Form the product
+\[
+ B_0=\prod_{\substack{y\ {\rm selected}\\y\ne y_0}}(Y-y)^a
+     \prod_{\substack{(x,y_0)\in S\\x\ne x_0}}(X-x)^a .
+\]
+Multiply it by the truncation, through degree $a-1$, of the
+desired monomial divided by $B_0$ at $z_0$. The resulting degree
+is at most $a(r_*+t)$. For the real estimate normalize each
+linear factor by $k$. On a complex box of radius a fixed
+multiple of $k$ around the origin, the normalized product is
+bounded by $\exp(O(k))$. Its value at $z_0$ has modulus at least
+$\exp(-O(k))$, since each nonzero distance occurs at most twice
+per axis before taking powers and
+$\sum_{i\le k}\log(k/i)=O(k)$. Cauchy's estimate and the fixed
+truncation give the same exponential upper bound for the test
+polynomial and all required grid jet entries. Its binomial
+coordinates are bounded by $\exp(O(k))$ by finite differences
+at points of $\{0,-1,\ldots,-D\}^2$.
+
+At a finite prime use the unscaled product. The product of the
+distinct signed coordinate differences on either axis divides
+$(k-1)!$ up to sign, because at offset $i$ it divides
+$i!(k-1-i)!$. Thus $v_p(B_0(z_0))\le 2a V_p$.
+Inverting the fixed truncation by a finite geometric series
+bounds the polynomial's ordinary and binomial coefficients
+and its jets by $p^{O_a(V_p)}$. The conversion to binomial
+coordinates uses integral finite differences.
+
+Let $w$ be a jet functional of norm one. Apply these tests at a
+coordinate of maximal modulus, using selected rows that contain
+that coordinate. The pairing with $A_D$ on the test polynomial
+is $C$ times this coordinate plus the contribution from outside
+the selected rows. Consequently there is a fixed $K$ with the
+following implication. If $\|A_D^T w\|<\exp(-Kk)$ at the real
+place, there are at least $t+1$ distinct rows each having a
+coordinate of $w$ of modulus $\ge\exp(-Kk)$. At $p$ the same
+holds with thresholds $p^{-K V_p}$ and nonarchimedean norms.
+Indeed otherwise select all rows meeting the threshold. The
+bounds just proved, with $v_p(C)\le a V_p$, make the outside
+contribution and the test pairing both smaller than the maximal
+term (less than half of it at the real place). For $V_p=0$
+the strict inequality for the outside contribution suffices.
+
+\smallskip\noindent\emph{Step 2. Multiplication on the dual side.}
+Assume we are in the small-output case of Step 1, and choose
+$t+1$ such rows. For a polynomial $f(Y)$ of degree at most $t$,
+define $w_f$ by pairing $w$ with the product of $f$ and the
+input jet at each point, truncated below order $a$.
+Use coefficients in powers of $Y/k$ over $\R$ and powers of $Y$
+over $\Q_p$. For every coefficient vector of norm one,
+\[
+ \begin{array}{ll}
+ \|w_f\|\ge\exp(-O(k)),&
+ \|A_e^T w_f\|\le\exp(O(k))\|A_D^T w\| \quad\text{over }\R,\\[2pt]
+ \|w_f\|_p\ge p^{-O(V_p)},&
+ \|A_e^T w_f\|_p\le\|A_D^T w\|_p \quad\text{over }\Q_p .
+ \end{array}
+\]
+For the lower bounds apply univariate Lagrange interpolation
+at the selected row coordinates. At the real place the inverse
+evaluation matrix on the scaled nodes has entries $\exp(O(k))$
+by the same distance product bound and the coefficient norm of
+a product of $t$ linear factors. At $p$ the unscaled inverse
+has entries of norm at most $p^{V_p}$. Hence at some selected
+row $f$ has modulus at least $\exp(-O(k))$, respectively
+$p^{-V_p}$. Multiplication by its jet at the corresponding
+large coordinate's point is invertible, with inverse bounded
+by $\exp(O(k))$, respectively $p^{O(V_p)}$, by truncated
+reciprocation. This works on the dual also.
+For the upper bounds, multiplying each degree-$e$ binomial basis
+element by $f$ gives a degree-$D$ expansion with coefficients
+bounded by $\exp(O(k))$ over $\R$, by finite differences.
+They are $p$-integral at $p$ since all values at the integer
+nodes are $p$-integral. Pairing with $w$ gives the assertion.
+
+\smallskip\noindent\emph{Step 3. Counting small directions.}
+Over $\R$ take a left singular vector for $\sigma$, normalized
+to sup norm one. If Step 1 does not apply, $\sigma\ge\exp(-O(k))$.
+Otherwise Step 2 gives a subspace of dimension $t+1$ with
+output-to-input ratio for $A_e^T$ at most $\exp(O(k))\sigma$.
+There are at least $t+1$ singular values this small by min--max.
+Their product with all the other singular values is at least
+one by full rank and integrality, and each of the others is at
+most $\exp(O(k))$. This gives
+$\log(1/\sigma)\ll k+kr/(t+1)\ll k+q$ as an upper bound.
+
+At $p$ choose a primitive left Smith functional with
+$\|A_D^Tw\|_p=p^{-v_p(\tau)}$. In the small-output case
+$r\ge t+1$. Intersect the span of the $w_f$ with the subspace
+spanned by the first $r-t$ Smith domain vectors of $A_e^T$
+over $\Q_p$. Their dimensions sum to $r+1$. Take a nonzero
+intersection vector, scaling $f$ to have coefficient norm one.
+The Smith changes of basis preserve the $p$-adic sup norm,
+so Step 2 gives
+\[
+ p^{-v_p(\tau)}\ \ge\ \|A_e^Tw_f\|_p
+ \ \ge\ p^{-v_p(s_{r-t}(A_e))}\|w_f\|_p .
+\]
+Thus $v_p(\tau)\le v_p(s_{r-t}(A_e))+O(V_p)$, including the
+case of large output by Step 1. If $r\le t$, use only Step 1,
+which gives $v_p(\tau)=O(V_p)$ directly. The product of the
+Smith factors of $A_e$ divides a nonzero maximal minor of
+modulus $\exp(O(kr))$ by Hadamard's inequality. Since the last
+$t+1$ factors are multiples of $s_{r-t}(A_e)$ when defined,
+$\log s_{r-t}(A_e)\ll kr/(t+1)\ll q$. Finally
+$\sum_p V_p\log p=\log((d+k)!)=O(k\log k)$.
+\end{proof}
+
+\section{The integral image at the point}
+Assume \eqref{eq} and \eqref{slack}. Define the coefficient
+lattices and the two images
+\[
+ \begin{split}
+ \Lambda&=\ker_{\Z} A_d,\qquad
+ \Lambda_s=\{G\in\Lambda:\ord_PG\ge s\},\\
+ \J_b&=\{G(P+(U,V))\bmod (U,V)^b:G\in\Lambda\},\\
+ \LL_s&=\{[G]_{P,s}:G\in\Lambda_s\}.
+ \end{split}
+\]
+In the notation $G(P+(U,V))$, addition is coordinatewise.
+Use ordinary Taylor coefficient coordinates on the images.
+The order $b\ge1$ is fixed. The following local calculation
+also exhibits the source of the common tangent.
+
+\begin{lemma}\label{local}
+In $\mathcal B_b=\Z_p[U,V]/(U,V)^b$ put
+$I_z=(U+m+i,V+n+j)^a\mathcal B_b$ for $z=(-i,-j)\in S$.
+For all large $k$,
+\begin{equation}\label{sand}
+   \tau\bigcap_{z\in S} I_z\ \subseteq\
+   \J_b\otimes\Z_p\ \subseteq\ (d!)^{-1}\bigcap_{z\in S} I_z .
+\end{equation}
+If $p>k$, the index of the intersection in $\mathcal B_b$ is
+$p^{C_{a,b}v_p(R)}$, where
+\[
+              C_{a,b}=\sum_{j=0}^{b-1}(a-j)_+(b-j).
+\]
+If $p\le k$, it contains $p^{(a+b-1)w_p}\mathcal B_b$, where
+$w_p=\max_{z\in S}\min(v_p(m+i),v_p(n+j))$.
+\end{lemma}
+\begin{proof}
+The right inclusion follows by clearing ordinary coefficients.
+For the left one, the Smith factor $\tau$ gives degree-$D$
+polynomials $L_z$ integral in the binomial basis whose raw
+jets are the constant $\tau$ at $z$ and zero at all other
+points of $S$. Indeed request $C\tau$ in the corresponding
+constant row of $A_D$ and zero elsewhere. Write
+$L_0^*=\tau-\sum_zL_z$.
+For $u\in\bigcap_z I_z$, lift it separately at each $z$ to a
+polynomial $U_z\in(X+i,Y+j)^a$ over $\Z_p$ of degree at most
+$a+b-1$. Take the degree-$a$ generators of this ideal and
+truncate their multipliers at $P$ below degree $b$.
+Also lift $u$ arbitrarily to an ordinary polynomial $U_0^*$
+of degree $<b$. Then
+\[
+                      L_0^*U_0^*+\sum_z L_z U_z
+\]
+has the required grid vanishing and jet $\tau u$ at $P$.
+Its degree is at most $D+a+b-1\le d$. Its binomial coefficients
+are $p$-integral by finite differences. The kernel over $\Z_p$
+is the scalar extension of the integer kernel by Smith form.
+
+For each $z$ set $e_z=\min(v_p(m+i),v_p(n+j))$ and straighten
+its displacement as in Lemma~\ref{leading}. The ideal then has
+in its $V^j$ coordinate exactly
+\[
+                 (U+p^{e_z})^{(a-j)_+}\Z_p[U]/U^{b-j}.
+\]
+Indeed the generators with $V$-exponent at most $j$ give that
+ideal and its indicated generator occurs. The coordinate index
+is the determinant of triangular multiplication. If $p>k$,
+at most one $e_z$ is positive, proving the index formula.
+For any $p$, the inverse of $(U+p^{e_z})^a$ truncated at
+degree $b-1$ has denominators dividing $p^{(a+b-1)e_z}$,
+by the negative binomial formula. This proves the last claim.
+\end{proof}
+
+\begin{theorem}\label{image}
+Let $\mathcal E=q+k\log k+\pi(k)L$. For each fixed $b$,
+\[
+              \log\vol\J_b=C_{a,b}\log R+O(\mathcal E).
+\]
+For $0\le s\le a$ and $0\le j\le s$, writing $\mu_i$ for
+Euclidean successive minima in increasing order,
+\begin{equation}\label{minima}
+ \log\mu_{j+1}(\LL_s)=(a-s)\log R+(s-j)\log\lambda+
+                                  j\log\nu+O(\mathcal E).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For the upper bound on covolume use the left inclusion of
+\eqref{sand} and Theorem~\ref{dual}. The small primes cost
+$O_{a,b}(\pi(k)L)$ since $w_p\log p\le L$. For the lower bound
+use the right inclusion at $p>k$, losing $O_b(k)$ in the
+logarithm. For $p\le k$ use the Taylor denominator $M_d^b$
+instead, again losing $O_b(k)$. The log covolume of a rational
+full-rank lattice is the sum over primes of the valuations of a
+basis determinant times $\log p$.
+
+For the layer formula let $b=s+1$ and intersect the local
+images with the subspace of pure degree $s$. This intersection
+commutes with scalar extension by clearing denominators and
+using Smith form on the lower Taylor coefficients.
+At $p>k$ the pure layer of $\bigcap I_z$ is exactly
+$R^{a-s}\Sym^s\T\otimes\Z_p$.
+Indeed in the $V^j$ coordinate the lower powers of $U$ must
+vanish, so that the multiplier of $(U+p^{e_z})^{a-j}$ is
+divisible by $U^{s-j}$ in the truncation. Conversely such a
+multiplier realizes every allowed top coefficient.
+Consequently, for $B$ as in Lemma~\ref{leading} and
+$B'=\tau\prod_{p\le k}p^{(a+s)w_p}$, we have globally
+\[
+ B'R^{a-s}\Sym^s\T\ \subseteq\ \LL_s\
+                  \subseteq\ B^{-1}R^{a-s}\Sym^s\T .
+\]
+The logarithms of both scalars are $O(\mathcal E)$.
+Equation \eqref{condition} gives the successive minima of
+$\Sym^s\T$ up to constants by comparison with a diagonal
+lattice of increasing side lengths. This proves \eqref{minima}.
+\end{proof}
+
+\section{What projection costs}
+Let $K_s=\Lambda_s\otimes\R$, including $K_0=\ker_\R A_d$.
+All orthogonal projections here use the Euclidean binomial
+coefficient norm. Write $\mathcal P_s$ for the projection of
+$\Lambda_s$ to $K_s\ominus K_{s+1}$ and $\mathcal Q_b$ for the
+projection of $\Lambda$ to $K_0\ominus K_b$. They are lattices
+because the subspaces are rational.
+
+\begin{theorem}\label{projected}
+Under \eqref{eq} and \eqref{slack}, for fixed $b\ge1$ and
+$0\le j\le s\le a$,
+\begin{align}
+ \log\vol\mathcal Q_b
+      &=(C_{a,b}k-N_b d)H+O(\mathcal E),\label{volp}\\
+ \log\mu_{j+1}(\mathcal P_s)
+      &=(a-s)\log R+(s-j)\log\lambda+j\log\nu-dH
+                       +O(\mathcal E).\label{smin}
+\end{align}
+In particular, the spacing in the single evaluation direction is
+\begin{equation}\label{single}
+             \log\mu_1(\mathcal P_0)=(ak-d)H+O(\mathcal E).
+\end{equation}
+\end{theorem}
+\begin{proof}
+We claim that all the positive singular values of order-$b$
+Taylor evaluation $J_b$ at $P$ on $K_0$ lie between
+$\exp(dH-O_b(q+k+L))$ and $\exp(dH+O_b(k))$, and that the map
+is onto. The upper bound is \eqref{size}. For the lower one
+start with the $N_b$ polynomials, $i+j<b$,
+\[
+  G_{ij}=\binom{-Y}{d-i-j}
+    \left(\frac{X-m}{n+k}\right)^i
+    \left(\frac{Y-n}{n+k}\right)^j .
+\]
+Their binomial coefficient norms and the norms of their cleared
+grid jets are bounded by $\exp(O_b(k))$ by finite differences
+and estimates on unit bidiscs at the grid. In increasing total
+order the jet matrix at $P$ is triangular. Its diagonal moduli are
+$\binom{n+d-i-j-1}{d-i-j}(n+k)^{-i-j}$, at least
+$\exp(dH-O_b(k+L))$ since $n\gg k^2$ and $d=O(k)$.
+All entries are bounded by $\exp(dH+O_b(k))$. The determinant
+and the fixed matrix size therefore give a least singular value
+at least $\exp(dH-O_b(k+L))$.
+
+Subtract from each $G_{ij}$ a real correction of degree $\le D$
+with the same grid jets. By Theorem~\ref{dual} its coefficient
+norm can be taken at most $\exp(O_b(k+q))$.
+At $P$ the correction has jet norm at most
+$\exp(DH+O_b(k+q))$. This perturbation is negligible relative to
+the preceding least singular value, since
+\[
+    (d-D)H\ge\eta kH,\qquad
+    q+k+L=o(kH)
+\]
+by \eqref{heights}. The corrected polynomials have coefficient
+norm at most $\exp(O_b(k+q))$. Inverting their jet matrix gives
+a real right inverse of norm at most
+$\exp(-dH+O_b(k+q+L))$, as claimed.
+
+The same bounds apply to degree-$s$ homogeneous evaluation on
+$K_s$ by applying this right inverse to a pure last layer with
+$b=s+1$. The respective maps are isomorphisms on the orthogonal
+complements of their kernels and carry the projected lattices
+onto $\J_b$ and $\LL_s$. Divide the covolume by the product of
+the positive singular values in the first case. In the second,
+bound each successive minimum using the operator norm and the
+inverse norm. Now use Theorem~\ref{image} and \eqref{heights}.
+\end{proof}
+
+\paragraph{Range of the asymptotic.}
+The error $\mathcal E=o(kH)$ when $L/\log k\to\infty$.
+The Part LXIV separating-primes argument \cite{separate}
+gives this condition along any sequence of hypothetical
+representations, using the prime equidistribution input of
+\cite{primes}. Indeed if $L=O(\log k)$ along a subsequence
+then both starts are polynomial in $k$, and that argument
+provides a prime above $k$ dividing exactly one block. In the
+indexing of \cite{separate} subtract one from both starts.
+The formulas with the displayed $O(\mathcal E)$ error and
+Theorem~\ref{case} do not require this prime theorem.
+
+For sufficiently large even lengths one may obtain
+\eqref{slack} for some fixed $a$ and $d<ak$ as follows.
+Use the Part IX bound and the grid result \cite{grid}.
+Any line meeting the grid in more than $(k+1)/2$ points
+has primitive direction of sup norm one. Its labels multiply
+to a divisor of one fixed block term or one fixed positive
+sum or difference of terms, at most $4(n+k)$. Thus any such
+line contains at most $(L+\log 4)/\log k$ occupied points.
+The density and line tests of \cite{grid}, Theorem 7, apply
+with $\rho=0.26$ and $\xi=1/3$. That result gives full row
+rank at $e=\lfloor(1-2\epsilon)ak\rfloor$ for fixed $a$ and
+some $0<\epsilon<1/20$. Take
+$D=\lfloor(1-3\epsilon/2)ak\rfloor$ and
+$d=\lfloor(1-\epsilon)ak\rfloor$. The row bound above gives
+\eqref{slack} for small fixed $\eta$. This application is
+separate from Theorem~\ref{case}. It does not assert interpolation
+with slack at $a=3,d=\lfloor7k/4\rfloor$.
+
+\paragraph{What the projection leaves open.}
+For example $C_{a,2}=3a-1$, whereas separate coordinate
+divisibility gives only $a+2(a-1)=3a-2$.
+For $b=1$ the evaluation image is $g\Z$ for a positive integer
+$g$, and the spacing in \eqref{single} is exactly
+$g/\|J_1|_{K_0}\|$. A coefficient vector attaining this projected
+spacing can have an arbitrarily large component in $K_1$ as
+one varies the lift. For the ambient lattices the estimates alone give no suitably small
+integral representative. Even a short representative of the
+predicted projected size would be consistent with the forced
+lower bound. An impossibility proof by this route needs a
+strictly stronger upper bound derived independently of the
+hypothetical point, or an exclusion of the common zero and
+tangent conditions. Neither has been proved here.
+
+
+\section{An actual last minimum in the simple-point case}
+We now apply the dual argument to the different lattice of
+Part LXVIII \cite{earlier}, retaining its precise integral basis.
+Here only the value and the derivative tangent to the curve
+are prescribed. Keep $X,Y$ in our zero-based indexing and put
+$Z=1-X$, $W=1-Y$ to implement the index change in that note.
+On the curve $F(X)=4F(Y)$ we have
+$\binom{Z-1}k=4\binom{W-1}k$.
+Through degree $u<2k$ take the basis
+\[
+ \binom Zi\binom Wj\binom Wk^v,\qquad
+ 0\le i,j<k,\quad v\in\{0,1\},\quad i+j+kv\le u .
+\]
+Let $A^c_u$ record at $z=(-i,-j)\in S$ the value and the
+derivative $4B_i\partial_X+B_j\partial_Y$, multiplying both
+rows by $M_d$. These are integral matrices of entry size
+$\exp(O(k))$ by the binomial identity and the product rule.
+Use $\Lambda^c=\ker_\Z A^c_d$, and let $\lambda_{\rm last}$
+be the smallest sup norm giving a rational spanning set of
+$\Lambda^c\otimes\Q$ from $\Lambda^c$.
+
+\begin{theorem}\label{curve}
+Assume \eqref{eq}, $3q\le k^2$, and
+\[
+ d=\lfloor 7k/4\rfloor,\qquad e=d-\lfloor k/40\rfloor,\qquad
+           \operatorname{rank}_{\Q} A^c_e=2q .
+\]
+Write $g_c$ for the positive generator of all values of
+$\Lambda^c$ at $P$ and $w_c$ for the orthogonal projection of
+the evaluation row onto $\ker_{\R}A^c_d$. Then
+\begin{align}
+ \log g_c &=2\log R+O(\mathcal E),&
+ \log\|w_c\|&=dH+O(k+q),\label{cg}\\
+ \log(g_c/\|w_c\|)&=(2k-d)H+O(\mathcal E).\label{cratio}
+\end{align}
+Suppose further that the subspace of $\ker_\R A^c_d$ vanishing
+at $P$ is spanned by members of $\Lambda^c$ of norm
+$\exp(O(k+q))$. Then the actual last minimum satisfies
+\begin{equation}\label{clast}
+                 \log\lambda_{\rm last}=(2k-d)H+O(\mathcal E).
+\end{equation}
+In particular its leading constant on the $kH$ scale is $1/4$
+when $L/\log k\to\infty$.
+\end{theorem}
+
+The rank hypothesis is the degree-$e$ vanishing result used in
+Part LXVIII. With the inputs of that note, the additional
+spanning hypothesis holds if the residual common zero scheme
+of its short sections at degree $e$ and fixed sufficiently
+large budget constant consists solely of the reduced point $P$.
+Indeed the product-span theorem there gives precisely that
+hyperplane in degree $d$. The estimates \eqref{cg}--\eqref{cratio}
+require no assumption on this residual scheme.
+
+\begin{proof}
+We give the details of the changes to Theorem~\ref{dual}.
+First convert a polynomial of degree $\le d$ given in the full
+binomial basis in $Z,W$ to the displayed curve basis.
+The identity
+\[
+             \binom{T}{k+s}=\binom Tk
+                      \binom{T-k}s\bigg/\binom{k+s}k
+\]
+introduces a denominator dividing $M_d$, since the factorial
+valuation formula for $\binom{k+s}k$ is a sum of at most
+$\lfloor\log_p d\rfloor$ zeros or ones at each prime $p$.
+First translate the $Z$ basis to $\binom{Z-1}i$ by Pascal's
+identity. For $i=k+s$ use the identity above with $T=Z-1$ and
+replace $\binom{Z-1}k$ by $4\binom{W-1}k$. The remaining
+$Z$ degree is $s<k$. Return to $\binom Zi$ in this coordinate.
+Expand the $W$ coordinate by integral finite differences and
+use the same identity with $T=W$ for high $W$ exponents, keeping
+$\binom Wk$ as a basis factor. The total degree never increases and $M_d^2$
+clears all conversion denominators. The real matrix entries
+are bounded by $\exp(O(k))$ by finite differences on intervals
+of length $O(k)$, since all translated binomials there have
+modulus at most $\exp(O(k))$. Products of integral binomial
+polynomials initially expand integrally in the full basis.
+
+Take $D=d-\lfloor k/80\rfloor$ and $t=\lfloor k/200\rfloor$.
+For Step 1 of Theorem~\ref{dual} we need tests on at most $t$
+selected rows. At the target row $y_0$ put
+\[
+ h_0(Y)=\prod_{y\ne y_0\ {\rm selected}}
+                 ((Y-y)/(y_0-y))^2,\qquad
+ G=h_0(Y)\{A(X)+(Y-y_0)B(X)\}.
+\]
+Interpolate $A$ at the occupied $x$ coordinates of this row
+to prescribe the values. If the requested tangent derivative
+at $z=(-i,-j)$ on the row is $b_i$, interpolate $B$ there to
+\[
+             B(-i)=b_i/B_j-h_0'(y_0)A(-i)
+                               -(4B_i/B_j)A'(-i).
+\]
+Both univariate degrees are at most $k-1$, and the total degree
+is at most $k+2t\le D$. Other selected rows have zero value
+and derivative. Lagrange denominators divide $(k-1)!$, and
+$B_j$ divides $M_d$ up to sign. The same distance estimates
+as before give bounds $\exp(O(k))$ on the real box and
+$p^{O(V_p)}$ on the $p$-adic coefficients and jet entries,
+including the basis conversion.
+
+In Step 2 the local data are a value and a first derivative,
+so multiplication by $f(Y)$ acts by the product rule with
+derivative $B_j f'(-j)$. The same lower bounds on the dual
+hold by triangular inversion at the row where $|f|$ is large.
+For the upper bounds the product in the curve basis now costs
+at most $M_d^2$ in denominators. Thus the $p$-adic upper bound
+of Step 2 gains at most $p^{2V_p}$, absorbed by its existing
+loss in Step 3. The matrices have $2q$ rows. We obtain
+\[
+ \log s_{2q}(A^c_D)\ll q+k\log k,\qquad
+ \log^+(1/\sigma_{\min}(A^c_D))\ll q+k ,
+\]
+where the singular value is the least positive one.
+
+For the real evaluation use $\binom Wk\binom W{d-k}$, of
+coefficient norm one, with value of modulus
+$\exp(dH+O(k))$ at $P$. Its grid jets can be cancelled using
+a degree-$D$ correction of norm $\exp(O(k+q))$ by the singular
+bound. As in Theorem~\ref{projected} the correction is negligible
+at $P$. Normalizing the resulting vector gives the lower
+estimate for $\|w_c\|$, and the factorwise binomial bound gives
+the upper one.
+
+At $p>k$ all curve basis denominators are units. Taylor
+expansion at each occupied cell and the congruence preceding
+Lemma~\ref{leading} put the displacement in the tangent direction
+modulo $r_z^2$, so $R^2\mid g_c$. For the reverse estimate set
+$\tau_c=s_{2q}(A^c_D)$. Construct the partition of
+Lemma~\ref{local} for the two tangent data, taking raw values
+$\tau_c$ and derivative zero. At each $p$, let
+\[
+             w_p=\max_{z=(-i,-j)\in S}\min(v_p(m+i),v_p(n+j)).
+\]
+At cell $z$ use as multiplier either $(X+i)^2$ or $(Y+j)^2$,
+choosing the smaller valuation at $P$, and multiply by a
+$p$-integral scalar so the result has value $p^{2w_p}$ at
+$P$. For the complementary partition member take the constant
+$p^{2w_p}$. On multiplying the sum by $M_d^2$, its curve
+coordinates are $p$-integral by the conversion above.
+The sum has zero prescribed jets and degree $\le D+2\le d$.
+Conversion preserves its value at $P$ because $P$ lies on the
+curve, and it preserves tangent data there and at the grid.
+Hence $v_p(g_c)\le v_p(M_d^2\tau_c)+2w_p$.
+Above $k$ the $w_p$ are precisely $v_p(R)$, while for $p\le k$
+we have $w_p\log p\le L$. Summing proves \eqref{cg} and
+\eqref{cratio}.
+
+Finally the orthogonal spacing is $g_c/\|w_c\|$. If the extra
+spanning hypothesis holds, choose a basis over $\R$ of the
+evaluation kernel made up of the indicated short vectors.
+Take an integral lift of the generator $g_c$ and subtract
+integer combinations of this basis to round the coordinates
+of its kernel component into $[-1/2,1/2]$. The remaining kernel
+component has norm $\exp(O(k+q))$ at most, since there are
+$O(k^2)$ basis vectors. The perpendicular component has length
+exactly the spacing. Conversely any spanning set must include
+a vector with perpendicular component at least this large.
+Euclidean and sup norms differ by a factor $O(k)$ here.
+These two estimates prove \eqref{clast}.
+\end{proof}
+
+The simple-point hypothesis gives a matching upper bound at
+the size already forced by divisibility. It does not give the
+smaller bound needed for a contradiction. In particular this
+case cannot be discarded by treating a projected lift as though
+it had negligible cost.
+
+
+\section{Checks and provenance}
+The companion \texttt{check\_ambient\_jet\_heights.py} uses exact
+SymPy arithmetic. It checked 432 local ideal indices and 252
+equalities for pure Taylor layers by generating the ideals
+before the coordinate change. On five grids whose two lines
+merge modulo a prime, it verified the relevant Smith factor
+comparison and 26 independent dual directions in total, counted
+separately for each grid. On ten synthetic full-rank examples
+it checked 24 individual local lifts and tangent congruences,
+28 pairs of jet covolume bounds, 28 layer inclusions in both
+directions, 18 determinant ratios and 20 projected Gram identities.
+For the curve basis the script checked 168 conversions by
+independent polynomial division and 12 assigned prime valuations
+on four further synthetic examples. These points satisfy assigned
+local congruences and fail the global equality.
+There were also 172 checks of the mixed discriminant matrix and
+44 nonzero square forms meeting the explicit finite inequality
+on synthetic subsets of the line $X=2Y$. The latter use $m=2n$
+and test just the grid, size and Taylor arguments. They do not
+satisfy the quotient-four hypothesis. Counts overlap. The checks do not
+establish the asymptotic statements or constitute formal verification.
+
+The tangent congruence, the idea of using products for Smith
+bounds, the projection identity and the height inputs have
+precedents in the project notes below. The leading-form lattice
+inclusion, its common-factor consequence, the dual multiplication
+argument for ambient grid jets and the two-sided projected estimates
+are the arguments proposed here for review. The cited grid
+interpolation and prime-distribution results enter only where
+specified. No new individual length or uniform impossibility is claimed.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{vertex} Project note,
+\emph{All-prime tangent bounds and quadratic identities at degree-two
+matching vertices}, \texttt{lengths/adelic/Vertex-Tangent-Quadratics.tex}.
+\bibitem{earlier} Project notes, Part IX,
+\texttt{lengths/part9/Positive-Runge-Tails.tex}, for the even height
+input, and Part LXVIII, \texttt{lengths/part68/Last-Minimum.tex},
+for earlier projected evaluation and the isolated-point issue.
+See also \texttt{lengths/adelic/Multiplication-Amplification.tex}
+for multiplication on the input side of a different jet map.
+\bibitem{grid} Project note,
+\emph{A multiplicity gap on the integer square grid},
+\texttt{lengths/adelic/Grid-Multiplicity-Gap.tex}, Theorem 7.
+\bibitem{separate} Project note, Part LXIV addendum,
+\emph{A common set of separating primes},
+\texttt{lengths/part64/Separating-Primes.tex}, Theorem 1.
+\bibitem{primes} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao
+and J. Ter\"av\"ainen, \emph{Singmaster's conjecture in the interior of
+Pascal's triangle}, \href{https://arxiv.org/abs/2106.03335}
+{arXiv:2106.03335}, Proposition 1.12(i) of the arXiv text.
+\end{thebibliography}
+\end{document}
