@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[T1]{fontenc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Part LXX. The quotient 25 and which squares occur\\
+\large Square ratios in Erd\H{o}s problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The formal statement of Erd\H{o}s problem 686 in Google DeepMind's
+\emph{Formal Conjectures} lists two open variants, for the quotients
+$4$ and $25$. All earlier parts of this project treat $4$. Here we
+turn to $25$ and to squares in general. We prove that $25$ is not a
+quotient at any even length $k\le1024$, at any height. At odd lengths
+we exclude $25$ below explicit heights: $k=3$ below $Y=2^{65536}$,
+$5\le k\le21$ below $2^{65536}$, and $23\le k\le1023$ below $2^{1024}$.
+For squares $s^2$ we give a classical identity covering all
+$s\equiv2\pmod4$, a complete decision at block lengths $2$ and $4$ for
+every $s\le1000$, the Mordell--Weil ranks at length $3$ for
+$s\le30$, and a search over $s\le100$, $k\le40$. In that range,
+squares with $s$ odd or $4\mid s$ occur only as
+$9,\ 16,\ 35^2,\ 99^2$. Length $3$ for $25$ and odd lengths at large
+height remain open.
+\end{abstract}
+
+\section{Setting}
+Put $F_k(x)=\prod_{i=1}^k(x+i)$. We study
+\begin{equation}\label{eq}
+ F_k(m)=s^2F_k(n),\qquad n\ge0,\quad m\ge n+k,\quad k\ge2,\ s\ge2,
+\end{equation}
+and write $X=2m+k+1$, $Y=2n+k+1$, $\lambda=s^{2/k}$, $r=X/Y$.
+Pairing opposite offsets gives $r<\lambda$. Disjointness gives
+$X-Y\ge2k$, hence $Y>2k/(\lambda-1)$.
+
+\section{Squares with $s\equiv2\pmod4$}
+\begin{proposition}\label{identity}
+For every integer $t\ge1$,
+\[
+ F_2(4t^2+4t-1)=(4t+2)^2F_2(t-1).
+\]
+Both sides equal $4t(t+1)(2t+1)^2$, and $m-n=4t^2+3t\ge2$.
+Hence every square $s^2$ with $s\equiv2\pmod4$ and $s\ge6$ is a
+quotient at $k=2$.
+\end{proposition}
+This is elementary and very likely classical; we claim no priority.
+It reduces the square question to $s$ odd or $4\mid s$, together with
+$s=2$.
+
+\section{Complete decisions at lengths 2 and 4}
+At $k=2$, \eqref{eq} reads $(sY-X)(sY+X)=s^2-1$. At $k=4$,
+$(T^2-1)(T^2-9)=(T^2-5)^2-16$ gives $(sB-A)(sB+A)=16(s^2-1)$ with
+$A=X^2-5$, $B=Y^2-5$. Every solution therefore comes from a
+factorisation $d\,e$ of the right side with $1\le d<e$. Scanning all
+divisors decides both lengths completely for each $s$.
+
+\begin{proposition}\label{k24}
+For $2\le s\le1000$:
+\begin{enumerate}
+\item At $k=2$ the solutions are those of
+Proposition~\ref{identity}, with no others for $s\equiv2\pmod4$, and
+\[
+ s=35,\ 99,\ 195,\ 323,\ 483,\ 675,\ 899\ \ (n=0,\dots,6),\qquad
+ s=204\ (n=0),\qquad s=980\ (n=1).
+\]
+The first seven are $s=(4j+1)(4j+3)$ with $n=j-1$, for $1\le j\le7$.
+\item At $k=4$ there are no solutions for any $s$.
+\end{enumerate}
+\end{proposition}
+The $k=4$ statement has a structural reason. Since $X$ is odd,
+$A\equiv4\pmod8$, so $A=4a$ and $B=4b$ with $a,b$ odd, and
+\[
+ a^2-1=s^2(b^2-1).
+\]
+This is the $k=2$ equation. A length-four solution is therefore a
+length-two pair $(a,b)$ in which $4a+5$ and $4b+5$ are both odd
+squares. The scan (\texttt{k2k4.py}) asserts each solution found
+against the original product equation.
+
+\section{Length three}
+At $k=3$ put $x=m+2$, $y=n+2$. Equation \eqref{eq} is the plane cubic
+$C_s:\ x^3-x=s^2(y^3-y)$. It has the nine points with
+$x,y\in\{-1,0,1\}$, plus one point at infinity when $s$ is a cube.
+Since $C_s$ has a rational point, $C_s(\mathbb Q)$ is in bijection with
+$E_s(\mathbb Q)$ for its Jacobian $E_s$. PARI/GP~2.19
+(\texttt{ellfromeqn}, \texttt{ellrank}, \texttt{elltors}) gives, with
+equal lower and upper rank bounds:
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+$s$ & $\operatorname{rank}E_s(\mathbb Q)$\\\midrule
+$2$ & $1$\\
+$9,15,16,18,20,25$ & $3$\\
+other $3\le s\le30$ & $2$\\\bottomrule
+\end{tabular}
+\end{center}
+So no curve in this range has rank $0$, and the nine trivial points
+do not settle length three. In particular $E_5$ has rank $2$, and
+length three for $25$ needs an integral-point computation (elliptic
+logarithms) that we have not done. Section~\ref{sec25} gives a
+height bound in its place. The witnesses $9$ (at $(m,n)=(25,11)$),
+$16$ (at $(13,4)$) and $70^2$ (at $(47,1)$) show that length three
+does occur.
+
+\section{A search over squares}
+\texttt{sqsearch.c} walks $n$ upward for each $(k,s)$. It keeps the
+least $m$ with $F_k(m)/F_k(n)\ge s^2(1-10^{-12})$, using long double
+updates that are reset from logarithms every $2048$ steps. Candidates
+are tested modulo three large primes and then exactly. The ratio
+grows by a factor of at least $1+k/(m+1)$ per step in $m$, so the
+true solution, if any, is the tested value. We searched:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$k$ & $s$ & $n$\\\midrule
+$2\le k\le12$ & $2\le s\le100$ & $n\le10^7$\\
+$13\le k\le40$ & $2\le s\le100$ & $n\le3\cdot10^6$\\\bottomrule
+\end{tabular}
+\end{center}
+Every hit has $k\le3$. At $k=2$ the hits are those of
+Proposition~\ref{k24}; at $k=3$ they are the three witnesses above.
+\begin{remark}
+In this range the squares with $s$ odd or $4\mid s$ that occur are
+only $9,16,35^2,99^2$. In particular, $s^2$ for
+$s\in\{2,5,7,8,9,11,12,13,15,16,17,19,20,\dots\}$ has no
+representation with $k\le40$ and $n$ in the ranges above. This
+suggests that many squares, not only $4$ and $25$, may fail to be
+quotients, and so that the answer to Erd\H{o}s's question is no.
+This is a heuristic reading of finite data, not a theorem.
+\end{remark}
+
+\section{The quotient 25}\label{sec25}
+\begin{theorem}\label{main}
+For $s=5$, equation \eqref{eq} has no solution
+\begin{enumerate}
+\item for any even $k$ with $2\le k\le1024$, at any height;
+\item for $k=3$ with $Y<2^{65536}$;
+\item for odd $k$ with $5\le k\le21$ and $Y<2^{65536}$, and for odd
+$k$ with $23\le k\le1023$ and $Y<2^{1024}$.
+\end{enumerate}
+\end{theorem}
+Lengths $2$ and $4$ are covered by Proposition~\ref{k24}. All other
+cases use the certified enumeration of \texttt{lengths/EvenLengths},
+Section~4, adapted to the ratio $25$, together with two inputs.
+
+\paragraph{Height bound for even $k$.} Part IX, Theorem~2, holds for
+every square ratio $s^2$. For $k=2h$ and $\nu=1$ ($h$ odd) or $\nu=2$
+($h$ even) it gives
+\[
+ Y^{2\nu}<s^2\,4^k\,k^{2\nu-2}(k-1)! .
+\]
+For each even $k$ the program checks exactly that
+$2^{2\nu b}$ exceeds the right side, so all solutions satisfy $Y<2^b$.
+We reviewed this proof in Part LXIX. It uses $s$ only in the last
+inequality.
+
+\begin{lemma}\label{kappa}
+Let $s=5$, let $k=3$, $k=5$ or $k\ge6$, and let $(X,Y)$ be a solution with $Y<2^b$. Put
+$Q=2^{2b+4}$ and $\beta=\lceil Q\lambda\rceil/Q$. Then
+$0<\beta-X/Y<2k/Y^2$.
+\end{lemma}
+\begin{proof}
+Pairing opposite offsets in $F_k(m)=25F_k(n)$ gives
+$k\log(\lambda/r)=\sum_{a>0}\log\frac{1-a^2/X^2}{1-a^2/Y^2}
+\le(1-r^{-2})\sum_{a>0}\frac{a^2}{Y^2-a^2}$. Here $a$ runs over the
+positive offsets $|2i-k-1|$, and $\sum_{a>0}a^2=k(k^2-1)/6$ at either
+parity. With $\lambda-r\le\lambda\log(\lambda/r)$ and $r<\lambda$,
+\[
+ \lambda-r\le\frac{(\lambda-\lambda^{-1})(k^2-1)}{6}
+ \cdot\frac1{Y^2-(k-1)^2}.
+\]
+Also $0<\beta-\lambda\le1/Q<1/(16Y^2)$. Put $u=\log25/k$, so
+$\lambda-\lambda^{-1}=2\sinh u$.
+
+For $k\ge6$ we have $u\le0.5365$ and
+$\sinh u\le u(1+u^2\cosh u/6)\le1.0552u$, so
+$\lambda-\lambda^{-1}\le6.80/k$. Also $\lambda-1\le ue^u\le5.51/k$,
+so $Y>2k/(\lambda-1)\ge0.363k^2$ and $(k-1)^2/Y^2\le7.6/k^2\le0.211$.
+Hence $Y^2(\beta-X/Y)\le1.134k/0.789+1/16\le1.44k+0.07<2k$.
+
+For $k=5$: $\lambda-\lambda^{-1}<1.3784$, $Y>11.06$ with $Y$ even, so
+$Y\ge12$ and the bound is $<5.514\cdot\frac{144}{128}+\frac1{16}<6.27<10$.
+
+For $k=3$: $\lambda-\lambda^{-1}<2.5821$, $Y>3.11$ with $Y$ even, so
+$Y\ge4$ and the bound is $<3.443\cdot\frac{16}{12}+\frac1{16}<4.66<6$.
+\end{proof}
+
+\paragraph{The enumeration.} With $C=2k$ in place of $k$, the argument
+of \texttt{EvenLengths}, Section~4, goes through verbatim. Take
+consecutive convergents $p/q$, $p'/q'$ of $\beta$ with $q\le2Y<q'$.
+Then $(X,Y)=i(p,q)+s'(u,v)$ with $|s'|<1/2+Cq/Y$, so
+$t=|s'|\le2C$. Either $s'=0$ and
+$i^2\le CQ/(q|Aq-Qp|)$, or $0<i\pm tv/q<2C/(2t-1)$. Every such pair
+is sieved modulo $65537,65539,65543$ and then tested exactly. The
+range filter uses $X<3Y$, which holds because $\lambda=25^{1/k}<3$ for
+$k\ge3$. The program is \texttt{search\_sq.cpp}: the original
+\texttt{lengths/search.cpp} with ratio $25$ in the sieve and the exact
+test, $b$ read per length and checked against the Runge bound for
+even $k$, $C=2k$, the bound $A<3Q$, and the control replaced by a
+direct check of the sieve tables. It refuses ratios other than $25$
+except in a planted-test mode, which carries no claims.
+
+\paragraph{Planted tests.} The same program, given genuine identities,
+reports each one as a solution:
+\[
+\begin{aligned}
+&F_6(32)=37\,F_6(16),\quad F_7(31)=74\,F_7(15),\\
+&F_3(25)=9\,F_3(11),\quad F_3(13)=16\,F_3(4).
+\end{aligned}
+\]
+The first two were found by a variant of the search above.
+
+\paragraph{Computation.} Even $6\le k\le1024$: $510$ lengths and
+$20{,}433{,}886{,}361$ enumerated pairs, with $b$ ranging from $12$
+at $k=6$ to $5394$. Odd $5\le k\le1023$ at $b=1024$: $510$ lengths and
+$7{,}950{,}583{,}193$ pairs. $k=3$ at $b=65536$; odd $5\le k\le21$ at
+$b=65536$. No pair survived the sieve and range tests, so no exact
+product comparison was needed. The outputs are in
+\texttt{results/}, and \texttt{checks.txt} gives the commands.
+
+\paragraph{An independent check.} \texttt{brute.c} does not use
+continued fractions. It walks every start $n$ with $Y$ below the
+Part IX bound and confirms near-equalities exactly modulo three
+$61$-bit primes. For $k=6,8,10,12,16,20$ it finds no solution. At
+$k=20$ this covers all $n\le1.34\cdot10^8$, and it rejects $1062$
+floating-point near-misses.
+
+\section{Scope}
+Theorem~\ref{main}(1) rests on Part IX and on a single
+implementation, adapted from code that was reviewed and replayed in
+Part LXIX. Beyond the brute force for $k\le20$ it has not been
+replayed independently, and nothing here is peer reviewed. Parts (2) and (3) are bounded-height statements.
+The variant \texttt{erdos\_686.variants.twenty\_five} stays open. The
+remaining cases are length three (a rank-two curve) and odd lengths
+at large height.
+
+\paragraph{Provenance.} Computation, proofs and this note were done
+with Anthropic Claude, using PARI/GP~2.19, GMP~6.3 and python-flint.
+
+\end{document}

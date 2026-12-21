@@ -1,0 +1,13 @@
+k=2 solutions outside the family s = 2 mod 4:
+  s=35 [(0, 48)]
+  s=99 [(1, 241)]
+  s=195 [(2, 674)]
+  s=204 [(0, 287)]
+  s=323 [(3, 1443)]
+  s=483 [(4, 2644)]
+  s=675 [(5, 4373)]
+  s=899 [(6, 6726)]
+  s=980 [(1, 2399)]
+k=2 solutions with s = 2 mod 4 beyond the identity (n,m) = (t-1, 4t^2+4t-1):
+k=4 solutions: none
+no k=2 or k=4 representation: [2, 3, 4, 5, 7, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 23, 24, 25] ... (s<=25 shown)

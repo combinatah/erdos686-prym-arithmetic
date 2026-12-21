@@ -1,0 +1,57 @@
+Part LXX verification record, 20 December 2026
+
+Environment: Linux x86_64 (2 cores), GCC 13.3, GMP 6.3.0, Python 3.13,
+python-flint 0.9.0, PARI/GP 2.19.1 via cypari2.
+
+1. Squares at k = 2 and k = 4, complete for 2 <= s <= 1000
+    python3 k2k4.py 1000 > results/k2k4_1000.txt
+    k=2 outside s = 2 mod 4: s = 35, 99, 195, 323, 483, 675, 899, 204, 980.
+    k=2 with s = 2 mod 4: only the identity of Proposition 1.
+    k=4: none.
+    Every solution found is asserted against the product equation.
+
+2. Length three ranks, 2 <= s <= 30
+    python3 k3rank.py 2 30 > results/k3rank_2_30.txt
+    rank 1 at s=2; rank 3 at s = 9, 15, 16, 18, 20, 25; rank 2 otherwise
+    (ellrank lower bound = upper bound in every case). No rank 0.
+
+3. Search over squares (sqsearch.c, gcc -O3 -march=native)
+    ./sqsearch 2 12 2 100 10000000   > results/scan_k2-12_n1e7.txt
+    ./sqsearch 13 40 2 100 3000000   > results/scan_k13-40_n3e6.txt
+    Hits: k=2 as in item 1 (s <= 100); k=3: s=3 (n=11,m=25), s=4 (n=4,m=13),
+    s=70 (n=1,m=47). No hits for 4 <= k <= 40. The k=3 witnesses were
+    re-checked exactly in Python.
+
+4. The quotient 25 (search_sq.cpp, adapted from lengths/search.cpp)
+    bash run25.sh   (commands and file names are in the script)
+    Planted tests (PLANTED_TEST=1, no claims): reported as solutions
+      F_6(32) = 37 F_6(16)   (X=71, Y=39)
+      F_7(31) = 74 F_7(15)   (X=70, Y=38)
+      F_3(25) =  9 F_3(11)   (X=54, Y=26)
+      F_3(13) = 16 F_3(4)    (X=30, Y=12)
+    Even 6 <= k <= 1024, b from the Part IX bound (b = 12 at k = 6 up to 5394):
+      510 lengths, 20,433,886,361 enumerated pairs, 0 exact comparisons needed.
+      Output: results/even0.txt, results/even1.txt (k, b, pairs, exact tests).
+    Odd 5 <= k <= 1023, b = 1024:
+      510 lengths, 7,950,583,193 pairs, 0 exact comparisons.
+      Output: results/odd0.txt, results/odd1.txt.
+    Odd 5 <= k <= 21, b = 65536: results/hi5.txt, hi7.txt, hi9.txt, hi11_21.txt (0 exact tests).
+    k = 3, b = 65536: results/hi3.txt, 3,642,750 pairs, 0 exact tests.
+    k = 2, 4 for s = 5: item 1.
+
+5. Independent brute force for small even k (brute.c: a
+   two-pointer walk over every n with Y below the Part IX bound, with
+   exact confirmation modulo three 61-bit primes)
+    k=6 b=12 n<=2044           no solution
+    k=8 b=10 n<=507            no solution
+    k=10 b=22 n<=2097146       no solution
+    k=12 b=16 n<=32761         no solution
+    k=16 b=22 n<=2097143       no solution
+    k=20 b=28 n<=134217717     1062 floating near-misses, none exact
+   This agrees with item 4 on these lengths by a different method.
+
+Scope
+    Item 4 (even lengths) is a theorem given Part IX and the correctness of
+    search_sq.cpp; it has not been replayed by a second implementation beyond
+    item 5. Items 3 and the odd-length parts of item 4 are bounded searches.
+    Item 2 relies on PARI's ellrank. Nothing here is peer reviewed.
