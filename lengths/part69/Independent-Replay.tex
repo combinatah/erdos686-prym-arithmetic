@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[T1]{fontenc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Part LXIX. Independent replay of the even-length exclusion\\
+and its extension through length $32768$\\
+\large The quotient four in Erd\H{o}s problem 686}
+\author{AI-assisted research for Elijah Jasper}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We re-ran, in a separate environment, the certificates behind the
+all-height exclusion of the quotient four at even lengths, and read
+the proofs they rely on against the code. The replay reproduces the
+recorded counts and SHA-256 summaries of Part LXIV exactly. Using the
+same certified method we then extend the all-height exclusion from
+$k\le16384$ to every even length $k\le32768$. Two numerical tests of
+the analytic inputs (one exact) are included. Nothing here concerns
+odd lengths or gives a uniform argument for all even lengths.
+\end{abstract}
+
+\section{Result}
+Put $F_k(n)=\prod_{i=1}^k(n+i)$ and consider
+\begin{equation}\label{eq}
+ F_k(m)=4F_k(n),\qquad n\ge0,\quad m\ge n+k,\quad k\ge2 .
+\end{equation}
+\begin{theorem}\label{main}
+Equation \eqref{eq} has no solution for any even $k$ with
+$2\le k\le32768$, at any height.
+\end{theorem}
+For $k\le16384$ this is Theorem~1(1) of Part LXIV. The new range is
+the $8192$ even lengths $16386\le k\le32768$. The proof is that of
+Part LXIV verbatim, with new certificates. The ingredients are:
+\begin{enumerate}
+\item the explicit Runge cutoff of Part IX, Theorem~2 with $s=2$:
+for $k=2h$, $Y=2n+k+1$ and $\nu=1$ ($h$ odd) or $\nu=2$ ($h$ even),
+\[
+ Y^\nu<2^{k+1}k^{\nu-1}\sqrt{(k-1)!};
+\]
+\item the lower bound $Y>2k/(\lambda-1)>6k^2/5$, $\lambda=4^{1/k}$;
+\item the expansion of $\lambda-X/Y$ in Part LXIV, Lemma~1, and the
+two exclusion tests built on it, for intervals of $Y$ from the lower
+bound up to the Runge cutoff.
+\end{enumerate}
+
+\section{What was checked by reading}
+\paragraph{Part IX.} We checked the contour formula for
+$E=P-\sqrt F$ against the cases $h=1,2$, the sign pattern of the
+slit integrals, the outward comparison using
+$|F(t+2)/F(t)|=(t+k+1)/(k-1-t)$, the bound
+$\sqrt{|F(t)|}\le2^{h-1}\sqrt{(k-1)!}$ on $[-k+1,k-1]$ (via
+$a!(k-a)!\le(k-1)!$), the integrality $2^hP\in\Z[T]$, and the
+deduction $1\le2^h(2P(Y)-P(X))<2^{h+1}E(Y)$. We found no gap.
+
+\paragraph{Part LXIV, Lemma 1.} We re-derived $C=B_2\ell$ and
+\[
+D=\tfrac{B_4}{4}(\lambda-\lambda^{-3})-\tfrac{C^2}{2\lambda}
+-\tfrac{B_2C}{\lambda^2}
+\]
+from $d_2=\mu_2(1+l)/2-l\mu_1^2$ and $f_2=d_2-t\mu_1^2/4$, using
+$\ell/(2\lambda)=t/4$. We checked the tail bound
+$\ell z^3(0.19+16z/(1-2z))<k^5/w^3$ from $k\ell<3/2$ and $z\le1/36$,
+and the second inequality from $|w\delta-C|\le0.33\,k^3/w$ and
+$w\delta+C\le1.01k$.
+
+\paragraph{The tests.} Writing $P(r)=P(\lambda)-\delta J+a\delta^2$
+gives $Q=Y^2P(\lambda)-CJ+(aC^2-DJ)/Y^2-e_1J+ae_2$, which is the key
+estimate of Part LXIV. For even $k$ the residue $Q\equiv c\bmod8$ uses
+$2\mid a$, $4\mid b$, $2\mid X-Y$ and $Y^2\equiv1\bmod8$. We checked
+the identity $CJ=K_0(2P(\lambda)-2(a+c)-b(\lambda+\lambda^{-1}))/6$.
+In the integer form of the upper test, $V\ge W^2|P(\lambda)|$ needs
+$|a|(2W\lambda|\varepsilon|+\varepsilon^2)+|b|W|\varepsilon|\le10HW$
+with $|\varepsilon|<2$. This holds because $\lambda\le4^{1/5}<1.32$
+for $k\ge5$. The note does not say this, but it is true.
+
+\paragraph{The replay programs.} We read
+\texttt{replay\_upper.cpp} and \texttt{replay\_lower.py} against the
+inequalities above. They check: the bracket for $\lambda$ by directed
+powering; each window's integer inequality; strict chaining of
+windows; a lower range that starts below $2k/(\lambda-1)$ and reaches
+$2^{3\lceil\log_2k\rceil+32}$; an upper range that starts no higher
+than that; and, for even $k$, a final exponent $B$ with
+$\nu B\ge k+1+(k/2+\nu-1)\lceil\log_2 k\rceil$. That inequality
+implies the Part IX cutoff. The lengths $k=2,4$ have the hand proofs
+of Part LXIV, which we checked. Length $3$ is not needed here.
+
+\section{Computations}
+All runs used Linux x86\_64 with two cores, GCC 13.3, GMP 6.3.0 and
+Python 3.13. The original runs used macOS, Apple clang, GMP from the
+Lean distribution and Python 3.9.
+
+\paragraph{Replay of \texttt{lengths/EvenLengths}.}
+\texttt{bash run.sh} took 8\,min\,23\,s. It reported
+$70{,}769{,}521{,}742$ coefficient pairs and one direct test, with
+output identical to \texttt{counts.txt} on all $1022$ lines.
+
+\paragraph{Replay of Part LXIV.}
+Running \texttt{bash run.sh} reproduced the following, which agree
+with \texttt{lengths/part64/checks.txt} in every field.
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Lengths & $\#k$ & Lower & Upper & Summary SHA-256 (prefix)\\\midrule
+$6,8,\ldots,16384$ & 8190 & 24723 & 99508 & \texttt{581cd09369bb2b4a}\\
+$5,7,\ldots,16383$ ($Y\le2^{65536}$) & 8190 & 24725 & 106470 & \texttt{12f3392dd8c9a8be}\\
+$2^{15},\ldots,2^{20}$ & 6 & 18 & 101 & \texttt{f2c5d768a279c9b8}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All $255{,}545$ intervals were checked, together with the cubic table
+and the control streams ($2$ genuine streams accepted, $10$ altered
+streams rejected). The full run took $30.5$ minutes, partly
+alongside the new computation below. The report printed by
+\texttt{report.py} is byte-for-byte identical to the corresponding
+lines of \texttt{checks.txt}.
+
+\paragraph{New certificates.}
+The script \texttt{extend.sh} runs the unmodified generators
+\texttt{lower.py} and \texttt{upper.cpp} of Part LXIV and pipes their
+output into the unmodified replays. \texttt{join\_report.py} applies
+the coverage conditions above and the summary format of
+\texttt{report.py}. For the new range:
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Lengths & $\#k$ & Lower & Upper & Summary SHA-256 (prefix)\\\midrule
+$16386,16390,\ldots,32766$ & 4096 & 12289 & 60715 & \texttt{a9f5e1fc49871a2a}\\
+$16388,16392,\ldots,32768$ & 4096 & 12289 & 56618 & \texttt{040067df6d6d382e}\\
+$16386,16388,\ldots,32768$ & 8192 & 24578 & 117333 & \texttt{ca06dbb83bc5db24}\\
+\bottomrule
+\end{tabular}
+\end{center}
+That is $141{,}911$ intervals, each checked by the exact replays. The
+largest upper exponent is $278512$, at $k=32766$. Every replay exited
+with status zero. The files \texttt{new-lower-checks.txt} and
+\texttt{new-upper-checks.txt} hold the replay output lines. Running
+\texttt{join\_report.py} on them reproduces the last row. The work
+took about 50 minutes on two cores, alongside the replay above. One
+stream was split into two at $k=21442$ to balance the load.
+Every length was still replayed exactly once.
+
+\paragraph{Numerical tests of the analytic inputs.}
+\texttt{runge\_tail\_check.py} computes the Laurent coefficients of
+$E=P-\sqrt F$ exactly in rational arithmetic. For every $h\le200$ and
+every index up to $h/2+12$ (up to $h/2+40$ for $h\le60$), each
+coefficient is strictly positive and $2^hP$ is integral. The ratio to
+the bound $(4/\pi)Mk^\ell$ never exceeds $e^{-0.859}\approx0.42$.
+\texttt{tail\_check.py} solves $G(X)=4G(Y)$ on the real branch at
+$120$ digits. It does this for $k\in\{5,6,7,8,11,16,33,64,101,256,1024,2048\}$
+and forty values of $Y$ from $6k^2/5$ upward in steps of $2^{1/4}$.
+The two errors in Lemma~1 never exceed $6.5\%$ and $11.4\%$ of the
+stated bounds. The bounds $0<C\le k/2$, $|D|\le3k^3/10$ and
+$0<\delta\le k/w$ hold in every case. These are tests, not proofs.
+
+\section{Scope}
+The replays run the repository's own programs. Our independence lies
+in a different machine, compiler, GMP build and Python version, and in
+reading the code against the written proofs. This is not a second
+implementation. One reader is not a referee. Hardware and library
+faults are not excluded. Nothing here bears on odd lengths. The
+even-length problem is still open beyond $32768$, and we give no
+uniform argument. The cost of the method grows roughly like
+$k^{1.5}$ per length, so further extension is routine.
+
+\begin{remark}[Finite places]
+Write $x_i=m+i$, $y_j=n+j$, $a_i=k+1-2i$ and $b_j=k+1-2j$. Then
+$X=2x_i+a_i$, $Y=2y_j+b_j$ and
+\[
+ b_jX-a_iY=2\,(b_jx_i-a_iy_j).
+\]
+So every common prime power of $x_i$ and $y_j$ makes the rational
+point $X/Y$ $p$-adically close to the rational target $a_i/b_j$ (or
+to $\infty$ when $b_j=0$). By the matching of valuations for primes
+$p>k$, the total proximity over all primes $p>k$ is
+$\log F_k(n)_{(>k)}$. This casts the grid of common factors in the
+form used as input by OpenAI's preprint \emph{Absolute spectral height
+inequalities on the projective line} (December 14, 2026), which
+bounds proximity of algebraic points to rational targets at many
+finite places. That preprint applies to nonrational points, as in its
+use for Beal's equation after passing to covers. We have not verified
+it and have not derived any bound from it. With truncated counting
+alone, abc-type inequalities give nothing here: each
+$b_jX-a_iY$ is a nonzero integer of size about $kY$ with no forced
+repeated prime factors.
+\end{remark}
+
+\paragraph{Provenance.} Computation, proof reading and this note
+were done with Anthropic Claude.
+
+\end{document}

@@ -1,0 +1,77 @@
+Part LXIX verification record, 20 December 2026
+
+Environment
+    Linux 6.18 x86_64, two cores
+    GCC 13.3.0 (Ubuntu), C++17, -O3 -Wall -Wextra -ffp-contract=off
+    GMP 6.3.0 (Ubuntu libgmp-dev 2:6.3.0+dfsg-2ubuntu6.1)
+    Python 3.13, python-flint 0.9.0, mpmath
+    Repository at commit 87c589c4a13aeac70328cd1db537556c89166bc7
+
+1. Replay of lengths/EvenLengths (even k <= 1024 at all heights;
+   odd k <= 1023 below 2^b_k)
+    cd lengths && bash run.sh > replay.txt && diff counts.txt replay.txt
+    Wall time 8 min 23 s. Output identical on all 1022 lines.
+    70769521742 coefficient pairs, 1 direct test.
+    sha256(counts.txt) = sha256(replay.txt) =
+    606d3e76cf20b7d0281310dd1d5b3aca31397143a4adac885ce597cf220f2bd1
+
+2. Replay of Part LXIV (lengths/part64/run.sh), full
+    Wall time 1833 s, partly concurrent with item 3. Exit status 0.
+    The lines printed by report.py are identical to lengths/part64/checks.txt:
+    even 8190 24723 99508 max upper exponent 131057
+    summary sha256 581cd09369bb2b4a4161f844e657fa7222a49a7d692f824b5118804a5d2ec465
+    odd 8190 24725 106470 max upper exponent 65536
+    summary sha256 12f3392dd8c9a8befc1f79912bffa77f05315a6b43e6c67c9e9593e344baf0bf
+    additional powers 6 18 101 max upper exponent 5767179
+    summary sha256 f2c5d768a279c9b8be4f85d01b9fa9e50c40703aab5dd654ad145ecfc4cbdae1
+    total lengths, lower rows, upper rows 16386 49466 206079
+    verified intervals 255545
+    Controls passed. 2 genuine streams accepted and 10 altered streams rejected.
+    The full printed report is in part64-replay-report.txt.
+
+3. New certificates: every even k with 16386 <= k <= 32768, all heights
+    bash extend.sh 16386 32766 4 outA & bash extend.sh 16388 32768 4 outB
+    (For load balancing the upper stage of outA was stopped after k = 21438
+    and resumed as two streams, 21442..32766 step 8 and 21446..32766 step 8,
+    using the same programs. Each length was replayed exactly once.)
+    python3 join_report.py 16386 32768 2 new-lower-checks.txt -- new-upper-checks.txt
+    lengths 8192 lower rows 24578 upper rows 117333 max upper exponent 278512
+    summary sha256 ca06dbb83bc5db2478fc6dcce86c326351ed4ef561c5c14547dd64255ded0b19
+    By residue class:
+    k = 2 mod 4: 4096 lengths, 12289 lower, 60715 upper,
+        sha256 a9f5e1fc49871a2a2efdcf877ca48c49a208860c266c272531b1a7c5351d12ca
+    k = 0 mod 4: 4096 lengths, 12289 lower, 56618 upper,
+        sha256 040067df6d6d382eb2640d9138a1eb6ccda65c095300bcf262f662051d5486c9
+    join_report.py checks, for every k: the lower range starts at or below
+    2k/(lambda-1) and reaches 2^(3*ceil(log2 k)+32); the upper range starts no
+    higher; and the final upper exponent B satisfies
+    nu*B >= k+1+(k/2+nu-1)*ceil(log2 k), which implies the Part IX cutoff.
+
+4. Exact test of Part IX, Theorem 1 (runge_tail_check.py)
+    python3 runge_tail_check.py 60 40
+    h=1..60: all tail coefficients positive (j up to h/2+40); 2^h P integral;
+    max log(a_l / bound) = -0.859 (must be <= 0)
+    python3 runge_tail_check.py 200 12
+    h=1..200: all tail coefficients positive (j up to h/2+12); 2^h P integral;
+    max log(a_l / bound) = -0.859 (must be <= 0)
+
+5. Numerical test of Part LXIV, Lemma 1 (tail_check.py, 120 digits)
+    k=    5  max err1/bound=3.662e-02  max err2/bound=8.611e-02  C/k=0.4493  D/k^3=0.0945  OK
+    k=    6  max err1/bound=4.253e-02  max err2/bound=9.264e-02  C/k=0.4533  D/k^3=0.1012  OK
+    k=    7  max err1/bound=4.660e-02  max err2/bound=9.690e-02  C/k=0.4556  D/k^3=0.1055  OK
+    k=    8  max err1/bound=4.953e-02  max err2/bound=9.986e-02  C/k=0.4572  D/k^3=0.1085  OK
+    k=   11  max err1/bound=5.472e-02  max err2/bound=1.049e-01  C/k=0.4595  D/k^3=0.1137  OK
+    k=   16  max err1/bound=5.852e-02  max err2/bound=1.084e-01  C/k=0.4609  D/k^3=0.1174  OK
+    k=   33  max err1/bound=6.208e-02  max err2/bound=1.117e-01  C/k=0.4618  D/k^3=0.1209  OK
+    k=   64  max err1/bound=6.340e-02  max err2/bound=1.128e-01  C/k=0.4620  D/k^3=0.1221  OK
+    k=  101  max err1/bound=6.385e-02  max err2/bound=1.133e-01  C/k=0.4621  D/k^3=0.1225  OK
+    k=  256  max err1/bound=6.428e-02  max err2/bound=1.136e-01  C/k=0.4621  D/k^3=0.1230  OK
+    k= 1024  max err1/bound=6.448e-02  max err2/bound=1.138e-01  C/k=0.4621  D/k^3=0.1232  OK
+    k= 2048  max err1/bound=6.452e-02  max err2/bound=1.139e-01  C/k=0.4621  D/k^3=0.1232  OK
+
+Scope
+    Items 1-3 run the repository's own programs in a different environment;
+    they are not a second implementation. Items 4-5 are tests, not proofs.
+    The proof reading described in Independent-Replay.tex is one reader's
+    check, not peer review. Nothing here concerns odd lengths beyond the
+    replay in item 2, or gives a uniform argument for all even lengths.
