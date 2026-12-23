@@ -1,0 +1,1157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime powers in progressions and tangent directions for the ratio four},pdfauthor={AI-assisted research for Elijah Jasper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\setlength{\emergencystretch}{2em}
+\title{Prime powers in progressions\\and tangent directions for the ratio four\\
+\large A conditional application of the absolute spectral height inequality}
+\author{AI-assisted research for Elijah Jasper}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume Theorem 2.1 of OpenAI's December 14 spectral height preprint.
+We bound the contribution of prime powers above any multiplicity threshold
+to the least common multiple of a primitive progression. For the ratio four
+in Erd\H os problem 686, this gives a quantitative restriction at every
+starting height. Except for a fraction $O(B^{5/2}/\sqrt{k})$ of the
+matched logarithmic weight, each prime above the block length $k$
+occurs simply and the tangent at its matching pair avoids
+\emph{every} rational direction of height at most $B$ modulo the prime.
+The same argument gives a conditional upper bound of order
+$(\log x/\log\log x)^2$ for gaps between squarefree integers.
+We also show why a direct three-coordinate test falls short for
+equidistributed matching primes. The ratio question remains open.
+\end{abstract}
+
+\section{Two estimates}
+
+All logarithms are natural. Write $x_+=\max(x,0)$ and normalize
+$v_p(p)=1$. The external hypothesis for the prime-power estimates
+is the absolute spectral height inequality of \cite[Theorem 2.1]{O},
+with its local definitions, for the field $\Q$. We refer to this as
+\textbf{(S)}. We have not independently verified the preprint.
+Section \ref{barrier} is independent of this input and states
+its own distribution assumption. Theorem \ref{planes} uses both inputs.
+
+\begin{theorem}[Prime-power excess]\label{ap}
+Assume \textup{(S)}. Let
+$\mathcal U=\{N-bj:0\le j<H\}$ consist of positive integers with
+$b,H\ge1$ and $\gcd(N,b)=1$. Put $e_p=\max_{u\in\mathcal U}v_p(u)$.
+For each integer $r\ge2$,
+\begin{equation}\label{main}
+ D_r(\mathcal U):=\sum_p(e_p-r+1)_+\log p
+ \ \le\ (\ee H^{1/r}-1)(2\log N+r+\log 2).
+\end{equation}
+\end{theorem}
+
+For $M=\lcm(\mathcal U)$, $D_2=\log(M/\rad M)$. The bound counts
+each prime at its highest exponent even when it divides many terms.
+For example it bounds the total weight of all prime powers $p^{e_p}$
+with $e_p\ge r$ by $rD_r$. The step $b$ enters only through $N$.
+The power of $H$ cannot be decreased for fixed $r$ in a bound of
+this form. Indeed $[1,H]$ contributes at least
+$\sum_{p\le H^{1/r}}\log p\gg H^{1/r}$ by Chebyshev's estimate.
+
+\subsection*{The ratio four}
+
+Use positive starts and disjoint blocks, allowing adjacency. Write
+\begin{equation}\label{eq}
+ F_k(x)=\prod_{i=0}^{k-1}(x+i),\qquad
+ F_k(m)=4F_k(n),\qquad m\ge n+k,\quad n\ge1 .
+\end{equation}
+For $k\ge16$ let $\mathcal P$ consist of the primes $p>k$ dividing
+$F_k(n)$. Each such prime has unique indices $i=i(p),j=j(p)$ with
+\[
+ v_p(m+i)=v_p(n+j)=e(p)>0 .
+\]
+Put $L=\log(n+k)$ and
+$W=\sum_{p\in\mathcal P}e(p)\log p$. The signed derivatives are
+$A_i=F'_k(-i)=(-1)^i i!(k-1-i)!$.
+
+\begin{theorem}[Simultaneous directions]\label{dir}
+Assume \textup{(S)} and \eqref{eq}. For integers $1\le B\le k/16$,
+let $\BB_B$ consist of the primes in $\mathcal P$ with $e(p)\ge2$ or
+\begin{equation}\label{tan}
+ 4aA_j+cA_i\equiv0\pmod p
+ \quad\text{for some }(a,c)\in\Z^2,\quad 0<\max(|a|,|c|)\le B.
+\end{equation}
+Then
+\begin{align}
+ \sum_{p\in\BB_B}e(p)\log p
+ &\le 2B(B+1)\,\mathcal E(2Bk+1,4B(n+k)), \label{direxp}\\
+ \frac{1}{W}\sum_{p\in\BB_B}e(p)\log p
+ &\ll \frac{B^{5/2}}{\sqrt k}\qquad (k\text{ sufficiently large}).
+ \label{diras}
+\end{align}
+Here
+\[
+ \mathcal E(H,N)=\tfrac83\sqrt H
+  \bigl(2\log N+\log 2+2\log(16/3)\bigr).
+\]
+The implied constant is absolute and independent of $n$.
+\end{theorem}
+
+In particular $B=o(k^{1/5})$ gives a vanishing fraction. At
+$B=\lfloor k^{1/6}\rfloor$ it is $O(k^{-1/12})$. Directions
+may be chosen separately at each prime. This improves on the
+fixed finite family in \cite{R} in the size of the family and
+the rate, while using a different external hypothesis.
+For a surviving prime, the slope $4A_j/A_i$ in $\mathbb F_p$ has
+no expression $-c/a$ with both coefficients that small.
+
+\section{The spectral estimate}
+
+We detail the application of \textup{(S)}, since the two-layer
+corollary for nonrational marks in \cite{O} does not apply to
+the rational point used here.
+
+\subsection*{One interval with a rational mark}
+
+Fix $T>1$, $q=1/T$, $\ell=1-q$. Use a single rational projective
+point $P$ (the mark) and constant order $r$ on $[1,T)$, zero
+elsewhere. A real linear map of determinant one defines a height
+$h$ on primitive integral rows by taking the logarithm of the
+Euclidean norm of the transformed row. At each prime choose a
+unimodular integral basis of rows $(\alpha_p,\beta_p)$ and a
+nonnegative weight $w_p$, finitely supported. In the stability test
+of \cite{O} the line $P$ has mass $r\ell$ and the target line
+$[\alpha_p]$ receives mass $w_p$ for each $p$. The test requires
+that no line carry more than half of the total after aggregation.
+
+Let $D_p^0$ denote the local gain before the scalar contact is
+subtracted, in the notation of \cite[Section 2]{O}. For stable data,
+Theorem 2.1 there gives
+\begin{equation}\label{spec}
+ \sum_p(D_p^0-w_ph(\alpha_p))
+ \le r\ell h(P)+\frac{r^2}{4}K(T),
+\end{equation}
+where $\Gamma_0=\gamma+\log(2\pi)$, with $\gamma$ Euler's constant,
+and
+\begin{align*}
+ K(T)={}&-\Gamma_0\ell-q\log q-\ell\log\ell
+ -\frac12\int_q^1\!\!\int_q^1\frac{ds\,dt}{s+t}\\
+ &+2\sum_{p^d<T,\ d\ge1}\log p\,(p^{-d}-q).
+\end{align*}
+Indeed the rational mark is totally real, which gives the negative
+reflection term. In reciprocal frequency the interval is $[q,1]$.
+The scalar contact at $p$ is
+$r^2\log p\sum_{d\ge1}(p^{-d}-q)_+$, by integrating the overlap of
+$[1,T)$ and $[p^d,p^dT)$ against $dz/z^2$. Half of this contact
+moves to the right in \eqref{spec}. These substitutions account for
+all terms of \eqref{spec}.
+
+For $T\ge\ee$ we will use
+\begin{equation}\label{arch}
+ K(T)\le 2\ell\log T .
+\end{equation}
+Indeed $\lfloor T/p^d\rfloor\ge T/p^d-1$ implies that the prime sum
+without its factor $2$ is at most $\log(\lfloor T\rfloor!)/T\le\log T$.
+The entropy is at most $\log 2$ and the integral is nonnegative.
+Finally $\Gamma_0>2.4$ and
+\[
+ 2.4(1-1/\ee)>\log 2+2/\ee\ge\log 2+2(\log T)/T .
+\]
+The first numerical bound follows, for instance, from
+$\gamma\ge\sum_{i=1}^{100}1/i-\log101$ and $\pi>3.14$.
+
+\subsection*{Higher layers at an integral contact}
+
+\begin{lemma}\label{local}
+Write $P=[\alpha_p+t\beta_p]$, $t\in\Q\cap\Z_p$.
+If $v_p(t)=e\ge r$ and $Tw_p\le(e-r+1)\log p$, then
+\[
+ D_p^0\ge\frac r2 w_p\log T .
+\]
+For $w_p=0$ the same lower bound holds for every such integral $t$.
+\end{lemma}
+\begin{proof}
+We spell out the local calculation using the conventions of
+\cite[Section 2]{O}. Write $A=W(\mathcal O_{\mathbf C_p^\flat})$,
+$\theta:A\to\mathcal O_{\mathbf C_p}$, $\pi_*=\langle p\rangle$
+a Teichm\"uller lift, and $\xi=p-\pi_*$, so $\ker\theta=\xi A$.
+A bracket $T_x$ for $x\ge0$ in $(\log p)\Q$ has evaluation of
+valuation $x$ in the normalization $-\log|p|_p=\log p$.
+Brackets of equal valuation differ by units of $A$, and $T_x$
+divides $T_y$ in $A$ for $y\ge x\ge0$ by division of compatible
+root systems. Negative subscripts use inverses in the local
+quotient $A[1/p]/(\xi^r)$.
+
+Test first an isolated frequency $z=p^s u$ with $1\le u<p$.
+Applying the $s$-th power of Frobenius sends its parameter
+$\xi_s$ to $\xi$, fixes rational coefficients and rescales the
+shift to $x=zw_p$. For shifts in the value group the tested
+output in this quotient is
+\[
+         T_{x/2}U+tT_{-x/2}V,\qquad U,V\in A .
+\]
+The rational row $\alpha_p+t\beta_p$ is primitive at $p$ by
+unimodularity. Since $x\le (e-r+1)\log p$, we have in $A$
+\[
+  p^e=(\xi+\pi_*)^e
+   \equiv\sum_{j=0}^{r-1}\binom ej \xi^j\pi_*^{e-j}
+   \in T_x A\pmod{\xi^r A}.
+\]
+The coefficient $t/p^e$ belongs to $\Z_p^\times$. Thus the output
+is $T_{x/2}Y$ modulo $\xi^r$ with $Y\in A$. At zero shift this
+last conclusion holds directly for any integral $t$.
+
+If the readings of layers $0,\ldots,j-1$ vanish then $Y\in\xi^jA$.
+Indeed $\theta(T_{x/2})\ne0$, and after each zero reading one
+can divide $Y$ by $\xi$ in $A$ using $\ker\theta=\xi A$.
+The next reading therefore has valuation at least $x/2$.
+Equality in isolation is attained by $U=\xi^j,V=0$.
+Continuity of pivots in \cite[Section 2, Pivots]{O} extends this bound
+to real shifts. Imposing earlier vanishing conditions from other
+slots can only increase the minimum for each layer, as in
+\cite[Section 2, Separating slots]{O}. With $p^{-s}du/u^2=dz/z^2$,
+integration gives
+\[
+ D_p^0\ge\int_1^T\frac{rzw_p}{2}\frac{dz}{z^2}
+      =\frac r2 w_p\log T .\qedhere
+\]
+\end{proof}
+
+\subsection*{Metric, weights and the balance test}
+
+\begin{proof}[Proof of Theorem \ref{ap}]
+For $H=1,2$ the bound follows from $D_r\le H\log N$.
+For $H\ge3$ take $P=[N:b]$, $d=(H-1)/2$, and use the map
+\[
+    (u,v)\longmapsto
+   \left(\frac{u-dv}{\sqrt{H/2}},\ \sqrt{H/2}\ v\right).
+\]
+Each target $(j,1)$ with $0\le j<H$ has squared norm at most
+$2d^2/H+H/2\le H$. The mark has squared norm at most $2N^2/H$,
+since $N/b>H-1\ge H/2+1/(4(H-1))=(d^2+H^2/4)/(2d)$. In particular
+\begin{equation}\label{met}
+ h(j,1)\le \tfrac12\log H,\qquad
+ 2h(P)\le 2\log N-\log H+\log 2 .
+\end{equation}
+
+Choose $T=\ee H^{1/r}$ and $w_p=(e_p-r+1)_+\log p/T$.
+For each positive weight choose a maximizing index $j$ and set
+$\alpha_p=(j,1),\ \beta_p=(1,0)$. Then $p\nmid b$ by primitivity
+and the local parameter $t=N/b-j$ has $v_p(t)=e_p$.
+At other primes use the coordinate rows in an order giving an
+integral parameter. Write $D=D_r(\mathcal U)$, so $\sum_p w_p=D/T$.
+
+No assigned target equals the mark. If the mark carries more than
+half the total mass then $D<r(T-1)$. If a target $(j,1)$ does,
+then $D<2T\sum_{p\ {\rm assigned\ to}\ j}w_p\le2\log(N-bj)$.
+Either implies \eqref{main}. Otherwise the data are stable and
+we can apply \eqref{spec}. By Lemma \ref{local} and \eqref{met}
+the left side is at least
+\[
+ \left(\frac r2\log T-\frac12\log H\right)\frac DT=\frac{rD}{2T}.
+\]
+By \eqref{arch} this gives
+\[
+ D\le(T-1)\bigl(2h(P)+r\log T\bigr).
+\]
+Substituting \eqref{met} and $r\log T=r+\log H$ proves \eqref{main}.
+\end{proof}
+
+\subsection*{A sharper bound for the full weight of repeated primes}
+
+\begin{lemma}\label{sharp}
+Under \textup{(S)}, in the notation of Theorem \ref{ap},
+\[
+    \sum_{p:e_p\ge2}e_p\log p\le\mathcal E(H,N).
+\]
+\end{lemma}
+\begin{proof}
+For $H\le2$ this follows from the bound $H\log N$. Keep the
+metric and targets of \eqref{met} for $H\ge3$ and choose order
+two, $M=\tfrac43\sqrt H$ and $T=4M$. At a prime with $e_p\ge2$
+put $d_p=e_p\log p/2$ and $w_p=d_p/M$. Elsewhere put $w_p=0$
+and use an integral chart as before.
+
+We record the calculation for any local $t$ with $v_p(t)=e\ge2$
+and any $0<d_p\le e\log p/2$. Write $t=p^e u$ with $u$ a
+$p$-adic unit. For the bracket $\pi_*^e\langle u\rangle$, the
+evaluation of $(t-\pi_*^e\langle u\rangle)/\xi$ has valuation at
+least $(e-1)\log p$, by expanding $(\pi_*+\xi)^e$ and using
+$u-\langle u\rangle\in\xi A$. This is at least $d_p$ and
+$-\log|t|_p\ge2d_p$. Thus the two-layer formula of
+\cite[Section 2, Isolated layers]{O}, followed by separation of
+slots, gives
+\begin{align}
+ D_p^0&\ge\int_1^{4M}\min(zw_p,d_p,4d_p-zw_p)\frac{dz}{z^2}
+       \notag\\
+      &=w_p\bigl(\log M+1-\log(4/3)\bigr).
+ \label{two}
+\end{align}
+Here $w_p=d_p/M$, and the integration breaks at $M,3M$. This
+calculation works for any $M\ge1$.
+
+Write $U=\sum_{p:e_p\ge2}e_p\log p=2M\sum_p w_p$.
+If the mark exceeds half the mass, then $U<4M$. If a target
+does, then $U<2\log N$. Both suffice. Otherwise \eqref{two}
+minus the height charge gives at least $w_p$ for each assigned
+prime, by \eqref{met}. Hence \eqref{spec} and \eqref{arch} give
+\[
+ \frac{U}{2M}\le 2\ell(h(P)+\log T)
+          \le 2\log N+\log2+2\log(16/3),
+\]
+as required.
+\end{proof}
+
+\section{What a matching prime must avoid}
+
+For $p\in\mathcal P$ and $(a,c)$ as in \eqref{tan} write
+\[
+  T_p(a,c)=a(m+i(p))+c(n+j(p)),\qquad
+  V_p(B)=\max_{0<\max(|a|,|c|)\le B}v_p(T_p(a,c)).
+\]
+The argument first controls all multiplicities and then uses the
+equation to identify the precise exceptional set at multiplicity two.
+
+\begin{lemma}\label{all}
+Under the assumptions of Theorem \ref{dir}, each $T_p(a,c)$ is
+nonzero and for every integer $r\ge2$ we have
+\begin{align}
+ \sum_{p\in\mathcal P}(V_p(B)-r+1)_+\log p
+ \le{}&2B(B+1)\bigl(\ee(2Bk+1)^{1/r}-1\bigr) \notag\\
+ &{}\cdot\bigl(2\log(4B(n+k))+r+\log 2\bigr).
+ \label{allsum}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $\Delta=m-n$. Using the least individual ratio in \eqref{eq},
+\[
+ k\le\Delta\le(4^{1/k}-1)(n+k-1)\le\frac{2(n+k-1)}{k}.
+\]
+The final inequality follows by convexity of $4^x$ on $[0,1/2]$.
+Hence $n\ge k^2/2-k+1\ge k^2/3$. For $a+c=0$, disjointness gives
+nonvanishing. Otherwise at every cell $(i,j)$ we have
+\[
+ |a(m+i)+c(n+j)|\ge n-B\Delta-2B(k-1)
+ \ge n-(n+k)/8-k^2/8>0.
+\]
+For fixed $(a,c)$ these absolute values all lie in an interval
+of positive integers of length at most $(|a|+|c|)(k-1)+1$,
+since absolute value is $1$-Lipschitz. The maximum is at most
+$4B(n+k)$. Apply Theorem \ref{ap} to this interval with step one.
+For each prime its largest valuation on the interval bounds the
+valuation at its designated cell. Sum over all pairs up to common
+sign, of which there are $((2B+1)^2-1)/2=2B(B+1)$. The maximum
+of the nonnegative excesses at a prime is at most their sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{dir}]
+Write $X=m+i$, $Y=n+j$ at the cell for $p$ and $e=e(p)$.
+Taylor expansion at the two integral roots gives
+\[
+  A_i X-4A_jY\equiv0\pmod{p^{2e}},\qquad
+  A_i T_p(a,c)\equiv(4aA_j+cA_i)Y\pmod{p^{2e}} .
+\]
+Here $p\nmid A_i A_j$. For $e=1$, divisibility of $T_p(a,c)$ by
+$p^2$ is equivalent to \eqref{tan} for that direction. For
+$e\ge2$ every direction gives divisibility by $p^2$. Consequently
+\[
+   p\in\BB_B\quad\Longleftrightarrow\quad V_p(B)\ge2 .
+\]
+For each such prime choose a direction with valuation at least
+two. In the corresponding interval of Lemma \ref{all} the largest
+valuation is at least $e$ and at least two. Lemma \ref{sharp}
+bounds the sum charged to one direction by
+$\mathcal E(2Bk+1,4B(n+k))$. Summing over the $2B(B+1)$ directions
+up to sign proves \eqref{direxp}.
+
+To normalize, remove at each $p\le k$ one term of $F_k(n)$ where
+the valuation is maximal. If this term has index $j_0$, the other
+valuations are at most $v_p(|j-j_0|)$ and sum to at most
+$v_p((k-1)!)$. Each removed valuation costs at most $L$ in
+logarithmic weight. Thus
+\begin{equation}\label{rough}
+ W\ge k\log n-\log((k-1)!)-\pi(k)L\gg kL .
+\end{equation}
+Here $\pi(k)$ counts primes. The final comparison holds for all
+sufficiently large $k$ because $n\ge k^2/3$ and $\pi(k)=o(k)$.
+Dividing \eqref{direxp} by \eqref{rough} proves \eqref{diras}.
+\end{proof}
+
+\begin{corollary}[Larger boxes at higher precision]\label{higher}
+Under the same assumptions, the fraction of weight carried by
+primes with $V_p(B)\ge r$ is
+\[
+ \ll_r B^{2+1/r}k^{1/r-1}
+\]
+for fixed $r\ge2$. For $r=\lceil\log k\rceil$ it is
+$O(k^{-1/2}+B^2/k)$. In particular this latter fraction tends to
+zero for every $B=o(\sqrt k)$.
+\end{corollary}
+\begin{proof}
+For fixed $r$, use $e(p)\le r(V_p(B)-r+1)$ on the indicated set,
+then \eqref{allsum} and \eqref{rough}. For growing $r$, first
+remove the primes with $e(p)\ge2$ by Theorem \ref{dir} with $B=1$,
+at cost $O(k^{-1/2})$. Every remaining exceptional prime has weight
+$\log p$, covered directly by \eqref{allsum}. Now
+$(2Bk+1)^{1/r}\le\ee^2$ and $r=O(L)$.
+\end{proof}
+
+\section{Power-free patterns in short blocks}\label{sieve}
+
+An integer is $r$-free if no prime $r$-th power divides it. Here
+the distinction between an absent power and a repeated prime in
+the lcm is useful. A prime $p>H$ can obstruct at most one term
+of a primitive progression of length $H$.
+
+\begin{theorem}[Simultaneous power-free terms]\label{free}
+Assume \textup{(S)}. Fix $r\ge2$ and $s\ge1$. Take $s$ primitive
+progressions $U_\nu(j)=N_\nu-b_\nu j$ of $H$ positive integers as
+in Theorem \ref{ap}, and set $X=\max_\nu N_\nu$. Define
+\[
+ \rho_p=\#\{j\bmod p^r:p^r\mid U_\nu(j)\text{ for at least one }\nu\},
+ \qquad \mathfrak S=\prod_p(1-\rho_p/p^r).
+\]
+Uniformly in the starts and steps, as $H\to\infty$ the count $C$
+of indices with all $s$ values $r$-free satisfies
+\begin{equation}\label{pattern}
+ \mathfrak S H-o_{r,s}(H)
+  -\frac{s(\ee H^{1/r}-1)(2\log X+r+\log 2)}{\log H}
+ \ \le C\le\mathfrak S H+o_{r,s}(H).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $p\mid b_\nu$ there is no root on that progression, and
+otherwise there is just one. Hence $\rho_p\le s$.
+For any fixed cutoff $y$, the Chinese remainder theorem counts
+the indices avoiding all obstructions up to $y$ with error at most
+$\prod_{p\le y}p^r$ from the truncated product times $H$.
+Primes $y<p\le H$ remove at most
+\[
+ sH\sum_{d>y}d^{-r}+s\pi(H)
+\]
+indices. Let $H$ and then $y$ tend to infinity. This also bounds
+the product tail after division by $H$, uniformly in all the data.
+For $p>H$ the number of further obstructions is at most
+$\sum_\nu D_r(\mathcal U_\nu)/\log H$, by uniqueness within each
+progression. Apply \eqref{main}.
+\end{proof}
+
+In particular the count is $\mathfrak S H+o(H)$ if
+$\log X=o(H^{1-1/r}\log H)$. For \eqref{eq} take $s=2$, $H=k$,
+$b_1=b_2=1$ and $r=2$. If $L=o(\sqrt{k}\log k)$, the number of
+indices at which \emph{both} corresponding terms are squarefree is
+\begin{equation}\label{both}
+ k\prod_p\left(1-\frac{2-\mathbf 1_{p^2\mid m-n}}{p^2}\right)+o(k).
+\end{equation}
+The main term is uniformly at least $k\prod_p(1-2/p^2)>0$.
+The statement is about corresponding indices and does not assert
+that their prime factors match each other.
+
+\subsection*{A sharper constant for gaps between squarefree integers}
+
+For a single progression, a run of $H$ terms with no $r$-free
+integer forces, by \eqref{pattern},
+\[
+ H^{1-1/r}\log H
+   \le(2\ee\zeta(r)+o(1))\log N .
+\]
+The squarefree case permits a better constant by using the full
+two-layer local formula and averaging the target heights.
+
+\begin{theorem}[Squarefree gaps]\label{gap}
+Assume \textup{(S)}. Put
+\[
+ c_*=\tfrac12\log(5/4)-1+\tfrac12\arctan 2,\qquad
+ A_*=\tfrac43\exp(c_*).
+\]
+For any primitive progression of $H$ positive integers ending at
+$N$ with no squarefree term, as $H\to\infty$,
+\begin{equation}\label{gapfine}
+ \sqrt H\log H\le (2 A_* \zeta(2)+o(1))\log N .
+\end{equation}
+In particular if $x<x'$ are consecutive squarefree positive
+integers, then as $x\to\infty$,
+\begin{equation}\label{boundgap}
+ x'-x\le
+ \left((A_*\zeta(2))^2+o(1)\right)
+      \left(\frac{\log x}{\log\log x}\right)^2 .
+\end{equation}
+The leading coefficient in this upper bound is about $2.4622$.
+\end{theorem}
+
+This addresses the weaker question in Erd\H os problem 208
+conditionally. The proposed sharper scale in that problem is
+$\log x/\log\log x$ \cite{E}. We make no claim at that scale.
+
+\begin{proof}
+Use the descending order $N-bj$ of Theorem \ref{ap}. Let $J$
+consist of those indices avoiding every prime square with $p\le H$,
+and put $\delta_b=\prod_{p\nmid b}(1-p^{-2})\ge1/\zeta(2)$.
+For each continuous $f$ on $[0,1]$ we have, uniformly in $N,b$,
+\begin{equation}\label{equid}
+  \sum_{j\in J}f(j/H)=H\delta_b\int_0^1 f(t)\,dt+o_f(H).
+\end{equation}
+Indeed the small-prime argument of Theorem \ref{free} applies
+on every fixed subinterval of $[0,1]$ with the same cutoff $H$.
+The term $O(\pi(H))$ remains $o(H)$. Approximate $f$ by step functions.
+
+Choose at each $j\in J$ a prime $p_j>H$ whose square divides
+$N-bj$. All chosen primes are distinct. Use the rational mark
+$P=[N:b]$ again, this time with the determinant-one map
+\[
+ (u,v)\longmapsto
+     \left(2(u-Hv/2)/\sqrt H,\ \sqrt H\,v/2\right).
+\]
+Then $h(P)\le\log N-\tfrac12\log H+\log 2$ for $H\ge3$, by
+$N/b>H-1\ge5H/16$. The height of $(j,1)$ is
+$\frac12\log H+f(j/H)$, where
+\[
+ f(t)=\tfrac12\log\bigl(1/4+4(t-1/2)^2\bigr),\qquad
+ \int_0^1 f(t)\,dt=c_* .
+\]
+
+Set $M=A_*\sqrt H$, $T=4M$ and use order two on $[1,T)$.
+At $p_j$ give $(j,1)$ weight $w=(\log H)/M$ with second row
+$(1,0)$, and elsewhere give weight zero with integral local
+parameter. Stability holds for large $H$ since by \eqref{equid}
+there are $\gg H$ distinct targets, each of the same mass, and
+their total mass tends to infinity while the mark has mass $2\ell$.
+
+For $t=N/b-j$ at $p_j$, we have $v_{p_j}(t)\ge2$ and
+$\log p_j\ge\log H$. Use \eqref{two} with $d_{p_j}=\log H$,
+giving $D_{p_j}^0\ge w(\log M+1-\log(4/3))$.
+Zero-weight places have nonnegative gain.
+After subtracting the target heights, the left side of \eqref{spec}
+is at least
+\[
+ w\sum_{j\in J}\bigl(1+c_*-f(j/H)\bigr)
+   =\frac{\sqrt H\log H}{A_*}\bigl(\delta_b+o(1)\bigr).
+\]
+The right side is at most $2\log N+O(1)$ by \eqref{arch} and the
+mark height bound. This proves \eqref{gapfine}.
+
+Take the intervening integers, $H=x'-x-1$, $N=x'-1$. Only
+unbounded gaps need consideration. By \eqref{gapfine},
+$H=O((\log N)^2)$, so $N\sim x$. On any sequence with
+$H\ge c(\log x/\log\log x)^2$ for fixed $c>0$, we have
+$\log H\sim2\log\log x$. Substitution gives \eqref{boundgap}.
+Sequences with ratio tending to zero already satisfy that bound.
+\end{proof}
+
+\section{A large squarefree divisor in the ratio problem}
+
+There is a way to state the main obstruction without normalizing
+by the unknown prime weight $W$. In the setting of Theorem \ref{dir}
+write
+\[
+ Q=\binom{n+k-1}{k},\qquad \binom{m+k-1}{k}=4Q,\qquad
+ R_B=\prod_{p\in\mathcal P\setminus\BB_B}p .
+\]
+Let $E_B$ denote the right hand side of \eqref{direxp}, and
+$\vartheta(k)=\sum_{p\le k}\log p$.
+
+\begin{corollary}\label{divisor}
+Assume \textup{(S)} and \eqref{eq}. With $k,B$ as in
+Theorem \ref{dir}, the integer $R_B$ divides $Q$ and
+\begin{equation}\label{div}
+ 0\le\log(Q/R_B)
+ \le E_B+\vartheta(k)+(\ee\sqrt k-1)(2L+2+\log2).
+\end{equation}
+In particular, uniformly in the starting height,
+\[
+   \frac{\log R_B}{\log Q}
+    =1-O\left(\frac{B^{5/2}}{\sqrt k}+\frac1L\right)
+      \qquad (k\to\infty).
+\]
+\end{corollary}
+\begin{proof}
+For each $p$, put $e_p=\max_{0\le j<k}v_p(n+j)$.
+Removing one maximizing term as in \eqref{rough} gives
+$v_p(F_k(n))\le e_p+v_p((k-1)!)$, hence $v_p(Q)\le e_p$.
+In particular, for the block $\mathcal U$ starting at $n$,
+\[
+ \log\frac{Q}{\rad Q}\le D_2(\mathcal U),\qquad
+ \sum_{p\le k}v_p(Q)\log p\le\vartheta(k)+D_2(\mathcal U).
+\]
+These inequalities hold even without the ratio hypothesis.
+Above $k$ the exponent in $Q$ is exactly $e(p)$, equal to one
+on the retained set. The removed weight there is at most $E_B$.
+Combine \eqref{main} and \eqref{direxp}. Finally
+$\vartheta(k)\ll k$ and $\log Q\ge W\gg kL$.
+\end{proof}
+
+The estimate gives a useful scale for a possible contradiction.
+To rule out all large representations, it would suffice to force
+a fixed positive fraction of $\log Q$ onto primes in $\BB_B$ for
+some $B=o(k^{1/5})$. The argument above supplies only the upper
+bound. In particular a large simple prime can avoid
+all directions in the box.
+
+\section{A limitation of the direct rank-three test}\label{barrier}
+
+It is tempting to put both starts into one projective point
+$P=(m,n,1)$ and test it against the lines $\alpha_p=(-i,-j,1)$
+at the primes in $\mathcal P$. Chen's arbitrary-rank extension
+\cite{Ch} motivates this choice. We analyze the isolated
+first-layer expression directly. This section is independent of
+\textup{(S)} and does not assume Chen's height theorem. We specify
+the distribution input separately.
+
+\subsection*{Local optimization}
+
+At $p$ complete $\alpha_p$ to a unimodular basis by the first
+two coordinate rows. The other coefficients of $P$ are
+$m+i,n+j$ and both have valuation $c_p=e(p)\log p$ in logarithmic
+units. With shifts $(2w/3,-w/3,-w/3)$ at frequency one,
+$w\ge0$, the smallest possible logarithmic valuation at an
+isolated first reading at frequency $z$ is
+\[
+  g(z;c_p,w)=\min(2zw/3,c_p-zw/3).
+\]
+Indeed the three coordinates can be used independently. A
+linear combination cannot decrease their minimum valuation.
+
+\begin{lemma}\label{envelope}
+Let $h>0$, $c>0$ and let $I\subset(0,\infty)$ be measurable
+with $R=\int_I dz/z^2\in(0,\infty)$. Define $\tau(h)\in(0,2/3)$ by
+\[
+       \tau(h)^2(1-\tau(h))=\tfrac4{27}\exp(-3h).
+\]
+Then for every $w\ge0$,
+\begin{equation}\label{pointopt}
+ \int_I g(z;c,w)\frac{dz}{z^2}-hw\le Rc\,\tau(h).
+\end{equation}
+For every fixed $R$ equality is possible by choosing an interval
+and its weight. In particular
+$\tau(h)\sim\frac{2}{3\sqrt3}\exp(-3h/2)$ as $h\to\infty$.
+\end{lemma}
+\begin{proof}
+The defining function increases strictly up to $2/3$.
+For $w>0$ use $s=1/z$ and write $\tau=\tau(h)$. The positive
+part of $g(1/s;c,w)-c\tau$ is supported on
+\[
+ \frac{w}{3c(1-\tau)}<s<\frac{2w}{3c\tau}.
+\]
+Splitting at $s=w/c$ and integrating gives
+\[
+ \int_0^\infty(g(1/s;c,w)-c\tau)_+\,ds
+  =\frac w3\log\frac{4}{27\tau^2(1-\tau)}=hw .
+\]
+This proves \eqref{pointopt}, including $w=0$ directly. The
+interval length is proportional to $w$, so it can be made $R$.
+The asymptotic follows from $\tau\to0$.
+\end{proof}
+
+\subsection*{Distribution and the geometric constant}
+
+For a sequence of putative solutions with $k\to\infty$ suppose
+$L/\log k\to\infty$ and set $\Omega=\min(k^2,L/\log(2k))$.
+Put mass $c_p/(kL)$ at $(i/k,j/k)$ for each $p\in\mathcal P$
+and call the resulting measure $\mu$. We use the following
+one-sided consequence of the project's Part LXVI \cite{G}.
+
+\paragraph{Distribution input (D).}
+For each partition of $[0,1)^2$ into $s^2$ equal squares with
+$s=o(\sqrt\Omega)$, assume there are masses $\nu(B)\ge\mu(B)$
+satisfying, with $|B|$ the area,
+\[
+       \sum_B\frac{(\nu(B)-|B|)^2}{|B|}=o(1).
+\]
+Indeed one can take the logarithmic masses from Theorem 1
+of \cite{G}, which retain some additional powers of small primes.
+Use residue moduli one and widths $\lfloor k/s\rfloor$ or
+$\lceil k/s\rceil$. The relative difference between the grid
+fractions and areas is $O(s/k)=o(1)$ uniformly. The change from
+one-based to zero-based starts leaves the terms unchanged and
+changes $L$ by $o(1)$. We retain \textup{(D)} explicitly to isolate
+the dependence on the earlier research draft.
+
+For a real matrix $A\in\mathrm{SL}_3(\R)$, possibly varying with
+$k$, define
+\[
+ h_k(v)=\log\|v\,\mathrm{diag}(k^{-1/3},k^{-1/3},k^{2/3})A\|_2,
+ \qquad \kappa=\|A\|_2\|A^{-1}\|_2 ,
+\]
+where matrix norms are Euclidean operator norms. We use primitive
+integral rows. In the next theorem the metric may change with
+the solution. The weights have no stability constraint.
+
+\begin{theorem}[Upper limit for the isolated rank-three gain]\label{cap}
+Assume \textup{(D)} and the preceding limits, with
+$\kappa=o(\sqrt\Omega)$. For arbitrary $w_p\ge0$ and frequency
+sets $I_p$ each of measure $R>0$ for $dz/z^2$, put
+\[
+ \mathcal G=\sum_{p\in\mathcal P}
+   \left(\int_{I_p}g(z;c_p,w_p)\frac{dz}{z^2}
+                      -w_p h_k(\alpha_p)\right).
+\]
+Then, for the root $t_0>1$ of $t^3-t^2-t-1=0$,
+\begin{equation}\label{capconst}
+ \limsup_{k\to\infty}\frac{\mathcal G}{R h_k(P)}
+ \le\frac{8\sqrt\pi}{3\sqrt3}\,
+       \frac{t_0-1}{\sqrt{t_0^4-1}}<0.709 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $f(x,y)=\|(-x,-y,1)A\|_2^{-3/2}$. The smallest singular
+value of $A$ is at least $\kappa^{-2/3}$ by the determinant
+condition. Thus
+\[
+  e^{-3h_k(\alpha_p)/2}=k^{-1}f(i/k,j/k)
+      \le\kappa/k=o(1).
+\]
+Also $h_k(P)=L+O(\log k+\log\kappa)=L+o(L)$.
+Lemma \ref{envelope} therefore gives, uniformly,
+\[
+ \frac{\mathcal G}{RL}
+ \le\left(\frac{2}{3\sqrt3}+o(1)\right)\int f\,d\mu .
+\]
+
+There is a uniform integral bound
+\begin{equation}\label{solid}
+    \int_{[0,1]^2} f^2\,dx\,dy\le 2\pi .
+\end{equation}
+Indeed the first two rows of $A$ span a plane. If the distance
+of the affine plane $(-x,-y,1)A$ from zero is $d>0$, the area
+scale from the $(x,y)$-plane to it is $1/d$ by the determinant.
+Writing $u$ for coordinates in this plane relative to the closest
+point, the integral over the whole parameter plane becomes
+$d\int_{\R^2}(d^2+|u|^2)^{-3/2}du=2\pi$.
+
+Choose an integer $s$ with $\kappa=o(s)$ and $s=o(\sqrt\Omega)$,
+for example $s=\lceil(\kappa\sqrt\Omega)^{1/2}\rceil$.
+Across each square of side $1/s$ the relative change in the norm
+defining $f$ is $O(\kappa/s)=o(1)$. Write $f_B=\sup_B f$.
+Then $\sum_B |B| f_B^2\le(1+o(1))2\pi$. By \textup{(D)} and
+Cauchy--Schwarz,
+\[
+ \int f\,d\mu\le\sum_B f_B\nu(B)
+ \le\sum_B f_B|B|+o(1)
+ =\int_{[0,1]^2} f\,dx\,dy+o(1).
+\]
+A second use of Cauchy--Schwarz with \eqref{solid} would already
+give the factor $\sqrt{8\pi/27}<1$ in \eqref{capconst}.
+
+For the sharper constant, the image parallelogram in the affine
+plane has area $1/d$. A disk of equal area about the closest
+point increases the integral of the radially decreasing function
+$(d^2+|u|^2)^{-3/4}$, by comparing the two set differences.
+Consequently
+\begin{align*}
+ \int_{[0,1]^2} f\,dx\,dy
+ &\le 2\pi d\int_0^{1/\sqrt{\pi d}}(d^2+v^2)^{-3/4}v\,dv\\
+ &=4\pi d\left((d^2+1/(\pi d))^{1/4}-\sqrt d\right)
+  =4\sqrt\pi\,\frac{t-1}{\sqrt{t^4-1}},
+\end{align*}
+where $t=(1+1/(\pi d^3))^{1/4}$. The last expression on $t>1$
+is maximized at $t=t_0$ by differentiation. The cubic increases
+there and $1.839286<t_0<1.839287$. These bounds with $\pi<3.142$
+give \eqref{capconst}.
+\end{proof}
+
+\subsection*{Extra gain from testing related frequencies together}
+
+For the one-row, order-one tests here, imposing the earlier
+readings at the same prime changes the preceding bound by $o(RL)$.
+We explain this for the local definitions in \cite[Section 2]{O}
+with any number of columns, using one row, one label and a finite
+union of frequency intervals of compact closure in $(0,\infty)$.
+Use the same integral row at every frequency. At base frequency
+$1\le u<p$, a reading at slot $j$ has parameter
+$\xi_j=\varphi^{-j}\xi$. Multiply an isolated minimizing column
+at slot $s$ by one factor $\xi_j$ for every earlier slot $j$.
+This stays inside the shifted lattice and gives all the required
+zeros. The increase in the reading, weighted by $p^{-s}$, is
+bounded by the sum of $p^{-\max(s,j)}\log p$, using the scalar
+contact identity in \cite[Section 2]{O}. Integrating each unordered
+pair once gives an upper bound for the increase of
+\[
+ (\log p)\sum_{a\ge1}\int\mathbf1_{I_p}(z)\mathbf1_{I_p}(z/p^a)
+                 \frac{dz}{z^2}\le R\,\frac{\log p}{p-1}.
+\]
+The same reasoning applies by continuity for real shifts.
+Summing over matched primes gives $O(R\log(2kL))=o(RL)$.
+Indeed up to $kL$ use the factorial bound
+$\sum_{p\le x}(\log p)/p\le\log x+O(1)$, and above it use
+$\sum_{p\in\mathcal P}\log p\le kL$. This is a bound on the raw
+readings, before any scalar subtraction. It is confined to the
+matched primes.
+
+\section{Allowing a different plane at every matched prime}
+
+We now address a stronger test, with a common frequency set and a
+fixed centered metric. The result uses both \textup{(S)} and
+\textup{(D)}. The main point is to allow arbitrarily large integer
+coefficients in the choice of a plane. First we isolate the part
+of the proof that concerns the original arithmetic problem.
+
+\begin{theorem}[All directions with a height penalty]\label{weighted}
+Assume \textup{(S)} and \eqref{eq}, with $k\ge16$. For every
+$\sigma>5/2$,
+\[
+ \sum_{p\in\mathcal P}\log p
+   \sup_{\substack{(a,c)\in\Z^2\setminus\{0\}\\T_p(a,c)\ne0}}
+   \frac{v_p(T_p(a,c))-e(p)}{(a^2+c^2)^{\sigma/2}}
+       \ll_\sigma\sqrt{k}\,L .
+\]
+\end{theorem}
+\begin{proof}
+In each dyadic shell $B\le\max(|a|,|c|)<2B$, $B=1,2,4,\ldots$,
+the nonzero absolute projected values for one direction lie in
+an interval of at most $4Bk+1$ positive integers bounded by
+$8B(n+k)$. This holds even if the signed range crosses zero.
+Since $e(p)\ge1$, Theorem \ref{ap} with $r=2$ bounds the total
+excess for that direction by $O(\sqrt{Bk}(L+\log(2B)))$.
+The supremum is bounded by the sum of nonnegative terms. Summing
+over $O(B^2)$ directions and inserting $B^{-\sigma}$ gives a
+convergent dyadic series.
+\end{proof}
+
+\subsection*{The test and its exact local reduction}
+
+Fix $\lambda>0$ independent of $k$. Take the determinant-one map
+\[
+ (u,v,w)\longmapsto k^{-1/3}
+  \bigl(\lambda^{-1/3}(u+kw/2),\
+        \lambda^{-1/3}(v+kw/2),\ k\lambda^{2/3}w\bigr).
+\]
+At each $p$ extend the line $\alpha_p$ to a plane with primitive
+normal $(a,c,ai+cj)$, $\gcd(a,c)=1$, and require $T_p(a,c)\ne0$,
+so the plane does not contain $P$. Put $x=i/k-1/2$, $y=j/k-1/2$,
+$D=\sqrt{a^2+c^2}$ and $\rho^2=x^2+y^2$. The line height $h_1$
+and the plane height $h_2$ (using the inverse transpose for the
+primitive normal) satisfy
+\begin{equation}\label{pairheights}
+ e^{h_1}=k^{2/3}\lambda^{-1/3}\sqrt{\lambda^2+\rho^2},
+ \qquad
+ e^{h_2}=k^{1/3}\lambda^{1/3}
+           \sqrt{D^2+(ax+cy)^2/\lambda^2}.
+\end{equation}
+Each prime may use its own gaps $u,v\ge0$ between adjacent
+weights. The three shifts before multiplication by $z$ are
+$(2u+v,-u+v,-u-2v)/3$, with height cost $u h_1+v h_2$.
+
+Use the basis $\alpha_p,(c,-a,0),(r,s,0)$ with $ar+cs=1$.
+Put $b=c_p$ and $d=v_p(T_p(a,c))\log p\ge b$.
+The third coefficient of $P$ has valuation $d$, and the minimum
+valuation of the last two coefficients is $b$.
+Thus the isolated reading is
+\begin{equation}\label{three}
+ g_p^*(z)=\frac{2u+v}{3}z-
+                 \max\{0,uz-b,(u+v)z-d\}.
+\end{equation}
+For $d=b$ the last term dominates the middle one. For $d>b$
+the middle coefficient has valuation exactly $b$.
+
+\begin{theorem}[First-layer tests with flags]\label{planes}
+Assume \textup{(S)}, \textup{(D)} and the limits of
+Section \ref{barrier}. Let $I$ be any common finite union of
+intervals of compact closure in $(0,\infty)$ and measure $R>0$
+for $dz/z^2$. With the metric and planes above, let
+\[
+ \mathcal G^*=\sum_{p\in\mathcal P}
+  \left(\int_I g_p^*(z)\frac{dz}{z^2}-u h_1-v h_2\right),
+\]
+where the local weights and heights depend on $p$. Then
+\[
+       \limsup_{k\to\infty}\frac{\mathcal G^*}{R h_k(P)}
+           \le 0.96 .
+\]
+The same upper bound holds for the joint readings of the preceding
+subsection. Here $h_k$ denotes the height for the displayed metric.
+\end{theorem}
+
+\begin{proof}
+In reciprocal frequency replace the set by an interval of the
+same length $R$ with the same integral of $1/s$. Such an interval
+exists since $\log((a+R)/a)$ decreases from infinity to zero for
+$a>0$. This replacement increases or preserves every reading
+integral. In fact $g_p^*$ is concave in $z=1/s$. Subtract its
+secant through the endpoint values of $z$ on the new interval.
+The remainder is nonnegative inside and nonpositive outside,
+and the integrals of the secant agree. Returning to $z$,
+rescale the interval to $[1,T]$. If the old endpoints were
+$z_0,z_0T$, multiply the gaps by $z_0$. Both the new integral
+and the height cost then scale back by $1/z_0$. The new measure
+is $\ell=1-1/T$.
+
+Write $g_\beta(z;b,w)=\beta wz-(wz-b)_+$.
+For $h\ge0$, $0<\beta<1$, the maximum net gain is
+\begin{equation}\label{maxgain}
+ \max_{w\ge0}\left(\int_1^T g_\beta(z;b,w)\frac{dz}{z^2}-hw\right)
+   = b\,\frac{(T^\beta e^{-h}-1)_+}{T}.
+\end{equation}
+For $b>0$, the objective is linear up to $w=b/T$,
+then has derivative $\log(b/w)-(1-\beta)\log T-h$ up to
+$w=b$, and decreases thereafter. For $b=0$ the result is immediate.
+
+To split \eqref{three}, put $w=u+v$ and
+$v_2=\min(v,w(d-b)/d)$, $v_1=v-v_2$.
+The maximum subtracted in \eqref{three} equals
+\[
+    ((u+v_1)z-b)_++(v_2z-(d-b))_+ .
+\]
+Indeed if $v_2=v$ the first threshold occurs no later than the
+second, with the zero-weight term omitted. Otherwise the two
+thresholds coincide. Thus the reading splits into
+$g_{1/3}(z;d-b,v_2)$ and a convex combination of
+$g_{2/3}(z;b,u+v_1)$ and $g_{1/3}(z;b,u+v_1)$ with proportions
+$u:v_1$. Costs split identically. A zero total weight contributes
+zero. All target heights are positive for large $k$ by
+\eqref{pairheights}. For the extra contribution with coefficient $d-b$
+use \eqref{maxgain}.
+Indeed for $T\ge2$,
+\[
+   (T^{1/3}e^{-h_2}-1)_+/T\le e^{-3h_2}
+            \le 1/(k\lambda D^3).
+\]
+For $1<T<2$ all gains in \eqref{maxgain} vanish for large $k$.
+Theorem \ref{weighted} with $\sigma=3$ bounds the sum of the
+extra parts after division by $\ell$ by $O_\lambda(L/\sqrt k)$.
+
+\subsection*{The remaining integral}
+
+For the convex combination take the larger of the two gains in
+\eqref{maxgain}. Put $C=(T/(k\lambda))^{1/3}$. By \eqref{pairheights}
+the bound for the ordinary part at the cell is
+\[
+ \frac{b}{k}\frac{1}{\lambda C^3}
+ \left(\max\left\{\frac{C^2\lambda}{\sqrt{\lambda^2+\rho^2}},\
+      \sup_{(a,c)}\frac{C}{\sqrt{D^2+(ax+cy)^2/\lambda^2}}\right\}-1\right)_+ .
+\]
+The supremum is over primitive directions up to sign.
+For $C\le1$ this vanishes. For $C\ge1$ we have $\ell=1-o(1)$.
+For $C\to\infty$ the expression after $b/k$ tends uniformly to
+zero. Otherwise extract a subsequence $C\to C_0\ge1$. Only
+finitely many $D\le \sup C$ can contribute to the positive part,
+so the integrand converges uniformly to a continuous function.
+By \textup{(D)} the limsup of the sum divided by $L$ is bounded
+by its integral over $[-1/2,1/2]^2$. This follows by taking
+suprema on fixed partitions followed by refinement. Also
+$h_k(P)/L\to1$. We bound the integral for every $C>1$.
+
+Write $J$ for this integral, and let $J_1$ retain only the first
+entry of the maximum. We have
+\begin{equation}\label{linecap}
+       J_1\le\min\left(0.709,\ \lambda A(C)\right),
+   \qquad A(C)=\pi(C^2-1)^2/C^3 .
+\end{equation}
+For the first bound maximize $(x^{2/3}a-1)_+/x$ over $x>0$,
+obtaining $2a^{3/2}/(3\sqrt3)$. Take $x=\lambda C^3$ and
+$a=\lambda^{1/3}/\sqrt{\lambda^2+\rho^2}$ and apply the disk
+bound in Theorem \ref{cap}. For the second bound integrate over
+the full disk $\rho\le\lambda\sqrt{C^4-1}$ in the plane.
+
+At level $z>1$, the first entry covers a disk of squared radius
+$\lambda^2(C^4/z^2-1)$ when $z<C^2$. The entry for $(a,c)$ can
+contribute outside the disk only if $D<C/z$. Set $t=C/z$.
+The strip has half-width $\lambda\sqrt{t^2-D^2}/D$.
+For a point of that strip outside the disk, the absolute coordinate
+along its central line is at least
+\[
+ \lambda\sqrt{C^2t^2-1-(t^2-D^2)/D^2}
+       =\lambda t\sqrt{C^2-D^{-2}} .
+\]
+The square projects to an interval of length
+$w_D=(|a|+|c|)/D$ centered at zero in that coordinate.
+Thus integrating the excess over levels with $|dz|=C\,dt/t^2$,
+and summing the strip areas without subtracting overlaps, gives
+\begin{equation}\label{strips}
+ J-J_1\le U_C(\lambda):=\frac{2}{C^2}
+ \sum_{D<C}\int_D^C \frac{\sqrt{t^2-D^2}}{Dt^2}
+    \left(w_D-2\lambda t\sqrt{C^2-D^{-2}}\right)_+dt .
+\end{equation}
+Here and below the sum is over directions, including distinct
+ones having equal $D$. This upper bound is convex and decreasing
+in $\lambda$. On $[0,\lambda_0]$ with
+$\lambda_0=0.709/A(C)$ the sum $\lambda A(C)+U_C(\lambda)$
+is convex. On $[\lambda_0,\infty)$ use the constant bound in
+\eqref{linecap}. Consequently
+\[
+     J\le\max\{U_C(0),\ 0.709+U_C(\lambda_0)\}.
+\]
+
+\subsection*{An exact finite estimate}
+
+For $D\ge1$ we have
+$2\lambda_0\sqrt{C^2-D^{-2}}\ge1.418/\pi>0.45$.
+Let $V_\eta(C)$ be \eqref{strips} with the positive part replaced
+by $(w_D-\eta t)_+$. It suffices to show
+\begin{equation}\label{finite}
+     V_0(C)\le0.9,\qquad V_{0.45}(C)\le0.25 .
+\end{equation}
+For $C\ge10$, on the shell $\max(|a|,|c|)=q$ there are at most
+$4q$ directions up to sign and
+$(|a|+|c|)/D^2\le(1+\sqrt2)/(2q)$.
+Thus $V_0(C)\le4(1+\sqrt2)(C-1)/C^2<0.9$,
+using $\sqrt{t^2-D^2}\le t$ and counting at most $t$ shells.
+For $V_{0.45}$ only $D<\sqrt2/0.45$ enter, hence only the
+shells $q=1,2,3$, and $t<\sqrt2/0.45$. The same estimate gives
+$V_{0.45}(C)\le4(1+\sqrt2)(\sqrt2/0.45-1)/C^2<0.25$.
+
+For $1<C\le10$ the following rational calculation is included in
+the accompanying script. Start $S_\eta=0$. For $i=50,\ldots,499$
+put $a_i=i/50$, $b_i=(i+1)/50$ and increment
+\[
+ S_\eta\ \gets\ S_\eta+
+ \frac{2}{50a_i^2}\sum_{D<b_i}
+  \sqrt{\frac{b_i^2-D^2}{D^2}}\ (w_D-\eta a_i)_+ .
+\]
+Round each square root here, including
+$w_D=\sqrt{(|a|+|c|)^2/D^2}$, up to a multiple of $10^{-8}$.
+For $a_i<C\le b_i$, $V_\eta(C)\le S_\eta/a_i^2$ by bounding
+the integrand in each bin and including the whole final bin.
+The maxima of these 450 upper bounds are less than $0.700$
+and $0.243$ respectively. This proves \eqref{finite} and gives
+$J\le0.959$, sufficient for the asserted limit. The estimate on
+joint readings follows from the scalar contact calculation in
+Section \ref{barrier}.
+\end{proof}
+
+\paragraph{What is left open.}
+The bound concerns the contribution of matched primes, one
+rational mark, a single layer, and the stated centered metrics.
+It includes every choice of primitive plane through the target
+that misses the mark. It does not analyze higher layers, planes
+containing the mark, different metrics in the plane test, or
+additional terms in a global height inequality. In particular
+it describes a limitation of this proof strategy. The existence
+question remains open.
+
+\appendix
+\section{An alternative deduction for powerful terms}
+
+An integer is $r$-full if each of its prime exponents is at least
+$r$, with $1$ included. This is a separate application of the
+weighted estimate. Chan \cite[Conjecture 1]{C} proposed the
+corresponding interval bound. Fidanza \cite{F} obtains a
+stronger extremal result for primitive progressions from a joint
+radical hypothesis. The counting conclusion below carries no
+priority claim. The purpose of including it is to show how little
+information on repeated primes is needed, using only \textup{(S)}.
+
+\begin{theorem}\label{full}
+Assume \textup{(S)}. For each fixed $r\ge2$ a primitive
+progression of $H$ positive integers contains $O_r(H^{1/r})$
+$r$-full terms, uniformly in its start and step.
+\end{theorem}
+\begin{proof}
+First work with progressions contained in $[N/2,N]$, where $N$
+is the largest term. Let $F$ be the number of $r$-full terms.
+We prove $F\le C_r H^{1/r}$ by induction on $H$. The case $H=1$
+is immediate. Put $\delta=1/(2r)$.
+
+\paragraph{Moderate endpoint.}
+If $N\le H^{1+\delta}$, write each $r$-full integer uniquely as
+\[
+   t^r w,\qquad w=\prod_{\nu=r+1}^{2r-1}s_\nu^\nu ,
+\]
+where the $s_\nu$ are squarefree and pairwise coprime. A prime
+whose exponent has nonzero residue $j$ modulo $r$ goes into
+$s_{r+j}$. Then $\sum_w w^{-1/r}\ll_r1$ by convergent series
+and $\#\{w\le N\}\ll_r N^{1/(r+1)}$ by summing first over
+$s_{r+1}$ and bounding the remaining series absolutely.
+
+Only $w$ coprime to $b$ contribute. The congruence
+$t^r\equiv Nw^{-1}\pmod b$ has $O_{r,\epsilon}(b^\epsilon)$
+residue classes. Indeed there are at most $r$ roots in each
+cyclic unit group for odd prime powers and at most $2r$ for
+powers of two by the unit group decomposition. Multiply over
+prime powers and absorb $2r$ into $p^\epsilon$ outside a fixed
+finite set. The case $b=1$ has one class. The allowed interval for
+$t$ has length $O_r(bH N^{1/r-1}w^{-1/r})$ by comparability of
+the terms. Thus
+\[
+ F\ll_{r,\epsilon} b^\epsilon
+      \left(HN^{1/r-1}+N^{1/(r+1)}\right)\ll_r H^{1/r}.
+\]
+Indeed $N\ge bH/2$, $b\le 2H^\delta$ and we may take
+$\epsilon=1/(2(r+1))$.
+
+\paragraph{Large endpoint.}
+Suppose $N>H^{1+\delta}$. Sum $\log u$ over the $r$-full hits.
+For exact powers $p^e\parallel u$ with $p^e>H$, there is at
+most one index per such prime, since $p\nmid b$.
+Its exponent is maximal. As $e\le r(e-r+1)$ for $e\ge r$,
+these powers cost at most $rD_r(\mathcal U)\le C'_r H^{1/r}\log N$
+by Theorem \ref{ap}.
+
+For $p^e\le H$, the multiples of $p^e$ form a subprogression.
+If nonempty, dividing them by $p^e$ gives a primitive progression
+of step $b$, still comparable, of length at most
+$\lceil H/p^e\rceil<H$. Whenever the original term is $r$-full
+and the exponent is exactly $e$, its quotient is $r$-full.
+Induction therefore gives
+\[
+ F(\log N-\log2)
+ \le C'_rH^{1/r}\log N+
+ C_r\sum_{\substack{p^e\le H\\ e\ge r}}
+       e\log p\,\lceil H/p^e\rceil^{1/r}.
+\]
+The sum is at most $H^{1/r}(\log H+O_r(1))$.
+In fact $\lceil x\rceil^{1/r}\le x^{1/r}+1$. For $e=r$ the
+first term uses $r\sum_{p\le H^{1/r}}(\log p)/p\le\log H+O_r(1)$
+from the factorial bound and $\vartheta(x)\ll x$.
+For $e>r$ the series $\sum_{e>r,p}e(\log p)p^{-e/r}$ converges.
+The rounding contribution is
+\[
+ \sum_{r\le e\le\log H/\log2}e\vartheta(H^{1/e})
+ \ll_r H^{1/r}+(\log H)^2H^{1/(r+1)}\ll_r H^{1/r}.
+\]
+For all sufficiently large $H$ the difference between
+$\log N-\log2$ and $\log H+O_r(1)$ is at least
+$\delta\log N/(2(1+\delta))$. Choose $C_r$ to absorb $C'_r$
+using this difference, the moderate bound and the finitely many
+initial lengths, for which $F\le H$. This closes the induction.
+
+Finally order any primitive progression increasingly and isolate
+index zero. Partition the remaining indices into $[2^j,2^{j+1})$
+truncated at $H$. In each such piece the largest term is less
+than twice the smallest and the sum of the lengths to the power
+$1/r$ is $O_r(H^{1/r})$.
+\end{proof}
+
+\paragraph{Verification scope.}
+The accompanying program \texttt{check\_spectral\_prime\_powers.py}
+implements the finite bound in Theorem \ref{planes} with integer
+square roots and rational arithmetic. The two upper bounds,
+rounded up to eight decimal places, are $0.69943393$ and
+$0.24233769$. Separate checks include $119{,}515$ combinations
+of progressions and thresholds and $8{,}892$ planted local pairs.
+Those pairs satisfy a congruence and fail the exact equation.
+These checks do not verify \textup{(S)} or the earlier distribution
+draft. This manuscript has no formal verification or priority claim.
+No new block length is excluded.
+
+\begin{thebibliography}{9}
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{\emph{Absolute spectral height inequalities on the projective line}},
+14 December 2026, Theorem 2.1 and Section 2.
+\bibitem{R} Erd\H os 686 project,
+\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/main/lengths/part37/Projection-Radical-Saturation.tex}{\emph{Part XXXVII addendum. Radical saturation of fixed linear projections}},
+14 December 2026.
+\bibitem{E} P. Erd\H os, \href{https://www.erdosproblems.com/208}{\emph{Problem 208}},
+squarefree gaps. See also
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/208.lean}{\emph{Formal Conjectures}, statement 208}.
+\bibitem{C} T. H. Chan,
+\href{https://arxiv.org/abs/2207.08874}{\emph{A note on powerful numbers in short intervals}},
+Bull. Aust. Math. Soc. 108 (2023), 99--106.
+\bibitem{F} F. Fidanza,
+\href{https://hexagonmath.org/pdf/2612.02989v1}{\emph{The maximum number of $k$-full terms in a primitive arithmetic progression}},
+preprint 2612.02989v1, December 2026.
+\bibitem{Ch} W. Chen,
+\href{https://hexagonmath.org/pdf/2612.02852v1}{\emph{Spectral height inequalities in arbitrary rank}},
+preprint 2612.02852v1, 16 December 2026, Sections 2--3.
+\bibitem{G} Erd\H os 686 project,
+\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/main/lengths/part66/Translated-Grid.tex}{\emph{Part LXVI. Distribution of the common prime powers}},
+December 2026, Theorem 1.
+\end{thebibliography}
+\end{document}
