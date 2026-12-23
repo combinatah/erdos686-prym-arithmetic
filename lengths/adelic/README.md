@@ -6,6 +6,7 @@
 
 | Note | Principal result and scope |
 |---|---|
+| [Spectral-Prime-Powers.pdf](Spectral-Prime-Powers.pdf) · [LaTeX](Spectral-Prime-Powers.tex) | Conditional bounds on prime powers and tangent directions, with limits on first-layer tests. See the 22 December entry below. |
 | [Congruence-Lattice](Congruence-Lattice.tex) | Local matching normal form, CRT lattice and real window. |
 | [Heavy-Cells-Secants](Heavy-Cells-Secants.tex) | Heavy-cell and common-signature separation. |
 | [Symmetric-Powers-Sparse-Jets](Symmetric-Powers-Sparse-Jets.tex) | Symmetric-power invariant factors and finite-precision barriers. |
@@ -150,8 +151,16 @@ Theorem 10 constructs inexact ratios satisfying any fixed finite set of prime pr
 
 ### December 22 — Conditional prime-power bounds and the limits of first-layer tests
 
-[Spectral-Prime-Powers.tex](Spectral-Prime-Powers.tex) uses positive starts and permits adjacent blocks. Theorems 1, 2 and 12 and Corollary 9 assume Theorem 2.1 of OpenAI's December 14 [absolute spectral height manuscript](https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). The project has not independently verified that theorem. For a primitive progression of length \(H\) ending at \(N\), the draft bounds \(\sum_p(e_p-r+1)_+\log p\) by \((\mathrm e H^{1/r}-1)(2\log N+r+\log 2)\), with \(e_p\) the largest valuation in the progression. For a hypothetical representation of four, a fraction \(O(B^{5/2}/\sqrt k)\) of the logarithmic weight at \(p>k\) covers all repeated primes and all primes for which the tangent agrees with a rational direction of height at most \(B\). This allows \(B=o(k^{1/5})\), uniformly in the starting height. A weighted form covers all nonzero projections.
+[Manuscript (PDF)](Spectral-Prime-Powers.pdf) · [LaTeX source](Spectral-Prime-Powers.tex) · [Verification code](check_spectral_prime_powers.py) · [Recorded output](spectral-prime-powers-checks.txt)
+
+The draft uses positive starts and permits adjacent blocks. Theorems 1, 2 and 12 and Corollary 9 assume Theorem 2.1 of OpenAI's December 14 [absolute spectral height manuscript](https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). The project has not independently verified that theorem. For a primitive progression of length \(H\) ending at \(N\), the draft bounds \(\sum_p(e_p-r+1)_+\log p\) by \((\mathrm e H^{1/r}-1)(2\log N+r+\log 2)\), with \(e_p\) the largest valuation in the progression. For a hypothetical representation of four, a fraction \(O(B^{5/2}/\sqrt k)\) of the logarithmic weight at \(p>k\) covers all repeated primes and all primes for which the tangent agrees with a rational direction of height at most \(B\). This allows \(B=o(k^{1/5})\), uniformly in the starting height. A weighted form covers all nonzero projections.
 
 Theorem 11 uses the stated distribution input from [Part LXVI](../part66/Translated-Grid.tex) independently of the OpenAI height inequality. It bounds the direct rank-three line test by a limiting factor below 0.709. Theorem 13 uses both inputs and gives an upper bound of 0.96 for flags with varying planes missing the mark, a common frequency set and the specified centered metrics. These are limits on the matched-prime contribution of one-layer tests. They do not bound the entire class of spectral arguments. Theorem 8 also gives a conditional squarefree-gap bound of order \((\log x/\log\log x)^2\). The appendix records a separate deduction of a known powerful-term count.
 
-[Verification code](check_spectral_prime_powers.py) checks 450 geometric intervals with rational bounds and repeats the estimate with 657 intervals using symmetry. Both passed, along with 119,515 progression and threshold cases and 8,892 planted local pairs. The pairs are inexact. This draft has no formal verification or priority claim and excludes no new full length.
+Run the following command from the repository root with Python 3.10 or later. The script uses only the standard library.
+
+```sh
+python3 lengths/adelic/check_spectral_prime_powers.py
+```
+
+The script checks 450 geometric intervals with rational bounds and repeats the estimate with 657 intervals using symmetry. Both passed, along with 119,515 progression and threshold cases and 8,892 planted local pairs. The pairs are inexact. This draft has no formal verification or priority claim and excludes no new full length.

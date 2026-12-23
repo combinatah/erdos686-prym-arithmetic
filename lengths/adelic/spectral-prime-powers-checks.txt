@@ -1,0 +1,17 @@
+Strip parameter 0, maximum at bin 132, upper bound 69943393/100000000
+Strip parameter 9/20, maximum at bin 92, upper bound 24233769/100000000
+CRT squarefree obstructions: 135
+binomial divisors: 2,870
+box and sign cases: 2,944
+flag loss splittings: 24,000
+geometric bins: 450
+layer exponent cases: 8,256
+nonempty induction branches: 3,602
+paired local densities: 1,455
+planted local pairs: 8,892
+progression and threshold cases: 119,515
+replay bins: 657
+tangent hits: 5,043
+tangent misses: 447,777
+two-layer integrals: 5
+PASS. These finite checks do not test the external spectral theorem.
