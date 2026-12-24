@@ -1,0 +1,912 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lattice prime powers and higher-order tests for the ratio four},pdfauthor={AI-assisted research for Elijah Jasper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calG}{\mathcal G}
+\setlength{\emergencystretch}{2em}
+\title{Lattice prime powers and higher-order tests\\for the ratio four}
+\author{AI-assisted research for Elijah Jasper}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a conditional bound for prime powers in the values of an
+integer functional on the short primitive vectors of a lattice.
+The proof handles a failure of semistability by passing to a
+smaller lattice. For the ratio four in Erd\H os problem 686, one
+three-dimensional application controls all tangent directions in
+a box of radius $B$ at once. The exceptional fraction of matched
+prime weight is $O(B^{3/2}/\sqrt k)$, uniformly in the starting
+height. This extends the range of negligible exceptional weight
+from $o(k^{1/5})$ to $o(k^{1/3})$ under a stronger external input.
+Fixing the first coefficient to one gives the range $o(\sqrt k)$.
+We then analyze a direct test of the two starts. Subject to a
+distribution hypothesis, a bounded number of layers can reach
+the required height scale only if one multiplicity and one range
+of coefficient sizes attain the order of the lattice upper bound.
+We do not prove impossibility.
+\end{abstract}
+
+\section{A bound for many linear forms at once}
+
+Write $x_+=\max(0,x)$, normalize $v_p(p)=1$ and use natural logarithms.
+Our external hypothesis \textbf{(C)} is Chen's arbitrary-rank spectral
+height inequality \cite[Theorem 2.1]{Ch}, with its rational specialization
+via \cite[Proposition 3.2]{Ch} and the local formalism of \cite{O}.
+We use these preprints as inputs and have not independently verified
+their proofs. We give the specialization below. The distribution
+assumption used later plays no role in the lattice estimate.
+
+\begin{theorem}\label{lat}
+Assume \textup{(C)}. Let $\Lambda$ be a Euclidean lattice of rank
+$d\ge1$ whose closed unit ball contains $d$ independent lattice
+vectors. Write $V=1/\covol\Lambda$. Let $P$ be a nonzero integral
+linear functional on $\Lambda$ with dual norm $N$. For each prime
+$p$ put
+\[
+ E_p=\max_{\substack{q\in\Lambda\ \mathrm{primitive},\ \|q\|\le1\\
+                       q(P)\ne0}} v_p(q(P)),\qquad q(P):=P(q).
+\]
+For every integer $r\ge2$ we have
+\begin{equation}\label{latbound}
+ D_r(\Lambda,P):=\sum_p(E_p-r+1)_+\log p
+       \le (\ee V^{1/r}-1)(d\log N+r).
+\end{equation}
+\end{theorem}
+
+Here primitivity means that $q$ is not a proper integer multiple in
+$\Lambda$. The use of primitive vectors removes prime powers
+introduced by rescaling a form. The assumptions give $V,N\ge1$
+by the volume of the parallelepiped and evaluation on a spanning set.
+For fixed $r$ the power of $V$ in \eqref{latbound} cannot in
+general be reduced by a fixed positive amount. For example give
+$\Z^2$ the norm $\sqrt{(a/H)^2+b^2}/\sqrt2$ and take $P(a,b)=a$.
+The vectors $(a,1)$ give every value from $1$ to $H$. Thus
+$D_r\ge\sum_{p\le H^{1/r}}\log p\gg H^{1/r}$ while $V=2H$
+and $N=\sqrt2 H$.
+
+\subsection{The spectral input with one rational mark}
+
+Use a lattice basis to identify $\Lambda$ with the integral
+covectors, and its dual with the integral rows. In this subsection
+$P$ is primitive. Use any real determinant-one Euclidean metric on
+rows and its dual on covectors. The height $h$ of a rational subspace
+is the logarithm of the norm of its primitive exterior product.
+In particular $h(P)$ is the log norm of $P$ and the height of
+$H_p=\ker q_p$ for a primitive covector is the log dual norm of
+$q_p$. Choose such hyperplanes with weights $w_p\ge0$, only finitely
+many positive, and put $W_0=\sum_p w_p$. Mark the row $P$ with
+order $r$ on $[1,T)$, zero elsewhere, where $T\ge\ee$ and
+$\ell=1-1/T$. Put $K=\Q(\sqrt{-1})$.
+
+Let $D_p^0$ denote the raw rational local volume with one label,
+before scalar contact is subtracted. It is the integrated sum of
+successive minimum logarithmic valuations of the required readings
+on the kernels of all preceding readings. At base frequency
+$1\le u<p$, slot $z=p^s u$ is discounted by $p^{-s}$ and the
+measure is $du/u^2$. Equivalently the single-slot measure is
+$dz/z^2$ after applying the $s$-th power of Frobenius.
+
+\begin{lemma}\label{spec}
+Assume \textup{(C)} and $d\ge2$. Give a basis adapted to $H_p$
+weights $w_p/d$ on the first $d-1$ rows and $-(d-1)w_p/d$ on
+the last row. Suppose that for every nonzero proper $K$-subspace
+$Z$ of codimension $s$ we have
+\begin{equation}\label{balance}
+ \sum_{p:Z\subset H_p} w_p-\frac{s}{d}W_0
+    +r\ell\,\ind_{P\in Z}\ \le\ (1-s/d)r\ell .
+\end{equation}
+Then
+\begin{equation}\label{global}
+ \sum_p(D_p^0-w_ph(H_p))
+ \le r\ell h(P)+\frac{r^2}{d}\ell\log T .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use both labels of $K$ with identical rational data. At all
+places above $p$ take the same adapted integral unimodular basis,
+possible by primitivity of $q_p$. Use a determinant-one integral
+row basis starting with $P$ for both labels. The contribution of the
+flag to the mass of $Z$ is
+$w_p(\dim(Z\cap H_p)-(d-1)\dim Z/d)$ after summing over $p$-adic
+places. Thus \eqref{balance} is exactly \cite[(2.1)--(2.2)]{Ch}.
+The flag cost in (2.3) is $w_ph(H_p)$ and the mark costs $r\ell h(P)$.
+
+We detail the normalizations in \cite[(2.4)--(2.6)]{Ch}.
+Saturation costs zero for a primitive row. By \cite[(3.11)]{Ch}
+we may compute the normalized local term over $\Q$, since the
+filtrations and their evaluations descend. The different term there
+is zero. The scalar order is $r/d$, so the deduction from $D_p^0$
+is
+\[
+ \frac{r^2}{d}\log p\sum_{a\ge1}(p^{-a}-1/T)_+ .
+\]
+Indeed the overlap of $[1,T)$ and $[p^a,p^aT)$ has reciprocal
+length $(p^{-a}-1/T)_+$, and an unordered pair is counted once.
+For the archimedean term put both active pieces in one class, with
+envelope $r$ on the interval and zero off it. The two filtrations
+have the same flag and the centered orders agree. The cross term
+is nonpositive. With $q=1/T$ the diagonal coefficient is
+\[
+ \tfrac12\big(-(\gamma+\log(2\pi))\ell-q\log q-\ell\log\ell\big)<0,
+\]
+by the entropy bound $\log 2$ and $\ell\ge1-1/\ee$.
+Inactive pieces contribute zero. Dividing (2.6) by $[K:\Q]$ thus
+leaves only the scalar deductions to add to the right.
+
+For $T\ge4$ their prime sum without $r^2/d$ is at most
+$\log(\lfloor T\rfloor!)/T$ by $\lfloor T/p^a\rfloor\ge T/p^a-1$.
+Integration of $\log x$ bounds this by
+$\log T-1+(1+\log T)/T\le\ell\log T$.
+For $\ee\le T\le4$ it is bounded by
+$(\log 2)/4+(\log 3)/12<1-1/\ee$. This proves \eqref{global}.
+\end{proof}
+
+\subsection{Local divisibility and the induction}
+
+\begin{lemma}\label{pivot}
+At a prime with $w_p>0$ suppose $e=v_p(q_p(P))\ge r$ and
+$Tw_p\le(e-r+1)\log p$. Then
+\[
+             D_p^0\ge (r/d)w_p\log T .
+\]
+For $w_p=0$ the bound holds for any integral $P$.
+\end{lemma}
+\begin{proof}
+We recall the local conventions from \cite[Sections 2 and 6]{O}
+and \cite[Section 3]{Ch}. Let $A=W(\mathcal O_{\mathbf C_p^\flat})$,
+$\theta:A\to\mathcal O_{\mathbf C_p}$ and
+$\xi=p-\pi_*$ with $\pi_*$ a Teichm\"uller lift of a compatible
+system of roots of $p$. Then $\ker\theta=\xi A$. Write $T_x$
+for a Teichm\"uller bracket of valuation $x\in(\log p)\Q_{\ge0}$.
+Products add subscripts up to integral units. For $0\le x\le y$
+we have $T_x\mid T_y$ in $A$. Use inverses for negative
+subscripts in $A[1/p]/(\xi^r)$.
+
+First isolate one frequency $z=p^s u$ and apply Frobenius to
+power $s$. This sends the slot parameter to $\xi$ and rescales the
+gap to $x=zw_p$. Start with shifts in the value group. In flag
+coordinates the last coefficient of $P$ is $q_p(P)$ up to sign.
+The output therefore belongs to
+\[
+       T_{x/d}A+p^e T_{-(d-1)x/d}A \pmod{\xi^r}.
+\]
+The binomial expansion in $A$ gives
+\[
+ p^e\equiv\sum_{j=0}^{r-1}\binom ej \xi^j\pi_*^{e-j}
+                    \in T_x A\pmod{\xi^r A},
+\]
+since $x\le(e-r+1)\log p$. Hence the output has the form
+$T_{x/d}Y$ modulo $\xi^r$ with $Y\in A$. After each preceding
+zero reading we can divide $Y$ by $\xi$ in $A$, since
+$\theta(T_{x/d})\ne0$. Each of the $r$ pivots has valuation at
+least $x/d$. The same conclusion at zero shift follows by
+integrality. Additional vanishing requirements from other slots
+only increase the minima. Continuity in the shifts and integration
+against $dz/z^2$ give the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{lat}]
+Induct on dimension. For a functional of content $g$, passing to
+$P/g$ costs at most $\log g$ in $D_r$, by the Lipschitz bound
+for the positive part. The right side of \eqref{latbound} increases
+by $d(\ee V^{1/r}-1)\log g$ when the content is restored.
+Thus we may take $P$ primitive, which also settles rank one.
+
+Put $T=\ee V^{1/r}$. For each $E_p\ge r$ choose a maximizing
+$q_p$ and put $w_p=(E_p-r+1)\log p/T$, zero otherwise. Thus
+$TW_0=D_r$. Suppose for contradiction that
+\[
+                  D_r>(T-1)(d\log N+r).
+\]
+In particular $W_0>r\ell$. For $P\in Z$ no positive-weight
+hyperplane contains $Z$, so \eqref{balance} holds.
+If it fails for some $P\notin Z$ of codimension $s$, the normals
+associated with $Z\subset H_p$ and $w_p>0$ satisfy
+\begin{equation}\label{bad}
+ T\sum_{Z\subset H_p} w_p>
+       (s/d)D_r+(1-s/d)r(T-1)>(T-1)(s\log N+r).
+\end{equation}
+Their rational span has dimension $1\le t\le s$ since rational
+vectors have the same rank over $K$. Intersect its real span
+with $\Lambda$ to obtain a lattice $\Lambda'$ of rank $t$ spanned
+over $\R$ by vectors of norm at most one. Its covolume satisfies
+$\covol\Lambda'\ge\covol\Lambda$. Indeed complete a lattice basis
+of $\Lambda'$ by $d-t$ independent directions modulo that span
+chosen among the original unit-ball vectors. The new volume is
+at most $\covol\Lambda'$ by orthogonal projection and at least
+$\covol\Lambda$ by the index formula.
+
+All the selected vectors stay primitive in $\Lambda'$ and the
+restriction of $P$ is nonzero of norm at most $N$. Its excess is
+at least the left side of \eqref{bad}, contradicting induction
+since $t\le s$ and $1/\covol\Lambda'\le V$. This proves
+\eqref{balance} even for subspaces defined only over $K$.
+
+Finally multiply covector lengths by $V^{1/d}$ and take the dual
+metric on rows. This gives the required determinant-one metric and
+\[
+ h(P)=\log N-\frac{\log V}{d},\qquad
+ h(H_p)=\log\|q_p\|+\frac{\log V}{d}\le\frac{\log V}{d}.
+\]
+By Lemmas \ref{spec} and \ref{pivot},
+\[
+ \frac{r\log T-\log V}{d}W_0
+ \le r\ell\left(\log N-\frac{\log V}{d}+\frac r d\log T\right).
+\]
+Since $r\log T-\log V=r$, this is exactly the desired contradiction.
+\end{proof}
+
+\section{Matched factors of the two blocks}\label{application}
+
+Use positive starts and allow adjacency. We study
+\begin{equation}\label{eq}
+ F_k(x)=\prod_{h=0}^{k-1}(x+h),\qquad F_k(m)=4F_k(n),
+ \qquad m\ge n+k,\quad n\ge1 .
+\end{equation}
+Take $k\ge16$ and set $L=\log(n+k)$, $\Delta=m-n$.
+The ratio of products is at least $(1+\Delta/(n+k-1))^k$.
+As $4^{1/k}-1<2/k$ we have
+$k\le\Delta<2(n+k-1)/k$ and $n\ge k^2/3$.
+For $\PP=\{p>k:p\mid F_k(n)\}$ there are unique indices
+$i=i(p),j=j(p)$ with
+\[
+ v_p(m+i)=v_p(n+j)=e_p\ge1 .
+\]
+Writing $b_p=\log p$, their total weight satisfies, as $k\to\infty$,
+\begin{equation}\label{mass}
+ kL\ge W=\sum_{\PP} e_pb_p\ge
+ k\log n-\log((k-1)!)-\pi(k)L\gg kL .
+\end{equation}
+Indeed, for each prime at most $k$ remove one factor of largest
+valuation in the lower block. At every power of that prime the
+remaining multiples number at most $\lfloor(k-1)/p^a\rfloor$.
+Use $\log n\ge2\log k-O(1)$ and $\pi(k)=O(k/\log k)$.
+
+For a primitive pair $(a,c)\in\Z^2$ write
+$H=\max(|a|,|c|)$ and $T_p(a,c)=a(m+i)+c(n+j)$.
+Define $f_p(B)$ as the maximum of $v_p(T_p(a,c))$ over these
+pairs with $H\le B$ and $T_p(a,c)\ne0$. Thus $f_p(B)\ge e_p$
+for $B\ge1$.
+
+\begin{theorem}\label{box}
+Assume \textup{(C)} and \eqref{eq}. For all real $B\ge1$ and
+integers $r\ge2$,
+\begin{align}
+ D_r(B)&:=\sum_{p\in\PP}(f_p(B)-r+1)_+ b_p \notag\\
+ &\le\big(\ee(6\sqrt3\,k B^3)^{1/r}-1\big)
+       \big(3\log(10 B(n+k))+r\big).\label{boxbd}
+\end{align}
+\end{theorem}
+\begin{proof}
+On integral triples $(a,c,h)$ take the Euclidean norm after the map
+\[
+        (a,c,h)\longmapsto
+         \frac1{\sqrt3}\left(\frac aB,\frac cB,\frac h{2Bk}\right).
+\]
+This unit ball contains three independent vectors and has lattice
+parameter $V=6\sqrt3\,k B^3$. The functional $(m,n,1)$ has norm
+$\sqrt3 B\sqrt{m^2+n^2+4k^2}\le10B(n+k)$. Each admissible
+$(a,c,ai+cj)$ is a primitive vector in the unit ball. Its value is
+$T_p(a,c)$. The maximum for the full lattice in Theorem \ref{lat}
+majorizes every one of these prime-dependent maxima.
+\end{proof}
+
+\begin{corollary}\label{tan}
+Assume \textup{(C)} and \eqref{eq}. Set
+$A_i=F_k'(-i)=(-1)^i i!(k-1-i)!$. For $1\le B\le k/16$ let
+$\mathcal B_B$ consist of the primes in $\PP$ with $e_p\ge2$ or
+\[
+     4aA_j+cA_i\equiv0\pmod p
+      \quad\text{for some }0<\max(|a|,|c|)\le B .
+\]
+Then, uniformly in $n$,
+\begin{equation}\label{tbound}
+       \frac1W\sum_{p\in\mathcal B_B}e_p b_p
+            \le \frac{2D_2(B)}{W}\ll\frac{B^{3/2}}{\sqrt k}.
+\end{equation}
+In particular the fraction tends to zero for $B=o(k^{1/3})$.
+\end{corollary}
+\begin{proof}
+Common factors of the pair are units at $p$. If $a+c=0$,
+disjointness ensures $T_p(a,c)\ne0$. Otherwise
+$|T_p(a,c)|\ge n-B\Delta-2Bk>0$ by the bounds on $\Delta,n$.
+Expansion at the two simple roots of $F_k$ gives
+\[
+ A_i T_p(a,c)\equiv(4aA_j+cA_i)(n+j)\pmod {p^{2e_p}}.
+\]
+Thus for $e_p=1$ the tangent congruence is equivalent to
+$p^2\mid T_p(a,c)$. For $e_p\ge2$ we already have $f_p(B)\ge e_p$.
+Apply $f\le2(f-1)$ for $f\ge2$, \eqref{boxbd} and \eqref{mass}.
+\end{proof}
+
+The earlier bound in \cite{S} is $O(B^{5/2}/\sqrt k)$ under a
+rank-two input. It sums progression estimates over directions.
+Here one maximum over a lattice replaces that sum. For instance
+$B=k^{1/4}$ gives $O(k^{-1/8})$. More generally the weight fraction
+at $f_p(B)\ge r$ is at most $rD_r(B)/W$, hence tends to zero
+for fixed $r\ge2$ and $B=o(k^{(r-1)/3})$, with zero projections
+always omitted. Dyadic summation of \eqref{boxbd} gives
+\[
+ \sum_{p\in\PP} b_p
+ \sup_{\substack{(a,c)\ {\rm primitive}\\T_p(a,c)\ne0}}
+ \frac{(v_p(T_p(a,c))-r+1)_+}{H^\sigma}
+ \ll_{r,\sigma} k^{1/r} L,\qquad \sigma>3/r.
+\]
+Indeed shell $2^j\le H<2^{j+1}$ costs at most
+$2^{-j\sigma}D_r(2^{j+1})$. None of these upper bounds forces
+a positive fraction into the exceptional set.
+
+\section{What would a bounded number of layers have to detect?}
+
+We now use the same three coordinates in a different way. The test attempts to recover
+the full height of the mark from the matched primes. We analyze
+only their raw local readings minus flag costs. This is a necessary
+size test for this contribution to reach the height scale. It
+does not control all terms of a global spectral inequality.
+
+\subsection{Data and hypotheses}
+
+Consider any sequence satisfying \eqref{eq} with $k\to\infty$ and
+$L/\log k\to\infty$. Use the additional hypothesis
+\begin{equation}\tag{D}\label{dist}
+ \frac1{kL}\sum_{p\in\PP}e_pb_p\,\delta_{(x_p,y_p)}
+       \ \longrightarrow\ dx\,dy \quad\text{weakly on }[-1/2,1/2]^2,
+ \qquad x_p=i/k-1/2,\quad y_p=j/k-1/2 .
+\end{equation}
+This is the fixed-scale distribution input motivated by Part LXVI
+\cite{G}. It suffices to have the upper bounds on fixed partitions
+in \cite{S}, since \eqref{mass} gives $W/(kL)\to1$ in this regime.
+We keep \eqref{dist} explicit.
+
+As in \cite{S}, fix $\lambda>0$ and use the determinant-one metric
+given by
+\[
+ (u',v',w')\mapsto k^{-1/3}\big(
+ \lambda^{-1/3}(u'+kw'/2),\lambda^{-1/3}(v'+kw'/2),
+ k\lambda^{2/3} w'\big).
+\]
+The height of $P=(m,n,1)$ is $L+o(L)$. At each $p\in\PP$ take
+the line generated by $\alpha_p=(-i,-j,1)$ and any plane containing
+this line and missing $P$. Its primitive normal is
+$(a,c,ai+cj)$, with $\gcd(a,c)=1$ and $T_p(a,c)\ne0$.
+Write $D=\sqrt{a^2+c^2}$, $x=x_p$, $y=y_p$, $\rho^2=x^2+y^2$
+and $f_p=v_p(T_p(a,c))\ge e_p$, now for the chosen pair.
+The line and plane heights satisfy
+\begin{equation}\label{heights}
+ \ee^{h_1}=k^{2/3}\lambda^{-1/3}\sqrt{\lambda^2+\rho^2},
+ \qquad
+ \ee^{h_2}=k^{1/3}\lambda^{1/3}
+              \sqrt{D^2+(ax+cy)^2/\lambda^2}.
+\end{equation}
+The gaps $u_p,v_p\ge0$ give weights
+$(2u_p+v_p,-u_p+v_p,-u_p-2v_p)/3$ and cost $u_p h_1+v_p h_2$.
+
+Mark only $P$, with a common nonnegative integer order $j(z)\le M$
+at frequency $z$ for fixed $M\ge1$. The profile may change with the
+solution. It is a step function on finitely many intervals of compact
+closure in $(0,\infty)$. Let $D_p^0$ be the rational local volume
+defined as above with this profile, and set
+\[
+ R=\int_0^\infty j(z)\frac{dz}{z^2}>0,\qquad
+ \calG=\sum_{p\in\PP}(D_p^0-u_p h_1-v_p h_2).
+\]
+In particular no stability condition is imposed in this optimization.
+To describe the profile set $J(z)=j(z/R)$ and for $s\ge0$ let
+\[
+ A_t(s)=\int_0^\infty
+   \ind_{\{J(\ee^x)\ne t\ind_{[0,s)}(x)\}}\,dx .
+\]
+This measures disagreement in logarithmic frequency above one after
+normalizing the order integral to one.
+
+\begin{theorem}[Concentration required at higher orders]\label{concen}
+Assume \textup{(C)}, \eqref{dist} and the preceding data. Fix
+$\eta>0$. If $\calG\ge(0.98+\eta)RL$, then for all sufficiently
+large members satisfying this inequality there are an integer
+$2\le t\le M$ and a dyadic $B=2^a$, $a\ge0$, with
+\begin{equation}\label{range}
+       B\ll k^{(t-1)/3},\qquad
+       s_0=\frac{\log(kB^3)}t,\qquad A_t(s_0)\ll1 ,
+\end{equation}
+such that at least one of the following estimates holds.
+\begin{align}
+ B=1,\quad &\sum_{p:e_p=t} b_p\gg k^{1/t}L,\label{lineevent}\\
+ &\sum_{p:f_p=t,\ B\le D<2B} b_p\gg (kB^3)^{1/t}L.\label{planeevent}
+\end{align}
+All prime sums here are over $\PP$. Constants may depend on
+$M,\lambda,\eta$. In either case
+$D_t(2B)\gg (kB^3)^{1/t}L$, of the same order as the upper bound in \eqref{boxbd}.
+There cannot be two distinct multiplicities satisfying the bounded
+disagreement condition in \eqref{range} for large $k$.
+\end{theorem}
+
+Thus for $M=2$ the only additional possibility is an order-two
+concentration. In particular, if for each $2\le t\le M$ and every
+fixed $C_*>0$ one can show
+\[
+ \sup_{1\le B\le C_*k^{(t-1)/3}}
+       \frac{D_t(B)}{(kB^3)^{1/t}L}=o(1),
+\]
+then $\limsup\calG/(RL)\le0.98$. This would show that this matched-prime contribution
+alone falls short of the target.
+The concentration is necessary for a large value of the test.
+Its occurrence in a hypothetical solution remains open.
+
+\subsection{The local calculation}
+
+In the following proof use $e=e_p$, $f=f_p$, $b=b_p$, $u=u_p$,
+$v=v_p$ at a fixed prime. After Frobenius write $G_j(z)$ for the sum
+of pivots at a single isolated slot of order $j\ge1$. Set $G_0=0$.
+
+\begin{lemma}\label{single}
+With the local length conventions of \cite{O}, one has
+\begin{align}
+ G_j(z)&=-j(u+2v)z/3+
+ \len A/(\xi^j,T_{(u+v)z},T_{vz}p^e,p^f),\label{raw}\\
+ G_j(z)&\le
+ \min\{ju z,eu z,je b\}-ju z/3 \notag\\
+ &\hspace{21mm}+\min\{jv z,fv z,jf b\}-2jv z/3 .\label{split}
+\end{align}
+When $e=f=1$ the length in \eqref{raw} is exactly
+$\min\{(u+v)z,jb\}$. Length expressions at real shifts are
+interpreted by continuity.
+\end{lemma}
+\begin{proof}
+Choose integers $l,h$ with $al+ch=1$. The rows
+$\alpha_p,(c,-a,0),(l,h,0)$ form a unimodular basis. The
+coefficients of $P$ in it are $1$, an integer divisible by $p^e$,
+and $T_p(a,c)$. If $f>e$ the middle valuation is exactly $e$
+by invertibility on the last two coordinates of the decomposition
+of $(m+i,n+j)$. If $f=e$, the last generator already absorbs the
+middle one after shifting. Factor out the lowest common bracket,
+of valuation $-(u+2v)z/3$. By \cite[Definition 6.17 and
+Lemma 6.18(a)]{O}, the remaining sum of pivots is the valuation
+length of the cokernel in $A/(\xi^j)$. The three images generate
+the ideal in \eqref{raw}. When $e=f=1$, reduction modulo $p$
+leaves the two brackets of valuations $jb$ and $(u+v)z$ in the
+tilt valuation ring. This proves the equality.
+
+In the displayed cokernel take the submodule generated by $T_{vz}$.
+It is a quotient of $A/(\xi^j,T_{uz},p^e)$ by multiplication by
+$T_{vz}$. The quotient by that submodule is $A/(\xi^j,T_{vz},p^f)$.
+For $X\ge0$ and $t\ge1$,
+\[
+ \len A/(\xi^j,T_X,p^t)\le\min(jX,tX,jtb).
+\]
+For the first and last bounds allow just the output $T_X$ or
+$p^t$ at that slot. Each of $j$ readings then has pivot $X$ or
+$tb$, respectively, by successive division by $\xi$. For the
+middle bound drop $\xi^j$ and filter by powers of $p$. The $t$
+factors have length $X$ each. Additivity and passage to quotients
+use the length lemma for the truncated Witt ring in
+\cite[Section 6]{O}. All modules in the splitting are killed by
+a power of $p$ and a common bracket, so the finite cutoffs there
+apply. This proves \eqref{split}.
+\end{proof}
+
+\paragraph{Putting the slots together.}
+In passing from isolated to joint readings at $p$, multiply an
+isolated minimizing column by the parameter of each preceding
+slot raised to its order, processing slots consecutively. This
+preserves the zeros at earlier layers of the current slot and
+enforces the other zeros. The scalar contact identity
+\cite[Section 2]{O} bounds the increase in the integral by
+\[
+ b_p\sum_{a\ge1}\int_0^\infty
+        j(z)j(z/p^a)\frac{dz}{z^2}
+    \le MR\frac{b_p}{p-1}.
+\]
+Indeed the pair of indices $s,l$ at the base frequency contributes
+$p^{-\max(s,l)}b_p$ per pair of layers, counted once. The sum over
+$\PP$ is $O(MR\log(2kL))=o(RL)$ by \eqref{mass}. Up to $kL$
+use $\sum_{p\le X}(\log p)/p\ll\log(2X)$ from the factorial
+bound, and above it use $\sum_{\PP} b_p\le kL$.
+Hence it suffices to bound the isolated integrals minus costs.
+Change $z$ to $Rz$ and divide the gaps by $R$. The isolated
+integrals and costs are divided by $R$. We henceforth work with
+$J$ and the rescaled gaps, so $\int J(z)\,dz/z^2=1$.
+
+\subsection{The contribution at multiplicity one}\label{one}
+
+Use \eqref{raw} when $e=f=1$ and the upper bound \eqref{split}
+otherwise, always subtracting the two costs once. Call the entire
+term for $e=f=1$ simple. For $e=1<f$ call just the first term of
+\eqref{split} with its line cost simple. The remaining terms have
+multiplicity at least two.
+
+\begin{lemma}\label{simple}
+Under \eqref{dist} the sum of the simple contributions, with the
+rescaled gaps, is at most $(0.972+o(1))L$.
+\end{lemma}
+\begin{proof}
+Put $g_{\beta,j}(z;w)=\min(wz,jb)-j(1-\beta)wz$ for $j\ge1$.
+For $e=f=1$ and $w=u+v>0$, \eqref{raw} is a convex combination
+of these functions with $\beta=2/3$ for the line and $1/3$ for
+the plane, in proportions $u:v$. Costs split in the same proportions
+with common weight $w$. For $e=1<f$ the simple term has the line
+formula with $w=u$. Zero weights give zero.
+
+On $I=\{z:J(z)>0\}$, a plane reading satisfies
+$g_{1/3,j}\le g_{1/3,1}$ for every $j\ge1$. A line reading satisfies
+$g_{2/3,j}\le g_{2/3,1}$ for $j\ge3$. These comparisons follow
+by checking the straight pieces on either side of $wz=b,jb$.
+For the line at $j=2$ the improvement is positive only when
+$3/2<wz/b<3$. Its integral is at most $\delta w$, where
+\[
+ \delta=\int_{3/2}^2\frac{2x/3-1}{x^2}dx+
+            \int_2^3\frac{1-x/3}{x^2}dx=\tfrac13\log(32/27).
+\]
+Thus use order one on $I$ and replace the line height by
+$h_1-\delta$. Set $g=\ee^\delta$.
+
+For clarity we give the common interval argument from \cite{S}.
+Replace $I$ by $[z_0,z_0T]$ with the same integrals of $dz/z^2$
+and $dz/z$. Such an interval exists since its ratio is fixed by
+the second integral and then its scale by the first. The function
+$g_{\beta,1}$ is concave in $z$. Subtract its secant at the two
+endpoints. The remainder is nonnegative inside the interval and
+nonpositive outside. The secant integrates equally on both sets,
+so every integral can only increase. The reciprocal length of $I$
+is at most one. Dividing by that length, scaling the interval to
+$[1,T]$ and optimizing the new gap $z_0 w$ gives a maximum of
+\begin{equation}\label{opt}
+            b\,\frac{(T^\beta\ee^{-h}-1)_+}{T-1}
+\end{equation}
+for the integral minus cost at height $h\ge0$. Indeed before
+division by $1-1/T$, the derivative with respect to the new gap
+$w'$ on $[b/T,b]$ is $\log(b/w')-(1-\beta)\log T-h$.
+The objective is linear on either remaining interval. For large
+$k$ both modified heights are positive. The optimized result is
+nonnegative, so it is also an upper bound before division by the
+reciprocal length.
+
+Take the larger of the two bounds \eqref{opt} at each prime and
+majorize $b$ by $e_p b_p$. Write $C=(T/(k\lambda))^{1/3}$.
+For $C\le1/\sqrt g$ the bound vanishes. Otherwise $T\to\infty$.
+By \eqref{heights} and \eqref{dist} the limsup of the sum divided
+by $L$ is bounded by the supremum over $C>1/\sqrt g$ of
+\begin{equation}\label{integral}
+ \mathcal J=\frac1{\lambda C^3}\int_{[-1/2,1/2]^2}
+ \left(\max\left\{\frac{g C^2\lambda}{\sqrt{\lambda^2+\rho^2}},
+ \ \sup_{(a,c)}
+       \frac C{\sqrt{D^2+(ax+cy)^2/\lambda^2}}\right\}-1\right)_+ dx\,dy .
+\end{equation}
+The supremum uses primitive directions modulo sign. To justify the
+limit, if $C\to\infty$ the integrand including its prefactor tends
+uniformly to zero. On any converging bounded subsequence only
+finitely many $D<C$ can contribute, giving uniform convergence
+to a continuous function.
+
+\paragraph{Disk and strips.}
+Let $\mathcal J_1$ retain just the first entry. Then
+\begin{equation}\label{disk}
+ \mathcal J_1\le\min(0.772,\lambda A(C)),\qquad
+ A(C)=\pi(g C^2-1)^2/C^3 .
+\end{equation}
+The second estimate comes from integration over the full plane.
+For the first, maximizing $(a X^{2/3}-1)_+/X$ over $X>0$ gives
+$2a^{3/2}/(3\sqrt3)$. Apply this with $X=\lambda C^3$ and
+$a=g\lambda^{1/3}/\sqrt{\lambda^2+\rho^2}$. Integrate the radially
+decreasing upper bound over the disk of area one, which can only
+increase the integral. With $t=(1+1/(\pi\lambda^2))^{1/4}$ the
+result is
+\[
+  g^{3/2}\frac{8\sqrt\pi}{3\sqrt3}\frac{t-1}{\sqrt{t^4-1}} .
+\]
+The maximum occurs at the root of $t^3-t^2-t-1=0$ between
+$1.839286$ and $1.839287$. The expression is less than
+$0.709\sqrt{32/27}<0.772$.
+
+For $C\le1$ there is no plane excess. For $C>1$, at level $z>1$
+write $t=C/z$. A plane can add area only for $D<t$. Its strip
+has half-width $\lambda\sqrt{t^2-D^2}/D$, while the line already
+covers the disk of squared radius $\lambda^2(g^2C^2t^2-1)$
+within the square. Outside the disk the absolute coordinate
+along the strip is at least $\lambda t\sqrt{g^2 C^2-D^{-2}}$.
+The square projects onto an interval of length
+$w_D=(|a|+|c|)/D$ along the strip. Summing the remaining areas
+and using $|dz|=C\,dt/t^2$ yields
+\begin{align}
+ \mathcal J-\mathcal J_1
+  &\le U_C(\lambda)\notag\\
+  &:=\frac2{C^2}\sum_{D<C}\int_D^C
+    \frac{\sqrt{t^2-D^2}}{Dt^2}
+      \left(w_D-2\lambda t\sqrt{g^2 C^2-D^{-2}}\right)_+dt .
+       \label{strip}
+\end{align}
+Count each direction separately. This bound is convex and decreasing
+in $\lambda$. On $[0,\lambda_0]$, $\lambda_0=0.772/A(C)$, use
+convexity of $\lambda A(C)+U_C(\lambda)$. Beyond $\lambda_0$
+use monotonicity and \eqref{disk}. Hence
+\[
+          \mathcal J\le
+         \max\{U_C(0),\ 0.772+U_C(\lambda_0)\}.
+\]
+
+\paragraph{Finite rational bounds.}
+Replace the positive part in \eqref{strip} by $(w_D-\epsilon t)_+$
+to define $V_\epsilon(C)$. Since $D\ge1$ and $1<g<1.059$,
+\[
+ 2\lambda_0\sqrt{g^2C^2-D^{-2}}\ge
+ \frac{1.544}{\pi g}(1-1/(g C^2))^{-3/2}.
+\]
+This exceeds $0.45$ always and $0.50$ for $1<C\le4$.
+We use the bounds
+\[
+ V_0\le0.9,\qquad V_{0.50}\le0.20\ (1<C\le4),\qquad
+ V_{0.45}\le0.20\ (C\ge4).
+\]
+For $C\ge10$, in the shell $\max(|a|,|c|)=q$ there are at most
+$4q$ directions up to sign and $w_D/D\le(1+\sqrt2)/(2q)$.
+Use $\sqrt{t^2-D^2}\le t$ and at most $t$ shells to obtain
+$V_0\le4(1+\sqrt2)(C-1)/C^2<0.9$. Also $V_{0.45}$ decreases
+like $C^{-2}$ for $C\ge4$ since $\sqrt2/0.45<4$.
+
+For $1<C\le10$ take $i=100,\ldots,999$, $l=i/100$, $h=(i+1)/100$.
+Starting at $S_\epsilon=0$, add in each bin
+\[
+       \frac{2}{100l^2}\sum_{D<h}
+        \sqrt{\frac{h^2-D^2}{D^2}}(w_D-\epsilon l)_+ .
+\]
+Round both square roots, including $w_D$, upwards to multiples of
+$10^{-8}$. For $l<C\le h$ the updated $S_\epsilon/l^2$ is an
+upper bound by monotonicity of the individual factors, including
+the entire last bin. With the ranges above the respective maxima
+rounded up are $0.68418461$, $0.19108780$ and $0.08019732$.
+The accompanying script gives this finite calculation. Thus
+$\mathcal J\le0.972$, proving the lemma.
+\end{proof}
+
+\subsection{Which higher orders can contribute?}
+
+We finish the proof of Theorem \ref{concen}. For the line let
+$(w,t,\beta,h)=(u,e,2/3,h_1)$ and take $B=1$. For the plane
+let $(w,t,\beta,h)=(v,f,1/3,h_2)$ and take the dyadic $B$ with
+$B\le D<2B$. Put $K_0=k B^3$. In either case
+$h\ge\beta\log K_0-O_\lambda(1)$ by \eqref{heights}.
+For these parameters define
+\begin{equation}\label{term}
+ Q=\int_0^\infty\left(\min\{J(z)wz,twz,J(z)tb\}
+             -(1-\beta)J(z)wz\right)\frac{dz}{z^2}-hw.
+\end{equation}
+These two quantities give \eqref{split} after integration and
+subtraction of the costs. We will need the following bound even
+at multiplicity one.
+
+\begin{lemma}\label{penalty}
+Let $d=\min(t,M)$, $s_0=\log K_0/d$. For sufficiently large $k$
+and some $c_M>0$,
+\begin{equation}\label{loss}
+           Q_+\ll_{M,\lambda} tb\,\ee^{-s_0}
+                                      \ee^{-c_M A_d(s_0)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may take $w>0$. Put $s=\log(tb/w)$. For $s\le0$ use
+$\int J(z)\,dz/z^2=1$ to get $Q\le tb-hw\le0$ for large $k$.
+For $s>0$ divide by $w$. Below $z=1$ the integral is at most
+$\int_0^1 J(z)\,dz/z\le1$. For $1\le z<\ee^s$ the coefficient
+of $dz/z$ is bounded by
+\[
+ \min(J(z),t)-(1-\beta)J(z)
+       \le\beta d-\tfrac13\ind_{J(z)\ne d}.
+\]
+Indeed the loss on the lower side of $d$ is at least $\beta$
+per order and on the upper side at least $1-\beta$, when that
+side exists. Above $\ee^s$ the first part is at most
+$M\ee^s\int_{\ee^s}^\infty dz/z^2=M$, while the subtracted
+term costs at least $1/3$ per unit of logarithmic measure where
+$J>0$. Thus for a constant $C_0$ depending on $M,\lambda$,
+\[
+   Q/w\le \beta d(s-s_0)+C_0-\tfrac13 A_d(s).
+\]
+If the right side is positive then $s-s_0\ge-C_0/(\beta d)$.
+Since $A_d$ is 1-Lipschitz we also have
+$s-s_0\ge A_d(s_0)/(3\beta d+1)-O_{M,\lambda}(1)$,
+first for $s\ge s_0$ by substitution, then for $s<s_0$ since
+$A_d(s_0)$ is bounded in that case. Multiply by $tb\ee^{-s}$.
+Absorbing the linear factor in half of the remaining exponential
+proves \eqref{loss}, for instance with $c_M=1/(4M+2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{concen}]
+By Lemma \ref{simple} and the joint-slot estimate the terms of
+\eqref{term} with $t\ge2$ must have total positive part
+$\gg_\eta L$. We sum these upper bounds first by type (line or
+plane) and then by dyadic $B$.
+
+For $t>M$, we have $t\le(M+1)(t-M)$. In either type $t\le f_p(2B)$,
+using the maximum of Section \ref{application}. Thus all such $t$
+together at this scale contribute at most
+\[
+ \ll_{M,\lambda} K_0^{-1/M}D_{M+1}(2B)
+ \ll_{M,\lambda} (L+\log B)K_0^{-1/M+1/(M+1)}
+\]
+by \eqref{boxbd} and \eqref{loss}. The dyadic sum is $o(L)$.
+This includes $M=1$, when no further terms are available.
+
+For $2\le t\le M$ take $s_0=\log(k B^3)/t$. The sum of $tb$
+at this exact multiplicity in the shell is at most $tD_t(2B)$.
+It is also at most $M kL$ since every matched prime has $e_p\ge1$.
+Consequently the total positive contribution of the shell is
+\begin{equation}\label{shell}
+ \ll_{M,\lambda}\ee^{-c_M A_t(s_0)}
+                \min\{L+\log B,kL\ee^{-s_0}\}.
+\end{equation}
+For each fixed $t$, successive values of $s_0$ have spacing
+$3\log(2)/t$. The terms with $s_0>\log k+H$ cost in total
+$O_{M,\lambda}(L\ee^{-H})$. In the remaining range
+$L+\log B\ll_M L$ for any fixed $H$ and large $k$.
+Let $S$ be the measure of $\{x\ge0:J(\ee^x)>0\}$.
+Then $A_t(s_0)\ge|s_0-S|$, so terms with $|s_0-S|>H$ now
+cost $O_{M,\lambda}(L\ee^{-c_M H})$. Choose $H$ large enough
+in terms of $M,\lambda,\eta$. There are only $O_{M,\lambda,\eta}(1)$
+remaining shells, one of which must contribute $\gg_{M,\lambda,\eta} L$.
+
+In that shell \eqref{shell} forces $A_t(s_0)=O_{M,\lambda,\eta}(1)$
+and $s_0\le\log k+H$ gives \eqref{range}. Summing \eqref{loss}
+over its actual primes now gives \eqref{lineevent} or
+\eqref{planeevent}. Each such prime contributes at least $b_p$
+to $D_t(2B)$. Finally for distinct $t,t'$ one has
+\[
+              A_t(s)+A_{t'}(s')\ge\min(s,s')
+\]
+since the target orders differ on the common initial segment.
+Here both proposed lengths are at least $(\log k)/M$. This
+proves uniqueness of the multiplicity.
+\end{proof}
+
+\begin{corollary}\label{unique}
+In the setting of Theorem \ref{concen}, suppose the size hypothesis
+holds. In the upper bound \eqref{split} integrated with costs,
+the sum of positive parts from all multiplicities other than the
+selected $t$ is $o(L)$ after rescaling. For every $\epsilon>0$,
+the sum at that $t$ outside $B/C_\epsilon\le B'\le C_\epsilon B$
+is at most $\epsilon L$ for large $k$, with $C_\epsilon$ independent
+of $k$. Here $B$ is the shell selected in the proof.
+\end{corollary}
+\begin{proof}
+The tail above $M$ was already bounded. For $1\le t'\le M$,
+$t'\ne t$, put $s'=\log(k(B')^3)/t'$. Then
+$A_{t'}(s')\ge(\log k)/M-O(1)$. For $t'\ge2$ sum
+\eqref{shell} over $s'\le2\log k$, using $O_M(\log k)$ shells,
+then its geometric tail. For $t'=1$ the elementary bound $kL$
+on the sum of $b$ suffices in \eqref{loss}, giving
+$O_{M,\lambda,\eta}(L(B')^{-3} k^{-c_M/M})$ per shell.
+For $t'=t$ we have $A_t(s')\ge|s'-s_0|-A_t(s_0)$ by the triangle
+inequality for disagreement. On $s'\le2\log k$, sum the geometric
+decay in \eqref{shell} outside the stated range, enlarging
+$C_\epsilon$ as needed. Beyond that range of $s'$ use the same tail
+as before.
+\end{proof}
+
+\section{Restrictions on the location of the coefficients}
+
+A concentration at one scale still has to spread over many
+different forms. We can estimate its weight inside thin regions by
+adjoining one integer coordinate. This also yields a stronger range
+of tangent avoidance for some families.
+
+\begin{theorem}[Affine restrictions]\label{slab}
+Assume \textup{(C)} and \eqref{eq}. Set
+$S=\operatorname{diag}(1/B,1/B,1/(2kB))$ with $B\ge1$.
+For an orthonormal system $v_1,\dots,v_l$ in $\R^3$, real
+$\theta_i$ and $0\le\epsilon_i\le1$, consider integral triples
+$q=(a,c,h)$ with
+\[
+  \|S q\|_\infty\le2,\qquad
+  |\langle v_i,S q\rangle-\theta_i|\le\epsilon_i
+         \quad(1\le i\le l).
+\]
+Put $\delta_i=\max(\epsilon_i,\|S v_i\|_\infty)$.
+Let $E_p^*$ be the largest valuation of a nonzero $am+cn+h$
+for these triples, with empty maximum zero. No primitivity is
+required. For fixed $r\ge2$,
+\begin{equation}\label{slabbd}
+ \sum_p(E_p^*-r+1)_+\log p
+  \ll_r \left(k B^3\prod_{i=1}^l\delta_i\right)^{1/r}(L+\log B).
+\end{equation}
+This sum can include all primes.
+\end{theorem}
+\begin{proof}
+Choose one allowed triple $q_0$ if there is one. Let $U$ multiply
+each $v_i$ by $1/\delta_i$ and fix their common orthogonal complement.
+Give $\Z^4$ the norm obtained from
+\[
+       (q,d)\mapsto \tfrac18\big(US(q-dq_0),d\big).
+\]
+Every $(q,1)$ under consideration is primitive and in the unit ball.
+Indeed the squared norm before division by $8$ is at most
+$48+4l+1\le61$, since the difference in each restricted coordinate
+after dilation is at most two. For the three standard coordinate
+vectors $(e_j,0)$, the dilated components have size at most one by
+$\delta_i\ge\|Sv_i\|_\infty$. Together with $(q_0,1)$ they verify the
+spanning hypothesis. The inverse covolume is
+$2\cdot8^4 kB^3\prod_i\delta_i$ by triangularity. The functional
+$(q,d)\mapsto q(P)$ has dual norm at most
+$8(\|S^{-1}P\|+|q_0(P)|)\ll B(n+k)$ since $\|U^{-1}\|\le1$.
+Theorem \ref{lat} proves \eqref{slabbd}.
+\end{proof}
+
+\paragraph{A fixed first coefficient.}
+In Corollary \ref{tan} restrict the tangent test to $a=1$ and
+$|c|\le B$, retaining all repeated primes. For $1\le B\le k/16$
+take $v_1=(1,0,0)$, $\theta_1=1/B$, $\epsilon_1=0$.
+Then $\delta_1=1/B$. The triples $(1,c,i+cj)$ qualify, including
+$c=0$ for the repeated primes. With $r=2$ the exceptional
+fraction is $O(B/\sqrt k)$, negligible for $B=o(\sqrt k)$.
+This is a restriction on integer slopes. Dividing a general pair
+by $a$ modulo $p$ need not give an integer of small absolute value.
+
+\paragraph{Spread within a contributing shell.}
+For the primes of \eqref{planeevent} take
+$q_p=(a,c,ai+cj)$ using their assigned pairs. These triples
+satisfy $\|S q_p\|_\infty\le2$. Since $\log B=O_M(\log k)$, the
+fraction of their $b_p$ weight inside the restrictions of
+Theorem \ref{slab} is $O_{M,\lambda,\eta}((\prod_i\delta_i)^{1/t})$.
+Taking the third coordinate fixed, or the first two fixed, gives
+respectively at least a constant times $(kB)^{1/t}$ distinct
+integer offsets $ai+cj$ and $B^{2/t}$ distinct ordered pairs.
+If $B\to\infty$, every affine plane in the scaled coordinates,
+even one varying with $k$, has a vanishing fraction of the weight
+in any neighborhood of thickness $o(1)$. These statements use the
+lower bound in \eqref{planeevent} and do not predict that it occurs.
+
+
+\section{Scope and next obstruction}
+
+There are two logically different targets. To deduce impossibility
+from Corollary \ref{tan} it would suffice to force a fixed positive
+fraction of $W$ onto tangent directions of height $o(k^{1/3})$
+or repeated primes, for every sufficiently large length. Small
+lengths would still need separate treatment.
+Theorem \ref{concen} gives a different necessary condition for
+a particular height argument to succeed.
+An upper bound ruling out that concentration would limit the
+method. It would not exclude a solution.
+
+Theorem \ref{concen} permits prime-dependent planes and gaps but
+fixes the metric parameter, one rational mark, one common order
+profile and a uniform order bound. It concerns only the specified
+matched-prime contribution. No conclusion about unbounded orders,
+additional marks, or all possible global inequalities follows.
+No new length is fully excluded. We make no priority claim.
+
+\paragraph{Reproduction.}
+The accompanying \texttt{check\_lattice\_prime\_powers.py} evaluates
+the rational upper sums in Section \ref{one} and repeats them using
+symmetry with mesh $1/147$. It also checks finite examples of
+the elementary reductions, including $8{,}220$ lattice and threshold
+cases, $2{,}136$ planted congruences and $660$ affine boxes. The
+planted examples all fail the exact equation. The program does not
+verify the preprints, the distribution hypothesis or the proofs in general.
+
+\begin{thebibliography}{9}
+\bibitem{Ch} W. Chen,
+\href{https://hexagonmath.org/pdf/2612.02852v1}{\emph{Spectral height inequalities in arbitrary rank}},
+preprint 2612.02852v1, 16 December 2026, Sections 2--3.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{\emph{Absolute spectral height inequalities on the projective line}},
+14 December 2026, Sections 2 and 6.
+\bibitem{S} Erd\H os 686 project,
+\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/main/lengths/adelic/Spectral-Prime-Powers.tex}{\emph{Prime powers in progressions and tangent directions for the ratio four}},
+22 December 2026, especially Theorems 11 and 13.
+\bibitem{G} Erd\H os 686 project,
+\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/main/lengths/part66/Translated-Grid.tex}{\emph{Part LXVI. Distribution of the common prime powers}},
+December 2026, Theorem 1.
+\end{thebibliography}
+\end{document}

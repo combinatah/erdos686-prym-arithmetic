@@ -1,0 +1,12 @@
+mesh 1/100, eta 0, peak bin 268, upper bound 68418461/100000000
+mesh 1/100, eta 1/2, peak bin 180, upper bound 19108780/100000000
+mesh 1/100, eta 9/20, peak bin 400, upper bound 8019732/100000000
+mesh 1/147, eta 0, peak bin 395, upper bound 67942651/100000000
+mesh 1/147, eta 1/2, peak bin 265, upper bound 18839064/100000000
+mesh 1/147, eta 9/20, peak bin 588, upper bound 7952050/100000000
+Lattice and threshold cases 8220, marks with a zero value 1820
+Planted congruences 2136, exact solutions 0
+Simple tangent hits 702, misses 33938, repeated cases 69280
+Affine boxes 660, enclosed triples tested 2613
+Simple layer comparisons 21680, order penalties 59400
+PASS. These finite checks do not establish (C), (D) or impossibility.

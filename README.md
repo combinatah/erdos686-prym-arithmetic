@@ -4,6 +4,12 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**23 December 2026 — Lattice prime powers and higher-order tests for the ratio four.** [Manuscript (PDF)](lengths/adelic/Lattice-Prime-Powers.pdf) · [LaTeX](lengths/adelic/Lattice-Prime-Powers.tex) · [Verification code](lengths/adelic/check_lattice_prime_powers.py) · [Check output](lengths/adelic/lattice-prime-powers-checks.txt)
+
+**Uniform impossibility remains open.** Assuming [Chen’s arbitrary-rank spectral height theorem](https://hexagonmath.org/pdf/2612.02852v1) and its local inputs, the new draft bounds all small tangent directions together. For matched primes \(p>k\), the fraction of logarithmic weight with \(p^2\mid a(m+i)+c(n+j)\) for some \(0<\max(|a|,|c|)\le B\le k/16\) is \(O(B^{3/2}/\sqrt{k})\), uniformly in the starting height. The fraction tends to zero for \(B=o(k^{1/3})\). With \(a=1\) it tends to zero for \(B=o(\sqrt{k})\). The earlier \(o(k^{1/5})\) range below uses a weaker external input.
+
+Under an additional distribution assumption, a direct test with bounded orders can reach the target height from matched primes only if one multiplicity and one range of coefficient sizes carry prime weight comparable to the new upper bound. This restricts a proof strategy. The [research index](lengths/adelic/README.md) gives its scope and reproduction instructions. No new length is fully excluded.
+
 **22 December 2026 — Prime powers and tangent directions for the ratio four.** [Manuscript (PDF)](lengths/adelic/Spectral-Prime-Powers.pdf) · [LaTeX](lengths/adelic/Spectral-Prime-Powers.tex) · [Verification code](lengths/adelic/check_spectral_prime_powers.py) · [Check output](lengths/adelic/spectral-prime-powers-checks.txt)
 
 Uniform impossibility remains open. Assuming Theorem 2.1 of the [OpenAI spectral height preprint](https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf), the draft bounds the fraction of matched logarithmic weight at primes \(p>k\) for which \(p^2\mid a(m+i)+b(n+j)\) for some \(0<\max(|a|,|b|)\le B\). Here \(i,j\) are the positions matched by \(p\). The bound is \(O(B^{5/2}/\sqrt{k})\), uniformly in the starting height. Thus for \(B=o(k^{1/5})\) the exceptional fraction tends to zero even when each prime chooses its own direction.

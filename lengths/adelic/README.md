@@ -6,6 +6,7 @@
 
 | Note | Principal result and scope |
 |---|---|
+| [Lattice-Prime-Powers.pdf](Lattice-Prime-Powers.pdf) · [LaTeX](Lattice-Prime-Powers.tex) | Conditional bounds for all short lattice directions and a necessary concentration for bounded orders. See the December 23 entry below. |
 | [Spectral-Prime-Powers.pdf](Spectral-Prime-Powers.pdf) · [LaTeX](Spectral-Prime-Powers.tex) | Conditional bounds on prime powers and tangent directions, with limits on first-layer tests. See the 22 December entry below. |
 | [Congruence-Lattice](Congruence-Lattice.tex) | Local matching normal form, CRT lattice and real window. |
 | [Heavy-Cells-Secants](Heavy-Cells-Secants.tex) | Heavy-cell and common-signature separation. |
@@ -164,3 +165,24 @@ python3 lengths/adelic/check_spectral_prime_powers.py
 ```
 
 The script checks 450 geometric intervals with rational bounds and repeats the estimate with 657 intervals using symmetry. Both passed, along with 119,515 progression and threshold cases and 8,892 planted local pairs. The pairs are inexact. This draft has no formal verification or priority claim and excludes no new full length.
+
+### December 23 — Lattice prime powers and higher-order tests
+
+[Manuscript (PDF)](Lattice-Prime-Powers.pdf) · [LaTeX](Lattice-Prime-Powers.tex) · [Check script](check_lattice_prime_powers.py) · [Recorded output](lattice-prime-powers-checks.txt)
+
+The external hypothesis (C) uses [Chen, Theorem 2.1 and Proposition 3.2](https://hexagonmath.org/pdf/2612.02852v1) with the [OpenAI local volume rules](https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). The draft takes these as inputs. The lattice argument and the application to the ratio four are project deductions.
+
+| Result | Assumptions and scope |
+|---|---|
+| Theorem 1 | Under (C), the sum of prime-power excesses above level \(r-1\) for short primitive vectors is bounded by \((\mathrm e V^{1/r}-1)(d\log N+r)\). Here \(d\) is the rank, \(V\) is inverse covolume, \(N\) is the dual norm of the integral functional and the unit ball spans. Failure of semistability gives a lower-dimensional induction step. |
+| Theorem 4 and Corollary 5 | Under (C), a single lattice bounds prime-dependent directions for any hypothetical ratio-four solution. The repeated or tangent exceptional weight fraction is \(O(B^{3/2}/\sqrt k)\) for \(1\le B\le k/16\). No distribution hypothesis enters. |
+| Theorem 6 and Corollary 10 | Add \(L/\log k\to\infty\), \(L=\log(n+k)\), and weak convergence of the matched weights to area measure, as motivated by [Part LXVI](../part66/Translated-Grid.tex). For the centered metric with fixed parameter, one mark and a common bounded order profile, exceeding \(0.98+\eta\) times the normalized height scale from matched primes requires a single multiplicity \(t\ge2\) and a dyadic shell of size \(B\ll k^{(t-1)/3}\) with weight \(\gg (kB^3)^{1/t}L\). The result addresses this contribution only. |
+| Theorem 11 | Under (C), restricting the coefficient triples to thin affine regions improves the lattice estimate. In particular, for \(a=1\) the exceptional fraction is \(O(B/\sqrt k)\). |
+
+From the repository root with Python 3.10 or later, run
+
+```sh
+python3 lengths/adelic/check_lattice_prime_powers.py
+```
+
+The standard-library script bounds the geometric integrals on 900 intervals with rational arithmetic and repeats the computation on 1,323 intervals with symmetry. It also checks 8,220 lattice and threshold cases, 2,136 planted local congruences, 660 affine boxes and the elementary order comparisons. All planted examples fail the integer equation by construction. These checks do not verify either external input or prove impossibility. This draft has no formal verification or priority claim.
