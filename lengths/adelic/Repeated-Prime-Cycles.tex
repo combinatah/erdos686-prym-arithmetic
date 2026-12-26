@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathOperator{\lcmop}{lcm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Repeated prime powers in short cycles of matched positions\\
+\large A restriction on the bounded-order test for quotient four}
+\author{AI-assisted research for Elijah Jasper}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+Let $F(X)=\prod_{i=0}^{k-1}(X+i)$ and suppose
+$F(m)=4F(n)$, $n\ge1$, $m\ge n+k$, $k\ge16$.
+Set $L=\log(n+k)$ with natural logarithms. Each prime $p>k$
+dividing $F(n)$ matches a unique pair $(i,j)$, with
+$e_p=v_p(m+i)=v_p(n+j)$. Write $b_p=\log p$.
+
+\section{Removing the height cutoff for large primes}
+Use the notation $D=(a^2+c^2)^{1/2}$ and
+$f_p=v_p(a(m+i)+c(n+j))$ for a prime-dependent primitive pair
+with nonzero evaluation. Fix $t\ge2$ and $1\le B\le C k^{(t-1)/3}$.
+\begin{lemma}\label{large}
+For some constant $A=A(t,C)$, uniformly in the starting height,
+\[
+ \sum_{\substack{B\le D<2B,\ e_p<t,\ f_p=t\\ b_p>Ak}} b_p
+ =o((k B^3)^{1/t} L).
+\]
+This uses the conditional lattice bound of \cite{L} for $t\ge4$.
+\end{lemma}
+\begin{proof}
+In the proof of Theorem 1 of \cite{S}, each nonzero cleared
+coefficient has log absolute value $O_{t,C}(k)$:
+the common denominator there is bounded by
+$2\cdot4^{k-1}\lcmop(1,\ldots,k)^2$, and the scaled coefficients
+before clearing have polynomial size. Here $\lcmop$ denotes least
+common multiple. Thus no prime in this sum is discarded for large
+enough $A$, including the initial cutoff $2B+k$.
+The remaining bound in that proof uses only $L\ge\log k$ and
+$m<4(n+k)$. Specifically the first nonzero Taylor degree $r$ gives
+$t=re_p$, $r=2,3$. The bound divided by the claimed scale is
+\[
+ O_{t,C}\big(k^{1/(3e_p)-1/t}
+ (\log(2B))^{2/(3e_p)}B^{-3/t}\big)
+\]
+for each such $r$. For $r=3$ and bounded $B$ use the folded distance
+zero conclusion of \cite{S}, giving $O_t(k^{-1/t})$ instead.
+\end{proof}
+Consequently the concentration theorem of \cite{L}, under all its
+own assumptions, requires either repeated primes of total log weight
+$\gg k^{1/t}L$ with $e_p=t$ and bounded $B$, or
+$\gg (kB^3)^{1/t}L/k$ distinct primes with $b_p\le Ak$,
+$e_p<t$ and $f_p=t$ in the selected shell. Indeed the rank-two
+bound of \cite{L} gives $O_t(k^{1/t}L)$ at $e_p=t$ by itself.
+This separates the height issue but does not remove the second
+alternative. The earlier union bound eliminates it when
+$L/k^{2+2(t-1)/3}\to\infty$.
+
+\section{A strict improvement on graphs without short cycles}
+Fix any two independent integer linear forms $U,V$ on the index
+pair, with fixed coefficients. Make two disjoint vertex sets of their
+possible values and join $U(i,j)$ to $V(i,j)$ for each selected
+cell. This is a simple bipartite graph by injectivity, on $O_{U,V}(k)$
+vertices. It includes the original rows and columns or, alternatively,
+the sum and difference coordinates. For a set of matched primes
+$\mathcal P$ put $w_{ij}=\sum_{p\in\mathcal P\text{ at }(i,j)}b_p$.
+Use just the positive-weight cells as edges.
+
+\begin{theorem}\label{cycle}
+Assume the mean-square estimate of Part XLVII \cite{E}.
+Fix $t\ge2$, put $s=t+1$, $\alpha=1+1/s$, and suppose $L\ge k^2$.
+If the graph contains no simple cycle of length at most $2s$, then
+\[
+ \sum_{p\in\mathcal P} b_p
+ \ll_{U,V,t} k^{1/s}L+k^{1+\alpha/2}\sqrt L .
+\]
+In particular this is $o(k^{1/t}L)$ if
+$L/k^{3+1/(t+1)-2/t}\to\infty$.
+\end{theorem}
+\begin{proof}
+For any $h$ cells, Cauchy--Schwarz and \cite[Theorem 1]{E} give
+\begin{equation}\label{energy}
+ \sum_{\text{these cells}}w_{ij}
+ \le hL/k+O(k\sqrt{hL}).
+\end{equation}
+Indeed each weight is at most $\log\gcd(m+i,n+j)$.
+Apply that note with starts $m-1,n-1$ and convert base two to
+natural logs. Replacing $\log(n+k-1)$ by $L$ in the upper bound
+only increases the main term and the error scale.
+
+A graph on $v$ vertices with $h>0$ edges has a nonempty subgraph
+of minimum degree at least $h/v$ by deleting vertices of smaller
+degree. If $h/v\ge2$, nonbacktracking paths of length $s$ from
+one vertex of this subgraph are simple with distinct endpoints,
+since otherwise a cycle of length at most $2s$ occurs.
+Thus $(h/v-1)^s\le v$, and in all cases $h=O(k^\alpha)$.
+Substitute in \eqref{energy} and divide by $k^{1/t}L$.
+\end{proof}
+
+\begin{corollary}\label{pack}
+Under the little-oh height condition of Theorem \ref{cycle},
+suppose $\sum_{\mathcal P} b_p\ge c k^{1/t}L$ for a fixed $c>0$.
+For every fixed choice of $U,V$ there are
+\[
+ \gg_{c,U,V,t}\min\{ k^{1+1/t},\, L/k^{2-2/t}\}
+\]
+edge-disjoint simple cycles of lengths $4$ to $2t+2$.
+Each edge has weight at least $(c/2)L/k^{2-1/t}$.
+\end{corollary}
+\begin{proof}
+Discard edges below the threshold, losing at most half the required
+weight. Greedily remove short cycles until none remains. Theorem
+\ref{cycle} bounds the remainder by $o(k^{1/t}L)$.
+The removed edges therefore carry at least $(c/3) k^{1/t}L$.
+Apply \eqref{energy} to their union and require at least one of
+the two terms to carry half this amount. Divide the resulting lower
+bound on the edge count by $2s$.
+\end{proof}
+
+For $e_p=t$ each edge thus gives a separate integer $Q_{ij}$, the
+product of its selected primes, with $Q_{ij}^t$ dividing both
+$m+i$ and $n+j$. These integers are pairwise coprime.
+At the heights of the repeated-prime corollary in \cite{S},
+$L/k^{3-1/t}\to\infty$ for each selected $2\le t\le M$,
+so the first term of the minimum applies.
+For squares the short cycles are quadrilaterals or hexagons,
+with $\gg k^{3/2}$ edge-disjoint cycles. The strict saving for
+graphs without these cycles already applies at $L/k^{7/3}\to\infty$.
+No assertion of vertex disjointness is intended.
+
+\section{Why local matching cannot exclude these cycles}
+\begin{theorem}
+Fix any finite list of cell assignments with distinct primes $p>k$,
+positive exponents $t_p$ and precisions $R_p>t_p$. There are positive
+disjoint starts with every specified exact matched valuation and
+$F(m)\equiv4F(n)\pmod{\prod p^{R_p}}$, but $F(m)\ne4F(n)$.
+\end{theorem}
+\begin{proof}
+At each prime prescribe $n\equiv -j+p^{t_p}\pmod{p^{R_p}}$.
+Starting at $-i$ modulo $p$, lift the root of $F(X)-4F(n)$
+one digit at a time. The derivative is a unit since its value
+modulo $p$ is $\prod_{h\ne i}(h-i)$. Thus at precision $q=p^a$
+the correction $q d$ is determined by
+$d F'(-i)\equiv(4F(n)-F(X))/q\pmod p$.
+At final precision the quotient-four congruence forces valuation
+exactly $t_p$ at $m+i$ since every other factor is a unit.
+Combine separately by the Chinese remainder theorem, choose
+$n>0$, and increase $m$ in its residue class until $m\ge n+k$
+and $F(m)>4F(n)$.
+\end{proof}
+This construction gives no small-height guarantee. It shows why an
+argument using only prescribed matches and local equation precision
+cannot exclude the cycles. The size of the product of the labels
+relative to the starts remains essential. The program
+\texttt{check\_cycle\_models.py} checks 84 examples with 2,422
+assigned primes, including complete grids. It does not test the
+asymptotic estimates. Uniform impossibility remains open.
+
+\begin{thebibliography}{9}
+\bibitem{S} Project note, \emph{Short binomial ratios and the
+repeated-prime alternative}, 25 December 2026.
+\bibitem{L} Project note, \emph{Lattice prime powers and higher-order
+tests for the ratio four}, 23 December 2026. Its spectral inputs
+remain external.
+\bibitem{E} Project note, Part XLVII, \emph{Newton products and the
+first surviving moment}, \texttt{lengths/part47/Newton-Moments.tex}.
+\end{thebibliography}
+\end{document}
