@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Recovering a quotient-four candidate from centered congruences}
+\author{AI-assisted research for Elijah Jasper}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+Let $k\ge16$, $N=k-1$, $F(T)=\prod_{i=0}^{N}(T+i)$ and
+\[
+ F(m)=4F(n),\qquad m\ge n+k,\quad n\ge1,\quad
+ X=2m+N,\quad Y=2n+N,\quad \alpha=4^{1/k}.
+\]
+All starts and indices are integers. The earlier secant argument
+\cite{sec} uses two points with a common signature. Here the direction
+of one centered point can be recovered from a weaker input.
+The result bounds the number of possible solutions given data.
+It does not supply the data or exclude a single candidate.
+
+\section{A one-sided window}
+\begin{lemma}\label{window}
+$0<Y(\alpha Y-X)<0.48 k$.
+\end{lemma}
+\begin{proof}
+The ratio is at least $(1+k/(n+N))^k$, and
+$\alpha-1<2/k$ (use $\log4<1.39$ and
+$\exp x\le1/(1-x)$ for $0\le x<1$).
+Thus $n>k^2/2-N\ge k^2/3$.
+Over the positive offsets $a$ in $-N,-N+2,\ldots,N$ put
+$J(T)=\sum_{a>0}\log(1-a^2/T^2)$ for $T>N$.
+Then $k\log(\alpha Y/X)=J(X)-J(Y)>0$.
+Since $\sum_{a>0}a^2=k(k^2-1)/6$, integration in $1/T^2$ gives
+\[
+ Y(\alpha Y-X)
+ \le\frac{\alpha Y^2}{k}(J(X)-J(Y))
+ \le\frac{(k^2-1)(\alpha-\alpha^{-1})}{6(1-N^2/Y^2)} .
+\]
+Here $N/Y<3/(2k)$ and, with $x=(\log4)/k$,
+$2\sinh x\le2x/(1-x^2)<2.81/k$ by the power series.
+The stated constant follows.
+\end{proof}
+
+\section{Input and separation}
+Take pairwise coprime moduli $q$ with all prime factors above $k$,
+and one homogeneous constraint modulo each $q$. At a matched cell
+$q\mid m+i,n+j$, the centered residues are $u=N-2i$, $v=N-2j$.
+If $v\ne0$, impose $vX\equiv uY\pmod q$ (so $v$ is a unit).
+If $v=0$, impose $Y\equiv0\pmod q$, including the central cell.
+Only the indicated homogeneous relation is used. Write $Q=\prod q$.
+A pair is admissible if the product of moduli whose constraints
+fail is at most an integer $E\ge1$.
+
+\begin{theorem}\label{gap}
+For two distinct admissible solutions ordered by $Y_1\le Y_2$,
+\[
+ \frac{Y_2}{Y_1}>\frac{Q}{0.48 k E^2}.
+\]
+In particular one correct matched prime $p>k$ with direction known
+allows at most one solution on any $H\le Y\le2H$.
+\end{theorem}
+\begin{proof}
+Every constraint true at both points forces its modulus to divide
+$X_1Y_2-X_2Y_1$. Their product is at least $Q/E^2$.
+The determinant cannot vanish. On a fixed ray $X/Y=r>1$ the ratio
+of the centered products is strictly decreasing in $Y>N$:
+each paired factor $(r^2Y^2-a^2)/(Y^2-a^2)$ strictly decreases,
+and any central factor is constant. By Lemma \ref{window} the
+determinant is a difference of two positive quantities each less
+than $0.48 k Y_2/Y_1$. This proves the claim.
+\end{proof}
+
+\section{Effective recovery}
+\begin{theorem}
+Suppose $Q>kE^2$. Given $H\ge1$, all admissible solutions with
+$Y\le H$ can be enumerated in polynomial time in $k$, $\log(2H)$
+and the bit length of the supplied constraints and error bound.
+No factorization of the moduli is required under the input promises.
+\end{theorem}
+\begin{proof}
+Let $D$ be the product of the moduli imposing $Y=0$ modulo $q$,
+and $M=Q/D$. Compute $0\le r<M$ by
+$r\equiv Du/v\pmod q$ on the other moduli, using $r=0$ when $M=1$.
+The full lattice consists of
+\[
+ (X',Y')=(Ma+rb,Db),\quad a,b\in\mathbb Z.
+\]
+For an admissible point, multiplying by the actual product $e\le E$
+of failed moduli puts $(eX,eY)$ in this lattice.
+Choose a rational upper approximation $\beta$ to $\alpha$ with
+$0\le\beta-\alpha\le 1/(128H^2)$ by rounding up on that mesh,
+using integer powers. Thus $0<Y(\beta Y-X)< k/2$.
+For $\theta=(D\beta-r)/M$ the corresponding integers satisfy
+\[
+ 0<b^2(\theta-a/b)=\frac{e^2Y(\beta Y-X)}{Q}
+ <\frac{kE^2}{2Q}<\frac12 .
+\]
+By Legendre's continued fraction criterion, the reduced fraction
+$a/b$ occurs among the convergents of $\theta$. Reduction can only
+decrease the denominator and preserves the ray.
+Enumerate the convergents with denominator at most $EH/D$,
+map each back by the lattice basis and divide by the coordinate gcd.
+For each primitive ray $(x,y)$ with $x>y>0$, binary search integer
+scales $g$ with $N<gy\le H$ using the strict monotonicity proved
+above. Test parity, positivity, disjointness, exact equality and the
+error product. The rational continued fraction has length linear
+in its bit size by Euclidean division. All product comparisons use
+$O(k\log(2Hk))$ bits on the relevant rays (or discard $x>2y$
+first). The basis construction and rounding likewise have polynomial
+bit cost. This proves both completeness and the complexity assertion.
+\end{proof}
+
+\section{Consequences for the cycle modulus}
+Let $L=\log(n+k)$ and suppose a set of matched powers $p^t$,
+$t\ge2$ fixed, has $\sum\log p\ge c k^{1/t}L$ for fixed $c>0$.
+This is a hypothetical concentration, not a consequence of the
+equation alone. Then $\log Q\ge tc k^{1/t}L$ using these powers.
+Even with $E\le Q^{1/2-\delta}$ for any fixed $0<\delta<1/2$,
+the separation factor exceeds $2(n+k)$ for large $k$.
+Thus the genuine candidate is the only admissible solution up to
+$Y\le 2(n+k)$ if included. This compares candidates for fixed data,
+not the absolute minimum possible height of one solution.
+
+There is a smaller input sufficient for listing. Assume the
+mean-square estimate of Part XLVII as in \cite{cycles}, and
+$L/k^{3-1/t}\to\infty$. Apply the cycle packing corollary there
+in the original row and column coordinates. On $\gg k^{1+1/t}$
+distinct edges the product $q$ of the selected $p^t$ on that
+single edge satisfies
+\[
+ \log q\ge (tc/2)L/k^{2-1/t}.
+\]
+Hence any one such integer $q$ gives a sufficient height bound
+$H=2q^{\lceil2k^{2-1/t}/(tc)\rceil}$ since $Y<2\exp L$.
+For rational $c$ the exponent can be rounded by integer comparisons,
+or simply replaced by $\lceil2k^2/(tc)\rceil$.
+Even if the cell is unknown, try all $k^2$ choices with $E=1$,
+check the original cell divisibilities on each output, and take
+the union. This is polynomial in $k$ and $\log q$ for fixed $c,t$.
+An individual prime need not be as large as the whole edge product.
+Finding even one qualifying edge product independently remains open.
+
+\paragraph{Checks and limitations.}
+\texttt{check\_centered\_recovery.py} tests rays from continued
+fractions in the required window, including vertical constraints
+and deliberately corrupted data. They need not lie on the curve.
+The tests check the arithmetic recovery step, not the existence of
+a global solution. No new block length is excluded.
+\begin{thebibliography}{9}
+\bibitem{sec} Project notes, \emph{Congruence lattices and the centered
+real window} and \emph{Heavy matching cells and adelic secant separation},
+15 December 2026.
+\bibitem{cycles} Project note, \emph{Repeated prime powers in short cycles
+of matched positions}, 25 December 2026, using Part XLVII.
+\end{thebibliography}
+\end{document}
