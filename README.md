@@ -4,6 +4,10 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**25 December 2026 — [Short binomial ratios and the repeated-prime alternative](lengths/adelic/Short-Binomial-Ratios.tex)** · [Finite check](lengths/adelic/check_short_ratios.py)
+
+For fixed maximum order \(M\ge2\) and \(L=\log(n+k)\) with \(L/k^{2+2(M-1)/3}\to\infty\), the December 23 concentration theorem under its existing assumptions now requires \(\sum_{p:e_p=t}\log p\gg k^{1/t}L\) for some \(2\le t\le M\) and a bounded coefficient scale. This is necessary for the specified test to reach its target. It is not a necessary condition for a solution alone. The elimination of lower multiplicities at orders two and three is elementary. The Python check passed on 333,300 folded pairs through \(k=200\). Uniform impossibility remains open.
+
 **23 December 2026 — Lattice prime powers and higher-order tests for the ratio four.** [Manuscript (PDF)](lengths/adelic/Lattice-Prime-Powers.pdf) · [LaTeX](lengths/adelic/Lattice-Prime-Powers.tex) · [Verification code](lengths/adelic/check_lattice_prime_powers.py) · [Check output](lengths/adelic/lattice-prime-powers-checks.txt)
 
 **Uniform impossibility remains open.** Assuming [Chen’s arbitrary-rank spectral height theorem](https://hexagonmath.org/pdf/2612.02852v1) and its local inputs, the new draft bounds all small tangent directions together. For matched primes \(p>k\), the fraction of logarithmic weight with \(p^2\mid a(m+i)+c(n+j)\) for some \(0<\max(|a|,|c|)\le B\le k/16\) is \(O(B^{3/2}/\sqrt{k})\), uniformly in the starting height. The fraction tends to zero for \(B=o(k^{1/3})\). With \(a=1\) it tends to zero for \(B=o(\sqrt{k})\). The earlier \(o(k^{1/5})\) range below uses a weaker external input.
