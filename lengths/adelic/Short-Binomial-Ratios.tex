@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Short binomial ratios and the repeated-prime alternative\\
+\large A refinement of the bounded-order lattice test for quotient four}
+\author{AI-assisted research for Elijah Jasper}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+We use positive starts, $k\ge 16$, $N=k-1$,
+$F(X)=\prod_{i=0}^N(X+i)$, $m\ge n+k$, $F(m)=4F(n)$,
+$L=\log(n+k)$. In particular $m<4(n+k)$.
+For $p>k$ dividing $F(n)$ let $i,j$ be its unique matched indices,
+$e_p=v_p(m+i)=v_p(n+j)$ and $b_p=\log p$.
+For each such prime choose any primitive integer pair $(a,c)$ with
+$T=a(m+i)+c(n+j)\ne0$. Put $D=(a^2+c^2)^{1/2}$ and $f_p=v_p(T)$.
+All choices may depend on $p$.
+
+\begin{theorem}\label{main}
+Fix $t\ge2$ and $C>0$. Suppose $k\to\infty$ and
+$L/k^{2+2(t-1)/3}\to\infty$. Uniformly for $1\le B\le Ck^{(t-1)/3}$,
+\[
+ \sum_{\substack{B\le D<2B\\ e_p<t,\ f_p=t}} b_p
+       =o((kB^3)^{1/t}L).
+\]
+For $t=2,3$ this is elementary. For general $t$ we assume the
+lattice bound of \cite[Theorem 1]{L}, conditional on (C) there.
+\end{theorem}
+
+In particular for $t=2$ the proof gives the explicit order bound
+\[
+ \sum_{\substack{B\le D<2B\\e_p=1,\ f_p=2}} b_p
+ \ll_C k^3 B^2+(k\log^2(2B))^{1/3}L
+\]
+without a lower bound on $L$, for $B\le Ck^{1/3}$.
+
+\section{An elementary bound for a single row of Pascal's triangle}
+\begin{lemma}
+For $0\le u<v\le N/2$, let $d=v-u$, $s=N-u-v$.
+If the reduced numerator of $\binom Nv/\binom Nu$ is at most $Q$,
+then
+\[
+ ds\le k\log Q,\qquad d\ll (k\log^2(2Q))^{1/3}+\log(2Q).
+\]
+\end{lemma}
+\begin{proof}
+The ratio is $U/V$ where $V$ is the product over $u+1,\ldots,v$
+and $U$ is the product over its translate by $s\ge d$.
+Each paired factor has log ratio at least $s/k$ by integration.
+Set $G=\gcd(U,V)$. We have
+\[
+ \frac G{d!}\ \bigg|\ \lcm(s-d+1,\ldots,s+d-1).
+\]
+Indeed for each prime power $q$ each interval contains
+$\lfloor d/q\rfloor$ multiples or one more. For a given prime the
+excess valuation of $G$ over $d!$ is at most the smaller of the two
+counts of powers giving an extra multiple. If this minimum is $h>0$,
+each interval contains a multiple of $p^h$, so their positive
+difference proves the assertion.
+
+For $r=2d-1$ the displayed lcm divides
+$\binom{s+d-1}{r}\lcm(1,\ldots,r)$.
+For each prime power exceeding $r$ up to the maximal power occurring,
+the numerator interval contributes one extra multiple compared with
+$r!$, and smaller powers give nonnegative differences.
+Using $\log\lcm(1,\ldots,r)=O(r)$ (Chebyshev's elementary bound)
+and $\binom xr\le(\mathrm e x/r)^r$ gives
+$G/d!\le (C_0s/d)^{2d}$ with an absolute constant.
+All factors of $U$ are at least $k/2$, hence
+\[
+ (k/(2d))^d\le U/d!\le Q(C_0s/d)^{2d}.
+\]
+For $d\ge\log Q$ take $d$th roots and insert $s\le k\log Q/d$.
+The other case is immediate.
+\end{proof}
+
+\section{Order of contact with a rational line}
+Put $A_i=(-1)^i i!(N-i)!$, $H_i=\sum_{h\ne i}(h-i)^{-1}$,
+$S_i=\sum_{h\ne i}(h-i)^{-2}$ with indices from $0$ to $N$.
+For $a\ne0$ let $z=-c/a$ and consider $F(-i+zY)-4F(-j+Y)$.
+Its first three coefficients, after the zero constant, are
+\[
+ A_i z-4A_j,\quad A_i z^2 H_i-4A_jH_j,\quad
+ (A_i z^3(H_i^2-S_i)-4A_j(H_j^2-S_j))/2 .
+\]
+If the first vanishes, folding $i,j$ by $h\mapsto\min(h,N-h)$
+gives two positions at distance $d$ with reduced binomial ratio
+(larger over smaller) of numerator at most $8B$ for $D<2B$.
+Thus $d\ll_t (k\log^2(2B))^{1/3}$ in our polynomial range.
+If the second also vanishes then $zH_i=H_j$.
+All three cannot vanish, since $z^2 S_i=S_j$ would imply equality
+of $H_i^2/S_i$ and $H_j^2/S_j$. On the folded half the nonnegative
+$H$ strictly decreases and $S$ strictly increases
+(the step in $S$ is $(h+1)^{-2}-(N-h)^{-2}$).
+Equal folded indices would force $|z|=1$ and $|z|=4$.
+
+For bounded $B$ and sufficiently large $k$, simultaneous vanishing
+of the first two requires $d=0$. Otherwise pass to a sequence with
+fixed $z$ and $d>0$. The larger binomial ratio is fixed and
+strictly above one, so the smaller folded position $u$ satisfies
+$u+1\gg k$ by the first successive ratio $(N-u)/(u+1)$.
+Also $ds\gg k$ since $\log(U/V)\le ds/(u+1)$.
+As $d=O(k^{1/3})$, $s/d\to\infty$. The two folded $H$ values
+differ by $O(d/k)$ and the larger is at least $(s+d)/k$.
+Therefore $|z|=1$ in the limit and hence identically, contradicting
+strict decrease.
+
+\section{Prime accounting}
+\begin{proof}[Proof of Theorem \ref{main}]
+Cases $a=0$ or $c=0$ give $f_p=e_p$.
+Discard primes $p\le 2B+k$ at cost $O(k+B)$ by Chebyshev.
+For each cell and pair clear the first three coefficients above
+by multiplying by $a^3/N!$. The resulting rationals have a common
+denominator dividing $2\binom Ni\binom Nj\lcm(1,\ldots,N)^2$.
+After multiplication by this denominator bound each integer has
+log absolute value $O_t(k)$ when nonzero. Discard primes dividing
+any such nonzero integer over all cells and pairs at cost
+$O_t(k^3 B^2)$ in log weight. Dividing by $(kB^3)^{1/t}L$
+gives $O_{t,C}(k^{2+2(t-1)/3}/L)=o(1)$.
+
+For a remaining prime let $r\le3$ be the first nonzero coefficient's
+degree. Its coefficient is a $p$-unit. At $Y=n+j$ the polynomial
+has valuation $re_p$. This also equals $f_p$ because
+$F(m)=4F(n)$ and the divided difference of $F$ between $m$ and
+$-i+zY$ reduces to $A_i$ modulo $p$, a unit.
+Thus $t=re_p$ with $r=2$ or $3$. Write $e=t/r$ for integral cases.
+
+By folding, either $|i-j|=d$ or $|i+j-N|=d$. In particular $p^e$
+divides one of $m-n+h$ or $m+n+N+h$ for $|h|\le H$,
+where $H\ll_t(k\log^2(2B))^{1/3}$ is an integer at least one.
+The weight is $O_t(H^{1/e}L)$.
+For $e=1$ multiply the nonzero integers directly. For $e\ge2$
+apply \cite[Theorem 1]{L} separately with functional $(X,1)$
+for the two central values $X$, norm
+$\sqrt{a'^2+(h/H)^2}/\sqrt2$ on $(a',h)\in\mathbb Z^2$,
+and threshold $e$. The vectors $(1,h)$ qualify, the unit ball
+spans, inverse covolume is $2H$ and log dual norm is $O(L)$.
+
+After normalization the bound is
+\[
+ O_t\left(k^{1/(3e)-1/t}\log(2B)^{2/(3e)}B^{-3/t}\right).
+\]
+This tends uniformly to zero for $r=2$, and for $r=3$ when
+$B\to\infty$. For $r=3$ and bounded $B$ we proved $d=0$,
+so take $H=1$ and obtain $O_t(k^{-1/t})$.
+These cases suffice by subsequences.
+\end{proof}
+
+\begin{corollary}
+In the concentration theorem of \cite{L}, retain all its hypotheses
+and fix $M\ge2$. If $L/k^{2+2(M-1)/3}\to\infty$, the size condition
+$\mathcal G\ge(0.98+\eta)RL$ requires, for the selected $2\le t\le M$,
+\[
+ \sum_{p:e_p=t}\log p\gg k^{1/t}L,\qquad B=O(1).
+\]
+\end{corollary}
+\begin{proof}
+The line alternative already gives this. In the plane alternative
+$f_p\ge e_p$, and Theorem \ref{main} removes $e_p<t$ up to negligible
+weight. The total at $e_p=t$ is $O_t(k^{1/t}L)$ by the same
+rank-two estimate with $X=n$, $H=k$. Comparing to the required
+$(kB^3)^{1/t}L$ proves the claim.
+\end{proof}
+
+This restricts a proposed test. A solution need not satisfy its
+size condition. Neither a little-oh estimate for repeated primes nor
+impossibility follows. The polynomial height threshold comes from
+a union bound over modular exceptions. The finite check in
+\texttt{check\_short\_ratios.py} tests elementary identities only.
+\begin{thebibliography}{1}
+\bibitem{L} Project note, \emph{Lattice prime powers and higher-order
+tests for the ratio four}, 23 December 2026,
+\texttt{Lattice-Prime-Powers.tex}. Its spectral inputs remain external.
+\end{thebibliography}
+\end{document}
