@@ -4,6 +4,10 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**25 December 2026 — [Repeated prime powers in short cycles](lengths/adelic/Repeated-Prime-Cycles.tex)** · [Local examples](lengths/adelic/check_cycle_models.py)
+
+Using Part XLVII, at \(L/k^{7/3}\to\infty\) the square-prime log weight is \(o(\sqrt{k}L)\) on any matched graph without 4- or 6-cycles. At the larger heights in the previous note, square concentration requires \(\gg k^{3/2}\) edge-disjoint such cycles, each edge carrying log weight \(\gg L/k^{3/2}\). The proof extends to each fixed multiplicity and any two fixed independent integer projections. The previous height cutoff for lower multiplicities can be dropped for primes with \(\log p>A k\), retaining the stated spectral assumptions. Arbitrary cycles can satisfy the prescribed local matches and equation congruences at finite precision. These are restrictions on the test and leave uniform impossibility open.
+
 **25 December 2026 — [Short binomial ratios and the repeated-prime alternative](lengths/adelic/Short-Binomial-Ratios.tex)** · [Finite check](lengths/adelic/check_short_ratios.py)
 
 For fixed maximum order \(M\ge2\) and \(L=\log(n+k)\) with \(L/k^{2+2(M-1)/3}\to\infty\), the December 23 concentration theorem under its existing assumptions now requires \(\sum_{p:e_p=t}\log p\gg k^{1/t}L\) for some \(2\le t\le M\) and a bounded coefficient scale. This is necessary for the specified test to reach its target. It is not a necessary condition for a solution alone. The elimination of lower multiplicities at orders two and three is elementary. The Python check passed on 333,300 folded pairs through \(k=200\). Uniform impossibility remains open.
