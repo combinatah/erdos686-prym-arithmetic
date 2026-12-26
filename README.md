@@ -4,6 +4,10 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**26 December 2026 — [Centered recovery from congruences](lengths/adelic/Centered-Recovery.tex)** · [Exact algorithm and checks](lengths/adelic/check_centered_recovery.py)
+
+For \(k\ge16\), one prescribed centered direction modulo a prime \(p>k\) permits at most one solution with \(H\le 2n+k-1\le 2H\). For pairwise coprime moduli of product \(Q\), allowing failed constraints of product at most \(E\), the separation factor is greater than \(Q/(0.48 kE^2)\). When \(Q>kE^2\), continued fractions recover a complete list up to a given height in polynomial time in \(k\) and the input bit lengths. Under the preceding high-height cycle hypotheses, one sufficiently heavy cell product suffices for listing even without the cell indices. No method to obtain such a product independently is established. The tests use approximation rays, not global solutions. Uniform impossibility remains open.
+
 **25 December 2026 — [Repeated prime powers in short cycles](lengths/adelic/Repeated-Prime-Cycles.tex)** · [Local examples](lengths/adelic/check_cycle_models.py)
 
 Using Part XLVII, at \(L/k^{7/3}\to\infty\) the square-prime log weight is \(o(\sqrt{k}L)\) on any matched graph without 4- or 6-cycles. At the larger heights in the previous note, square concentration requires \(\gg k^{3/2}\) edge-disjoint such cycles, each edge carrying log weight \(\gg L/k^{3/2}\). The proof extends to each fixed multiplicity and any two fixed independent integer projections. The previous height cutoff for lower multiplicities can be dropped for primes with \(\log p>A k\), retaining the stated spectral assumptions. Arbitrary cycles can satisfy the prescribed local matches and equation congruences at finite precision. These are restrictions on the test and leave uniform impossibility open.
