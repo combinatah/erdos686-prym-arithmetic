@@ -4,6 +4,12 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**29 December 2026 · Part LXX · Can there be two quotient-four solutions at length seven?** [Research draft (PDF)](lengths/part70/Erdos686-Septic.pdf) · [LaTeX](lengths/part70/Erdos686-Septic.tex) · [Verification instructions and results](lengths/part70/)
+
+The draft proposes that **at most one** positive disjoint pair of length-seven blocks has product ratio four, across all heights. For each odd $k\ge 7$ it also gives an upper bound of one among pairs whose earlier centre $y$ satisfies $\log y\ge k^{240}$, using the natural logarithm. The argument compares two hypothetical solutions. **One isolated solution remains possible.** The proofs await independent review.
+
+The [computation record](lengths/part70/audit.log) includes the replay of the length-seven cutoff and fifteen rank tests over three prime fields. A separate [interval calculation](lengths/part70/#supplementary-interval-calculation) covers 1,616 even lengths from 32,770 through 36,000 and 510 odd lengths from 5 through 1,023. The even range uses the Runge bound from Part IX. The odd range has a finite height cutoff.
+
 **26 December 2026 — [Centered recovery from congruences](lengths/adelic/Centered-Recovery.tex)** · [Exact algorithm and checks](lengths/adelic/check_centered_recovery.py)
 
 For \(k\ge16\), one prescribed centered direction modulo a prime \(p>k\) permits at most one solution with \(H\le 2n+k-1\le 2H\). For pairwise coprime moduli of product \(Q\), allowing failed constraints of product at most \(E\), the separation factor is greater than \(Q/(0.48 kE^2)\). When \(Q>kE^2\), continued fractions recover a complete list up to a given height in polynomial time in \(k\) and the input bit lengths. Under the preceding high-height cycle hypotheses, one sufficiently heavy cell product suffices for listing even without the cell indices. No method to obtain such a product independently is established. The tests use approximation rays, not global solutions. Uniform impossibility remains open.

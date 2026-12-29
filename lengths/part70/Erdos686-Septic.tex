@@ -1,0 +1,614 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.95in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{booktabs,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{102943}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={At most one disjoint quotient-four pair at length seven},pdfauthor={Research draft for Elijah Jasper}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ERD\H OS 686 \enspace / \enspace QUOTIENT FOUR}
+\fancyhead[R]{\small\sffamily\color{ink} Research draft \enspace 29 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} Integral points on the plane septic}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink} \thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lgx}{\log_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ccc}{\mathcal C}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\subh}[1]{\subsection*{\color{sea}#1}}
+\newcommand{\project}[2]{\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/56991b5a101d9f8e6fd71f8bbab932445a53feb9/lengths/#1}{#2}}
+\newcommand{\Hmax}{2^{24}}
+\begin{document}
+{\color{ink}\LARGE\bfseries At most one disjoint quotient-four pair\\[3pt] at length seven\par}
+\vspace{5pt}
+{\sffamily\color{sea} A two-point argument for the septic and higher odd degrees\par}
+\vspace{5pt}
+Consider positive integers in two disjoint blocks of length seven. Put
+\[
+ P(T)=T(T^2-1)(T^2-4)(T^2-9)=T^7-14T^5+49T^3-36T .
+\]
+If the earlier block starts at $n+1$, its centre is $y=n+4$. Write $x=m+4$ for the later centre. Throughout the main proof logarithms are to base two.
+
+\begin{thm}\label{main}
+There is at most one pair of integers
+\[
+             P(x)=4P(y),\qquad y\ge4,\qquad x\ge y+7.
+\]
+In particular, two distinct representations of four by disjoint length-seven blocks are impossible.
+\end{thm}
+\textbf{Status.} This is an AI-assisted research draft for Elijah Jasper. The conclusion is a proposed computer-assisted bound awaiting independent review. The proof allows one pair. It neither rules out that pair nor settles the other lengths in the quotient-four problem.
+
+\subh{How the proof works}
+A large solution gives an approximation to $\beta=16^{1/7}$ from the shifted squares of its two centres. Julsgaard used this ratio for the least common multiple problem \cite{J}. The project applied it directly to the product equation \cite{H}. We use the shift of a \emph{second} solution together with high-order polynomial approximations on the curve at the \emph{first} solution.
+
+Suppose $y_1<y_2$ and set $w=\lgx y_2/\lgx y_1$. The proof excludes four successive ranges. Two points cannot have the same $y$ by strict monotonicity of $P$ above 3.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range of $w$ & Reason for exclusion\\
+\midrule
+$1<w<1.77$ & Separation of distinct rational numbers\\
+$1.77\le w\le40$ & Fifteen exact rank tests and a resultant\\
+$40\le w\le3000$ & Two independent linear forms and a norm estimate\\
+$w\ge3000$ & The determinant has too many zeros on the septic\\
+\bottomrule
+\end{tabular}
+\end{center}
+The only prior search needed is the exclusion through $\lgx y=\Hmax$. Section 7 describes the inputs and replay. Neither proof requires a conjectural spectral, Langlands, Roth or $abc$ statement. Sections 8--11 prove a second result. For each odd $k\ge7$, at most one pair has $\log y\ge k^{240}$, with natural logarithm and $y$ the earlier centre.
+
+\newpage
+\sect{1. The curve and a norm estimate}
+Let $\ccc$ be the projective closure of $P(X)=4P(Y)$. At infinity it has seven distinct points $I_\alpha=[\alpha:1:0]$, for $\alpha^7=4$. The positive real root is $\lambda$. Since $\lambda^4/2=2^{1/7}$, Eisenstein gives $[\Q(\lambda):\Q]=7$. The leading form is irreducible over $\Q$, and so is the affine equation. A smooth rational point, for instance $(1,2)$, gives geometric irreducibility by transitivity of the Galois action on geometric components.
+
+For smoothness write $P(X)=X f(X^2)$ with $f(T)=(T-1)(T-4)(T-9)$. The squared critical values are roots of
+\[
+\begin{split}
+ R(U)&=\operatorname{Res}_T(f+2Tf', U-Tf^2)\\
+ &=823543U^3-8131898880U^2+5276639821824U-619173642240000.
+\end{split}
+\]
+An affine singularity would give a common root of $R(U)$ and $R(16U)$. The absolute resultant is $2^{72}3^{33}5^7 7^{24}\cdot2869913239$, as in \cite{G}. The leading form has simple roots, so $\ccc$ is smooth of genus 15. A nonzero section of $\mathcal O_{\ccc}(d)$ has zero divisor of degree $7d$.
+
+Reduce any polynomial modulo the equation by replacing
+\[
+ X^7=14X^5-49X^3+36X+4P(Y).
+\]
+This does not increase total degree. A polynomial of degree $d$ and coefficient sum norm $B$ has reduced norm at most $2^{9d}B$, since the right side has norm 499 and each step lowers the $X$ exponent. The monomials $X^aY^b$ with $0\le a\le6$ and $a+b\le d$ form a basis for the restrictions of polynomials of degree at most $d$. Their number for $d\ge6$ is $7d-14$.
+
+\begin{lemma}\label{nonzero}
+Let $R_0\in\Z[X,Y]$ be nonzero, reduced, with $\norm{R_0}=B$. At a solution with $y>2^{21}B^7$ we have $R_0(x,y)\ne0$.
+\end{lemma}
+\begin{proof}
+The extreme ratios of the seven factors give
+$\lambda(y-3)+3\le x\le\lambda(y+3)-3$.
+Thus $1<x/y<2$ and $|x/y-\lambda|<2/y$. Set $e=\deg R_0$ and evaluate its leading part at $(T,1)$ to obtain $Q(T)\ne0$ of degree at most six. The algebraic integer $Q(\lambda)$ is nonzero. Each of its six other conjugates has modulus at most $4B$, so $|Q(\lambda)|\ge(4B)^{-6}$. Finally
+\[
+  |y^{-e}R_0(x,y)-Q(\lambda)|\le(2\cdot6\cdot32+64) B/y=448B/y .
+\]
+This is smaller than $(4B)^{-6}$.
+\end{proof}
+For the rest of Sections 2--6 take $\lgx y_i\ge\Hmax$ for both points.
+
+\newpage
+\sect{2. The shifted ratio and its denominator}
+Write $U=y^2-4,\ V=x^2-4$ and $T=V/U=p/q$ in lowest terms with $q>0$. The shift gives
+\[
+ G(V)=16G(U),\qquad G(z)=(z+4)z^2(z+3)^2(z-5)^2
+ =z^7-42z^5-44z^4+465z^3+900z^2 .
+\]
+For $z\ge12$, $W(z)=G(z)/z^7$ lies in $(2/3,1)$ and $1-W(z)<46/z^2$ by expansion. If $r$ runs over the roots with multiplicity, $\sum r=0$ gives
+$zW'(z)/W(z)=\sum r^2/(z(z-r))$, positive and strictly decreasing. Consequently $W(tU)/W(U)$ strictly decreases with $U$ for fixed $t>1$, so $T$ determines $U$. As $T=\beta (W(U)/W(V))^{1/7}$, the mean value theorem gives
+\begin{equation}\label{app}
+       0<\beta-T<40/U^2<100/y^4.
+\end{equation}
+
+\begin{lemma}\label{den}
+For $\lgx y\ge\Hmax$ the denominator satisfies $q\le y^{36/25}$.
+\end{lemma}
+\begin{proof}
+We give a direct argument using the cross-block gcds. Since $q\mid U$ and $q\mid P(x)/V$ (use $U\mid P(x)$ and cancel $\gcd(U,V)$), it divides the product of the ten gcds
+\[
+ g_{ij}=\gcd(x-i,y-j),\quad i\in\{-3,-1,0,1,3\},\quad j\in\{-2,2\}.
+\]
+This follows prime by prime by summing the minima of the two lists of valuations. The labels $b_{ij}=g_{ij}/\gcd(g_{ij},900)$ are pairwise coprime. Indeed, for each prime left in a label, its common power before removing $900=2^2 3^2 5^2$ exceeds six, hence singles out both positions.
+
+At $(i,j)$ put $X=i+60u,\ Y=j+900t$ and $c_i=P'(i)$. The local equation is
+\[
+ u\prod_{a\ne i}(1+60u/(i-a))=
+ 60(c_j/c_i)t\prod_{a\ne j}(1+900t/(j-a)),
+\]
+where each product runs over the other roots. The coefficients are integral since the absolute derivative ratios are ratios of entries in the sixth binomial row, all dividing 60. The zero-constant solution $u(t)$ has integer coefficients by recursion. On $|u|=2^{-10}$ and $|t|\le2^{-22}$ the left modulus is at least $2^{-10}(1-60/1024)^6$, strictly greater than the right bound $1200\cdot2^{-22}(1+900\cdot2^{-22})^6$. Rouch\'e's theorem gives an analytic branch with both original coordinates bounded by eight. Hence the coefficient of $t^h$ in each monomial of total degree $\le d$ has modulus at most $2^{3d+22h}$.
+
+\newpage
+If a polynomial has order at least $s$ in this local parameter, then $b_{ij}^s$ divides its value at $(x,y)$. For each $p^v\Vert b_{ij}$, the actual $u,t$ are in $p^v\Z_p$. The integral series converges there. It gives the actual $u$ because the difference of the left sides at two such roots is their difference times a unit.
+
+Set $d=719,\ s=500,\ M=2100000$. Among the $N=7d-14=5019$ reduced monomials impose the first $s$ vanishing conditions at each of the ten cells. A nonzero integer polynomial $R_0$ with coefficients of absolute value $<2^M$ exists since
+\[
+ 10s\{3d+16+11(s-1)\}<(N-10s)M .
+\]
+Indeed let the input coefficients range independently from $0$ to $2^M-1$. At order $h$ each row has at most $3N\cdot2^{M+3d+22h}$ possible values. Use $3N<2^{16}$, multiply the bounds and subtract two inputs with the same image.
+
+Now $B=\norm{R_0}<2^{M+14}$, so Lemma~\ref{nonzero} applies. The $X$ exponent is at most six. Thus
+\[
+ (q/900^{10})^{500}\le\prod b_{ij}^{500}\le |R_0(x,y)|\le64 B y^{719}.
+\]
+Since $900^{5000}64 B<y$, we obtain $q^{500}<y^{720}$.
+\end{proof}
+
+\subh{The first gap}
+Write $y=y_1$ and $y_2=y^w$ with $w>1$. In what follows $p/q$ always denotes the shifted ratio of the \emph{second} point. The shifted ratios are distinct. Thus
+\[
+ y^{-(36/25)(1+w)}\le\frac{1}{q_1q_2}
+ \le |T_1-T_2|<200y^{-4}.
+\]
+As $\lgx y\ge\Hmax$ this implies $w>1.77$.
+
+\subh{What a second point supplies}
+Put $\kappa=36/25$. We need only the following two inequalities for the larger point from now on.
+\begin{equation}\label{second}
+             q\le y^{\kappa w},\qquad
+             |p/q-\beta|<100y^{-4w}.
+\end{equation}
+In particular no equality of least common multiples is needed. The indices in the next section measure how well a polynomial in the first point and an independent variable $T$ approximates zero when $T$ is close to $\beta$.
+
+\newpage
+\sect{3. Contact conditions at infinity}
+At $I_\alpha$ use $z=1/Y$ and write $X=H_\alpha(z)/z$. The series is even and satisfies
+\begin{equation}\label{series}
+ H^7-14z^2H^5+49z^4H^3-36z^6H
+   =4(1-14z^2+49z^4-36z^6),\qquad H(0)=\alpha.
+\end{equation}
+All seven branches are analytic for $|z|\le1/16$, with $|H|<3/2$. In fact on $|H/\alpha-1|=1/8$ we have
+\[
+ |H^7-4|\ge4\{1+7/4-(9/8)^7\}>4(0.46).
+\]
+The sum of bounds for the perturbation terms is at most
+$\sum_{i=1}^3 c_i'((3/2)^{7-2i}+4)16^{-2i}$ with $(c_1',c_2',c_3')=(14,49,36)$, which is smaller. The unperturbed polynomial has one simple zero in that disk. This proves the assertion by Rouch\'e. The positive solution uses the real branch $\alpha=\lambda$ by monotonicity of $P$.
+
+Let $F(X,Y,T)$ have integer coefficients, $X$ degree at most six, total $(X,Y)$ degree at most $d$, and $T$ degree $\le e\le3$. At each branch put
+\[
+ z^d F(H_\alpha(z)/z,1/z,\alpha^2+B)=\sum_{j=0}^e f_{\alpha,j}(z) B^j .
+\]
+Require $\ord_0 f_{\alpha,j}\ge r_j$ for all seven $\alpha$.
+
+\textbf{Arithmetic cost.} For each $j$ the order-$h$ equation gives at most seven rational equations. After multiplication by $14^h$ they are integral with entries bounded by $2^{8h+20}$. Indeed, substitute $z=14t$ and $H=\alpha(1+7u)$ in \eqref{series} and divide the difference by 196. This gives a recursion with coefficients in $\Z[\alpha]$, constant term zero at $(t,u)=(0,0)$ and linear coefficient one in $u$. Hence $H_\alpha(14t)$ is integral over this coefficient ring in the sense that all its coefficients belong to it. For an input monomial, the conjugates of the scaled coefficient are bounded by $2^{13}(14\cdot16)^h$ by Cauchy's estimate. The seven power-basis coordinates are bounded by the same number by Fourier inversion over the seven roots, since $|\alpha|>1$.
+
+\textbf{Evaluation cost.} If $\norm{F}=B_0$, then for $|z|\le1/32$
+\begin{equation}\label{eval}
+    |f_{\lambda,j}(z)|\le 2^{14} B_0(16|z|)^{r_j}.
+\end{equation}
+This follows from the same circle bound and the vanishing at zero. Consequently $q^e F(x_1,y,p/q)$ is an integer whose modulus is at most
+\begin{equation}\label{smallval}
+ 2^{14}B_0\sum_{j=0}^e16^{r_j}100^j y^{d+(\kappa e-4j)w-r_j}.
+\end{equation}
+
+\newpage
+\sect{4. Ratios of logarithmic heights up to 40}
+Use only monomials $X^aY^bT^j$ with $a+b\equiv d\pmod 2$, $a\le6$, $a+b\le d$ and $0\le j\le e$. The odd series coefficients are then zero. Set $r_j=2u_j$ and impose the $7\sum_j u_j$ contact rows. Append the $e+1$ rows giving the coefficients of $F(1,2,T)$. The point $(1,2)$ lies on $\ccc$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rrrrlrr@{}}
+\toprule
+$100w_{\min}$&$100w_{\max}$&$d$&$e$&$(u_0,\ldots,u_e)$&Rank&Columns\\
+\midrule
+177&200&13&3&$(11,7,4,0)$&158&160\\
+200&245&13&3&$(12,7,3,0)$&158&160\\
+245&275&12&2&$(10,5,0)$&108&111\\
+275&330&14&2&$(12,6,0)$&129&132\\
+330&400&16&2&$(14,7,0)$&150&153\\
+400&480&16&2&$(15,6,0)$&150&153\\
+480&550&12&1&$(10,0)$&72&74\\
+550&660&14&1&$(12,0)$&86&88\\
+660&800&16&1&$(14,0)$&100&102\\
+800&930&18&1&$(16,0)$&114&116\\
+930&1170&22&1&$(20,0)$&142&144\\
+1170&1540&28&1&$(26,0)$&184&186\\
+1540&2110&38&1&$(36,0)$&254&256\\
+2110&2800&50&1&$(48,0)$&338&340\\
+2800&4000&66&1&$(64,0)$&450&452\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the augmented matrix has full row rank. The supplied \texttt{rankcheck.py} verifies this modulo 631 and 953 by solving the seven recursions separately. The roots are distinct, so the evaluation matrix on the power basis is invertible. Scaling by $14^h$ is invertible as well. Full row rank lifts to $\Q$. An additional implementation uses the power basis modulo 1009.
+
+At both endpoints, and hence throughout each interval,
+$r_j-d-(\kappa e-4j)w\ge1/20$ for every $j$. Choose a maximal square minor and solve twice by Cramer's rule with zero contact data and final outputs $1$ and $T^e$, clearing the common determinant. This gives $F_0,F_1$ with outputs $c,cT^e$ for $c\ne0$. For $n_0$ rows, every coefficient has modulus at most $2^J$ with
+\[
+ J=n_0(16\max u_j+29)<560000
+\]
+by the entry bound and $n_0!\le 2^{9n_0}$. Equation \eqref{smallval} is below $2^{J+3000} y^{-1/20}<1$. Both polynomials vanish at the proposed triple.
+
+Their homogeneous degree-$e$ resultant in $T$ is nonzero on $\ccc$ since it is nonzero at $(1,2)$, yet it vanishes at $(x_1,y)$. Its reduced norm is at most $2^{2e(J+10)+10+18ed}<2^{1200000}$ by the Sylvester determinant and Section 1. This contradicts Lemma~\ref{nonzero}.
+
+\newpage
+\sect{5. Two independent linear forms at large ratios}
+For $w\ge40$ set $d=\lceil 2w\rceil$. Use all reduced monomials, with no parity restriction. Seek pairs $(A,B)$ of degree at most $d$ such that
+\[
+ \ord_{I_\alpha}(A-\alpha^2 B)\ge r,\qquad
+ r=2d-s .
+\]
+Here the order is for a section of $\mathcal O_{\ccc}(d)$, so in the chart at infinity the function being tested is $z^d(A-\alpha^2 B)$. Take
+\[
+\begin{array}{c|cc}
+\text{range}&s&J\\ \hline
+80\le d\le6000&\lfloor d/4\rfloor&150d+50000\\
+d>6000&\lfloor d/350\rfloor&125000d.
+\end{array}
+\]
+
+\begin{lemma}\label{line}
+A complex subspace of such pairs whose span over $\C(\ccc)$ has dimension one has complex dimension at most $(7s+37)/2$.
+\end{lemma}
+\begin{proof}
+A nonzero pair cannot have $B=0$ since $7r>7d$. Hence the ratio $\phi=A/B$ is fixed throughout the subspace. If constant, it can agree with at most one of the seven distinct $\alpha^2$, forcing $6r>7d$ zeros of $B$. Suppose $\phi$ has degree $f>0$. For each cusp let $h_\alpha$ be the contact order of $\phi$ with $\alpha^2$, truncated at $r$, taking zero at poles and at nonmatches. Riemann--Hurwitz gives
+\[
+ \sum_\alpha h_\alpha\le 2f+28+7=2f+35,\qquad
+ \sum_\alpha h_\alpha\le 7r.
+\]
+Every $B$ must vanish on the pole divisor of $\phi$. In addition it must vanish to order at least $r-h_\alpha$ at each $I_\alpha$. At a pole of order $v$ the requirement is $v+r$ in total, since $A-\alpha^2 B=(\phi-\alpha^2)B$. The remaining degree available to $B$ is at most
+\[
+ 7d-f-7r+\sum h_\alpha
+ \le 7d-f-7r+\tfrac12(2f+35+7r)
+ =\frac{7s+35}{2}.
+\]
+The space of sections of a line bundle of nonnegative degree $m$ has dimension at most $m+1$. Projection to $B$ is injective, proving the lemma.
+\end{proof}
+There are $N=14d-28$ input coordinates. In the box $[0,2^J-1]^N$ the contact rows take at most
+$2^{7r[J+4(r-1)+20+\lgx(3N)]}$ different joint values by Section 3. For our parameters
+\begin{equation}\label{count}
+ \frac{7s-93}{2}J>7r\{4(r-1)+20+\lgx(3N)\}.
+\end{equation}
+For $80\le d\le6000$ this is checked with integers in \texttt{bounds.py}. For larger $d$, $(7s-93)/2\ge d/500$, $7r\le14d$, and the braces are at most $17d$. The first inequality follows on writing $d=350s+a$, $0\le a<350$, $s\ge17$.
+
+\newpage
+\sect{6. The determinant contradiction}
+By \eqref{count}, some fibre of the box contains more than $2^{J(7s+37)/2}$ points. In an affine subspace of dimension $b$ there are at most $2^{Jb}$ box points by an injective projection onto $b$ coordinates. Taking differences from one fixed member of the fibre therefore gives a space of dimension greater than $(7s+37)/2$. By Lemma~\ref{line}, two of those differences satisfy
+\[
+ \Delta=A_1B_2-A_2B_1\ne0 \quad\text{on }\ccc,\qquad
+ \norm{A_i}+\norm{B_i}\le N2^J .
+\]
+At each $I_\alpha$ replace $A_i$ by $A_i-\alpha^2 B_i$ inside the determinant. As a section of $\mathcal O_{\ccc}(2d)$, $\Delta$ has order at least $r$ at each cusp. Its total remaining affine zero multiplicity is at most
+\begin{equation}\label{residual}
+                        14d-7r=7s .
+\end{equation}
+
+\subh{Moderate ratios}
+For $80\le d\le6000$, both $r-d-\kappa w$ and $(4-\kappa)w-d$ are at least $0.03d$, by $(d-1)/2<w\le d/2$. Apply \eqref{smallval} with $e=1$, $(r_0,r_1)=(r,0)$ to $A_i-TB_i$. We obtain
+\[
+ |qA_i(x_1,y)-pB_i(x_1,y)|\le
+ 2^{J+\lgx N+10d+30}y^{-0.03d}<1.
+\]
+The integers vanish. Hence $\Delta(x_1,y)=0$, but after reduction
+$\lgx\norm{\Delta_{\rm red}}\le 2(J+\lgx N)+1+18d$. Seven times this bound plus 21 is less than $\Hmax$ throughout this range. Lemma~\ref{nonzero} gives a contradiction.
+
+\subh{Unbounded ratios}
+For $d>6000$ both exponent margins above now exceed $d/4$. Put $a=P'(x_1)$ and use local coordinates
+\[
+                  Y=y+a^2v,\qquad X=x_1+a u.
+\]
+Here $a$ is a nonzero integer with $|a|<2^{10}y^6$. Subtract the equation at $(x_1,y)$ and divide by $a^2$. The coefficient of $u$ is one, and all coefficients are integers. Thus the solution $u(v)$ belongs to $v\Z[[v]]$ by recursion. Over $\C$ this germ is the analytic function obtained from $X=YH_\lambda(1/Y)$, valid on $|v|\le y/(2a^2)$ since $y/2\le |Y|\le 3y/2$ there.
+
+On the circle of that radius, apply \eqref{eval} to $qA_i-pB_i$, using \eqref{second} with the original real $y$. Its modulus is bounded by
+\[
+                  2^{J+\lgx N+14d+30} y^{-d/4}.
+\]
+Indeed $|Y|^d\le2^d y^d$ and the contact factor is at most $(32/y)^r$.
+
+\newpage
+For $0\le j\le7s$, Cauchy's estimate bounds the absolute value of the coefficient of $v^j$ in the same germ by
+\[
+ 2^{J+\lgx N+14d+30+21j} y^{-d/4+11j}
+ \le 2^{125100d}y^{-0.03d}<1 ,
+\]
+because $j\le d/50$. These coefficients are integers. Consequently both $qA_i-pB_i$ vanish to order at least $7s+1$ at the first point. The identity
+\[
+ q\Delta=(qA_1-pB_1)B_2-(qA_2-pB_2)B_1
+\]
+contradicts \eqref{residual}. This closes the unbounded range and proves Theorem~\ref{main} above the stated cutoff.
+
+\sect{7. Closing the lower range at seven}
+This part uses the programs from Part XLV \cite{H}. We include the deduction from the integer checks. A separate replay of Part LXIV \cite{Q} overlaps the low range but is unnecessary here.
+
+\textbf{Small centres.} For $t=x/y$, pairing the opposite offsets gives $1<t<\lambda<5/4$. Disjointness then implies $y>28$. Write $D=\log(\lambda/t)$ with the natural logarithm in this paragraph. We have
+\[
+ D=\frac17\sum_{i=1}^3\log\frac{1-i^2/x^2}{1-i^2/y^2}
+ \le\frac{2(1-\lambda^{-2})}{y^2-9},\qquad
+ 0<\lambda-t\le\lambda D<2/y^2 .
+\]
+For $B=2^j$ with $4\le j\le64$, \texttt{prefix.py} verifies coprime $a,b$ with $0<b\le B$ and $|b\lambda-a|\le 2/B$ using a bracket for $2^{256}\lambda$. A point with $B\le y<2B$ has $|bx-ay|\le6$. For each of the thirteen possible differences, enumerating the progression in $y$ modulo $b$ and checking the equation excludes all 4,071 candidate pairs.
+
+\newpage
+\subh{Quadratic tests up to $y=2^{32769}$}
+The power series for the logarithm gives
+\[
+ |D-2(1-t^{-2})/y^2|\le \frac{1+16+81}{7(1-9/y^2)y^4}<15/y^4.
+\]
+Replacing $t$ by $\lambda$ on the left in the main term costs at most $8/y^4$. Use $D<3/y^2$ and $|1-e^{-D}-D|\le D^2/2$ to get
+\[
+ \left|t-\lambda+2(\lambda-\lambda^{-1})/y^2\right|<40/y^4.
+\]
+For $Y=2y$, $f(T)=aT^2+bT+c$ integral, $J=\max(|a|,|b|)$, the number $Y^2 f(t)$ is integral. Expansion at $\lambda$ and $|f'(\lambda)|\le4J$ give
+\[
+ \operatorname{dist}(8(\lambda-\lambda^{-1})f'(\lambda),\Z)
+ \le 2^{2h}|f(\lambda)|+17150J\,2^{-2\ell}
+ \quad(2^\ell\le Y\le2^h).
+\]
+Indeed the error is at most $4(40\cdot4+4)J/y^2$. Starting at $\ell=66$, take $h=\min(2\ell-38,32770)$ and replace $\ell$ by $h$ after each pass.
+
+In each of eleven bands the script takes $S=2^{3(h+9)+128}$, $A=\lfloor S\lambda\rfloor$, $B=\lfloor S^2/A\rfloor$, $K=\lfloor A^2/S\rfloor$. The root bracket is checked by seventh powers, $|B-S/\lambda|\le2$ by multiplication, and $|K-S\lambda^2|<4$. With
+\[
+ E=|aK+bA+cS|+5J,\qquad Z=8(2a(K-S)+b(A-B)),
+\]
+we have $E\ge S|f(\lambda)|$ and the scaled derivative differs from $Z$ by at most $88J$. Each proposed triple passes the reverse strict inequality
+\[
+ \operatorname{dist}(Z,S\Z)-88J>2^{2h}E+17150J S\,2^{-2\ell}.
+\]
+The resulting range reaches $U\ge2^{65536}$ at its upper end.
+
+\subh{Large windows}
+The polynomial
+\[
+ H(T,U)=\frac{G(TU)-16G(U)}{U^2}
+\]
+has partial degrees $(7,5)$ and primitive coefficient maximum 14400. It is absolutely irreducible. Indeed $G(V)-16G(U)$ has irreducible leading form over $\Q$ since $\beta^2/2=2^{1/7}$. The smooth rational point $(-4,-3)$ in $(V,U)$ gives geometric irreducibility, and the change of variables is invertible after inverting $U$. The displayed polynomial has no factor $U$.
+
+Habegger's Theorem 1 \cite{Hab} applied to $H(p/q,U)=0$ yields, for $L=\lgx U$ and $M=\lgx p$,
+\[
+ (M/5-L/7)^2\le625\max(M/5,L/7).
+\]
+Here $25\lgx(2^5\cdot8\cdot6\cdot14400)<625$. Consequently, in a band $\ell\le L\le h$, if $\rho>5/7$ and $\ell(\rho/5-1/7)^2>625\rho/5$, then $q<p<2^{\rho h}$. This follows by monotonicity of $(z-L/7)^2/z$ above $z=L/7$.
+
+\newpage
+\subh{Replay of the finite denominator tests}
+For each band the project verifier supplies coprime $a,b$ with $b>0$ and an integer $m_0$ such that
+\[
+\begin{gathered}
+ 2^{m_0-256}\le b<2^{m_0+256},\quad |b\beta-a|<2^{256-m_0},\\
+ m_0-\rho h\ge399,\qquad (2-\rho)\ell-m_0\ge399.
+\end{gathered}
+\]
+In \texttt{windows.c} a determinant equal to one certifies coprimality. The integer $R$ at scale $S=2^{2m_0+192}$ is tested at $R\pm256$ by six downward-rounded multiplications by the argument divided by $S$. For an argument below $2S$, the propagated error is below $1+2+4+8+16+32=63$. Thus the two tests bracket $S\beta$ and $(|bR-aS|+256b)/S$ bounds $|b\beta-a|$. Now \eqref{app} gives
+\[
+ |bp-aq|\le q|b\beta-a|+bq|\beta-p/q|
+ < 2^{\rho h+256-m_0}+40\cdot2^{m_0+256-(2-\rho)\ell}
+ \le41\cdot2^{-143}<1 .
+\]
+Thus $b\mid q$, impossible since $b>q$. The bands replayed from $L=65536$ through at least $37\,281\,767$ suffice, since $2\cdot 2^{24}<37\,281\,767$. This proves the lower-height input to Theorem~\ref{main}. The full run of twenty bands reaches $L=268435458$, so any solution must in fact satisfy $\lgx y>2^{27}$.
+
+\subh{Reproduction}
+The accompanying archive contains the source programs and their output. The short tests \texttt{bounds.py} and \texttt{rankcheck.py} cover the scalar bounds and the fifteen modular matrices. A second construction using the power basis is in \texttt{cross.py}. The finite input uses \texttt{prefix.py} and \texttt{windows.c}. The latter uses a private GMP interface for proposals, with the checks themselves written against public integer operations.
+
+\newpage
+\subh{What one surviving point would imply}
+A stronger statement about rational approximation follows directly from the proof. If $(x,y)$ is a solution, then every rational $a/b$ with $b\ge y^{2.5488}$ satisfies
+\[
+               |\beta-a/b|\ge100\,b^{-25/9}.
+\]
+Indeed take $w=(\lgx b)/(\kappa\lgx y)\ge1.77$. A violation gives exactly \eqref{second}. Sections 3--6 use nothing else about the second point.
+
+Using the complete twenty bands, the same solution would also imply
+\[
+     |\beta-a/b|\ge 100\,b^{-200/99}\qquad (b\ge y^{1\,980\,000}).
+\]
+Here are the constants for this refinement. If the inequality fails take $\kappa=99/50$, $w=(\lgx b)/(\kappa\lgx y)$ and use \eqref{second} with this new $\kappa$. In Sections 5--6 use
+\[
+    d=\lceil2w\rceil\ge 2\,000\,000,\qquad
+    s=\lfloor d/16000\rfloor,\qquad J=640000d .
+\]
+The left coefficient $(7s-93)/2$ in \eqref{count} is at least $3d/16000$, and $4(r-1)+20+\lgx(3N)\le8.1d$. Thus $120d^2>14\cdot8.1d^2$ verifies \eqref{count}. Both exponent margins $r-d-\kappa w$ and $(4-\kappa)w-d$ exceed $0.0099d$, since $s\le d/16000$ and $(d-1)/2<w\le d/2$. For $j\le7s$ the integral coefficients in the local contradiction are now bounded by
+\[
+ 2^{640100d}y^{-(0.0099-77/16000)d}<1,
+\]
+as $(0.0099-77/16000)2^{27}>640100$. The same zero count gives the contradiction. These are conditional inequalities. Their starting denominators depend on a hypothetical solution, so they cannot be applied to exclude its own shifted fraction.
+
+\subh{Why the same point cannot fill both roles}
+Suppose every contact satisfies $r_j+4j>d+(10/7)e$. On the septic substitute $T=(X^2-4)/(Y^2-4)$ in $F$ and clear the denominator by multiplying by $(Y^2-4)^e$. The resulting section of degree $d+2e$ vanishes to order at least $e$ at the four points $(\pm2,\pm2)$. At each infinity it vanishes to order at least $\min_j(r_j+4j)$, since the branch expansion gives $T-\alpha^2=O(z^4)$ at every conjugate. Those orders sum to more than $7(d+2e)$. The section is identically zero. Thus the single-point substitution with these contact orders can produce only an identity. This obstruction concerns this specific construction.
+
+\newpage
+\sect{8. At most one very large point for each odd length}
+From now on $\log$ is natural, $k\ge7$ is odd, $h=(k-1)/2$ and $P_k(T)=\prod_{i=-h}^h(T-i)$. A representation is an integer pair with $P_k(x)=4P_k(y)$, $y>h$, $x\ge y+k$.
+
+\begin{thm}\label{growing}
+At every odd length $k\ge7$ there is at most one representation with
+\[
+                              \log y\ge k^{240}.
+\]
+\end{thm}
+The exponent is deliberately large to simplify the estimates. This theorem does not use the finite searches, rank tests or the project's spacing estimates. We first bound the ratio of the two logarithmic heights. For the remaining ratios we construct a curve in a product of curves. A trace of differentials then rules out the required behaviour at infinity.
+
+\subh{The curve and the first gap}
+Write $C$ for the smooth normalization of the projective curve and $\lambda=4^{1/k}$. The leading form is irreducible since $\lambda^{(k+1)/2}/2=2^{1/k}$. A smooth rational grid point gives geometric irreducibility as before. There are $k$ distinct simple points $I_\alpha$ at infinity, $\alpha^k=4$. The genus is at most $(k-1)(k-2)/2$ and the pullback of the hyperplane bundle has degree $k$. Both coordinates have simple poles at all $I_\alpha$ and no others. Positive solutions are smooth.
+
+Suppose $L_i=\log y_i$, $k^{240}\le L_1<L_2$ and $w=L_2/L_1$. Pairing opposite offsets shows $1<t_i=x_i/y_i<\lambda$. For fixed $t>1$ the ratio $P_k(ty)/P_k(y)$ strictly decreases with $y>h$, so $t_1\ne t_2$. The same log estimate as in Section 7 gives $0<\lambda-t_i<4k^2 y_i^{-2}$.
+
+Writing $t_i=p_i/q_i$ in lowest terms, apply Habegger's Theorem 1 to
+\[
+      (P_k(TY)-4P_k(Y))/Y .
+\]
+This polynomial is absolutely irreducible by localization, with partial degrees $(k,k-1)$. The expression under the square root in Habegger's constant, before the factor $5$, is at most $k^3$ since $\norm{P_k}\le(k+1)^k$. Both normalized heights are $\le 2L_i/k$ since $p_i\le2y_i$. Thus
+\[
+ \log q_i \le (1-1/k)L_i+8k^2\sqrt{L_i}
+             \le (1-1/(2k))L_i .
+\]
+The gap $1/(q_1 q_2)\le |t_1-t_2|<8k^2 y_1^{-2}$ implies $w>1+1/(2k)$.
+
+\newpage
+\subh{Uniform integral expansions}
+At infinity write $z=1/Y$, $X=H_\alpha(z)/z$. The branch equation is
+\[
+             \prod_{i=-h}^h(H-iz)=4\prod_{i=-h}^h(1-iz).
+\]
+Substituting $H=\alpha(1+ku)$ and $z=4kt$, then dividing the difference by $4k^2$, gives an integral recursion over $\Z[\alpha]$ with linear coefficient one in $u$ at zero. Terms involving $z$ have order at least two by symmetry.
+
+For $|H/\alpha-1|=1/(4k)$ the unperturbed modulus $|H^k-4|$ is at least $4(1+1/2-e^{1/4})>0.8$. For $|z|\le k^{-5}$ the perturbation is at most
+\[
+ (4e^{1/4}+4)(\exp(2/k^3)-1)<0.1,
+\]
+using $\sum |i|\le k^2$, $|H|\ge1/2$ and the product expansion. The circle contains just the one unperturbed root. Thus $H_\alpha$ is analytic in that disk and $|H_\alpha|<2$. By Cauchy's estimate and Fourier inversion, the power-basis coordinates of the order-$l$ coefficient of $z^{d-i-j}H_\alpha(z)^i$ after scaling by $(4k)^l$ are integers of size at most $2^k(4k^6)^l$ for $i<k$, $i+j\le d$. Multiplying by $\alpha$ costs at most another factor four.
+
+\subh{An upper bound for the height ratio}
+Suppose $w\ge k^8$. Put $d=\lceil w\rceil$, $s=\lfloor d/(32k^3)\rfloor$, $r=2d-s$. Use pairs $(A,B)$ of degree at most $d$ with first exponent below $k$. Their dimension is $N=2kd-k(k-3)$. Impose order $r$ at each $I_\alpha$ on $A-\alpha B$ as sections of the pulled-back $\mathcal O(d)$. There are at most $kr$ integer rows, each of log entry size at most $20d\log k$.
+
+The proof of Lemma~\ref{line} gives the upper bound
+\[
+              ks/2+(k^2-2k)/2+1
+\]
+for the dimension of any subspace proportional over $\C(C)$. Indeed $2g-2+k\le k^2-2k$, and the constant-ratio case would force $(k-1)r>kd$ zeros. Subtracting this bound from $N-kr$ leaves at least $ks/4$ since $s\ge 6k$. Use the integer box with side $2^{k^{10}d}$. Its logarithmic surplus is enough because
+\[
+ (ks/4) k^{10}d\log 2
+  >kr\{20d\log k+\log(3N)\},
+\]
+by $s\ge d/(64k^3)$ and $\log(3N)\le2d\log k$. Thus as in Section 6 we get two pairs independent over the function field, each of norm at most $N2^{k^{10}d}$. Their determinant has at most $ks$ affine zeros with multiplicities on the normalization.
+
+\newpage
+Let $a_0=P_k'(x_1)$, $Y=y_1+a_0^2 v$, $X=x_1+a_0 u(v)$ as in Section 6. Again $u(v)\in v\Z[[v]]$ and $|a_0|\le k(3y_1)^{k-1}$. On $|v|=y_1/(2a_0^2)$ the first branch is analytic, with $y_1/2\le|Y|\le 3y_1/2$. Put $\theta=1-1/(2k)$. The coefficient of $v^j$ in $q_2 A-p_2 B$ has absolute value at most
+\[
+ \exp(k^{11}d)\,y_1^{2kj}
+ \left(y_1^{d+\theta w-r}+ y_1^{d-(2-\theta)w}\right).
+\]
+Indeed $2a_0^2/y_1\le y_1^{2k}$, and the coefficient norm times $2^{k+2}2^d(2k^5)^r(1+4k^2)$ is below the exponential. The two terms come from the order-$r$ contact and the approximation to $\lambda$, respectively. Both exponents inside parentheses are $\le-d/(3k)$. For $j\le ks$ one has $2kj\le d/(16k)$. The displayed bound is below one by $L_1\ge k^{240}$. The coefficients are integers, so the determinant vanishes to order $>ks$. This proves $w<k^8$.
+
+\sect{9. An auxiliary equation on the product}
+It remains to exclude $1+1/(2k)<w<k^8$. We work in affine coordinates $(X,Y)$ and $(U,V)$ on two copies of the same plane curve, with point $(x_1,y_1,x_2,y_2)$. Put $e=4k$, $d=\lceil we\rceil$. Use the tensor product of the two reduced monomial spaces of degrees $d,e$. Each factor has dimension $kD-k(k-3)/2$ for its degree $D$. Thus the product dimension exceeds $(7/8)^2 k^2de$.
+
+At each matched pair $(I_\alpha,I_\alpha)$ impose the vanishing of the coefficient of $z^i t^j$ for $i+wj<(11/5)we$ in
+\[
+ z^d t^e F(H_\alpha(z)/z,1/z,H_\alpha(t)/t,1/t).
+\]
+Using unit squares on the index lattice, there are at most
+\[
+ k\,\frac{((11/5)we+1+w)^2}{2w}<3kwe^2
+\]
+rational equations, fewer than the dimension. As in Section 8, scaling by $(4k)^{i+j}$ and taking power-basis coordinates produces an integer matrix. Each entry is at most $2^{2k}(4k^6)^{i+j}$ by the conjugate bound. Since $d\le5k^9$, $i+j\le3d$ and the number of columns is at most $k^{15}$, every log entry size is at most $k^{14}$. Minors of a full rank subsystem, using one free coordinate, give nonzero integral $F$ with $\log\norm F\le k^{32}$. Its restriction to the product is nonzero by the reduced monomial basis.
+
+\newpage
+By the two-variable Cauchy estimate the value of $F$ at our point has modulus at most
+\[
+ 2^{2k}\norm F\,y_1^{d+we}
+ \sum_{i+wj\ge(11/5)we}(k^5)^{i+j}y_1^{-i-wj}.
+\]
+The sum is at most $4y_1^{-(19/20)(11/5)we}$ by reserving $1/20$ of each exponent for two geometric series. Since $d+we\le2we+1$, $we\ge28$ and $L_1\ge k^{240}$, the integer $F(x_1,y_1,x_2,y_2)$ is zero.
+
+\subh{From an equation to a correspondence}
+Work over $\C$ and choose an irreducible component through our point of the zero set of $F$ on the affine product. It is a curve since the surface is integral and $F$ is nonzero on it. Let $D$ be its smooth projective model. We will write $\deg_D W$ for the degree of the pole divisor of a rational function $W$ on $D$.
+
+Over $\Z[Y,V]$ the two monic equations give a free algebra of rank $k^2$ with basis $X^i U^j$, $0\le i,j<k$. Let $R(Y,V)$ be the determinant of multiplication by $F$. This is nonzero since the generic algebra over $\Q(Y,V)$ is a domain. It vanishes on the projected curve, since evaluation at any zero prevents multiplication from being invertible. Bounds that will suffice are
+\[
+             \deg R\le k^{13},\qquad \log\norm R\le k^{36}.
+\]
+Indeed reducing a monomial of degree $D_0$ by the two equations preserves the degree bound and multiplies its norm by at most $(6(k+1)^k)^{D_0}$ by induction on the sum of the $X,U$ exponents. For the multiplication matrix $D_0\le d+e+2k\le k^{11}$, so each entry has log norm $\le k^{33}$. Expand the determinant and use submultiplicativity throughout.
+
+Both $Y,V$ are nonconstant on $D$. Otherwise the other is nonconstant by finiteness, so the constant coordinate is a root of a nonzero coefficient polynomial of $R$, contradicting its size by the elementary root bound. The projections induce finite maps $f,g:D\to C$ of positive degrees $a,b$. Indeed the maps to the plane curves lift on the smooth models. Since $\C(D)$ has degree at most $k^2$ over $\C(Y,V)$, we have
+\[
+       A=\deg_D Y=ka\le k^{15},\qquad B=\deg_D V=kb\le k^{15}.
+\]
+The degree bound uses that the plane relation of $Y,V$ divides $R$.
+
+\newpage
+\sect{10. Comparing pole divisors by heights}
+For any integral polynomial $W$ in the four coordinates with degree $\le k^{15}$ and $\log\norm W\le k^{17}$, write $W_*$ for its value at the integer point. When $W$ is nonconstant on $D$, we claim
+\begin{equation}\label{heightD}
+ \left|\frac{\log\max(1,|W_*|)}{L_1}
+           -\frac{\deg_D W}{A}\right|< k^{-25}.
+\end{equation}
+
+\begin{proof}
+Form the determinant $S(T,Y,V)$ of multiplication by $T-W$ in the same algebra. It is monic in $T$. The preceding reduction bound now gives degree at most $k^{19}$ and log norm at most $k^{25}$. The resultant $\operatorname{Res}_V(R,S)$ is nonzero, since at every root of $R$ over $\overline{\Q(Y)}$ the specialized $S$ remains monic in $T$. It gives a relation for $(Y,W)$ with total degree at most $k^{40}$ and log norm at most $k^{60}$. To see the bounds, use at most $k^{13}+k^{19}$ rows in the Sylvester determinant and the maximum entry degree $k^{19}$ and log norm $k^{36}$.
+
+Choose a primitive irreducible factor $M(Y,T)$ over $\Q$ vanishing identically on $(Y,W)$. Its log norm is at most $k^{83}$. Indeed substitute $Y=s$, $T=s^{k^{40}+1}$, which separates all monomials. The univariate degree is $\le k^{81}$. For any factor of an integral univariate polynomial of degree $n$ the coefficient sum norm is at most $2^n$ times the original norm, by multiplicativity of Mahler measure, the lower bound one for nonzero integral polynomials, and the root factorization. Gauss's lemma applies before substitution.
+
+Moreover $M$ is absolutely irreducible. Otherwise the rational point $(y_1,W_*)$ belongs to every conjugate factor since the factors form a single Galois orbit. Then $M_T(y_1,W_*)=0$. But the nonzero integer polynomial $\operatorname{Res}_T(M,M_T)$ has log norm $\le k^{126}$ by the determinant bound, impossible at $y_1$ by the root bound. The argument also works if the leading coefficient specializes to zero.
+
+Write $p=\deg_Y M$, $q=\deg_T M$, both positive. By the field degree tower $p/q=\deg_D W/A$. The estimate $\log\max(1,|W_*|)\le k^{24}L_1$ follows by direct evaluation since $w<k^8$ and the coordinates are bounded by $2y_2$. Indeed $k^{17}+k^{15}(\log 2+k^8L_1)<k^{24}L_1$. Habegger's Theorem 1, now with the expression under the square root at most $k^{84}$, gives an error in \eqref{heightD} at most
+\[
+        5k^{40}\sqrt{k^{84}k^{24}/L_1}< k^{-25}.
+\]
+\end{proof}
+
+\newpage
+\subh{Coincidence of the poles}
+For $W=V$ the direct height bound in the last line improves from $k^{24}L_1$ to $k^8 L_1$. Thus $|w-b/a|\le5k^{40}\sqrt{k^{84}k^8/L_1}<k^{-33}$, so $b>a$. Write $r_P,s_P$ for the nonnegative pole orders of $Y,V$ at $P\in D$, taking zero at regular points. Choose an integer $1\le c\le 2k^{15}+1$ so that at no pole of either function do the leading terms of $W=Y^b+cV^a$ cancel. There are at most $A+B$ forbidden choices. Now
+\[
+ \deg_D W=\sum_P\max(br_P,as_P)\ge b A,\qquad
+ \frac{\log W_*}{L_1}\le b+a k^{-33}+\frac{\log(1+c)}{L_1}.
+\]
+Since $a\le k^{14}$ and $A\le k^{15}$, \eqref{heightD} implies $\deg_D W<bA+1$. Equality with $bA$ follows by integrality. Since also $aB=bA$, the maximum agrees term by term with both inputs. We have proved
+\[
+                             br_P=as_P\qquad(P\in D).
+\]
+
+\subh{Coincidence of the labels at infinity}
+At each common pole let $I_\alpha=f(P)$ and $I_\gamma=g(P)$. We claim $\alpha=\gamma$. In fact for $W=XV-UY$ the two branch expansions give, with $c_\alpha=\frac{\sum_{i=1}^h i^2}{k}(\alpha^{-1}-\alpha)\ne0$,
+\[
+ \frac{X}{Y}=\alpha+c_\alpha Y^{-2}+O(Y^{-4}),\qquad
+ \frac{U}{V}=\gamma+c_\gamma V^{-2}+O(V^{-4}).
+\]
+These are the first coefficients of the equation in Section 8. Since $s_P>r_P$ at a pole, $W$ has pole order $s_P-r_P$ if the labels agree, and $s_P+r_P$ otherwise. In particular $W$ is nonconstant. There are no other poles. At the actual point $|W_*|\le 8k^2 y_2/y_1$. Thus
+\[
+ B-A\le\deg_D W
+ \le A\left(w-1+\frac{\log(8k^2)}{L_1}+k^{-25}\right)<B-A+1 .
+\]
+This forces every label to agree. Equivalently, $b f^* I_\alpha=a g^* I_\alpha$ for each of the $k$ points at infinity.
+
+\newpage
+\sect{11. The trace obstruction}
+The final step is independent of the equation and of heights. For background on finite complete sets of self-correspondences see Bella\"iche \cite{B}, especially Section 2.1. The proportionality here controls every local degree at the marked points.
+
+\begin{lemma}\label{trace}
+Let $f,g:D\to C$ be finite maps of smooth connected projective complex curves of degrees $a,b>0$. If
+\[
+                 b f^* I_i=a g^* I_i \qquad(i=1,2,3)
+\]
+for three distinct points of $C$, then $a=b$.
+\end{lemma}
+\begin{proof}
+Interchanging the maps if needed, suppose $b>a$. On the finite-dimensional space $E=H^0(C,\Omega_C^1(I_1+I_2))$, consider $T=\operatorname{Tr}_f\circ g^*$. These differentials have at most simple poles at $I_1,I_2$. Pullback keeps the poles simple and multiplies each residue by the local degree. Trace sums residues above a point and preserves regularity. Since the two inverse images of each marked point coincide as sets, $T$ maps $E$ into $E$ and
+\[
+               \operatorname{res}_{I_1} T\omega
+                      = b\operatorname{res}_{I_1}\omega.
+\]
+There exists a differential in $E$ with nonzero residue by Riemann--Roch, since $\dim E=g(C)+1$ and the subspace of holomorphic differentials has dimension $g(C)$.
+
+On the other hand, take $\ord_{I_3}\omega\ge m-1$ with $m\ge1$. At each $P$ over $I_3$, write $r=e_f(P)$ and $s=e_g(P)$. Then $s/r=b/a>1$ and $g^*\omega$ has order at least $sm-1$. Choose complex local parameters so $f$ is $z=t^r$. The trace of $t^{l-1}\,dt$ is zero unless $r\mid l$, in which case it is $z^{l/r-1}\,dz$. This also proves the assertions on regularity and residues. Consequently
+\[
+                   \ord_{I_3} T\omega\ge \lceil bm/a\rceil-1\ge m.
+\]
+Iteration strictly raises the order. The descending filtration of $E$ by order at a point is eventually zero by finite dimension and the identity theorem. Thus $T$ is nilpotent, contradicting the nonzero residue eigenvalue.
+\end{proof}
+Applying Lemma~\ref{trace} to any three of the matched points contradicts $b>a$. This completes the proof of Theorem~\ref{growing}.
+
+\subh{Scope of the general theorem}
+The argument uses two integral pairs on the same curve. At moderate ratios their tensor product yields the relation cutting out $D$. At extreme ratios the denominator gain for the second centre ratio is essential. Neither step constructs a second point from a first one. The exponent $240$ comes from explicit degree and height estimates for elimination. It is not intended as a computational search target.
+
+\newpage
+\sect{12. Counting with the project's spacing estimates}
+Assume the spacing theorems of Parts LX and LXI \cite{L,M}. Write $K=\log k$, $v=\log\log(2y)$, $u_0=C(K^2\log K)^{1/3}$ with the constant of Part LXI. From $K$ to the threshold $\log y=k^{240}$ the spacing at $u=K$ is at least $cK$ in $v$, giving $O(1)$ points. Theorem~\ref{growing} allows at most one more. Below $u_0$ the power separation of Part LX gives $O(1+u_0/\log K)$ points. On successive dyadic ranges $[u,2u)$ between $u_0$ and $K$, the gap in $v$ exceeds $cu^3/K^2$, giving $O(1+K^2/u^2)$ points per range. Summing yields
+\[
+   \#\{\text{representations at odd length }k\}
+          \ll \left(\frac{\log k}{\log\log k}\right)^{2/3}.
+\]
+This extends the project's even-length counting argument to odd lengths, conditional on those two project estimates. It allows one representation at each of infinitely many lengths. The two main theorems are independent of this corollary.
+
+The references use the \href{https://github.com/combinatah/erdos686-prym-arithmetic/tree/56991b5a101d9f8e6fd71f8bbab932445a53feb9}{project snapshot at \texttt{56991b5a101d9}}. The two-point construction is related to the classical Thue--Siegel method. No priority claim is made.
+\begin{thebibliography}{99}
+\bibitem{J} T. Julsgaard, \href{https://aixiv.online/pdf/2612.03214}{\emph{Erd\H os's least common multiple problem for block lengths five and six}}, preprint 2612.03214, Section 10. Theorem 10.4 there concerns equal least common multiples. The shifted square is useful on the product curve itself.
+\bibitem{Hab} P. Habegger, \href{https://arxiv.org/abs/1608.04206}{\emph{Quasi-equivalence of Heights and Runge's Theorem}}, Theorem 1.
+\bibitem{B} J. Bella\"iche, \href{https://arxiv.org/abs/2004.09689}{\emph{On self-correspondences on curves}}, Section 2.1.
+\bibitem{H} Erd\H os 686 project, \project{part45/Height-Separation.tex}{\emph{Part XLV. The product equation at length seven}}, including the associated prefix and window checks.
+\bibitem{G} Erd\H os 686 project, \href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/56991b5a101d9f8e6fd71f8bbab932445a53feb9/length7/Geometry.tex}{\emph{The length-seven ratio-four curve}}.
+\bibitem{Q} Erd\H os 686 project, \project{part64/Quadratic-Recovery.tex}{\emph{Part LXIV. Quadratic recovery}}, especially the analytic remainder and the two exclusion tests.
+\bibitem{L} Erd\H os 686 project, \project{part60/Power-Gaps.tex}{\emph{Part LX. A density-one exclusion for ratio four and separation at proportional block lengths}}.
+\bibitem{M} Erd\H os 686 project, \project{part61/Modular-Gaps.tex}{\emph{Part LXI. Removing exceptional lengths from a high-point gap bound}}.
+\end{thebibliography}
+\end{document}

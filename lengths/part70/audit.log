@@ -1,0 +1,6 @@
+PASS: 15 exact ranks in each of three runs
+PASS: prefix and 20 U bands. Lower bound on log2(y) exceeds 2^27
+PASS: scalar constants in the optional 200/99 corollary
+even 1616 lengths. Lower, upper, cuts 4848 23432 0
+odd 510 lengths. Lower, upper, cuts 1684 6630 130815
+PASS: supplementary sweep 2126 6532 30062 130815
