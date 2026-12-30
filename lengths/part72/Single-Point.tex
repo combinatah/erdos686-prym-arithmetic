@@ -1,0 +1,464 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs,fancyhdr,xcolor,hyperref}
+\geometry{margin=0.97in,headheight=15pt}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{00645A}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={A single quotient-four solution at lengths seven and nine},pdfauthor={Research draft for Elijah Jasper}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ERD\H OS 686\enspace / \enspace QUOTIENT FOUR}
+\fancyhead[R]{\small\sffamily\color{ink} Part LXXII \enspace / \enspace Research draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} A single solution at lengths seven and nine}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lcm}}
+\newcommand{\lgb}{\log_2}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\subh}[1]{\subsection*{\color{sea}#1}}
+\newcommand{\snap}[2]{\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/688310c67c22c9dce9cd5cc97013cac26398f28c/lengths/#1}{#2}}
+\begin{document}
+{\color{ink}\LARGE\bfseries Arithmetic constraints on a single solution\\[2pt] at lengths seven and nine\par}
+\vspace{6pt}
+{\sffamily\color{sea} Finite differences, prime divisors and a limit on rational approximation\par}
+\vspace{5pt}
+Write $k=7$ or $9$, $h=(k-1)/2$, $B(T)=\prod_{i=-h}^h(T-i)$ and $\lambda=4^{1/k}$.
+The earlier block starts at $n+1$ and has centre $y=n+h+1$. Define $x$ similarly for the later block. Assume
+\begin{equation}\label{eq}
+   B(x)=4B(y),\quad x,y\in\Z,\quad y>h,\quad x\ge y+k,\quad L=\lgb y\ge 2^{24}.
+\end{equation}
+The last inequality isolates the range beyond the earlier finite tests \cite{seven,nine}. No upper bound on the number of solutions is assumed.
+
+\begin{thm}\label{main}
+A single pair in \eqref{eq} yields a reduced fraction $P/Q$ of positive integers. With $R=\rad(PQ)$, the product of the distinct prime divisors of $PQ$, it satisfies
+\[
+       0<4^{1/d}-P/Q<2^{-500000}R^{-\rho}.
+\]
+The parameters and further necessary bounds are
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$k$ & $d$ & $\rho$ & Size of $Q$ & Prime support\\
+\midrule
+7 & 7 & $29/25$ & $y^{6.26}<Q<y^{6.34}$ & $R^6<Q^5$\\
+9 & 3 & $28/25$ & $y^{61.7}<Q<y^{62.6}$ & $R^{26}<Q^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At nine every prime above seven in $PQ$ occurs to exponent at least three. If $x/y=p_0/q_0$ in lowest terms, then away from primes at most seven,
+\[
+                    p_0^{14}\mid Q,\qquad q_0^{14}\mid P .
+\]
+In both cases the original centres can be recovered by rounding explicit expressions in $P/Q$. Further, the primitive triple $(a,b,c)$ proportional to
+$(P^d,4Q^d-P^d,4Q^d)$ satisfies
+\[
+ \frac{c}{\rad(abc)^{1+1/u}}>2^{500000},
+ \qquad u=54\ \text{at seven},\qquad u=220\ \text{at nine}.
+\]
+\end{thm}
+Section 4 also forces at least $k^2$ distinct primes in $B(y)$ and at least $k$ in each block entry. Section 6 gives a limit on ordinary denominator estimates. Section 7 states the resulting power gaps. Existence of one such pair remains unresolved.
+
+{\footnotesize\color{sea} AI-assisted research for Elijah Jasper. The arguments await independent review.}
+
+\newpage
+\sect{1. A fraction from a single point}
+Put $r=k-1$. For $-h\le i\le h$ use the integer weights
+\[
+ w_i=(-1)^{i+h}\binom{r}{i+h},\qquad b_i=(w_i-1)/d .
+\]
+In increasing order of the offsets, the two lists of $b_i$ are
+\[
+ (0,-1,2,-3,2,-1,0),\qquad
+ (0,-3,9,-19,23,-19,9,-3,0).
+\]
+Thus $\sum_i b_i=-k/d$. Define
+\[
+ U(z)=\prod_i(z-i)^{w_i},\qquad
+ \frac P Q=\prod_i\left(\frac{y-i}{x-i}\right)^{b_i}
+        \quad\text{in lowest terms}.
+\]
+By the product equation,
+\begin{equation}\label{unit}
+        \frac{U(x)}{U(y)}=4(Q/P)^d,\qquad
+        E=1-\frac{P^d}{4Q^d}=1-\frac{U(y)}{U(x)} .
+\end{equation}
+
+\subh{Why the error has order $k-1$}
+The weights give a forward difference of the natural logarithm. Iterating the fundamental theorem of calculus, with $s=t_1+\cdots+t_r-r/2$, gives
+\[
+  \ln U(z)=-(r-1)!\int_{[0,1]^r}(z+s)^{-r}\,dt_1\cdots dt_r .
+\]
+This function is strictly increasing on $z>h$. Consequently $P/Q<4^{1/d}$ and
+\begin{align}
+ 0<E&<\ln U(x)-\ln U(y)< (r-1)!(y-h)^{-r},\label{error}\\
+ 0<4^{1/d}-P/Q&\le 4 E < 2^{23}y^{-r}.\label{error2}
+\end{align}
+The second bound uses $1-(1-E)^{1/d}\le E$ and $y-h>y/2$. The same argument works at every odd prime power $k=\ell^m$ with $d=\ell$, since $(1-T)^{k-1}\equiv 1+T+\cdots+T^{k-1}\pmod\ell$. Our numerical bounds below concern only seven and nine.
+
+\subh{A slope estimate}
+Write $t=x/y$. Each opposite pair of factors in $B(x)/B(y)$ contributes more than $t^2$, so $1<t<\lambda<5/4$. Also
+\[
+  0<k\ln(\lambda/t)
+    \le \sum_{i=1}^h\frac{(1-t^{-2})i^2}{y^2-i^2}
+    \le\frac{30}{y^2-16}.
+\]
+In particular $0<\lambda-t<8/y^2$. The largest individual factor ratio is $1+(x-y)/(y-h)$, so $x-y\ge(\lambda-1)(y-h)>(y-h)/k$.
+
+\newpage
+\sect{2. Which primes survive cancellation?}
+Let $g=\gcd(x,y)$, $d_-=x-y$, $d_+=x+y$ and
+\[
+ W=\lc\left(\frac{d_-}{\gcd(d_-,3)},\frac{d_+}{\gcd(d_+,5)}\right).
+\]
+The oddness of $B$ gives $d_-\mid3B(y)$ and $d_+\mid5B(y)$. Hence
+\[
+  W\mid B(y),\qquad
+  W\ge \frac{d_-d_+}{30g}>\frac{y^2}{30kg}.
+\]
+Indeed $\gcd(d_-,d_+)\le2g$. Let $\rad_{>7}$ count only primes larger than seven.
+
+\begin{lem}\label{support}
+There is an exact identity
+\[
+   \rad_{>7}(PQ)=\rad_{>7}\big(B(y)/W\big).
+\]
+In particular $R<2^{16} g\,y^{k-2}$. For a prime $\ell>7$ in $B(y)$, let $i,j$ be its matching offsets in $x-i,y-j$ and put $v=v_\ell(B(y))$. Then $v_\ell(P/Q)=(b_j-b_i)v$.
+\end{lem}
+\begin{proof}
+The prime divides exactly one factor of each block, to the same power. The displayed valuation follows immediately. The weights agree precisely for $i=\pm j$ by binomial symmetry and strict increase of the absolute values towards the centre. In these cases $\ell^v$ divides $d_-$ or $d_+$, and conversely any $\ell>7$ in $W$ forces such a match. Thus the full $\ell$-part is removed exactly in those cases. Now $\rad(PQ)\le 210B(y)/W$, and $B(y)<y^k$ by opposite pairing.
+\end{proof}
+The possible nonzero absolute multipliers $|b_j-b_i|$ are
+\[
+ \{1,2,3,5\}\quad(k=7),\qquad
+ \{3,9,12,14,16,19,23,26,28,42\}\quad(k=9).
+\]
+At nine the central weight $b_0=23$ exceeds all others by at least 14. A prime above seven in $p_0=x/g$ has $i=0$ and $j\ne0$, and a prime in $q_0=y/g$ has the reverse pattern. This proves the stated divisibilities. At seven the central weight is the smallest, giving $p_0^2\mid P$ and $q_0^2\mid Q$ away from the same small primes.
+
+\subh{A further check on the error numerator}
+Write $\Delta=4Q^d-P^d$. The part of $\gcd(\Delta,B(y))$ supported on primes above seven divides $\prod_{v\in\{|w_i|\}}(16^v-1)$. Indeed a surviving prime of $PQ$ cannot divide $\Delta$. At a neutral match $i=j$, the ratio $(x-i)/(y-i)$ is $4$ modulo $\ell^v$ after cancellation by the block equation, and the other factor ratios are 1. Thus $U(x)/U(y)\equiv4^{w_i}$. For $i=-j$ apply the same argument to $-y$ and use $U(-y)=U(y)$, obtaining $(-4)^{w_i}$. Equation~\eqref{unit} gives the claim, with the valuation truncated at $v$.
+\newpage
+\sect{3. Bounding products of cross-block gcds}
+For weights $A=(A_{ij})$ of nonnegative integers write $S=\sum A_{ij}$, $S_2=\sum A_{ij}^2$ and $G_{ij}=\gcd(x-i,y-j)$. We will use three choices,
+\[
+    I_{ij}=\mathbf1_{i=j=0},\qquad
+    M_{ij}=(b_i-b_j)_+,\qquad
+    T_{ij}=(b_i)_++(-b_j)_+-M_{ij},
+\]
+where $u_+=\max(u,0)$. In particular $T\ge0$ entrywise.
+
+\begin{lem}\label{contact}
+For each row of the table we have
+\begin{equation}\label{ineq}
+ \lgb\prod_{i,j}G_{ij}^{A_{ij}}
+       \le 20S+\frac{D+0.12}{t}\,L .
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}ccrrrrrr@{}}
+\toprule
+$k$ & $A$ & $D$ & $t$ & $S$ & $S_2$ & $N-tS$ & Surplus in \eqref{count}\\
+\midrule
+7 & $I$ & 167 &1142 &1&1&13&5,190\\
+7 & $M$ & 798 &126 &44&132&28&817,376\\
+7 & $T$ & 498 &182 &19&33&14&1,065,008\\
+9 & $I$ &196 &1708 &1&1&29&138,360\\
+9 & $M$ &875 &14 &558&12,870&36&703,764\\
+9 & $T$ &650 &28 &207&2,729&27&147,744\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lem}
+\begin{proof}
+Use the curve $\mathcal F(X,Y)=B(X)-4B(Y)=0$. It is irreducible over $\Q$, since its leading form $X^k-4Y^k$ is irreducible by $\lambda^{(k+1)/2}/2=2^{1/k}$ and Eisenstein. A smooth rational grid point gives absolute irreducibility, since otherwise all conjugate components would pass through that point. Use the $N=k(D+1)-k(k-1)/2$ monomials $X^aY^b$ with $a<k$ and total degree $\le D$. A nonzero combination cannot vanish identically.
+
+\textit{Integral expansions.} At a grid point $(i,j)$ put $X=i+840u$ and $Y=j+840^2v$. The equation becomes
+\[
+ u\prod_{a\ne i}\left(1+\frac{840u}{i-a}\right)
+ =
+ 4\cdot840\frac{B'(j)}{B'(i)}v
+ \prod_{b\ne j}\left(1+\frac{840^2v}{j-b}\right).
+\]
+All coefficients are integral. Indeed $|B'(i)|=(h+i)!(h-i)!$ and each binomial coefficient in rows 6 and 8 divides 840. The solution $u(v)$ with zero constant term has integral coefficients by recursion. At $|X-i|=1/32$, $|Y-j|\le2^{-16}$ the comparison
+\[
+ \frac{1}{32}(31/32)^8>280\cdot 2^{-16}(1+2^{-16})^8
+\]
+gives a unique analytic branch by Rouch\'e's theorem, using $4|B'(j)/B'(i)|\le280$.
+
+\newpage
+The coefficient of $v^l$ in each monomial thus has absolute value at most $2^{3D+36l}$ by Cauchy's inequality, since $|X|,|Y|<5$ and $840^2\,2^{16}<2^{36}$.
+
+\textit{Integer interpolation.} Put $J=1\,850\,000$. Impose the first $tA_{ij}$ zero coefficients at each grid point. If each input coefficient ranges from $0$ to $2^J-1$, the row of order $l$ has at most $3N2^{J+3D+36l}$ values. Since $3N<2^{16}$, a collision of two inputs is guaranteed by
+\begin{equation}\label{count}
+    (N-tS)J>(16+3D)tS+18(t^2S_2-tS).
+\end{equation}
+Subtract those inputs. This gives a nonzero polynomial $H$ with the required orders and coefficient sum in absolute value at most $N2^J$.
+
+\textit{Nonvanishing.} The nonzero resultant $\operatorname{Res}_X(\mathcal F,H)$ has integer coefficients with absolute sum at most $2^{14D+k(J+14)}$. In fact the absolute coefficient sum of $\mathcal F$ is at most $8500$, that of $H$ is below $2^{J+14}$, and one may bound the determinant by the product of the row sums of norms. For every row of the table $14D+k(J+14)<2^{24}$. If $H(x,y)=0$, then $y$ is a nonzero integer root of the resultant and divides its lowest nonzero coefficient. This is impossible by \eqref{eq}.
+
+\textit{Divisibility.} Put $\Gamma_{ij}=G_{ij}/\gcd(G_{ij},840^2)$. These numbers are pairwise coprime, because a prime surviving in one has a power exceeding 8 dividing both corresponding factors. For $\ell^a\Vert\Gamma_{ij}$, both scaled coordinates $u,v$ at the point are in $\ell^a\Z_\ell$. The integral series converges to the required $u$, as the divided difference of the left side in $u$ between any two such roots is a unit. Thus $\ell^{atA_{ij}}$ divides $H(x,y)$. Consequently
+\[
+ \prod\Gamma_{ij}^{tA_{ij}}\le|H(x,y)|
+ \le N2^J(2y)^D.
+\]
+Now $840^2<2^{20}$ and $D+14+J<0.12L$. This proves \eqref{ineq}.
+\end{proof}
+In particular the first and fourth rows bound the central gcd as follows.
+\[
+      g< y^\sigma,\qquad \sigma=0.1465\ (k=7),\quad
+                                 \sigma=0.115\ (k=9).
+\]
+The argument adapts the integer interpolation at grid points in \cite{seven}. Here the weights on the whole grid will control both sides of the height estimate for $P/Q$.
+
+\newpage
+\sect{4. The denominator and the primitive sum}
+\subh{Retaining all small prime powers}
+Distribute each prime valuation of the earlier block among the corresponding valuations of the later block. This gives positive integers $D_{ij}$ and $e_i$ with
+\[
+  \prod_iD_{ij}=y-j,\qquad e_i\prod_jD_{ij}=x-i,\qquad\prod_i e_i=4 .
+\]
+Such a distribution exists by the product equation, placing surplus valuations into the $e_i$. In particular $D_{ij}\mid G_{ij}$. Write
+\[
+  Z=\prod D_{ij}^{M_{ij}},\qquad Z'=\prod D_{ij}^{M_{ji}}.
+\]
+Then $P/Q=(Z'/Z)\prod_i e_i^{-b_i}$. We claim
+\begin{equation}\label{z}
+                      2^{-1400}Z\le Q\le 2^{46}Z.
+\end{equation}
+For a prime $\ell$, choose a row and a column of maximal $\ell$-valuation in their respective blocks. The sum of valuations of the other terms in either block is at most $v_\ell((k-1)!)$. Indeed their valuations are bounded by the valuations of their differences from the selected term, and the product of those absolute differences divides $(k-1)!$. Thus outside the intersection of the selected row and column the sum of $v_\ell(D_{ij})$ is at most $2v_\ell((k-1)!)$. The intersection contributes to at most one of $Z,Z'$. As $M_{ij}\le42$ this proves $\gcd(Z,Z')\mid(8!)^{84}$. Finally $\prod_i e_i^{-b_i}$ has numerator $\le4^{19}$ and denominator $\le4^{23}$ before reduction. Since $4^{19}(8!)^{84}<2^{1400}$ we get \eqref{z}.
+
+\subh{A complementary array}
+Let $H_b=\sum_i|b_i|$, equal to 9 or 85. The definition of $T$ gives
+\[
+ Z\prod D_{ij}^{T_{ij}}
+      =\prod_i\left(\frac{x-i}{e_i}\right)^{(b_i)_+}
+        \prod_j(y-j)^{(-b_j)_+}
+      \ge 2^{-131} y^{H_b}.
+\]
+Use Lemma~\ref{contact} for $M$ to bound $Z$ above, and for $T$ to bound the product on the left above. For $A=M,T$, denote the right side of \eqref{ineq} by $K_A$. Then
+\[
+ H_b L-1600-K_T<\lgb Q\le 46+K_M .
+\]
+These are the denominator intervals in Theorem~\ref{main}. Together with $R<2^{16}y^{k-2+\sigma}$ they give the displayed power inequalities there, including $R^{26}<Q^3$ at nine.
+
+\newpage
+\subh{A distinct prime at every intersection}
+Write $\omega(n)$ for the number of distinct prime divisors of a positive integer. For each $(i,j)$ put
+\[
+  C_*=(8!)^{84}4^{23}<2^{1400},\qquad
+  F_{ij}=D_{ij}/\gcd(D_{ij},C_*).
+\]
+\textbf{Corollary.} The $k^2$ integers $F_{ij}$ are pairwise coprime and satisfy
+\[
+ y^{\beta}<F_{ij}\le G_{ij}<y^\sigma,\qquad
+ \begin{array}{c|cc}
+ k &\beta&\sigma\\\hline
+ 7&2/15 &0.1465\\
+ 9&1/10 &0.115
+ \end{array}
+ \qquad
+ \prod_{i,j} F_{ij}^{M_{ij}}\mid Q,\quad
+ \prod_{i,j} F_{ij}^{M_{ji}}\mid P .
+\]
+In particular $\omega(B(y))\ge k^2$, and each of $P,Q$ has at least 18 distinct prime divisors at seven and 32 at nine.
+
+\begin{proof}
+The bound for $G_{ij}$ follows by moving the single nonzero entry of $I$ in Lemma~\ref{contact} to $(i,j)$. Since $840^2\mid C_*$, each $F_{ij}$ divides $\Gamma_{ij}$. This proves pairwise coprimality. To prove the lower bound, take $A$ to be 1 on row $i$ and column $j$ except at their intersection, and 0 elsewhere. For this choice $S=S_2=2(k-1)$. The proof of Lemma~\ref{contact} applies unchanged with the following parameters.
+\begin{center}
+\begin{tabular}{@{}crrrrc@{}}
+\toprule
+$k$ & $D$ & $t$ & $N-tS$ & Surplus in \eqref{count} & $20S/2^{24}+(D+0.12)/t$ below \\
+\midrule
+7&596&345&18&196,560&1.728\\
+9&689&384&30&345,312&1.795\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $\xi=1.728$ or $1.795$ for the last column. The row and column products give
+\[
+ \frac{y^2}{8D_{ij}^2}
+ < \frac{(x-i)(y-j)}{e_iD_{ij}^2}
+ =\prod_{a,b}D_{ab}^{A_{ab}}\le\prod_{a,b}G_{ab}^{A_{ab}}<y^\xi .
+\]
+Hence $F_{ij}>2^{-1402}y^{1-\xi/2}>y^\beta$. For the divisibilities, passing from $Z$ to $Q$ or from $Z'$ to $P$ loses at most $v_\ell(C_*)$ at any prime $\ell$, by the proof of \eqref{z}. If $\ell\mid F_{ij}$, removing $C_*$ from that entry already covers this loss whenever its exponent in the product is positive. There are 18 or 32 positive entries in $M$, proving the counts.
+\end{proof}
+
+More generally $\prod_{ai+bj=c} F_{ij}$ divides $ax+by-c$ for any integers $a,b,c$. In particular each block entry and each of $x-y,x+y$ has at least $k$ distinct prime factors. Each of $x-y+t,x+y+t$ has at least $k-|t|$ for $|t|<k$. This excludes these sparse factorizations for a single pair, with no second point needed.
+
+For comparison, Julsgaard \cite[Proposition 10.2]{Jul} gives all 49 matches at seven under equality of least common multiples. Here the product ratio is sufficient. The estimates also give 81 matches at nine and show which factors survive in the reduced fraction.
+\newpage
+\subh{The two radical estimates}
+Combining Lemma~\ref{support} with \eqref{error2} gives
+\[
+  \lgb\big((4^{1/d}-P/Q)R^\rho\big)
+   <23+16\rho-\big(r-\rho(k-2+\sigma)\big)L<-500000 .
+\]
+For $e=\gcd(P^d,4)$ put $(a,b,c)=(P^d,4Q^d-P^d,4Q^d)/e$. This is a primitive positive sum since $\gcd(P,Q)=1$. As $b/c=E$, putting $\mathcal R=\rad(abc)$ gives
+\[
+       \mathcal R\le 2R b,\qquad
+       \lgb(c/\mathcal R)>(1-\sigma)L-40>0 .
+\]
+Here $E<2^{21}y^{-r}$ by \eqref{error}. Write $\tau=6.34$ or $62.6$ for the upper endpoint of $\lgb Q/L$. Since $\mathcal R<c<4y^{d\tau}$,
+\[
+ \lgb(c/\mathcal R^{1+1/u})
+   >(1-\sigma-d\tau/u)L-40-2/u>500000 .
+\]
+All the decimal constants in the estimates are exact rationals. No $abc$ inequality has entered the proof.
+
+\subh{Recovering the actual block}
+Define $S_0=(r-1)!(1-\lambda^{-r})$. Then the inverse rule is
+\begin{equation}\label{recover}
+ y=\operatorname{nearest}\left((S_0/E)^{1/r}\right),\qquad
+ x=\operatorname{nearest}(\lambda y).
+\end{equation}
+To check it, the variable $s$ in Section 1 has mean zero and $|s|\le4$. On $|u|\le1/32$ the second derivative of $(1+u)^{-r}$ is at most $72(32/31)^{10}<144$. Taylor's theorem therefore gives
+\[
+ \left|\int_{[0,1]^r}(z+s)^{-r}\,dt_1\cdots dt_r-z^{-r}\right|
+ \le 1152 z^{-r-2}\qquad(z=x,y).
+\]
+By the slope estimate, $|(x/y)^{-r}-\lambda^{-r}|<8r/y^2$. Replacing $T_0=\ln U(x)-\ln U(y)$ by $E=1-\exp(-T_0)$ costs at most $T_0^2/2<y^{-r-2}$. Thus $|E-S_0y^{-r}|<2^{24}y^{-r-2}$. Since $\lambda>11/10$ gives $S_0>40$, the relative error is $<2^{19}/y^2$. The derivative of $(1+v)^{-1/r}$ has absolute value below 1 on $|v|\le1/2$. The first rounding error is $<2^{19}/y<1/2$, and the second is $<8/y$. This completes Theorem~\ref{main}.
+
+The resulting rational conditions are necessary. Testing a proposed fraction still requires verifying the recovered pair in the product equation. The available effective $abc$ cutoff \cite{ABC} is too large to contradict the displayed gain.
+\newpage
+\sect{5. Exhausting the symmetric product construction}
+One can ask why the binomial weights were used. For a nonzero vector of rational weights $v_i$ with $\sum_i v_i=0$, let
+\[
+ m(v)=\min\{m\ge1:\ \sum_i v_i i^m\ne0\},\qquad
+ s(v)=\#\{(i,j): v_i\ne v_j\}.
+\]
+Here and below the minimum is finite by Vandermonde invertibility. The notation $v_i$ refers to a separate set of weights, unrelated to prime valuations. After clearing denominators consider the ratio of $\prod_i(z-i)^{v_i}$ at $x$ and $y$. Its logarithm has first nonzero order $y^{-m(v)}$ along the real branch in Section 1. Indeed, expand $\ln(1-i/z)$ and use $x/y\to\lambda\ne1$. At finite primes above seven the ratio is supported on precisely the $s(v)$ grid cells of unequal weight, by the valuation argument in Section 2.
+
+If each cell is charged the same leading logarithmic size $L/k$, then the criterion for a positive saving on this calculation is
+\[
+                         k\,m(v)>s(v).
+\]
+The following finite classification concerns exactly that criterion. It makes no assumption about the prime factorization at an actual solution.
+
+\begin{thm}
+Up to a nonzero rational scalar, the following are all vectors satisfying this strict inequality at the two lengths.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$k$ & $m(v)$ & $s(v)$ & $v$ in increasing order of the offsets\\
+\midrule
+7 &2&12& $(1,1,1,-6,1,1,1)$\\
+7 &4&20& $(2,-5,2,2,2,-5,2)$\\
+7 &6&36& $(1,-6,15,-20,15,-6,1)$\\
+9 &2&16& $(1,1,1,1,-8,1,1,1,1)$\\
+9 &8&64& $(1,-8,28,-56,70,-56,28,-8,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+\begin{proof}
+Group equal coordinates into a partition $\mathcal P$ of the offsets. This fixes $s$. With one variable for each part $A$ impose the homogeneous equations with matrix entries $\sum_{i\in A}i^j$ for $0\le j\le\lfloor s/k\rfloor$. Their kernel must contain a vector with distinct part values. Equivalently no two part coordinates agree on the whole kernel, since finitely many proper subspaces cannot cover a rational vector space. The program \texttt{check\_patterns.py} enumerates all 877 and 21,147 partitions respectively, with exact rational elimination. Each surviving kernel is a line and yields the indicated vector.
+\end{proof}
+The first row for each length is the ordinary centre ratio after using $B(x)=4B(y)$. The order-four row at seven recovers the shifted squares in \cite{Jul}. The last row at each length is the construction in Theorem~\ref{main}.
+
+\newpage
+\sect{6. A limit on using a cube-root estimate}
+At length nine, could a different rational function give a small enough \emph{ordinary denominator} to contradict an effective approximation theorem for the real cube root of 2? We adapt the method of Julsgaard \cite[Theorem 10.6]{Jul} to the nonic. We restrict the possible values at infinity as specified below.
+
+Let $C$ denote the smooth projective plane nonic $B(X)=4B(Y)$, and let $I_\alpha=[\alpha:1:0]$ for $\alpha^9=4$. Here $X,Y$ also denote affine coordinates. Let $f\in\Q(C)$ be nonconstant, finite at $I_\lambda$, of degree $N$. Put
+\[
+                   T=\ord_{I_\lambda}(f-f(I_\lambda)).
+\]
+The quantity $9T/N$ compares the order at infinity with the degree of the map. A function of degree $N$ has leading logarithmic height $(N/9)\lgb y$ on this curve in the usual height comparison, because $Y$ has degree nine \cite{Hab}. More explicitly one can apply the theorem there to the irreducible relation of $f$ and $Y$, whose partial degrees have ratio $9/N$ in that order, by the field degree tower.
+
+\begin{thm}\label{map}
+Suppose $f(I_\lambda)$ is a rational fractional linear transform of $\lambda^j$, $1\le j\le8$, with nonzero determinant. Then
+\[
+                           9T/N\le 9/4.
+\]
+Equality occurs only for rational fractional linear transforms of $X/Y$, and those attain it. In particular the inequality is strict for every irrational target in $\Q(\sqrt[3]{2})$.
+\end{thm}
+
+Indeed $\lambda^3=\sqrt[3]{4}$ generates the cubic field. Every irrational $\gamma$ in it is a fractional linear transform of $\lambda^3$, by linear dependence of $1,\lambda^3,\gamma,\lambda^3\gamma$ over $\Q$. The denominator cannot vanish and the transform is invertible since $\gamma$ is irrational. A fractional linear transform of $X/Y$ has value of degree nine at $I_\lambda$, which rules out equality for a cubic target.
+
+Voutier \cite{Vou} gives $|\sqrt[3]{2}-p/q|>0.25|q|^{-2.4325}$ for nonzero integer $q$ and integer $p$. The exponent $9/4$ falls short of $2.4325$. Thus using only that denominator estimate and the leading order of a fixed rational function cannot close the argument. For instance the fraction in Section 1 at nine has degree 558 and order 8. Its poles are exactly the grid cells with multiplicities $M_{ij}$, and the order follows from the finite difference. Its unusually small radical is additional arithmetic information.
+
+\newpage
+\subh{Proof of Theorem~\ref{map}}
+The partial derivatives can vanish simultaneously on the affine curve only if $B(X)-4B(Y)$ fails to be a unit in the 64-dimensional algebra
+\[
+       \Q[X,Y]/(B'(X),B'(Y)).
+\]
+Multiplication by it has rank 64 modulo 1009, as verified in \texttt{check\_maps.py}. The leading derivative coefficient 9 is a unit there, so this certifies smoothness over $\Q$. The points at infinity are simple. Absolute irreducibility was shown in Section 3. Thus $C$ has genus 28. The sign involution $\iota(X,Y)=(-X,-Y)$ fixes the origin and the nine infinities. Its smooth quotient $D$ has genus 12 by Riemann--Hurwitz.
+
+Postcompose to obtain value $\lambda^j$ at the real infinity. Inversion and multiplication by 4 exchange $j$ and $9-j$, so it suffices to use $j=1,2,3,4$. Assume $9T/N\ge9/4$. At all nine conjugate points the function $f-f\circ\iota$ has order at least $T$, and its pole degree is at most $2N<9T$. It vanishes identically. Thus $f$ descends to $D$ with degree $d'=N/2$ and contact order $e=T/2$ at all nine points above infinity on $D$. We have
+\[
+            d'\le4e,\qquad 9(e-1)\le22+2d',\qquad e\le31.
+\]
+Here the middle inequality counts ramification on $D$. The symbols $d',e$ in this argument are independent of the arithmetic parameters above.
+
+\subh{Two geometric cases}
+If $e=1$, the map on $C$ has degree at most eight. A general fibre is a set of distinct points failing to impose independent conditions on canonical sections by Riemann--Roch, since the fibre moves. These sections are cut out by plane sextics by adjunction. Any set of at most seven points imposes independent conditions by products of lines. The same holds for eight noncollinear points, since to separate any chosen point one may cover two of the others with a line avoiding it and cover the rest by five lines. Thus the fibre consists of eight collinear points. The ninth intersection with the line is fixed since the residual divisors of degree one are linearly equivalent and $C$ has positive genus. This gives a pencil of lines through a rational point fixed by $\iota$, necessarily the origin. The map is therefore a fractional linear transform of $X/Y$. The slope has degree eight and order two on $C$, as is also seen from the expansion below.
+
+For $(e,j)=(2,2)$ use $f_0=(X^2-20/3)/(Y^2-20/3)$. This has degree 18 on $C$ since the two homogeneous quadratics have no common zero there. Its values at the infinities are $\alpha^2$ with contact at least four. Hence $f-f_0$ would have at least 36 zeros against at most $16+18$ poles. This is impossible since the degrees differ.
+
+\newpage
+\subh{The remaining 119 cases}
+Write $z=1/Y$, $X=H_\alpha(z)/z$. The even series $H_\alpha$ has constant term $\alpha$ and satisfies
+\[
+ \sum_{l=0}^4 c_l z^{2l}(H_\alpha^{9-2l}-4)=0,\qquad
+ (c_0,\ldots,c_4)=(1,-30,273,-820,576).
+\]
+In particular $H_\alpha=\alpha+\frac{10}{3}(\alpha^{-1}-\alpha)z^2+O(z^4)$, proving the contact assertions just used.
+
+For $2\le e\le31$, choose $m=2\max(4,\lceil(4e+12)/9\rceil)$ and $b=9m/2-4e-12$. The sum $D_\infty$ of the nine infinity points on $D$ pulls back to twice the line at infinity on $C$. On $D$ take
+\[
+          E_0=(m/2)D_\infty - \sum_{\nu=1}^b Z_\nu ,
+\]
+where $Z_\nu$ are the images of the first $b$ grid points of the following list, all in distinct sign orbits.
+\begin{align*}
+ &(3,-2),(3,0),(0,3),(2,-1),(4,-3),(4,-4),(3,-1),(2,2),\\
+ &(3,4),(1,3),(2,1),(3,2),(1,-2),(4,1),(1,-4),(1,1).
+\end{align*}
+Since $\deg(E_0-(f)_\infty)\ge12$, Riemann--Roch gives a nonzero $g$ in its Riemann--Roch space. Both $g$ and $fg$ lie in $L(E_0)$. Their pullbacks are polynomials in the span of
+\[
+       X^aY^c,\quad 0\le a\le8,\quad a+c\le m,\quad a+c\ \text{even}.
+\]
+Indeed homogeneous forms of degree $m$ restrict onto the full space of sections of $\mathcal O_C(m)$ by the plane restriction sequence. Average over the involution and reduce by the monic nonic to get the displayed basis.
+
+Write these polynomials as $V=g$ and $U=fg$. Both vanish at the selected points. Also the first $e$ even coefficients in
+\[
+             z^m(U-\alpha^j V)(H_\alpha(z)/z,1/z)
+\]
+are zero since $f-\alpha^j$ has order $2e$ and $z^m V$ is regular. These are $9e$ rational scalar rows in the power basis of $\Q[\alpha]$. There are $2b$ evaluation rows. The resulting matrix has $2(9m/2-11)$ columns.
+
+The program \texttt{check\_maps.py} finds full column rank in all $30\cdot4-1=119$ remaining cases, both modulo 1009 and modulo 1657. Either prime suffices, since the recursion only divides by $9\alpha^8=36/\alpha$ and all rows are integral at these primes. No nonzero pair exists, proving Theorem~\ref{map}. \hfill$\square$
+\newpage
+\sect{7. What would exclude the remaining pair?}
+The necessary conditions can be stated as gaps between two powers with a restriction on their prime factors. Write $\Delta=4Q^d-P^d$. A single solution forces the corresponding line of the table.
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$k$ & Minimum $Q$ (strict) & Required gap & Required support\\
+\midrule
+7 & $2^{6.26\cdot2^{24}}$ & $Q^{6.04}<4Q^7-P^7<Q^{6.06}$ & $\rad(PQ)^6<Q^5$\\
+9 & $2^{61.7\cdot2^{24}}$ & $Q^{2.87}<4Q^3-P^3<Q^{23/8}$ & $\rad(PQ)^{26}<Q^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $y^{-r}<4E<2^{23}y^{-r}$ by Section 4. With $\mu<\lgb Q/L<\tau$ as in Theorem~\ref{main}, the gap exponents $a,b$ in the table satisfy $(d-a)\mu>r$ and $(r-(d-b)\tau)2^{24}>23$. Apply these to $\Delta=4Q^d E$. One may also impose the exponent lists from Section 2 and the divisibility tests there using the pair in \eqref{recover}.
+
+The upper gap adds information beyond the radical inequality. A fixed error tolerance depending only on the radical would allow powers of 2 divided by powers of 3, which are dense in the positive reals by irrationality of $\ln 2/\ln 3$. No exclusion of the displayed power gaps has been proved. Ruling out the relevant row for coprime positive $P,Q$ would suffice at that length.
+
+The role of the earlier work is limited. Theorem~\ref{main} starts from \eqref{eq} and uses no large-height uniqueness claim. To apply it to all remaining candidates one needs only the finite exclusions at seven and nine in \cite{seven,nine}. The degree argument follows a strategy of \cite{Jul} with a different curve and specified target values. The rank computations and the pattern enumeration are finite calculations. Their scripts, transcripts and parameter checks accompany this paper. No independent peer review, formal verification or priority claim is implied.
+
+\begin{thebibliography}{9}
+\bibitem{Jul} T. Julsgaard, \href{https://aixiv.online/pdf/2612.03214}{\emph{Erd\H os's least common multiple problem for block lengths five and six}}, preprint 2612.03214, Section 10, especially Theorem 10.6.
+\bibitem{Vou} P. M. Voutier, \href{https://doi.org/10.5802/jtnb.586}{\emph{Rational approximations to $\sqrt[3]{2}$ and other algebraic numbers revisited}}, J. Th\'eor. Nombres Bordeaux 19 (2007), 263--288.
+\bibitem{Hab} P. Habegger, \href{https://arxiv.org/abs/1608.04206}{\emph{Quasi-equivalence of Heights and Runge's Theorem}}, Theorem 1.
+\bibitem{ABC} OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/383.md}{\emph{Effective abc over the rationals}}, Family 383. See also A. Sutherland's \href{https://math.mit.edu/~drew/abc/}{verification record and explicit parameters}. No such estimate is assumed here.
+\bibitem{seven} Erd\H os 686 project, \snap{part70/Erdos686-Septic.tex}{\emph{Part LXX. At most one disjoint quotient-four pair at length seven}}, Sections 1, 2 and 7.
+\bibitem{nine} Erd\H os 686 project, \snap{part71/Erdos686-Nonic.tex}{\emph{Part LXXI. At most one disjoint quotient-four pair at length nine}}, Sections 1--3 and 7. Both project references are pinned to commit \texttt{688310c67c22}.
+\end{thebibliography}
+\end{document}

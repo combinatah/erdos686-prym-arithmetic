@@ -1,0 +1,8 @@
+k order support primitive_weights
+7 2 12 1 1 1 -6 1 1 1
+7 4 20 2 -5 2 2 2 -5 2
+7 6 36 1 -6 15 -20 15 -6 1
+PASS 7 877 partitions 3 rays up to sign
+9 2 16 1 1 1 1 -8 1 1 1 1
+9 8 64 1 -8 28 -56 70 -56 28 -8 1
+PASS 9 21147 partitions 2 rays up to sign

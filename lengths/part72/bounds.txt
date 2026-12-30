@@ -1,0 +1,12 @@
+k D t sumW sumW2 surplus countingSlack
+7 167 1142 1 1 13 5190
+7 798 126 44 132 28 817376
+7 498 182 19 33 14 1065008
+7 596 345 12 12 18 196560
+PASS k = 7 positive exponents [1, 2, 3, 5]
+9 196 1708 1 1 29 138360
+9 875 14 558 12870 36 703764
+9 650 28 207 2729 27 147744
+9 689 384 16 16 30 345312
+PASS k = 9 positive exponents [3, 9, 12, 14, 16, 19, 23, 26, 28, 42]
+PASS eight pigeonhole inequalities and the numerical consequences

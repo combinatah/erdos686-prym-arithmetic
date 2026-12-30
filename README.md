@@ -4,6 +4,12 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**30 December 2026 · Part LXXII · What one isolated solution would force at seven and nine** [Research draft (PDF)](lengths/part72/Single-Point.pdf) · [LaTeX](lengths/part72/Single-Point.tex) · [Proof outline and reproducible checks](lengths/part72/)
+
+For a single pair above the earlier finite cutoffs, the draft constructs $k^2$ pairwise coprime divisors, one in each cross-block gcd. Each exceeds $y^{2/15}$ at seven or $y^{1/10}$ at nine, where $y$ is the earlier centre. Thus the earlier product needs at least 49 or 81 distinct primes respectively. The argument uses the product equation alone, independently of the proposed uniqueness bounds.
+
+At length nine the same pair yields a reduced fraction $P/Q$ with $Q^{2.87}<4Q^3-P^3<Q^{23/8}$ and $\operatorname{rad}(PQ)^{26}<Q^3$. Each of $P,Q$ has at least 32 distinct prime factors. The draft also bounds the approximation exponent of fixed rational functions on the nonic for specified targets, including irrational elements of the cube-root field. **One isolated solution remains possible at either length.** The proofs await independent review.
+
 **29 December 2026 · Part LXXI · At most one disjoint quotient-four pair at length nine** [Research draft (PDF)](lengths/part71/Erdos686-Nonic.pdf) · [LaTeX](lengths/part71/Erdos686-Nonic.tex) · [Verification instructions and results](lengths/part71/)
 
 The draft proposes an all-height upper bound of one at length nine. The finite calculation excludes every pair whose earlier centre $y=n+5$ satisfies $y\le 2^{16\,777\,216}$. Above that cutoff the argument compares two hypothetical points using interpolation on the product of curves and a tangential derivative. **One larger solution remains possible.** The proof awaits independent review.
