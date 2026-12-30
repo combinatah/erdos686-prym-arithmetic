@@ -1,0 +1,3 @@
+PASS polynomial, height, branch, derivative and multiplicity constants
+PASS 5 + 17 + 21 bands, with the conversion V=2y
+PASS 37 consecutive intervals over three primes, maximum resultant budget 13063456

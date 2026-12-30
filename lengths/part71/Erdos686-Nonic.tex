@@ -1,0 +1,506 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.95in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{booktabs,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{102943}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={At most one disjoint quotient-four pair at length nine},pdfauthor={Research draft for Elijah Jasper}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ERD\H OS 686 \enspace / \enspace QUOTIENT FOUR}
+\fancyhead[R]{\small\sffamily\color{ink} Research draft \enspace 29 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} Part LXXI \enspace / \enspace Integral points at length nine}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink} \thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lgx}{\log_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ccc}{\mathcal C}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\subh}[1]{\subsection*{\color{sea}#1}}
+\newcommand{\project}[2]{\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/98a570233f880a9390f2cf621741804acccd9601/lengths/#1}{#2}}
+\newcommand{\Hmax}{2^{24}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\begin{document}
+{\color{ink}\LARGE\bfseries At most one disjoint quotient-four pair\\[3pt] at length nine\par}
+\vspace{5pt}
+{\sffamily\color{sea} Matched expansions on a product of curves and a derivative argument\par}
+\vspace{6pt}
+Let $n,m$ be integers with $n\ge0$ and $m\ge n+9$. The earlier block starts at $n+1$. Put $y=n+5$, $x=m+5$ and
+\[
+ P(T)=\prod_{j=-4}^{4}(T-j)=T^9-30T^7+273T^5-820T^3+576T .
+\]
+The equation under study is $P(x)=4P(y)$. The letters $x,y$ denote ordinary centres throughout. All logarithms in the estimates are to base two unless written $\ln$.
+
+\begin{thm}\label{main}
+There is at most one integral pair $(x,y)$ with $y\ge5$, $x\ge y+9$ and $P(x)=4P(y)$. If it exists, then
+\[
+                         y>2^{16\,777\,216}.
+\]
+\end{thm}
+
+The proof is computer assisted. Section 2 verifies the height cutoff. For two larger solutions, put $w=\lgx y_2/\lgx y_1$ with $y_1<y_2$. A height comparison gives $w>1.19$. Three arguments cover the possible ratios.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range of $w$ & Auxiliary polynomial & Nonvanishing argument\\
+\midrule
+$[1.19,62.4]$ & Two pairs of coordinates & 25 rank tests and a resultant\\
+$[62.4,142]$ & Linear in the second slope & 12 rank tests and a resultant\\
+$[142,\infty)$ & One auxiliary fraction & Tangential derivative and multiplicity\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two arguments also work with an arbitrary sufficiently good rational approximation in place of the second solution. Write $\lambda=4^{1/9}>0$.
+\begin{thm}\label{trans}
+Suppose $(x,y)$ is a solution as in Theorem~\ref{main} and $L=\lgx y$. For integers $p,q$ with $q>0$ we have
+\begin{align*}
+ |\lambda-p/q|&\ge 8q^{-200/91} && (q\ge y^{57}),\\
+ |\lambda-p/q|&\ge 8q^{-2/(1-\theta)}
+    && (128/\sqrt L\le\theta\le 1/32,\quad q\ge y^{200/\theta}).
+\end{align*}
+\end{thm}
+The starting denominators depend on the hypothetical solution. Section 7 gives an obstruction to trying to use that same point in several roles. Theorem~\ref{main} leaves one possible pair at length nine and the general Erd\H os problem open.
+
+{\footnotesize\color{sea} AI-assisted research draft for Elijah Jasper. Independent review is pending.}
+
+\newpage
+\sect{1. The slope and its height}
+Set $\calF(X,Y)=P(X)-4P(Y)$ and write $C$ for the normalization of its projective closure. The leading form $X^9-4Y^9$ is irreducible over $\Q$ because $\lambda^5/2=2^{1/9}$ has degree nine by Eisenstein. This proves irreducibility over $\Q$ for $\calF$. The rational point $(1,2)$ is smooth since $P'(1)\ne0$. If there were several geometric factors, they would form a single Galois orbit and every factor would pass through that point. Hence $\calF$ is absolutely irreducible. All nine points at infinity $I_\alpha=[\alpha:1:0]$, $\alpha^9=4$, are smooth and $z=1/Y$ is a parameter there. All positive points under consideration have $P'(x)>0$.
+
+\subh{The slope determines the point}
+Write $t=x/y$. Each paired ratio $(x^2-j^2)/(y^2-j^2)$ exceeds $t^2$ for $1\le j\le4$, so $1<t<\lambda<7/6$. In particular $y>54$. For fixed $t>1$ the function
+\[
+ \frac{P(ty)}{P(y)}=t\prod_{j=1}^4
+       \left(t^2+\frac{(t^2-1)j^2}{y^2-j^2}\right)
+\]
+strictly decreases for $y>4$. Also $P$ is increasing above 4. Two distinct solutions have distinct slopes and distinct earlier centres. Taking logarithms of the paired ratios gives
+\[
+ 0<9\ln(\lambda/t)
+  =\sum_{j=1}^4\ln\left(1+\frac{(1-t^{-2})j^2}{y^2-j^2}\right)
+  \le\frac{30(1-\lambda^{-2})}{y^2-16}.
+\]
+Consequently
+\begin{equation}\label{approx}
+                   0<\lambda-t<8y^{-2}.
+\end{equation}
+
+\subh{The denominator is smaller than the centre}
+For $t=p/q$ in lowest terms with $q>0$, put $M=\lgx p$ and $L=\lgx y$. The polynomial
+\[
+ \frac{P(TY)-4P(Y)}{Y}
+\]
+has partial degrees $(9,8)$ and maximum absolute coefficient 3280. It is absolutely irreducible by inverting $Y$ in the coordinate change $X=TY$ and observing that the displayed quotient has no factor $Y$. Theorem 1 of Habegger \cite{Hab} gives
+\begin{equation}\label{hab}
+ (M/8-L/9)^2\le 675\max(M/8,L/9).
+\end{equation}
+Indeed $25\lgx(2^8\cdot10\cdot9\cdot3280)<675$, after conversion of the heights to bits. If $\rho>8/9$ and $\ell(\rho/8-1/9)^2>675\rho/8$, then
+\begin{equation}\label{rho}
+                   q<p<y^\rho \qquad(L\ge\ell).
+\end{equation}
+This follows from the increase of $(u-L/9)^2/u$ for $u>L/9$.
+
+\newpage
+\sect{2. Excluding the initial range}
+\subh{From the first possible centre to $\lgx y=2^{20}$}
+Here alone put $V=2y$, $U=2x$ to use the quadratic recovery estimates from Part LXIV \cite{Q}. For clarity we give the tests and their dependence on the previous paper. Set
+\[
+ c_2=\frac{80}{6}(\lambda-\lambda^{-1}),\qquad
+ c_4=\frac{80\cdot236}{60}(\lambda-\lambda^{-3})
+          -\frac{c_2^2}{2\lambda}-\frac{80c_2}{3\lambda^2}.
+\]
+For a quadratic $f$ with leading coefficient $a$, let $J=f'(\lambda)$ and $R=a c_2^2-c_4J$. The expansion lemma and Section 3 of \cite{Q} imply, for $V\ge108$,
+\[
+ \abs{V^2 f(U/V)+c_2J-V^2 f(\lambda)-R/V^2}
+ \le \frac{9^4(|a|+9|J|)}{V^4}.
+\]
+In particular $V^2f(U/V)\in4\Z$ for integral $f$ since $U,V$ are even. On $N\le V\le B$ the following strict inequality rules out a solution.
+\[
+ \operatorname{dist}(c_2J,4\Z)>
+ B^2|f(\lambda)|+|R|/N^2+9^4(|a|+9|J|)/N^4.
+\]
+The lower checker uses $f(T)=a(T-1)^2+b(T-1)+c$ and rational interval bounds. For the upper checker take $f(T)=aT^2+bT+c$, $H=\max(|a|,|b|)$. A sufficient condition from the same estimates is
+\[
+ \operatorname{dist}(c_2J,\Z)> B^2|f(\lambda)|+50\cdot9^3 H/N^2.
+\]
+Indeed $|J|\le 5H$, $|R|\le2\cdot9^3H$ and $N\ge 9^2$. Both tests depend only on the selected integers and rigorous enclosures of the root.
+
+The script \texttt{run-prefix.sh} uses the source bundle from Part LXX \cite{S}, changing the odd upper endpoint to $1\,048\,577$ bits. It generates and replays the following intervals.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Checker & First $V$ & Last $V$ & Bands\\
+\midrule
+\texttt{replay\_lower.py} & 108 & $2^{44}$ & 5\\
+\texttt{check-high.cjs} & $2^{42}$ & $2^{1\,048\,577}$ & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in the upper test the dyadic approximation $r/S$ to $\lambda$ has error at most $2/S$ and the rounded reciprocal has error at most $3/S$. The resulting errors in $f(\lambda)$ and $c_2J$ are bounded by $10H/S$ and $10\cdot9^2H/S$, respectively. The checker includes these allowances. The endpoint in the ordinary centre is $y=2^{1\,048\,576}$. The two rows overlap.
+
+\newpage
+\subh{From $2^{20}$ to $2^{24}$ bits}
+In this subsection use the ordinary centre again. The program \texttt{windows9.c} covers $2^{20}\le L\le 2^{24}$ with 21 consecutive closed intervals $[\ell,h]$. On each it chooses $\rho=k_0/1000$ satisfying \eqref{rho} and an integer $m_0$ such that
+\[
+ m_0-\rho h\ge399,\qquad (2-\rho)\ell-m_0\ge399.
+\]
+It verifies integers $a,b,c,d$ such that
+\[
+ ad-bc=1,\qquad 2^{m_0-256}\le b<2^{m_0+256},
+ \qquad |b\lambda-a|<2^{256-m_0}.
+\]
+For a hypothetical reduced slope $p/q$ this gives
+\begin{align*}
+ |bp-aq|&\le bq|\lambda-p/q|+q|b\lambda-a|\\
+ &< 8\cdot 2^{m_0+256}y^{\rho-2}
+       +2^{256-m_0}y^\rho
+ \le 9\cdot 2^{-143}<1 .
+\end{align*}
+Thus $b\mid q$, contradicting $q<y^\rho\le2^{\rho h}<b$.
+
+For the numerical certificate put $s=2m_0+192$. The code brackets $2^s\lambda$ between $R-256$ and $R+256$. At an endpoint $v$ it computes a lower bound for $v^9/2^{8s}$ by eight successive multiplications by $v/2^s$ with downward rounding. Since $0<v/2^s<2$, the total error is less than $1+2+\cdots+2^7=255$. Comparing these bounds to $4\cdot2^s$ verifies the bracket. The last inequality on $b$ follows from
+\[
+                |bR-2^sa|+256b < 2^{s+256-m_0}.
+\]
+The half-gcd routine only proposes the integers. The verification uses integer operations and does not require a continued fraction theorem. As a separate check, \texttt{recheck.c} takes just the band parameters and the proposed $a,b$. It recomputes $\gcd(a,b)=1$ and verifies the exact ninth powers satisfy
+\[
+             |a^9-4b^9|<b^8\,2^{256-m_0}.
+\]
+Since $a>b>0$ and $\lambda>1$, factoring the difference of powers gives the required bound for $|a-b\lambda|$. This second check uses neither the bracket nor the half-gcd matrix. Both calculations passed on all 21 bands.
+
+\subh{The first gap}
+Write $L_*=\Hmax$. All remaining solutions have $L>L_*$. The choice $\rho=0.91$ satisfies \eqref{rho} at $\ell=L_*$. If there are two solutions, write $y=y_1<y_2=y^w$. Distinct slopes and \eqref{approx} imply
+\[
+ y^{-0.91(1+w)}<1/(q_1q_2)\le|t_1-t_2|<16y^{-2}.
+\]
+Hence $w>1.19$, since $[2-0.91(1+1.19)]L_*>4$. In what follows, $x,y$ without subscripts refer to the first solution.
+\newpage
+\sect{3. Expansions and a multiplicity bound}
+\subh{Integer rows from the nine branches}
+Near $I_\alpha$ write $X=H_\alpha(z)/z$, $Y=1/z$. With $(c_0,\ldots,c_4)=(1,-30,273,-820,576)$ the branch equation is
+\begin{equation}\label{branch}
+ \sum_{i=0}^4 c_i z^{2i}\big(H_\alpha(z)^{9-2i}-4\big)=0,
+ \qquad H_\alpha(0)=\alpha .
+\end{equation}
+There is an even analytic branch for $|z|\le1/16$, with $|H_\alpha|\le4/3$. In fact on $|H/\alpha-1|=1/10$ the unperturbed part has modulus at least $4(2.8-1.1^9)>1.76$ by the binomial expansion. The remaining terms have sum of moduli at most
+\[
+        \sum_{i=1}^4 |c_i|\big((4/3)^{9-2i}+4\big)16^{-2i}<1.4.
+\]
+Rouch\'e's theorem gives exactly one root in each disk, counted with multiplicity. Uniqueness gives evenness. Equation \eqref{approx} identifies the branch of every remaining solution with $\alpha=\lambda$.
+
+For $H_\alpha(18z)=\alpha(1+9u)$, divide \eqref{branch} after substitution by $324$. All coefficients lie in $\Z[\alpha]$, and the coefficient of $u$ at $z=0$ is 1. Thus $u\in z^2\Z[\alpha][[z^2]]$ by recursion. A condition on a coefficient at all conjugate branches gives nine integer rows by taking coordinates in $1,\alpha,\ldots,\alpha^8$ after scaling the parameter by 18.
+
+For $X^aY^b$ with $a\le8$, $a+b\le d$, its normalized expansion is $z^{d-a-b}H_\alpha^a$. We will also use products of two such expansions in independent variables with the same $\alpha$, or one expansion multiplied by $\alpha$. On the indicated circles these have modulus $<2^{12}$. Cauchy's estimate bounds the absolute value of every integer row entry of total order $h$ by
+\begin{equation}\label{row}
+                    2^{12}(18\cdot16)^h\le2^{12+9h}.
+\end{equation}
+Indeed Fourier inversion on the nine roots bounds each power-basis coordinate by the largest conjugate modulus, since $\lambda>1$.
+
+\begin{lemma}\label{result}
+Let $S\in\Z[X,Y]$ have degree $\le D$, $\norm S\le2^B$ (sum of absolute coefficients) and nonzero restriction to $C$. If $S$ vanishes to order at least $t$ at $(x,y)$ on $C$, then
+\[
+                                 tL\le14D+9B.
+\]
+\end{lemma}
+\begin{proof}
+The nonzero $\operatorname{Res}_X(\calF,S)\in\Z[Y]$ has norm $\le 8500^D 2^{9B}$ by the Sylvester determinant. The sum of the absolute products in its expansion is bounded by the product of the row sums of norms. The local factor $X-X(Y)$ of the monic $\calF$ shows that $(Y-y)^t$ divides the resultant, also over $\Z$ by monic division. Its lowest nonzero coefficient is a nonzero multiple of $y^t$.
+\end{proof}
+
+\newpage
+\sect{4. Two kinds of interpolation}
+Put $\calM_d=\{X^aY^b:0\le a\le8,\ b\ge0,\ a+b\le d,\ d-a-b\text{ even}\}$. Set $Z=(X,Y)$ and $Z'=(X',Y')$. We use two spaces with monomial coordinates. Each condition below holds at all nine conjugates, and $b_0$ counts the integer rows before removal of dependencies.
+
+\subh{Tensor case}
+Use $\calM_d\otimes\calM_e$, meaning all products of one monomial from each basis in separate pairs of variables. A tuple $u=(u_0,\ldots,u_{m-1})$ prescribes zero coefficients of $z^{2i}v^{2j}$ for $j<m$, $0\le i<u_j$ in
+\[
+ z^d v^e F\big((H_\alpha(z)/z,1/z),(H_\alpha(v)/v,1/v)\big).
+\]
+Only even powers occur. Crucially the two expansions use the \emph{same} ninth root. There are $b_0=9\sum_j u_j$ rows. Put $u_m=0$, $l=|\calM_e|$ and
+\[
+                \Delta(w)=\min_{0\le j\le m}\{2u_j+(2j-e)w-d\}.
+\]
+
+\subh{Linear case}
+Use $F=A(Z)+TB(Z)$, with both polynomials in the span of $\calM_d$. For $u=(u_0)$ impose vanishing through degree $2u_0-1$ of
+\[
+                  z^d F\big((H_\alpha(z)/z,1/z),\alpha\big).
+\]
+Here $l=2$, $b_0=9u_0$. The second input may be any $p,q\in\Z$ satisfying
+\begin{equation}\label{rational}
+             0<q\le y^{0.91 w},\qquad |\lambda-p/q|<8y^{-2w}.
+\end{equation}
+A second solution supplies such a slope by \eqref{approx} and \eqref{rho}. In this case put
+\[
+           \Delta(w)=\min\{2u_0-d-0.91w,\;1.09w-d\}.
+\]
+
+\subh{The two numerical bounds}
+Append the $l$ rows of evaluation at $Z=(1,2)$, retaining each coefficient in the second argument. Let $r_0$ be the rank of the contact rows over $\Q$. Set
+\[
+ J=9\sum_{j=0}^{m-1}\sum_{i=0}^{u_j-1}\big(18(i+j)+12\big)
+                  +ld+12(b_0+l)+12 ,
+\]
+where $m=1$ for the linear case. Section 5 checks that the augmented rank equals $r_0+l$ and, throughout each assigned closed interval,
+\begin{equation}\label{budgets}
+       J+5000 < L_*\Delta(w), \qquad 9J+14ld<L_*.
+\end{equation}
+We now explain why those checks suffice.
+
+\newpage
+\subh{The determinant at a hypothetical solution}
+Select $r_0$ independent contact rows. With the $l$ evaluation rows choose $r_0+l$ columns on which their determinant is nonzero. Use only these columns. Replace the evaluation point $(1,2)$ in the last rows by $Z=(X,Y)$ and denote this polynomial determinant by $S(Z)$. Then $S(1,2)\ne0$, so $S$ is nonzero on the curve. Also
+\begin{equation}\label{det}
+                         \deg S\le ld,\qquad \norm S\le 2^J.
+\end{equation}
+Indeed only the last $l$ rows have polynomial entries, each zero or a single monomial of degree at most $d$. For the other rows use \eqref{row}. The factorial in the determinant costs at most $11(b_0+l)$ bits since $b_0+l<2048$.
+
+The restricted contact kernel has dimension $l$. A basis over $\Q$ consisting of integer vectors is obtained by applying the adjugate of the square matrix at $(1,2)$ to the last $l$ coordinate vectors. Each resulting polynomial $F$ has $\norm F\le2^J$. For the cofactors use \eqref{row}, $2^d$ per evaluation entry and at most $r_0+l$ summands when bounding the vector norm. All omitted contact rows vanish on these vectors by linear dependence.
+
+Suppose first there are two solutions in the tensor case. For any of these $F$, a coefficient of $z^{2i}v^{2j}$ in its normalized expansion at $\lambda$ has modulus $\le2^{J+12}16^{2(i+j)}$. Sum the tails starting at $i=u_j$ for each $j<m$, and the whole quadrant $j\ge m$. Substituting $z=1/y$, $v=1/y^w$ and undoing the normalization gives
+\[
+         |F((x,y),(x_2,y_2))|\le2^{J+5000}y^{-\Delta(w)}<1 .
+\]
+For example, the geometric series factors are each at most 2, there are at most seven pieces and $u_j+j\le139$. The same estimate in the linear case holds for
+\[
+              qA(x,y)+pB(x,y)
+              =q(A+\lambda B)(x,y)+(p-q\lambda)B(x,y).
+\]
+The first term uses the tail starting at $2u_0$ and the second uses \eqref{rational} and $|B(x,y)|\le 2^{J+12}y^d$. The strict bounds follow from \eqref{budgets}. Each evaluated integer therefore vanishes.
+
+The coefficient vectors in the second argument obtained by evaluating the contact kernel at $(x,y)$ are all annihilated by a single nonzero functional. It is the vector of monomials at $(x_2,y_2)$ or the vector $(q,p)$. Thus this evaluation has rank $<l$ on the kernel. The square matrix defining $S(x,y)$ is singular. Lemma~\ref{result} and \eqref{det} now give
+\[
+                       L\le 14ld+9J<L_*,
+\]
+a contradiction. The determinant was formed with the original contact rows, so its norm estimate needs only one copy of the sum in $J$.
+\newpage
+\sect{5. Finite rank certificates}
+For each interval the table gives the row count $b_0$, the rank $r_0$, the increase $l$ after evaluation, the norm budget $J$, the least $\Delta$ and $K=9J+14ld$. An L in the $e$ column denotes a linear test. The minimum of affine functions attains its minimum on an interval at an endpoint.
+\begin{center}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.04}
+\footnotesize
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$w$ & $d$ & $e$ & $u$ & $b_0$ & $r_0$ & $l$ & $J$ & $\min\Delta$ & $K$\\
+\midrule
+1.19--1.48 & 8 & 4 & 7,6,5,3,2,1 & 216 & 204 & 9 & 19,632 & 2/25 & 177,696 \\
+1.48--1.73 & 9 & 4 & 8,7,5,4,2,1 & 243 & 234 & 9 & 23,529 & 2/25 & 212,895 \\
+1.73--1.96 & 8 & 4 & 8,6,5,3,1 & 207 & 201 & 9 & 18,930 & 2/25 & 171,378 \\
+1.96--2.30 & 13 & 3 & 10,8,6,4,2 & 270 & 270 & 6 & 28,512 & 1/10 & 257,700 \\
+2.30--2.64 & 14 & 3 & 11,9,6,4,2 & 288 & 288 & 6 & 32,028 & 2/25 & 289,428 \\
+2.64--2.92 & 11 & 3 & 10,7,5,2 & 216 & 216 & 6 & 21,534 & 2/25 & 194,730 \\
+2.92--3.30 & 12 & 3 & 11,8,5,2 & 234 & 234 & 6 & 24,888 & 1/10 & 225,000 \\
+3.30--3.64 & 11 & 3 & 11,8,4,1 & 216 & 216 & 6 & 22,830 & 2/25 & 206,394 \\
+3.64--3.92 & 10 & 3 & 11,7,4 & 198 & 198 & 6 & 20,610 & 2/25 & 186,330 \\
+3.92--4.46 & 15 & 2 & 12,8,4 & 216 & 216 & 4 & 24,096 & 2/25 & 217,704 \\
+4.46--4.96 & 16 & 2 & 13,9,4 & 234 & 234 & 4 & 27,934 & 2/25 & 252,302 \\
+4.96--5.46 & 15 & 2 & 13,8,3 & 216 & 216 & 4 & 25,230 & 2/25 & 227,910 \\
+5.46--5.96 & 16 & 2 & 14,9,3 & 234 & 234 & 4 & 29,230 & 2/25 & 263,966 \\
+5.96--6.46 & 15 & 2 & 14,8,2 & 216 & 216 & 4 & 26,688 & 2/25 & 241,032 \\
+6.46--6.96 & 16 & 2 & 15,9,2 & 234 & 234 & 4 & 30,850 & 2/25 & 278,546 \\
+6.96--7.46 & 15 & 2 & 15,8,1 & 216 & 216 & 4 & 28,470 & 2/25 & 257,070 \\
+7.46--7.96 & 16 & 2 & 16,9,1 & 234 & 234 & 4 & 32,794 & 2/25 & 296,042 \\
+7.96--8.46 & 15 & 2 & 16,8 & 216 & 216 & 4 & 30,576 & 2/25 & 276,024 \\
+8.46--8.96 & 16 & 2 & 17,9 & 234 & 234 & 4 & 35,062 & 2/25 & 316,454 \\
+8.96--10.46 & 17 & 2 & 19,9 & 252 & 252 & 4 & 41,168 & 2/25 & 371,464 \\
+10.46--12.46 & 19 & 2 & 22,10 & 288 & 288 & 4 & 53,380 & 2/25 & 481,484 \\
+12.46--16.46 & 23 & 2 & 28,12 & 360 & 360 & 4 & 82,664 & 2/25 & 745,264 \\
+16.46--24.46 & 31 & 2 & 40,16 & 504 & 504 & 4 & 160,672 & 2/25 & 1,447,784 \\
+24.46--40.46 & 47 & 2 & 64,24 & 792 & 792 & 4 & 394,448 & 2/25 & 3,552,664 \\
+40.46--62.40 & 69 & 2 & 97,35 & 1188 & 1188 & 4 & 885,180 & 1/5 & 7,970,484 \\
+\midrule
+62.40--64.50 & 65 & L & 62 & 558 & 558 & 2 & 319,900 & 61/200 & 2,880,920 \\
+64.50--69.00 & 69 & L & 66 & 594 & 594 & 2 & 361,920 & 21/100 & 3,259,212 \\
+69.00--73.40 & 73 & L & 70 & 630 & 630 & 2 & 406,532 & 103/500 & 3,660,832 \\
+73.40--77.80 & 77 & L & 74 & 666 & 666 & 2 & 453,736 & 101/500 & 4,085,780 \\
+77.80--82.10 & 81 & L & 78 & 702 & 702 & 2 & 503,532 & 289/1000 & 4,534,056 \\
+82.10--86.50 & 85 & L & 82 & 738 & 738 & 2 & 555,920 & 57/200 & 5,005,660 \\
+86.50--91.00 & 89 & L & 86 & 774 & 774 & 2 & 610,900 & 19/100 & 5,500,592 \\
+91.00--99.60 & 97 & L & 94 & 846 & 846 & 2 & 728,636 & 91/250 & 6,560,440 \\
+99.60--110.50 & 107 & L & 104 & 936 & 936 & 2 & 890,386 & 89/200 & 8,016,470 \\
+110.50--119.50 & 115 & L & 112 & 1008 & 1008 & 2 & 1,031,450 & 51/200 & 9,286,270 \\
+119.50--130.50 & 125 & L & 122 & 1098 & 1098 & 2 & 1,222,360 & 49/200 & 11,004,740 \\
+130.50--142.00 & 136 & L & 133 & 1197 & 1197 & 2 & 1,451,072 & 39/50 & 13,063,456 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small
+The accompanying \texttt{contacts.py} computes the ranks modulo 397 and, separately, 1657. Both primes split $T^9-4$ into distinct linear factors, and 18 is invertible. Evaluation at all roots is an invertible change from power-basis coordinates. Thus unscaled branch rows give valid lower bounds for the rational ranks. The recursion uses division by $9\alpha^8$ in \eqref{branch}.
+
+Except in the first three rows, the full augmented row rank is attained. In those three cases the program also constructs the scaled rows in $\Z[\alpha]$ and obtains the contact ranks $204,234,201$ by fraction-free elimination over $\Q$. Combining those upper bounds with the augmented ranks modulo either prime proves the required increases. Rank gain modulo a prime alone would not suffice in the presence of row dependencies.}
+
+\newpage
+\sect{6. An auxiliary fraction for unbounded $w$}
+Fix the first point $(x,y)$ and suppose for integers $p,q$ that
+\begin{equation}\label{close}
+        0< q\le y^{(1-\theta)w},\qquad |\lambda-p/q|<8y^{-2w}.
+\end{equation}
+We will derive a contradiction in either of two regimes. Regime I finishes Theorem~\ref{main}. Regime II sharpens the transfer to rational approximation at much larger denominators.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & I & II\\
+\midrule
+$\theta$ & $0.09$ & $128/\sqrt L\le\theta\le1/32$\\
+$w$ & $w\ge142$ & $w\ge200/\theta$\\
+$s$ & $6+\floor{w/50}$ & $7+\floor{\theta w}$\\
+$J_0$ & $\ceil{1800w}$ & $\ceil{20w/\theta}$\\
+$t$ & $\ceil{w/400}$ & $\ceil{\theta w/40}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $d=\floor{w+s/2+1/2}$ and $r=2d-s$. In both regimes $w\le d\le1.05w$, $2w-1\le r\le2w+1$. We have
+\begin{align}
+ \eta&=\min\{r-d-(1-\theta)w,\ (1+\theta)w-d\}
+       \ge\theta w-s/2-1/2 \notag\\
+ &\ge\begin{cases}0.08w-3.5&\text{in I},\\
+                 \theta w/2-4&\text{in II}.\end{cases}\label{eta}
+\end{align}
+
+\subh{Constructing one nonzero pair}
+Now use all monomials $X^aY^b$ with $a\le8$, $a+b\le d$ and nonnegative exponents, allowing both parities. A pair $A,B$ has $N=18d-54$ coefficients. Require
+\[
+ z^d(A+\alpha B)(H_\alpha(z)/z,1/z)=O(z^r)
+                        \qquad(\alpha^9=4).
+\]
+There are $9r$ integer conditions with the row bounds \eqref{row}. Give each coefficient $2^{J_0}$ choices starting at zero. Each scalar row of order $h$ then takes at most $3N2^{J_0+12+9h}$ values. Subtracting two inputs with the same image gives a nonzero pair with coefficients of absolute value $<2^{J_0}$ provided
+\[
+ (N-9r)J_0>9r\big(12+\lgx(3N)+9(r-1)/2\big).
+\]
+Indeed $N<19w$, $\lgx(3N)\le w/8$ for $w\ge142$, and the right side is $<170w^2$ using $9r\le18w+9$. The surplus $N-9r=9(s-6)$ is at least $0.12w$ in I and $9\theta w$ in II. For I use $\floor{w/50}\ge w/75$ for $w\ge142$.
+
+\newpage
+\subh{A nonzero derivative on the curve}
+Every nonzero reduced polynomial has nonzero restriction because $\calF$ is monic of $X$-degree nine. If the pair were proportional over $\C$, including the case of a zero component, the homogenization to degree $d$ of one nonzero polynomial would have order $\ge r$ at at least eight of the infinities. Its divisor of zeros has degree $9d$, whereas $8r>9d$. Thus $A/B$ is nonconstant on $C$. Put
+\[
+ \calD=4P'(Y)\partial_X+P'(X)\partial_Y,\qquad
+                    S=B\calD A-A\calD B .
+\]
+The derivation is tangent to $\calF=0$ and nonzero on its function field. In characteristic zero the differential of a nonconstant rational function is nonzero. Hence $S$ is nonzero on $C$. We have
+\begin{equation}\label{wnorm}
+ \deg S\le 2d+7<3w,\qquad
+ \norm S\le10d\norm{P'}N^2\,2^{2J_0}\le2^{2J_0+2w}.
+\end{equation}
+For the last bound use $\norm{P'}=4620$ and $w\ge142$.
+
+\subh{High order vanishing of a specialization}
+Let $G=qA+pB$. Use $X(Y)=YH_\lambda(1/Y)$ on $|Y-y|\le y/2$. This branch goes through $(x,y)$. We claim
+\begin{equation}\label{sup}
+                |G(X(Y),Y)|\le 2^{J_0+20w}y^{-\eta}.
+\end{equation}
+To see this, split $G=q(A+\lambda B)+(p-q\lambda)B$. On the disk $y/2\le|Y|\le3y/2$. For the first term Cauchy's estimate at $|z|=1/16$ bounds the normalized tail by $2^{J_0+13}N(32/y)^r$, since $|1/Y|\le2/y$. For the second the normalized $B$ has modulus at most $2^{J_0+12}N$. Multiply by $(3y/2)^d$, use \eqref{close}, and absorb the numerical factors by $2^{20w}$ since $r\le2w+1$.
+
+Write $a=P'(x)>0$ and
+\[
+                  G(X(Y),Y)=\sum_{j\ge0}g_j (Y-y)^j.
+\]
+Here $g_0$ is integral. For every $j\ge1$ we have
+\begin{equation}\label{int}
+                              a^{2j-1}g_j\in\Z.
+\end{equation}
+Indeed set $Y=y+a^2v$, $X=x+au$. After division by $a^2$ the equation $\calF=0$ is integral in $u,v$, with zero constant and linear part $u-4P'(y)v$. Its unique zero-constant solution has $u\in v\Z[[v]]$. Every nonconstant term of $G(x+au,y+a^2v)$ is divisible by $a$ after substitution. This proves \eqref{int}. Retaining the saving of one power of $a$ matters for the first derivative.
+
+\newpage
+\subh{Forcing a multiple zero}
+By the product rule, $a\le9(x+4)^8<2^{14}y^8$. Applying Cauchy's inequality to \eqref{sup} on the circle of radius $y/2$ gives for $1\le j\le t$
+\begin{equation}\label{coeff}
+                 |a^{2j-1}g_j|
+       \le 2^{J_0+20w+29j}y^{-\eta+15j-8}.
+\end{equation}
+For $g_0$ use \eqref{sup} directly. The following estimates make all these bounds strictly less than one.
+
+\textbf{Regime I.} If $142\le w\le400$ then $t=1$ and $\eta-7\ge0.08w-10.5>0.006w$. If $w>400$, then $15t-8\le15w/400+7\le0.055w$, whence $\eta-(15t-8)>0.006w$ as well. In both ranges $J_0+20w+29t<1830w<0.006wL$.
+
+\textbf{Regime II.} Since $\theta w\ge200$,
+\[
+       \eta-(15t-8)\ge \theta w/8-11\ge0.07\theta w.
+\]
+The exponent $J_0+20w+29t$ is $<22w/\theta<0.07\theta w L$ by $\theta^2L\ge128^2$.
+
+Thus $g_0,\ldots,g_t$ all vanish. The function $G$ has order at least $t+1$ on $C$ at the first point. Since $\calD$ acts there as $P'(X(Y))\,d/dY$, the identity
+\[
+                           qS=B\calD G-G\calD B
+\]
+forces order at least $t$ for $S$. There is no need to divide by $B(x,y)$. In I, Lemma~\ref{result} and \eqref{wnorm} would give
+\[
+        \frac{2^{24}}{400}w\le tL
+             \le 42w+9(3650w),
+\]
+which is impossible. In II we have $2J_0+2w\le42w/\theta$, giving the equally impossible
+\[
+     \frac{128^2}{40}\frac w\theta\le tL
+             \le42w+9(42w/\theta)<380w/\theta .
+\]
+This proves the claim for both regimes.
+
+\subh{Conclusions}
+A second solution with $w\ge142$ satisfies \eqref{close} in I. Sections 4--5 covered all smaller possible $w$. This proves Theorem~\ref{main}. For Theorem~\ref{trans} take $w=\lgx q/((1-\theta)L)$. If $\theta=0.09$ and $q\ge y^{57}$, then $w\ge57/0.91>62.4$, so either the linear tests or I apply. For the second assertion $q\ge y^{200/\theta}$ ensures $w\ge200/\theta$ and II applies. In each case $y^{-2w}=q^{-2/(1-\theta)}$.
+\newpage
+\sect{7. A sharp obstruction to reusing the first point}
+The tensor argument uses two inputs. Could one supply many different fractions from just one pair $(x,y)$? The following degree count applies to arbitrary rational functions on the curve. In particular it treats simultaneous projections from any number of grid points.
+
+Let $k\ge3$ be odd, $h=(k-1)/2$, $P_k(T)=\prod_{i=-h}^h(T-i)$ and let $C_k$ be the normalization of $P_k(X)=4P_k(Y)$. As in Section 1 the leading form is irreducible over $\Q$ since $(4^{1/k})^{(k+1)/2}/2=2^{1/k}$, and a smooth rational grid point gives absolute irreducibility. There are $k$ simple points at infinity.
+
+\begin{lemma}\label{limit}
+Let $f_1,\ldots,f_s$ be rational functions on $C_k$ regular at infinity with pole divisors of degrees $\delta_1,\ldots,\delta_s$. Let $F$ be a polynomial of total degree at most $d$ in $X,Y$ and degree at most $e_i$ in each extra variable $T_i$. Suppose
+\[
+                  z^d F(X,Y,f_1,\ldots,f_s)
+\]
+has order at least $r$ at every infinity, where $z=1/Y$. Unless the substituted function vanishes identically,
+\[
+                            k(r-d)\le\sum_i e_i\delta_i .
+\]
+\end{lemma}
+\begin{proof}
+For $r>d$ there are at least $k(r-d)$ zeros counted with multiplicities at infinity. The finite poles have total degree at most $\sum_i e_i\delta_i$. A nonzero rational function has equal degrees of zeros and poles. The case $r\le d$ is immediate.
+\end{proof}
+
+For each grid point $(i,j)$ the function $\tau_{ij}=(X-i)/(Y-j)$ has degree $k-1$. Indeed $Y=j$ gives $k$ simple points, with cancellation at $(i,j)$ alone. Thus any construction using only these fractions with total separate degree $E=\sum e_i$ gives an identity if
+\[
+                          r>d+(1-1/k)E.
+\]
+This is precisely the strict gain one would seek if each denominator were charged the leading height exponent $1-1/k$ and all decay came from contact at infinity. It rules out that strategy even if all $k^2$ projections are used together.
+
+\subh{Equality can occur}
+Fix $j$ and take all $k$ projections with that denominator. Lagrange interpolation of the constant polynomial 1 gives
+\begin{equation}\label{lagrange}
+     \sum_{i=-h}^h\frac{1}{P_k'(i)}
+                        \prod_{a\ne i}\tau_{aj}
+                   =\frac{1}{(Y-j)^{k-1}} .
+\end{equation}
+Here $d=0$, all $k$ separate degrees are 1 and $r=k-1$. The bound in Lemma~\ref{limit} is sharp.
+
+\newpage
+\subh{The corresponding denominator identity}
+At a positive integral solution put $b=y-j$, $g_i=\gcd(x-i,b)$ and $q_i=b/g_i$. There is an integer $D_j$ such that
+\[
+               \prod_i q_i=\frac{b^{k-1}}{D_j},
+        \qquad D_j=\frac{\prod_i g_i}{b}\ \mid\ (k-1)! .
+\]
+Indeed $b\mid P_k(x)$, so $b\mid\prod_i g_i$ by taking valuations. Multiplying \eqref{lagrange} by $(k-1)!\prod_i q_i$ gives an integer since $|P_k'(i)|=(h+i)!(h-i)!$ divides $(k-1)!$. This integer is $(k-1)!/D_j$.
+
+At nine, this says the product of the nine reduced denominators in any such column is exactly $(y-j)^8$ divided by a divisor of $40320$. This calculation illustrates why an improvement in the leading power from all nine projections at once is unavailable. It leaves open arguments that extract additional information from individual prime valuations or from the equality case.
+
+\sect{8. Scope and verification}
+The proof concerns quotient four at length nine. It does not resolve existence of one large pair. Theorem~\ref{trans} cannot be applied to the solution's own slope, since its denominator is at most $y$. The finite exclusion uses the quadratic expansion from \cite{Q} and its code as bundled in \cite{S}. The comparison of heights uses \cite{Hab}. The all-height proof at seven in \cite{S} is motivation, and is not a premise of either theorem here.
+
+The new calculations are the length-nine upper bands and the finite interpolation systems. The third rank calculation, \texttt{cross.cpp}, uses power-basis coordinates modulo 1009, where $T^9-4$ has no root. This independently checks the augmented ranks with a different series recursion, column order and elimination routine. Section 6 uses no rank tests. All numerical inequalities in the rank table use integer or rational arithmetic. The files include regeneration commands, an audit of the transcripts and the LaTeX source. The computational checks do not formalize the geometric or analytic arguments. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Hab} P. Habegger, \href{https://arxiv.org/abs/1608.04206}{\emph{Quasi-equivalence of Heights and Runge's Theorem}}, Theorem 1, 2016.
+\bibitem{Q} Erd\H os 686 project, \project{part64/Quadratic-Recovery.tex}{\emph{Part LXIV. Quadratic recovery and explicit exclusions}}, Sections 2--3.
+\bibitem{S} Erd\H os 686 project, \project{part70/Erdos686-Septic.tex}{\emph{Part LXX. At most one disjoint quotient-four pair at length seven}} and \project{part70/verify686.py}{the associated interval programs}. The project references use commit \texttt{98a570233f88}.
+\end{thebibliography}
+\end{document}

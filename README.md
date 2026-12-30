@@ -4,6 +4,12 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**29 December 2026 · Part LXXI · At most one disjoint quotient-four pair at length nine** [Research draft (PDF)](lengths/part71/Erdos686-Nonic.pdf) · [LaTeX](lengths/part71/Erdos686-Nonic.tex) · [Verification instructions and results](lengths/part71/)
+
+The draft proposes an all-height upper bound of one at length nine. The finite calculation excludes every pair whose earlier centre $y=n+5$ satisfies $y\le 2^{16\,777\,216}$. Above that cutoff the argument compares two hypothetical points using interpolation on the product of curves and a tangential derivative. **One larger solution remains possible.** The proof awaits independent review.
+
+The [audit](lengths/part71/audit.txt) covers 43 height intervals and 37 interpolation systems. A second implementation checks the large fractions with exact ninth powers. The manuscript also gives a conditional rational approximation bound and a sharp limit on using many projections of a single point.
+
 **29 December 2026 · Part LXX · Can there be two quotient-four solutions at length seven?** [Research draft (PDF)](lengths/part70/Erdos686-Septic.pdf) · [LaTeX](lengths/part70/Erdos686-Septic.tex) · [Verification instructions and results](lengths/part70/)
 
 The draft proposes that **at most one** positive disjoint pair of length-seven blocks has product ratio four, across all heights. For each odd $k\ge 7$ it also gives an upper bound of one among pairs whose earlier centre $y$ satisfies $\log y\ge k^{240}$, using the natural logarithm. The argument compares two hypothetical solutions. **One isolated solution remains possible.** The proofs await independent review.
