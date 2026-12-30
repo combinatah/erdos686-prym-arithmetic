@@ -4,6 +4,12 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**30 December 2026 · Part LXXIII · A larger exclusion at length nine and the critical approximation exponent** [Research draft (PDF)](lengths/part73/Critical-Exponent.pdf) · [LaTeX](lengths/part73/Critical-Exponent.tex) · [Reproduction instructions](lengths/part73/)
+
+At length nine, **every disjoint pair with earlier centre $y=n+5\le 2^{134217728}$ is excluded** by the finite portion of Part LXXI and [eleven new intervals](lengths/part73/nine.txt). A remaining pair would have $\gcd(x,y)>y^{0.1093}$. For $p/q=x/y$ in lowest terms the primitive triple proportional to $(p^9,4q^9-p^9,4q^9)$ would satisfy $c>2^{268000}\operatorname{rad}(abc)^{37/36}$. This calculation uses no effective Roth or $abc$ theorem.
+
+The draft extends the length-nine bound $9T/N\le 9/4$ to **all** nonconstant rational functions over $\mathbb Q$ on the curve. The [rank computations](lengths/part73/ranks.txt) test 107,542,480 combinations of order and residue target class. A separate argument using the Alpöge–Anonymous–Claude effective Roth theorem reduces the upper height bound at every odd length. The upper bound remains far above the finite exclusion. **An isolated solution is still possible.** The arguments await independent review.
+
 **30 December 2026 · Part LXXII · What one isolated solution would force at seven and nine** [Research draft (PDF)](lengths/part72/Single-Point.pdf) · [LaTeX](lengths/part72/Single-Point.tex) · [Proof outline and reproducible checks](lengths/part72/)
 
 For a single pair above the earlier finite cutoffs, the draft constructs $k^2$ pairwise coprime divisors, one in each cross-block gcd. Each exceeds $y^{2/15}$ at seven or $y^{1/10}$ at nine, where $y$ is the earlier centre. Thus the earlier product needs at least 49 or 81 distinct primes respectively. The argument uses the product equation alone, independently of the proposed uniqueness bounds.

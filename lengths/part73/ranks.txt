@@ -1,0 +1,87 @@
+m7-4.bin 4 7 97f005b550119338e2ba74038f5d40f3184fc15f761ddbb7ce35376aa32a2e72
+m7-5.bin 4 3 87cd06c54a4a164c4467f4734bc937ae03a31926faabacd6fd7860f4b23cbf0b
+m7-6.bin 5 7 5c2a1fd38387d5f2057eff5872326df7014d00bb660b4b9086df530dcff73acf
+m7-7.bin 5 3 8cec39d23c6f58bb9ff419343203f8da581998af0dc1000dbcd68412809a7cc9
+m7-8.bin 6 7 c1b812c2f0ebde171830df78db63ed6cac17df2463d654ce037381f066263b3f
+m7-9.bin 6 3 e11938345470c23330d516ac2c68ba8771e11efe32e169927b76a788a8b198ad
+p 7 classes 120100
+m7-4.bin 16 18 18 hits 0
+m7-5.bin 20 23 22 hits 0
+m7-6.bin 24 27 27 hits 0
+m7-7.bin 28 32 31 hits 0
+m7-8.bin 32 36 36 hits 0
+m7-9.bin 36 41 40 hits 0
+PASS 7 4 rechecked 0 unresolved 0
+PASS 7 5 rechecked 0 unresolved 0
+PASS 7 6 rechecked 0 unresolved 0
+PASS 7 7 rechecked 0 unresolved 0
+PASS 7 8 rechecked 0 unresolved 0
+PASS 7 9 rechecked 0 unresolved 0
+m13-2.bin 4 16 88d224563124781b5a6f6dbd3497c283b709c637388ea1b482127b8a4a24d734
+m13-3.bin 4 12 0b240abe9e44c3265f7348d6dd7a29d54de29ec3a140fbb180aeacdbfeb692e8
+m13-10.bin 7 7 888007ab8e1044f55dc7b8150f91bb15fd3c120bb76b4e4c5ddb4984be00750d
+m13-11.bin 7 3 6ac6d1bef9d0146d97db981a5362e8ce81fe2b51bd8d98233e429c6dec9cf566
+m13-12.bin 8 7 0346a5fa62ecf9a0f8b81fd18eebbbcce6c1db199fcff3768710e6ebffd44a35
+m13-13.bin 8 3 bf2d64c1500832a5e8c3f11099dae6050d101534695037be555c891a2edff833
+m13-14.bin 9 7 65581b1a43336007e58d5f0024c7ab52a184e149141a36c64ce67b8a5d4a838d
+m13-15.bin 9 3 33289cbc702a01c6d80b471d12db1a83fa820c49dc6eca1b3ac61f5f5758d24b
+m13-16.bin 10 7 0e3abfe2873844e2279315d613b4dfaabef0c0e4c82f8c770c6365f1c1d0479b
+m13-17.bin 10 3 6b16ec901acad80819d2ded3f48e83b756189dc9603db9d91760e9f4dd7ac80b
+m13-18.bin 11 7 0699f87dc980e41d9cd39cbd1169c9d61f39c2d9e6dce5a2d4eae19dae327810
+m13-19.bin 11 3 c4f3a6fc46fc7ba0a12924d0ae0bfa77a9863da19df63c2f678f88e59d434cf0
+m13-20.bin 12 7 af49e8f31be0b7d536ff92719445d11590cad9f4cb77f677c9d68604294aff3b
+m13-21.bin 12 3 e30b81c4c84dcefe1ddc6d677d478fc408538d1e8c0872cc32c7b808449c4bbc
+m13-22.bin 13 7 a81d71506a7497484f309255ac7f223af63d363658485839d28c264f49d02d82
+m13-23.bin 13 3 f3f854ecdb51d2769377e235f0edb05992d66bcf89de41232dbe201baf1d93aa
+m13-24.bin 14 7 6e01b2ddbd481384db396635de696321699e2182d1a55b886123f32d3f0442a1
+m13-25.bin 14 3 903faf1d4c1cd943d209722f03b19641b1c9ab715bd680003944cddd75351289
+m13-26.bin 15 7 36df06edece69bd35218f44d4411ecaaf1fffc1270184bd86e9b105c6db42b00
+m13-27.bin 15 3 13690d5d5217983488552d10f9aac244c78318dbe08c918cc433f3c7fba2c0e1
+m13-28.bin 16 7 eca93ef34041d2b169e4eb53ae08c6ee6a90fa8474142d2fc418f030574c65b2
+m13-29.bin 16 3 a45746c77593dbbd5d03628b5d9f96d082e5df1ceca2a5557264fa145f1bb971
+p 13 classes 4855540
+m13-2.bin 8 9 9 hits 188
+m13-3.bin 12 14 13 hits 1
+m13-10.bin 40 45 45 hits 0
+m13-11.bin 44 50 49 hits 0
+m13-12.bin 48 54 54 hits 0
+m13-13.bin 52 59 58 hits 0
+m13-14.bin 56 63 63 hits 0
+m13-15.bin 60 68 67 hits 0
+m13-16.bin 64 72 72 hits 0
+m13-17.bin 68 77 76 hits 0
+m13-18.bin 72 81 81 hits 0
+m13-19.bin 76 86 85 hits 0
+m13-20.bin 80 90 90 hits 0
+m13-21.bin 84 95 94 hits 0
+m13-22.bin 88 99 99 hits 0
+m13-23.bin 92 104 103 hits 0
+m13-24.bin 96 108 108 hits 0
+m13-25.bin 100 113 112 hits 0
+m13-26.bin 104 117 117 hits 0
+m13-27.bin 108 122 121 hits 0
+m13-28.bin 112 126 126 hits 0
+m13-29.bin 116 131 130 hits 0
+PASS 13 2 rechecked 188 unresolved 0
+PASS 13 3 rechecked 1 unresolved 0
+PASS 13 10 rechecked 0 unresolved 0
+PASS 13 11 rechecked 0 unresolved 0
+PASS 13 12 rechecked 0 unresolved 0
+PASS 13 13 rechecked 0 unresolved 0
+PASS 13 14 rechecked 0 unresolved 0
+PASS 13 15 rechecked 0 unresolved 0
+PASS 13 16 rechecked 0 unresolved 0
+PASS 13 17 rechecked 0 unresolved 0
+PASS 13 18 rechecked 0 unresolved 0
+PASS 13 19 rechecked 0 unresolved 0
+PASS 13 20 rechecked 0 unresolved 0
+PASS 13 21 rechecked 0 unresolved 0
+PASS 13 22 rechecked 0 unresolved 0
+PASS 13 23 rechecked 0 unresolved 0
+PASS 13 24 rechecked 0 unresolved 0
+PASS 13 25 rechecked 0 unresolved 0
+PASS 13 26 rechecked 0 unresolved 0
+PASS 13 27 rechecked 0 unresolved 0
+PASS 13 28 rechecked 0 unresolved 0
+PASS 13 29 rechecked 0 unresolved 0
+PASS all 28 orders

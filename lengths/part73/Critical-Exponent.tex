@@ -1,0 +1,372 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs,fancyhdr,xcolor,hyperref}
+\geometry{margin=0.98in,headheight=15pt}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{sea}{HTML}{006257}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={A larger exclusion at length nine and the critical approximation exponent},pdfauthor={Research draft for Elijah Jasper}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ERD\H OS 686\enspace / \enspace QUOTIENT FOUR}
+\fancyhead[R]{\small\sffamily\color{ink} Part LXXIII \enspace / \enspace Research draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} Integral points and rational approximation}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\setlength{\parskip}{4pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lgx}{\log_2}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\subh}[1]{\subsection*{\color{sea}#1}}
+\newcommand{\snap}[2]{\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/47a1891d608869ddec41b0ad8969c2256d806140/lengths/#1}{#2}}
+\begin{document}
+{\color{ink}\LARGE\bfseries A larger exclusion at length nine and the\\[2pt] critical approximation exponent\par}
+\vspace{7pt}
+{\sffamily\color{sea} A test for one solution, an upper height bound and a sharp limit on fixed maps\par}
+\vspace{5pt}
+Take an odd integer $k=2h+1\ge3$. For $m,n\in\Z$ with $n\ge0$, $m\ge n+k$, write $x=m+h+1$, $y=n+h+1$ and
+\[
+ B_k(T)=\prod_{i=-h}^h(T-i),\qquad B_k(x)=4B_k(y).
+ \tag{1}\label{eq}
+\]
+All bounds concern this quotient-four equation. No second solution is assumed.
+
+\begin{thm}\label{nine}
+At length nine every solution of \eqref{eq} satisfies
+\[
+     \boxed{\quad y>2^{134\,217\,728},\qquad \gcd(x,y)>y^{0.1093}.\quad}
+\]
+Write $x/y=p/q$ in lowest terms. The primitive positive triple $(a,b,c)$ proportional to $(p^9,4q^9-p^9,4q^9)$ satisfies
+\[
+                 c>2^{268000}\rad(abc)^{37/36}.
+\]
+\end{thm}
+The previous finite test \cite{P71} ends at $\lgx y=2^{24}$. Sections 1--2 exclude every real height in the next range through $\lgx y=2^{27}$ by exact integer comparisons. The extension and the radical inequality use no effective $abc$ or Roth theorem.
+
+\begin{thm}\label{cap}
+With the external effective Roth theorem \cite{AAC}, every solution at odd length satisfies $\ln(2y)<2^{B_k^*}$, with $B_k^*$ in Section 3. At seven and nine the old exponents in \cite{P56} divided by the new exponents exceed 9,886 and 126 respectively.
+\end{thm}
+
+\begin{thm}\label{maps}
+On the length-nine curve the ratio of contact order to degree is at most $1/4$ for \emph{every} nonconstant rational function over $\Q$ at the real point at infinity. The slope attains the bound. Thus the largest approximation exponent obtained from these two invariants is $9/4$.
+\end{thm}
+
+The gap between the lower and upper height bounds is enormous. The existence of one isolated solution remains unresolved.
+
+{\footnotesize\color{sea} AI-assisted research for Elijah Jasper. The arguments await independent review.}
+
+\newpage
+\sect{1. A lower bound on the central gcd}
+In this section $k=9$, $B=B_9$, $\lambda=4^{1/9}$, $g=\gcd(x,y)$ and $L=\lgx y$. The product of each opposite pair of ratios exceeds $(x/y)^2$. Thus $1<x/y<\lambda<5/4$. With $t=x/y$ and $y\ge32$ we have
+\[
+ 9\ln(\lambda/t)=\sum_{i=1}^4\ln\left(1+\frac{(1-t^{-2})i^2}{y^2-i^2}\right)
+ \le \frac{30}{y^2-16},\qquad 0<\lambda-t<8/y^2 .
+\]
+Write $G_{ij}=\gcd(x-i,y-j)$. Let $S$ consist of the sixteen grid positions with exactly one coordinate zero and the other in $\{\pm1,\ldots,\pm4\}$. Since $y\mid B(x)$ and $x\mid4B(y)$, removing the central factors gives
+\[
+      \frac{y^2}{4g^2}<\frac{xy}{4g^2}\le\prod_{(i,j)\in S}G_{ij}.
+      \tag{2}\label{lower}
+\]
+Indeed $y/g$ divides $\prod_{i\ne0}G_{i0}$, while $x/g$ divides $4\prod_{j\ne0}G_{0j}$, as is seen at each prime.
+
+\begin{lem}\label{contact}
+For each row of the following table, if $L\ge L_0$, then $g>y^\sigma$.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$L_0$ & $D$ & $t_0$ & $J$ & $N-8t_0$ & Surplus & $\sigma$\\
+\midrule
+$2^{24}$&794&444&3,720,000&10&5,866,032&0.1000\\
+$2^{27}$&2670&1499&29,800,000&12&873,976&0.1093\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lem}
+We refine the construction of \cite{P72} by using even polynomials. Negation pairs all sixteen conditions and forces an even resultant. The latter fact doubles the logarithmic size allowed for the coefficients.
+
+\subh{Local expansions}
+Set $\mathcal F=B(X)-4B(Y)$. At $(i,j)\in S$ put $X=i+840u$, $Y=j+58800v$. Dividing the equation by $840 B'(i)$ yields
+\[
+ u\prod_{a\ne i}\left(1+\frac{840u}{i-a}\right)
+ =280\frac{B'(j)}{B'(i)}v
+ \prod_{b\ne j}\left(1+\frac{58800v}{j-b}\right).
+\]
+The coefficients are integral since $|B'(i)|=8!/\binom8{4+i}$ and exactly one index is zero. The linear coefficient in $u$ on the left is 1, so the branch $u(v)$ through the origin has integral coefficients.
+
+\newpage
+For $|X-i|=1/8$ and $|Y-j|\le1/8960$, use $4|B'(j)/B'(i)|\le280$ and
+\[
+  \tfrac18(7/8)^8>\tfrac1{32}(33/32)^8 .
+\]
+Rouch\'e's theorem gives a unique simple root in that disk, hence an analytic branch. Since $58800\cdot8960<2^{29}$ and $|X|,|Y|<5$, the coefficient of $v^r$ in any monomial of degree at most $D$ has absolute value at most $2^{3D+29r}$ by Cauchy's inequality.
+
+\subh{Even interpolation and nonvanishing}
+Use $X^aY^b$ with $a<9$, $a+b\le D$ even. There are $N=9D/2-11$ such monomials. Give each a coefficient in $\{0,\ldots,2^J-1\}$. Impose orders $0$ through $t_0-1$ at one representative of each of the eight sign pairs. Each row at order $r$ takes fewer than $2^{J+16+3D+29r}$ integer values since $3N<2^{16}$. The surplus column is the positive difference in
+\[
+        (N-8t_0)J>(16+3D)8t_0+116t_0(t_0-1).
+\]
+Two choices have identical rows. Their difference $H$ is nonzero, has coefficient sum in absolute value below $2^{J+14}$, and vanishes to order at least $t_0$ on the curve at every point of $S$ by symmetry.
+
+The leading form $X^9-4Y^9$ is irreducible over $\Q$ since $\lambda^5/2=2^{1/9}$. Hence $\mathcal F$ is irreducible, and $\deg_X H<9$ ensures $R(Y)=\operatorname{Res}_X(\mathcal F,H)\ne0$. It is even by the monic root formula since negating $Y$ negates all roots in $X$ and $H(-X,-Y)=H(X,Y)$. In the Sylvester determinant the sum of absolute coefficients is bounded by the product of the row norms, so
+\[
+ \|R\|_1\le 8500^D 2^{9(J+14)}<2^{2L_0}.
+\]
+Here $\|\mathcal F\|_1\le8500$. If $H(x,y)=0$, the nonzero integer $y$ is a root of $R$, forcing $y^2$ to divide its lowest nonzero coefficient. This is impossible.
+
+\subh{Divisibility}
+Put $\Gamma_{ij}=G_{ij}/\gcd(G_{ij},840^2)$. Distinct cells have coprime $\Gamma_{ij}$, since any prime retained had a power greater than 8 dividing the two corresponding entries. If $\ell^a\mid\Gamma_{ij}$, $a>0$, both scaled coordinates belong to $\ell^a\Z_\ell$ since $58800\mid840^2$. The series converges there and gives the actual $u$, by uniqueness since the divided difference of the left side is a unit. Thus $\Gamma_{ij}^{t_0}\mid H(x,y)$. Combining \eqref{lower}, $840^2<2^{20}$ and $|H(x,y)|<2^{J+14+D} y^D$ yields
+\[
+   \lgx g>\left(1-\frac{D+0.23}{2t_0}\right)L-161>\sigma L,
+\]
+using $J+14+D<0.23L_0$. This proves Lemma~\ref{contact}.\hfill$\square$
+
+\newpage
+\sect{2. The length-nine exclusion}
+\subh{Covering the next eleven intervals}
+The finite calculation in \cite[Section 2]{P71} excludes $L\le2^{24}$. We give a separate verification for $2^{24}\le L\le 2^{27}$. Suppose $i\le L\le j$ in this range. By Lemma~\ref{contact}, $q=y/g<y^{9/10}$. We need two independent integer rows $(v,w)$, each with
+\[
+       16|v|<2^{\lfloor11i/10\rfloor},\qquad
+       2|v\lambda+w|<2^{-\lceil9j/10\rceil}.
+       \tag{3}\label{band}
+\]
+Indeed the integer $vp+wq$ has absolute value at most
+\[
+       q\,|v\lambda+w|+8q\,|v|/y^2<\tfrac12+\tfrac12=1.
+\]
+The two rows would then annihilate the nonzero column $(p,q)^{\top}$, an impossibility.
+
+For the list of intervals the program starts at $i=2^{24}$ and takes $j=\min(\lfloor1.21i\rfloor,2^{27})$ as proposed by the machine, reusing $j$ as the next $i$. Only coverage and the integer inequalities matter. The program \texttt{nine.cjs} computes $A$ such that
+\[
+        (A-1)2^{-n}<\lambda<(A+1)2^{-n},\qquad n=241\,592\,376.
+\]
+It verifies this by directed rounding of ninth powers, once by three squarings and a multiplication and again by two cubings. To prove the lower endpoint has ninth power below four, every product rounds up. For the upper endpoint every product rounds down. The two precisions are $n+36$ and $n+24$ binary places. For each pair of rows the full check uses determinant $\pm1$ and the first inequality of \eqref{band} together with
+\[
+       2(|vA+w2^n|+|v|)<2^{n-\lceil9j/10\rceil}.
+\]
+This implies the second inequality of \eqref{band} for every root in the bracket. Floating-point reduction only suggests rows. The transcript records low limbs for comparison and the program regenerates the full integers.
+
+\subh{An exceptional sum}
+By the second row of Lemma~\ref{contact}, $q<y^{1-0.1093}$. Write $\Delta=4q^9-p^9>0$. The slope estimate gives
+\[
+ \Delta<8\cdot9\cdot(5/4)^8q^9/y^2<2^{15}q^9/y^2.
+\]
+In fact the leading constant is below $2^9$. Divide $(p^9,\Delta,4q^9)$ by $\gcd(p^9,4)$ to obtain $(a,b,c)$. Then $c\ge q^9$ and $\rad(abc)\le 2pq\Delta<2^{16}q^{11}/y^2$. Thus
+\[
+ \lgx\frac{c}{\rad(abc)^{37/36}}>
+ \frac{83\cdot0.1093-9}{36}L-\frac{37\cdot16}{36}>268000 .
+\]
+This proves Theorem~\ref{nine}. \hfill$\square$
+
+\newpage
+\sect{3. Applying effective Roth at the critical exponent}
+Let $u\ge1$ be integral and define
+\[
+    E(k,u)=2^{64}u^6\big(\lfloor\lgx(ku)\rfloor+2\big)^5.
+\]
+The external theorem \cite{AAC} has the following form. For an integer polynomial irreducible over $\Q$ of degree $k\ge2$, coefficient absolute sum $s$, real root $\alpha$, and integers $P,Q$ with $Q>0$,
+\[
+ \ln Q\ge (1+\ln s)2^{E(k,u)}
+ \quad\Longrightarrow\quad
+ |\alpha-P/Q|>Q^{-2-1/u}.
+ \tag{4}\label{roth}
+\]
+This uses $n=u-1$ in the published statement. We apply it also after a change of coordinates depending on the hypothetical solution, with the new coefficient sum included.
+
+\begin{thm}\label{actual}
+Put $u=(k-1)/2$. Then Theorem~\ref{cap} holds with
+\[
+ B_k^*=2E(k,u)+32+8\lceil\lgx k\rceil .
+\]
+When $k^2-12a^2=1$ for an integer $a>0$, one may instead take
+\[
+       B_k^*= E(k,\lceil(k-2)/4\rceil)+6 .
+\]
+\end{thm}
+\subh{Two height estimates}
+Use $d=1$, $U=y$, $V=x$ in general. For the displayed Pell condition one may take $d=2$, $U=y^2-a^2$, $V=x^2-a^2$. Write
+\[
+     \alpha=4^{d/k},\quad t=V/U=p/q,\quad
+     L=\lgx U,\quad \ell=\lgx(2k),\quad W=23k\sqrt{L\ell}.
+\]
+The fraction is in lowest terms with $q>0$. Part XLV \cite{P45}, using Habegger \cite{Hab}, gives for $U\ge2k^2$
+\[
+ \left|\lgx q-(1-d/k)L\right|\le W,\qquad
+ 1<t<\alpha<2,\qquad 0<\alpha-t\le 2\cdot4^d k^5\,2^{-2L}.
+ \tag{5}\label{ht}
+\]
+For clarity, the polynomial $G$ is $B_k$ for $d=1$ and $(T+a^2)\prod_{i=1}^h(T+a^2-i^2)^2$ for $d=2$. In both cases $G(V)=4^d G(U)$, the roots sum to zero, and zero has multiplicity $d$. Applying Habegger to $(G(tU)-4^dG(U))/U^d$ of partial degrees $k,k-d$ gives the first estimate. The second follows by expanding $\ln(G(U)/U^k)$ after cancelling the linear term. The proof and the coefficient bound are in \cite{P45}. If $U<2k^2$ the claimed bound is immediate.
+
+\newpage
+\subh{An integral fractional linear transformation}
+Take $d=1$, $\mu=2+1/u=2k/(k-1)$ and $E=E(k,u)$. The powers of $U$ in $|\alpha-t|q^\mu$ cancel exactly. To absorb the error $W$, suppose
+\[
+  L\ge2^{2E+32}k^8,\qquad
+  S=\lceil128 k^2\sqrt{L\ell}\rceil,\qquad D=2^S .
+\]
+The elementary bounds $\ell\le k$, $k\ge3$ and $\sqrt L\ge2^{E+16}k^4$ give
+\[
+    W\le L/16,\qquad k(S+4)\le L/16,\qquad
+    4kS\,2^E<L/5.
+\]
+By Dirichlet approximation choose coprime integers $c,d_0$ with $1\le c\le D$, $|c\alpha+d_0|\le1/D$, $|d_0|\le 3D$. Complete this row to a unimodular matrix with first row $(a,b)$ of absolute entries at most $4D$ by taking $ad_0\equiv1\bmod c$ and $|a|\le c$. Write $M(z)=(az+b)/(cz+d_0)$.
+
+Since $\alpha$ is an algebraic integer of degree $k$, taking the norm gives $s_0=|c\alpha+d_0|\ge(5D)^{1-k}$. Equation \eqref{ht} gives $c|\alpha-t|<s_0/2$, so $s_0/2<v=|ct+d_0|<2s_0$. The reduced denominator of $M(t)$ is $Q=qv$ and $\lgx Q>L/3$, since $\lgx q\ge(1-1/k)L-W$. Thus $\ln Q>L/5$.
+The determinant identity gives
+\[
+   |M(\alpha)-M(t)|Q^\mu
+      =|\alpha-t|q^\mu \frac{v^{\mu-1}}{s_0}
+      \le 2|\alpha-t|q^\mu(2/D)^{1/u}.
+\]
+Its binary logarithm is at most
+\[
+      4+5\lgx k+3W+(1-S)/u<0.
+\]
+Indeed $S/u\ge256k\sqrt{L\ell}$. On the other hand, $M(\alpha)$ is a root of
+\[
+        (d_0 Z-b)^k-4(a-cZ)^k .
+\]
+Its degree is $k$ by invertibility and the degree of $\alpha$. The polynomial is therefore irreducible over $\Q$, and its coefficient sum in absolute value is at most $5(8D)^k$. Thus $1+\ln s<4kS$, and \eqref{roth} contradicts the last strict upper bound. This proves $L<2^{2E+32} k^8$. Converting to $\ln(2y)$ gives the asserted bound, since $(1+L)\ln2<L$ for $L\ge3$.
+
+\newpage
+\subh{The Pell lengths}
+Here $k\ge7$. Set $d=2$, $u=\lceil(k-2)/4\rceil$, $\mu=2+1/u$, $E=E(k,u)$. Since $k$ is odd,
+\[
+    2-\mu(1-2/k)=\frac{4u-k+2}{ku}\ge\frac1{ku}.
+\]
+If $L\ge2^{E+6}$, then $L/(ku)>3W+5+5\lgx k$ and $W<L/8$. For example $\sqrt L>256 k^4$ follows from $E\ge 2^{64}(\lfloor\lgx k\rfloor+2)^5$, and $\ell\le k$ suffices. Equation \eqref{ht} now yields $|\alpha-t|q^\mu<1$ and $\lgx q>L/2$. Thus $\ln q>(1+\ln17)2^E$, contrary to \eqref{roth} for $Z^k-16$, which is irreducible as $(k,4)=1$. Since $U\ge 2y$ when $U\ge2k^2$, this proves Theorem~\ref{actual}. \hfill$\square$
+
+\subh{Size of the change}
+For $Y=2y$, Part LVI \cite{P56} gives $\ln Y<2^{A_k}$ with $A_k=E(k,k)+4$. Here are the integer parts of the ratios of the exponents. Both old and new bounds are vastly larger than the verified finite range.
+\begin{center}
+\begin{tabular}{@{}rcrr@{}}
+\toprule
+$k$ & Input & $u$ & $\lfloor A_k/B_k^*\rfloor$\\
+\midrule
+7 & centre & 3 & 174\\
+7 & shifted squares & 2 & 9,886\\
+9 & centre & 4 & 126\\
+11 & centre & 5 & 110\\
+97 & shifted squares & 24 & 8,914\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every odd $k\ge3$ the centre version improves the exponent by a factor exceeding 32. Indeed $A_k\ge E(k,u)(k/u)^6$, and $(k/u)^6=64(1+1/(k-1))^6\ge64+384/(k-1)$. The excess $384E(k,u)/(k-1)$ exceeds $32(32+8\lceil\lgx k\rceil)$ since $E(k,u)\ge2^{64}u^6$.
+
+The distinction between a fixed and a varying fractional linear transformation is important here. The transformation changes no contact order. Its size is chosen to offset the square-root error in the height estimate. Paying for its coefficients in \eqref{roth} accounts for the factor 2 before $E(k,u)$ in the general bound.
+
+\newpage
+\sect{4. The degree bound for an arbitrary target}
+Here $k=9$ again. Write $C$ for the smooth projective plane curve $B(X)=4B(Y)$, with affine coordinates $X,Y$. For $\alpha^9=4$ let $I_\alpha=[\alpha:1:0]$. The real root is $\lambda$. For a nonconstant $f\in\Q(C)$ write $N=\deg f$ and $T$ for its ramification index at $I_\lambda$. After inversion if necessary, this is the order of $f-f(I_\lambda)$.
+
+We prove $9T\le9N/4$ without restricting the residue $f(I_\lambda)\in\Q(\lambda)$. The approach follows Julsgaard's septic argument \cite[Theorem 10.6]{Jul} and the special targets of \cite[Section 6]{P72}. The power basis of $\Q(\lambda)$ now has nine elements. The calculation below tests all residue classes required for an arbitrary target.
+
+\subh{Geometric reduction}
+Smoothness is as in \cite{P72}. The finite check there obtains rank 64 for multiplication by $\mathcal F$ in the quotient by $B'(X),B'(Y)$ modulo 1009. This proves nonvanishing of the corresponding determinant in characteristic zero, ruling out affine singularities. The infinity points are simple. Hence $C$ has genus 28. The sign involution $\iota(X,Y)=(-X,-Y)$ fixes the origin and the nine infinities. Riemann--Hurwitz gives genus 12 for the quotient $D$.
+
+Suppose $N<4T$. A rational target is impossible since $f-f(I_\lambda)$ would have at least $9T$ zeros. The difference $f-f\circ\iota$ vanishes to order at least $T$ at all nine conjugates and has pole degree at most $2N<9T$. Thus $f$ descends to $D$. Denote its degree there by $d=N/2$ and its common contact order at the nine infinity images by $e=T/2$. We obtain
+\[
+                 d\le4e-1,\qquad 9(e-1)\le22+2d,\qquad e\le29.
+\]
+If $e=1$ the map on $C$ has degree at most six. A general fibre would consist of at most six distinct points. These impose independent conditions on canonical sections, which are cut out by sextics, since for each point a product of lines through the other points can be chosen nonzero there and completed to degree six. This contradicts Riemann--Roch for a moving fibre. It remains to exclude $2\le e\le29$.
+
+Finally $X/Y$ has degree eight, since the pencil of lines through the origin has that one base point on $C$ of multiplicity one. The expansion on the next page gives $T=2$, so equality is attained.
+
+\newpage
+\subh{A matrix linear in the target}
+Let $z=1/Y$ near $I_\alpha$, and write $X=H_\alpha(z)/z$. The even series satisfies
+\[
+ \sum_{j=0}^4 a_jz^{2j}(H_\alpha^{9-2j}-4)=0,\qquad
+ (a_0,\ldots,a_4)=(1,-30,273,-820,576).
+\]
+Thus $H_\alpha=\alpha+\tfrac{10}{3}(\alpha^{-1}-\alpha)z^2+O(z^4)$. Higher coefficients follow recursively by dividing by $9\alpha^8=36/\alpha$.
+
+Fix $e$, and set
+\[
+ l=4e+\lfloor e/2\rfloor,\quad m=\max(4,\lceil(l+11)/9\rceil),
+ \qquad b=9m-11-l .
+\]
+We also use $l=4e$ in two additional tests. Let $D_\infty$ be the sum of the nine infinity images on $D$. Its pullback is twice the infinity divisor on $C$. Subtract $b$ distinct images of nonzero rational grid points from $mD_\infty$ to form a divisor $E_0$. The space before subtraction has dimension $9m-11$ by Riemann--Roch. Its basis on $C$ consists of the even monomials
+\[
+             X^aY^c,\qquad 0\le a\le8,\quad a+c\le2m,\quad a+c\text{ even}.
+\]
+They have the required pole bound, are invariant, and are linearly independent by the monic relation in $X$. The count gives the assertion. The program chooses the $b$ point conditions to be independent modulo the test prime, hence also over $\Q$, giving $\dim L(E_0)=l$.
+
+The jet matrix $J$ of a basis of $L(E_0)$ consists of the first $e$ even coefficients after multiplication by $z^{2m}$ and substitution of the series. Each coefficient has nine rational coordinates in the power basis of $\Q(\lambda)$, giving $9e$ rows. The program checks column rank $l$ modulo the chosen prime. For $\beta=f(I_\lambda)$ let $M_\beta$ act by multiplication by $\beta$ separately on each group of nine coordinates.
+
+For every $V\in L(E_0-(f)_\infty)$ we have $U=fV\in L(E_0)$ and $JU=M_\beta JV$ in basis coordinates. Indeed $z^{2m}V$ is regular and $f-\beta$ vanishes to order $2e$ on $C$. This supplies a space of pairs of dimension at least $l-d$ since the pole conditions cost at most $d$. In particular
+\[
+           \operatorname{rank}[J,\,-M_\beta J]\le l+4e-1 .
+           \tag{6}\label{rank}
+\]
+This is the necessary inequality tested below.
+
+\newpage
+\subh{Reduction and exhaustive enumeration}
+We use $p=7$ for $4\le e\le9$ and $p=13$ otherwise. The polynomial $T^9-4$ is irreducible modulo both primes. Indeed any root has multiplicative order divisible by 27 since $4$ has order 3 or 6 respectively. Each $p$ has order 9 modulo 27. Thus the residue algebra $K$ is a field of degree nine. We only reduce jet and evaluation matrices. No smoothness assertion in characteristic seven is needed.
+
+Subtract the rational constant coordinate of $\beta$ and scale by a rational so that its eight other coordinates are integral and primitive. This affine change preserves degree and contact. The residue is now outside $\mathbb F_p$. All needed matrices are integral at $p$ since the series denominators and chosen evaluation pivots are units there. Consequently \eqref{rank} must still hold after reduction. It is invariant under fractional linear transformations of the residue target over $\mathbb F_p$, by changing the two sections by the corresponding invertible linear substitution. The denominator is a unit in $K$.
+
+Every such target is a ratio $u(\alpha)/v(\alpha)$ for polynomials of degree at most four. There are ten unknown coefficients and nine linear conditions, and no nonzero solution can have $v=0$. Cancel common factors, then row reduce the two polynomials to monic degrees $4\ge r>s\ge0$ with $[T^s]u=0$. This gives exactly one representative per orbit. Indeed equality of two such ratios after a fractional linear substitution gives a polynomial identity since the cross product has degree at most eight. Coprimality then identifies the two row spaces. The action is free since no nonconstant element of $K$ has degree two. Thus there are $(p^9-p)/(p^3-p)$ orbits.
+
+Project the second block in \eqref{rank} to the cokernel of $J$. The resulting $(9e-l)\times l$ matrix is a linear combination of eight precomputed matrices. Its rank must be less than $4e$.
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$p$ & Orders & Targets per order & Rank below $4e$ & After second test\\
+\midrule
+7 & $4$--$9$ &120,100 &0&0\\
+13 & 2 &4,855,540 &188&0\\
+13 & 3 &4,855,540 &1&0\\
+13 & $10$--$29$ &4,855,540 &0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 189 possibilities were checked again with $l=4e$ and a second choice of point conditions. All have rank $4e$ there. The program additionally recomputes both ranks for these cases with unprojected pairs and explicit evaluation rows. This exhausts $107\,542\,480$ combinations of order and target class and proves Theorem~\ref{maps}. \hfill$\square$
+
+\newpage
+\sect{5. The radical test and its limits}
+Let $t=X/Y$ on $C$. For a nonconstant map of degree $N$ with irrational value at the real infinity, the leading logarithmic height on the branch is $(N/9)\lgx y$ by the height comparison \cite{Hab}, applied to its relation with $Y$. The order of the difference from its limiting value is $T$. Theorem~\ref{maps} therefore bounds the exponent from this comparison by $9/4$ for all fixed rational functions over $\Q$. Theorem~\ref{actual} uses the slope at that exponent. A sharper argument could use arithmetic beyond these two invariants.
+
+\subh{Why the points at infinity matter}
+Following the reduced-fibre count in the explicit treatment of Elkies's inequality \cite{Elk}, take $F=t^9/4$ of degree 72. The zero and pole fibres each consist of eight distinct points. In the fibre of 1 the nine infinities have multiplicity two. For each $\alpha^9=4$ the residual points on $X=\alpha Y$ come from the cubic in $w=Y^2$
+\[
+ -30(\alpha^7-4)w^3+273(\alpha^5-4)w^2
+       -820(\alpha^3-4)w+576(\alpha-4)=0 .
+\]
+Its leading and constant terms are nonzero. Its discriminant in the power basis modulo 13 is $(7,4,12,4,1,9,1,9,9)$, so all roots are distinct. There are 54 such points. Thus the full reduced divisor has degree $8+8+9+54=79$, greater than 72. This particular map does not give a strict saving by the full count. For our integral points the nine infinities do not occur at finite primes in projective coordinates $[x:y:1]$. The elementary bound in Section 2 realises the saving directly. Its leading radical-to-height ratio, using \eqref{ht}, is at most
+\[
+ \frac{11(8/9)-2}{9(8/9)}=\frac{70}{72}.
+\]
+This count motivates the estimate. The explicit constants in Theorem~\ref{nine} come from the arithmetic inequalities.
+
+\subh{A concrete sufficient condition}
+Let $K_\epsilon$ be the least multiplier in $c\le K_\epsilon\rad(abc)^{1+\epsilon}$ for all primitive positive $a+b=c$. Theorem~\ref{nine} would exclude length nine if
+\[
+        K_{1/36}^{36}\le 2^{9\,648\,000}.
+\]
+The optimal-multiplier theorem in the OpenAI work \cite{OAI} makes this a comparison of computable rational numbers. It gives no practical evaluation here. The supplied general cutoff is much larger. It would also suffice to establish the corresponding bound for the special triples in Theorem~\ref{nine}. No such bound is established in this paper.
+
+\newpage
+\sect{6. Verification record and remaining questions}
+The length-nine interval extension relies on the finite calculation of \cite{P71} only for the earlier range. It does not use that draft's uniqueness argument. The new interpolation proof and interval test are in Sections 1--2. The height cap imports \cite{Hab,AAC}. The geometric result uses the characteristic-zero smoothness check from \cite{P72}. No claim of independent formal verification or priority is made.
+
+\texttt{constants.py} checks the interpolation arithmetic, height exponents in the table and residual discriminant. \texttt{nine.cjs} regenerates the integer rows and performs both bracket and determinant checks. \texttt{systems.py} constructs the jet matrices, \texttt{sieve.cpp} enumerates residue classes and \texttt{replay.py} runs the rank calculation. Instructions and transcripts are distributed with the source. The scripts check finite computations. They do not formally verify the mathematical arguments.
+
+Three questions remain. Can the radical estimate for the special ninth-power triples be reversed with a small enough constant? Can the extra congruences on those triples be used in a rational approximation bound that accounts for prime factors of the denominator? Can the interval exclusion be proved for a symbolic interval index instead of running through a finite list?
+
+\begin{thebibliography}{9}
+\bibitem{AAC} Alp\"oge--Anonymous--Claude, \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/EffectiveRoth.lean}{\emph{Effective Roth}, formal statement}, project 11. See A. V. Sutherland's \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{independent verification record}, section EffectiveRothProved. We import the statement, without a local rebuild of the proof.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}{\emph{The abc conjecture}}, December 2026. See the \href{https://math.mit.edu/~drew/abc/}{Family 383 verification record}, EffectiveABC, especially \texttt{primrec\_optimum} and \texttt{optimal\_multiplier}.
+\bibitem{Elk} Claude Fable 5.2 (Anthropic), \href{https://hexagonmath.org/pdf/2612.00908v1}{\emph{An explicit form of Elkies's radical inequality for algebraic points of curves}}, 9 December 2026, Theorem 1.1. Used for the comparison in Section 5.
+\bibitem{Hab} P. Habegger, \href{https://arxiv.org/abs/1608.04206}{\emph{Quasi-equivalence of Heights and Runge's Theorem}}, Theorem 1.
+\bibitem{Jul} T. Julsgaard, \href{https://aixiv.online/pdf/2612.03214}{\emph{Erd\H os's least common multiple problem for block lengths five and six}}, Section 10, especially Theorem 10.6.
+\bibitem{P45} Erd\H os 686 project, \snap{part45/Height-Separation.tex}{\emph{Part XLV. Height separation}}, section on the odd-length formula.
+\bibitem{P56} Erd\H os 686 project, \snap{part56/Effective-Exceptions.tex}{\emph{Part LVI. Effective exceptional-window bounds}}, Section 2.
+\bibitem{P71} Erd\H os 686 project, \snap{part71/Erdos686-Nonic.tex}{\emph{Part LXXI. At most one disjoint quotient-four pair at length nine}}, Section 2.
+\bibitem{P72} Erd\H os 686 project, \snap{part72/Single-Point.tex}{\emph{Part LXXII. Arithmetic constraints on a single solution at lengths seven and nine}}, Sections 3, 4 and 6.
+\end{thebibliography}
+\end{document}
