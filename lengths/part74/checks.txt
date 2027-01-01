@@ -1,0 +1,17 @@
+k   short       long        lower rate  claimed
+ 7 0.154940834 0.064532454 0.161122512 0.1611
+ 9 0.152341628 0.060507679 0.209204753 0.2092
+11 0.147144011 0.055696467 0.236550016 0.2360
+13 0.141681249 0.052067778 0.244728040 0.2440
+15 0.142823996 0.052796512 0.260053095 0.2600
+41 0.145779508 0.054902162 0.301497609 0.3000
+grid 7 exception budget 93790 private lower exponent 0.961735707
+grid 9 exception budget 333310 private lower exponent 1.663659106
+simple 7 external lower exponent 0.116346298
+simple 9 external lower exponent 0.225981853
+tensor 9/4 row bound 2.862931488 column bound 3.496500000 coefficient constant 70
+tensor 41/20 row bound 2.200045644 column bound 2.354785714 coefficient constant 220
+tensor 41/20 row bound 2.404355977 column bound 3.211071428 coefficient constant 220
+grid 7 prime 100801 distinct-slope tests 49392 roots 2048 7438 9942 43545 55167 84221 100042
+grid 9 prime 110251 distinct-slope tests 233280 roots 16532 27502 32472 38013 44736 47725 61247 73254 99523
+PASS

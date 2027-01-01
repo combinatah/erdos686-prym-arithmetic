@@ -4,6 +4,12 @@ This repository records reproducible arithmetic calculations for the smooth proj
 
 ## Current status of quotient four
 
+**1 January 2027 · Part LXXIV · Primes outside the blocks and height comparisons across lengths** [Research draft (PDF)](lengths/part74/External-Primes.pdf) · [LaTeX](lengths/part74/External-Primes.tex) · [Proof dependencies and exact checks](lengths/part74/)
+
+At seven and nine the draft gives a condition on **one isolated representation**. For each of the 49 or 81 differences $(x-i)^k-4(y-j)^k$ there must be a squarefree divisor exceeding $y^{0.96}$ or $y^{1.66}$ respectively whose primes divide neither block and none of the other differences. This uses OpenAI's spectral height theorem, local calculations on a dihedral cover, and earlier project estimates. For odd $k\ge11$ with $\log y\ge3000k^4\log k$, the spectral argument and a geometric intersection proof give $k^2$ such divisors above $y^{k/100}$ with every contributing prime occurring exactly once.
+
+An independent Wronskian argument bounds the height ratio for two solutions at odd lengths with a common divisor. Combined with Part LX, it gives $O_\eta(T/\log T)$ **representations counted with multiplicity** for $T\le k<2T$ and $\log(2n+k+1)\ge T^\eta$ for any fixed $\eta>0$. [Exact checks](lengths/part74/checks.txt) cover six spectral estimates and 282,672 finite-field tests. **Impossibility remains open.** The proofs await independent review.
+
 **30 December 2026 · Part LXXIII · A larger exclusion at length nine and the critical approximation exponent** [Research draft (PDF)](lengths/part73/Critical-Exponent.pdf) · [LaTeX](lengths/part73/Critical-Exponent.tex) · [Reproduction instructions](lengths/part73/)
 
 At length nine, **every disjoint pair with earlier centre $y=n+5\le 2^{134217728}$ is excluded** by the finite portion of Part LXXI and [eleven new intervals](lengths/part73/nine.txt). A remaining pair would have $\gcd(x,y)>y^{0.1093}$. For $p/q=x/y$ in lowest terms the primitive triple proportional to $(p^9,4q^9-p^9,4q^9)$ would satisfy $c>2^{268000}\operatorname{rad}(abc)^{37/36}$. This calculation uses no effective Roth or $abc$ theorem.

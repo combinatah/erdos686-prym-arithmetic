@@ -1,0 +1,494 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs,fancyhdr,xcolor,hyperref}
+\geometry{margin=0.96in,headheight=15pt}
+\definecolor{ink}{HTML}{172E45}
+\definecolor{sea}{HTML}{00645E}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Primes outside the blocks and height comparisons across lengths},pdfauthor={Research draft for Elijah Jasper}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ERD\H OS 686\enspace / \enspace QUOTIENT FOUR}
+\fancyhead[R]{\small\sffamily\color{ink} Part LXXIV \enspace / \enspace 1 January 2027}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} AI-assisted research draft for Elijah Jasper}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\setlength{\parskip}{4pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\lgx}{\log_2}\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\subh}[1]{\subsection*{\color{sea}#1}}
+\newcommand{\snap}[2]{\href{https://github.com/combinatah/erdos686-prym-arithmetic/blob/5c3d4f7fcf8e7dc39d3b8467c7a3cfcef0cb7d2a/lengths/#1}{#2}}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/#1-December-14-2026/paper.pdf}{#2}}
+\begin{document}
+{\color{ink}\LARGE\bfseries Primes outside the blocks and height\\[2pt] comparisons across lengths\par}
+\vspace{6pt}
+{\sffamily\color{sea} Two restrictions on representations of four by consecutive products\par}
+\vspace{5pt}
+A representation of length $k$ means $F_k(m)=4F_k(n)$ for $F_k(t)=\prod_{a=1}^k(t+a)$, $n\ge0$, $m\ge n+k$, all integral. For odd $k=2h+1$ write
+\[
+ x=m+h+1,\quad y=n+h+1,\quad P_k(T)=\prod_{i=-h}^h(T-i).
+\]
+Then $P_k(x)=4P_k(y)$. Logs are natural unless marked. A prime is \emph{external} if it divides neither product. Put
+\[
+ S(D)=\prod_{\substack{p\ \mathrm{external}\\ v_p(D)=1}}p .
+\]
+
+\begin{thm}\label{one}
+Assume the spectral height inequality of OpenAI \cite[Theorem 3.3]{S} with the local calculations specified below, and the finite and gcd estimates of Parts LXX, LXXII and LXXIII \cite{P70,P72,P73}. Each individual representation at seven or nine satisfies the corresponding strict bound
+\[
+ \boxed{\begin{aligned}
+ k=7\qquad &S\big(16(y^2-4)^7-(x^2-4)^7\big)>y^{0.11},\\
+ k=9\qquad &S\big(4y^9-x^9\big)>y^{0.22}.
+ \end{aligned}}
+\]
+Moreover, the $k^2$ differences $D_{ij}=(x-i)^k-4(y-j)^k$ for $-h\le i,j\le h$ each have a squarefree external divisor, supported on primes of order one or two in that difference and occurring in no other $D_{ab}$. Each divisor exceeds $y^{0.96}$ at seven or $y^{1.66}$ at nine.
+\end{thm}
+
+\begin{thm}\label{two}
+Consider two representations at odd lengths $k,l\ge7$ with earlier centres $y,v$. Set $g=\gcd(k,l)\ge3$, $b=l/g$, $J=\log(2\max(k,l))$. If $v\ge y$ and
+\[
+ \log y\ \ge\ C_g k^2 b^2 J,\qquad
+ C_g=\begin{cases}30\,000&g\ge7,\\ 1\,000\,000&g=3,5,\end{cases}
+ \qquad\text{then}\qquad
+ \boxed{\frac{\log v}{\log y}<1000kb.}
+\]
+\end{thm}
+Theorem~\ref{allgrid} extends the prime condition to every odd $k\ge11$ with $\log y\ge3000k^4\log k$. Each of the $k^2$ divisors exceeds $y^{k/100}$ and uses only primes occurring once.
+
+Theorem~\ref{two} is independent of the spectral and computational inputs of Theorem~\ref{one}. Combining it with Part LX gives $O_\eta(T/\log T)$ representations of lengths in $[T,2T)$ with log centre at least $T^\eta$, for every fixed $\eta>0$. Section 8 gives the conventions and dependencies.
+
+\textbf{Status.} These are proposed necessary conditions and counting bounds. They allow an isolated solution. The arguments have not undergone independent review.
+
+\newpage
+\sect{1. A bound for the difference of two powers}
+For a nonzero integer $D$ write $R_i(D)=\prod_{p>3,\ v_p(D)=i}p$ and $R(D)=R_1(D)\sqrt{R_2(D)}$. This definition includes primes in the blocks. Let $a,b$ be positive coprime integers, $k\ge7$ odd and $j\in\{2,4\}$. Define
+\[
+ e=\gcd(a^k,2^j),\quad B=a^k/e,\quad C=-2^jb^k/e,\quad A=B+C,\quad H=\log\max(B,|C|).
+\]
+Assume $1/2\le |B/C|\le2$. Exactly one of $B,C$ is even since $k>j$ and $(a,b)=1$. The sum is primitive and $A$ is odd.
+
+\begin{lem}\label{power}
+With the spectral input in Theorem~\ref{one}, for every row with $k\ge K$,
+\[
+ \log R(A)>\rho H-1000,\qquad
+ 3\log R_1(A)>4\rho H-\log|A|-4000.
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$K$ & $\rho$ & $s$ & $t$ & $\omega_0$ & $\omega_1$ & certified rate $>$\\
+\midrule
+7 & .1611 & $5/3$ & $7/2$ & $2/5$ & $4/15$ & .1611225\\
+9 & .2092 & $11/6$ & $7/2$ & .395 & .272 & .2092047\\
+11 & .236 & 2 & $7/2$ & .39 & .275 & .2365500\\
+13 & .244 & 2.23 & 3.77 & .38 & .288 & .2447280\\
+15 & .26 & 2.23 & 3.77 & .38 & .288 & .2600530\\
+41 & .30 & 2.23 & 3.77 & .38 & .288 & .3014976\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lem}
+
+The last inequality follows from $R_1R_2^2\le |A|$ and $R^4=R_1^4R_2^2$. For the first we adapt the dihedral cover of \cite[Sections 3--6]{B}. Its two measured terms are powers away from two. The unmeasured term may have arbitrary prime orders. We place the second layer on an interior interval so that a simple prime of the unmeasured term incurs a cost only there.
+
+\subh{The six points and their heights}
+Take all six points
+\[
+ r^2=-B/C,\qquad U^3=(1+r)/(1-r),\qquad
+ P_U=[1-U:\zeta-\zeta^2 U]
+\]
+with $\zeta$ a primitive cube root of unity. They are nonrational. Indeed rationality gives $\bar U=1/U$ by conjugating the invertible change of coordinates. But $r$ is real and nonzero, so $|1+r|\ne|1-r|$. The height $h_*$ uses the maximum norm at finite places and Gram matrix $\frac2{\sqrt3}\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)$ at infinity. The six rational lines $P_\epsilon$ for $\epsilon^3=(-1)^i$, $i=0,1$, have respective heights
+\[
+ S_0=\tfrac12\log 2-\tfrac14\log3,\qquad
+ S_1=\tfrac12\log 2+\tfrac14\log3.
+\]
+For each mark $h_*(P_U)\le H/6+3$. In the usual absolute height, $h(r)=H/2$ and $3h(U)\le h(r)+\log 2$. The last coordinate change has integral entries and archimedean norm bounded by $4$ from the maximum norm to the indicated norm.
+
+\newpage
+\sect{2. Changing the orders in the spectral inequality}
+We specify the use of the external theorem, including its normalization. Work over a finite Galois field containing the marks and $\zeta$. At $v\mid p$ let $\mathrm v(p)=1$ and $n_v=[E_v:\Q_p]/[E:\Q]$. In a primitive unimodular chart write the mark as $[\alpha+u\beta]$ with rational flag $[\alpha]$ and integral parameter $u$. Take $c\ge0$, $d\le c$ with $\mathrm v(u)\ge c$ and $\mathrm v(\partial u)\ge d$. Here $\partial$ is the first-order coefficient of \cite[Section 5]{B}, comparing the algebraic and multiplicative lifts modulo the square of the kernel of evaluation.
+
+Use order $a(z)=1$ on $[1,s)\cup[t,5)$, order $2$ on $[s,t)$ and zero elsewhere. With $d\mu=dz/z^2$, put $D=1/s-1/t$ and $M=\int a\,d\mu=4/5+D$. The weight at $v$ in the spectral theorem is $w\log p$ for a nonnegative real $w$, constant across all the intervals. Define
+\[
+ I_1(x)=\min(x/2,c-x/2),\qquad I_2(x)=\min(x,d,2c-x),
+ \qquad G_v=\int_1^5 I_{a(z)}(wz)\,d\mu-w h_*([\alpha]).
+\]
+For zero weight use a coordinate chart with integral parameter. Then for each mark
+\begin{equation}\label{global}
+                  \sum_{p,v\mid p} n_v G_v\log p \le M H/6+25 .
+\end{equation}
+
+\textit{Justification.} This is the unrestricted-weights theorem of \cite{S} with the isolated contributions in \cite[Sections 4--5]{B}. The two flag heights are positive so the capped charge is the ordinary height. Testing a slot on the kernel of earlier slots can only increase its minimum. Thus isolated lower bounds suffice even at two and three. The scalar contact is still charged. We use the unnormalized integrals throughout.
+
+Here are coarse bounds for the constants, to allow the change of intervals. In the reciprocal coordinate $z^{-1}$ the three intervals lie in $[1/5,1]$. In the same-mark term of \cite[Section 4]{B} each interval of endpoints $l,h$ and order $a$ contributes at most
+\[
+ \tfrac12 a^2\{h\log h-l\log l-(h-l)\log(h-l)\}
+ \le \tfrac12 a^2\log2 .
+\]
+The cross terms are nonpositive. The reflected term is at most $\tfrac14(5/2)M^2$ by the kernel $1/(u+v)$. Scalar contacts sum to at most
+$4\sum_{p^d<5,\ d\ge1}(p^{-d}-1/5)\log p<2$ by bounding the product of the two orders by four. Half the sum of the three bounds plus $3M$ is below 25, since $M<6/5$. This proves \eqref{global} with room to spare.
+
+\newpage
+\sect{3. Local bounds and exact integration}
+At a prime dividing $B$ or $C$ use $i=0$ or $1$, respectively, $m$ its order, and $w=m\omega_i/2$. Write $m g_i$ for the value of $G_v$ with the model data $c=m/2,\ d=m/2-m/K$ and flag height $S_i$. Thus
+\[
+ g_i=-\omega_i S_i/2+
+ \int_1^5\frac{a(z)}4
+  \min\{\omega_i z,\,1-2(a(z)-1)/K,\,2-\omega_i z\}\,d\mu .
+\]
+We use the first-order coefficient, contact and zero-weight calculations of \cite[Sections 3, 5, 6]{B}. Details matter here because orders one and two in $A$ are allowed.
+
+\textbf{Primes greater than three.} For $p>3$ dividing a measured term, $m\ge k$. Either $r$ or $1/r$ has valuation $m/2$, so $U$ lies at depth $m/2$ from one cube root of $(-1)^i$. The transformation preserves this contact. All extractions are tame, and $d=m/2-1$ is valid, giving $G_v\ge m g_i$. For $p\mid A$ of order $m$, the valuations of $1\pm r$ are $m,0$ in some order. Then $U$ or $1/U$ has valuation $m/3$. The tame derivative estimate gives a lower bound $m/3-1$ for its first coefficient. Passing to an integral chart preserves the lower bound truncated at zero, by the unit determinant at $p$. With zero weight we obtain
+\[
+                       G_v\ge-D\max(0,1-m/3).
+\]
+At primes away from $ABC$ and six the chart is unramified and zero suffices.
+
+\textbf{Two and three.} At two the measured even term has order $m>0$. The calculation at two in \cite[Section 6]{B} gives $c=1+m/2,\ d=c-2$ also at small $m$. Indeed, for $z_0=r$ or $1/r$ of valuation $m/2$, $z_0^2$ is rational and $\mathrm v(\partial\log z_0)\ge-2$. The contact follows from $U^3-(-1)^i=2(-1)^i z_0/(1-z_0)$. The loss from the model in either minimum is at most one. At three, if a measured term is divisible then $m\ge k$ and the cube-root calculation of \cite[Section 6]{B} gives $c=m/2-3/2+i,\ d=c-1$. The loss in either minimum is at most three. Otherwise use zero weight. For three units the chart admits $d=-1/2$. If $3\mid A$ the bound is $d=-\max(1/2,3/2-m/3)$, valid also for $m=1$. Indeed on these branches the logarithmic coefficient of $(U^{\pm1})^3$ has valuation at least $-1$ for the integral choice, and division by 3 then the chart change gives the stated bound. These small-prime errors together cost less than 10 in \eqref{global}.
+
+\textbf{Sum.} Each measured term has log size at least $H-\log 2$ by hypothesis. As $0<g_i<1$, summing gives
+\[
+    (g_0+g_1-M/6)H < (2D/3)\log R(A)+100.
+\]
+The last column on page 2 bounds $(g_0+g_1-M/6)/(2D/3)$ from below. The script splits each minimum at the breakpoints in each interval and integrates with rational bounds on the logarithms. Since $2D/3>0.12$, this proves Lemma~\ref{power}.
+
+
+\newpage
+\sect{4. Primes forced by one point}
+We first prove the claims at seven and nine. Put $L=\lgx y$. We use the full twenty bands of Part LXX, Section 7, and the extension in Part LXXIII, Section 2, to take $L>2^{27}$ in both cases. The corollary in Part LXXII, Section 4, gives pairwise coprime integers $F_{ij}^*$ with
+\[
+ y^\beta<F_{ij}^*\mid \gcd(x-i,y-j)< y^\sigma,\qquad
+ (\beta,\sigma)=
+ \begin{cases}(2/15,.1465)&k=7,\\ (1/10,.115)&k=9.\end{cases}
+\]
+Here the left inequality concerns $F_{ij}^*$ and the right concerns the gcd. Neither uniqueness argument is used.
+
+\subh{A difference with large simple-prime part}
+At nine let $V=x,U=y,j=2,r=2$. At seven let $V=x^2-4,U=y^2-4,j=4,r=4$, using the shifted square of \cite{J,P70}. Write $a/b=V/U$ in lowest terms and use the notation of Lemma~\ref{power}. Then
+\[
+             \frac{|A|}{\exp H}\le 2^{40}y^{-r}.
+\]
+Indeed at nine $P_9(T)=T^9+O(T^7)$ with the sum of absolute coefficients below $2^{14}$. At seven use
+\[
+ G(T)=(T+4)(T+3)^2T^2(T-5)^2,\qquad G(V)=16G(U).
+\]
+The degree-six coefficient vanishes and $\norm G<2^{14}$, where $\norm{\cdot}$ denotes coefficient sum norm. In either case the relative difference is at most $2^{15}/U^2$ by dividing the two monic estimates by the larger leading term. This also verifies the balance assumption.
+
+At nine $b\le y^{9/10}$. At seven the four $F_{ij}^*$ with $i,j\in\{\pm2\}$ have product dividing both $V$ and $U$, so $b\le y^{22/15}$. Since $\max(|B|,|C|)$ is bounded by $2^j b^k$ when $V^k<2^j U^k$, we record why the signs hold. For $P_9$, $P_9(T)/T^9$ increases above 4. For $G$, write $G(T)=\prod(T-\gamma)$ with sum of roots zero. The logarithmic derivative of $G(T)/T^7$ is $\sum\gamma^2/(T^2(T-\gamma))>0$ above 5. Thus with $H_2=H/\log 2$ we have
+\[
+ H_2\le 4+c_k L,\qquad c_7=154/15,\quad c_9=8.1 .
+\]
+By the second inequality in Lemma~\ref{power},
+\[
+ 3\lgx R_1(A)>rL-(1-4\rho)H_2-6040 .
+\]
+The resulting coefficients of $L$ after division by three exceed $.116$ and $.226$. It remains to remove primes of the original blocks.
+
+\newpage
+\subh{Removing the block primes}
+Every block prime $p>k$ gives a unique pair $x\equiv a_0,\ y\equiv b_0\bmod p$ of offsets. The two valuations at these offsets agree and, after cancellation,
+\[
+ \frac{x-a_0}{y-b_0}\equiv
+       \frac{4P_k'(b_0)}{P_k'(a_0)}\pmod p .
+\]
+This follows by cancelling the two vanishing factors in the product equation, whose other factors are units. For $V=x,U=y$ or $V=x^2-4,U=y^2-4$ reduce the ratio $V/U$ at this pair. If just one value vanishes modulo $p$, then $p\nmid A$. If both vanish, use the displayed derivative ratio, multiplied in the square case by $a_0/b_0=\pm1$. Otherwise use the ratio of the two values.
+
+Thus a block prime in $R_1(A)$ divides a nonzero integer $u^k-2^j v^k$ obtained from one of these rational ratios $u/v$. Nonvanishing follows from $k\nmid j$. In the ordinary cases $|u|,|v|\le 8$ for the two lengths under consideration, so each integer has fewer than 32 bits. In the derivative cases $|u|,|v|\le4(k-1)!$, giving fewer than 180 bits. There are at most 81 pairs and at most four derivative cases. Including primes $\le k$ costs fewer than 4000 bits altogether. At the remaining primes cancellation does not affect the valuation in the original difference, since every factor of $U,V$ belongs to a block. The simple-prime claims follow.
+
+\subh{All shifted differences}
+Now take $a/b=(x-i)/(y-j)$ reduced, and use the power coefficient $4$ in Lemma~\ref{power}. By pairing opposite factors,
+\[
+  0<\log(4/(x/y)^k)
+   =\sum_{\nu=1}^h \log\left(1+
+   \frac{\nu^2(1-y^2/x^2)}{y^2-\nu^2}\right)\le 2k^3/y^2 .
+\]
+The bound uses $y>2h$, which follows from $x/y<4^{1/k}<1+2/k$ and disjointness. Changing the offsets adds at most $4kh/y$ to the absolute log discrepancy. Hence the balance assumption holds. Since $b\ge y^{1-\sigma}/2$, the first inequality in Lemma~\ref{power} yields
+\begin{equation}\label{large}
+                  \lgx R(A)>\rho k\big((1-\sigma)L-1\big)-1500 .
+\end{equation}
+For this ratio a block prime above $k$ dividing $A$ divides one of
+\[
+ (a_0-i)^k-4(b_0-j)^k,\qquad
+ (4P_k'(j))^k-4P_k'(i)^k ,
+\]
+using the second integer at the centre $(a_0,b_0)=(i,j)$ of the two shifts. The cost is at most $30(k^2-1)+180$ bits plus 10 bits for primes at most $k$.
+
+\newpage
+\sect{5. Separating the external divisors}
+Fix two distinct cells $(i,j),(a,b)$. If a prime $p>k$ outside the blocks divides both $D_{ij}$ and $D_{ab}$, then the two lines through $(x,y)$ have slopes $u,v$ with $u^k=v^k=4$ modulo $p$. If $u=v$ then $p$ divides $(a-i)^k-4(b-j)^k$, costing at most 30 bits. Otherwise put
+\[
+ Z=u-v,\quad Y=a-i+uj-vb,\quad X=ua-vi+uv(j-b).
+\]
+The intersection is $(X/Z,Y/Z)$. Put $P(T,Z)=\prod_{\nu=-h}^h(T-\nu Z)$. The integer
+\[
+ N_{ij,ab}=\prod_{\substack{u^k=v^k=4\\u\ne v}}
+                 \big(P(X,Z)-4P(Y,Z)\big)
+\]
+uses all ordered pairs of distinct complex roots. It is a symmetric integral polynomial in the roots, so it specializes to the same product over a splitting field modulo any prime where the roots stay distinct. In particular $p\mid N_{ij,ab}$.
+
+\textbf{Finite check.} The computation in \texttt{check.py} uses complete splitting modulo $100801$ at seven and $110251$ at nine. For each unordered pair of cells and ordered pair of distinct roots it checks both incidence equations and the nonvanishing of the indicated factor. This gives $49\,392$ and $233\,280$ tests. Reversing the cells and the slopes changes the homogeneous coordinates only by a sign. Thus all the integers are nonzero. Over $\C$, $|u|,|v|<2$ and $h\le4$ give $|X-\nu Z|,|Y-\nu Z|\le64$. Hence
+\[
+             \lgx |N_{ij,ab}| <(6k+3)k(k-1).
+\]
+For a fixed cell, deleting the block primes and all primes shared with another cell costs at most
+\[
+          190+(k^2-1)\big(60+(6k+3)k(k-1)\big)
+\]
+bits from \eqref{large}, since the weight of any prime in $R(A)$ is at most one. This is below $100\,000$ at seven and $350\,000$ at nine. Take the squarefree product of the surviving primes. Their valuations in $D_{ij}$ are unchanged, and replacing weight $1/2$ by one can only increase the product. Equation~\eqref{large} now gives the two stated bounds. This finishes the proof of Theorem~\ref{one}.
+
+\newpage
+\subh{A geometric proof for every odd length}
+In fact the nonvanishing of $N_{ij,ab}$ needs no computation, and holds for every odd $k\ge3$. We give the proof to make the extension to growing $k$ explicit. Take complex roots $u,v$ as above, put $\zeta=v/u\ne1$, and let
+\[
+ D=\frac{a-i}{1-\zeta},\qquad E=-\frac{\zeta(b-j)}{1-\zeta},
+ \qquad X_c=i+D,\quad Y_c=j+E .
+\]
+The affine intersection has coordinates $X_c+uE,Y_c+D/u$. Consider the polynomial
+\[
+       Q(T)=P_k(X_c+TE)-T^k P_k(Y_c+D/T)\ \in\Q(\zeta)[T]
+\]
+of degree at most $k$. A zero of the norm would give $Q(u)=0$ for some ordered pair. The degree of $u$ over $\Q(\zeta)$ is $k$. Indeed two is unramified in this cyclotomic field, since the minimal polynomial of $\zeta$ divides $T^k-1$ with separable reduction modulo two. In any extension of a valuation at two normalized by $v_2(2)=1$, the value $v_2(u)=2/k$ has denominator $k$. The ramification index is thus at least $k$. It follows that $Q$ is a constant multiple of $T^k-4$.
+
+If $D=0$, the coefficient of $T$ in $Q$ is $E P_k'(i)\ne0$. If $E=0$, its coefficient of $T^{k-1}$ is $-D P_k'(j)\ne0$. Both are impossible. Otherwise evaluate at $T=-D/E$. The two coordinates are then $i,j$, so this is another zero, with $T^k=((a-i)/(b-j))^k\ne4$. Thus $Q$ vanishes identically.
+
+This identity is impossible as well. As $r$ runs over the $k$ real roots of $P_k$, the values $T_r=(r-X_c)/E$ lie on a straight line missing zero, since $\zeta$ is nonreal and $X_c$ has nonzero imaginary part. The $k$ distinct numbers $Y_c+D/T_r$ would all be real roots of $P_k$. But inversion sends a line missing zero to a circle, and the subsequent translation and nonzero scaling preserve circles. There are at most two real points on it. This contradiction proves nonvanishing.
+
+\subh{Extension to other sets of offsets}
+More generally let $P,Q$ be monic, each of odd degree $k\ge3$ with distinct rational roots, and suppose $T^k-R$ is irreducible over the field of $k$th roots of unity for a nonzero rational $R$. On $P(X)=R Q(Y)$ consider the lines $X-i=u(Y-j)$ with $(i,j)$ a pair of roots and $u^k=R$. Lines from distinct pairs cannot meet on the affine curve. For equal slopes they are parallel and distinct by irrationality. For unequal slopes the preceding polynomial is replaced by $P(X_c+TE)-T^k Q(Y_c+D/T)$. The extra evaluation still gives a rational $k$th power distinct from $R$, and both root sets still lie on the real axis. This proves the assertion for arbitrary such offsets.
+
+\subh{What this proves about the primes}
+The norm bounds a common prime divisor of the differences outside the blocks, independently of the height of the representation. The geometry alone supplies no lower bound on the squarefree part of a difference. The spectral estimate supplies that separate input. Their combination gives the following extension without the earlier fixed-length tests.
+
+\newpage
+\begin{thm}\label{allgrid}
+Assume the spectral input of Lemma~\ref{power}. Let $k\ge11$ be odd and $L=\log y\ge 3000k^4\log k$. For each of the $k^2$ cells the product of external primes occurring exactly once in $D_{ij}$ and in none of the other $D_{ab}$ exceeds $y^{k/100}$.
+\end{thm}
+\begin{proof}
+Let $G=\gcd(x-i,y-j)$ and write $a=(x-i)/G$, $b=(y-j)/G$. Use the notation of Lemma~\ref{power} with power coefficient four. By the paired-factor estimate on page 6 and the cost of changing offsets,
+\[
+ |\log(a^k/(4b^k))|\le 4k^2/y,\qquad
+             0<|A|\le 4k^2\exp(H-L).
+\]
+In particular balance holds, $H\ge L-\log(4k^2)$, and $H\le k(L+2)$ since $x<2y$. Also $H\le k\log b+\log 8$.
+
+We have $G\mid P_k'(i)a-4P_k'(j)b$ by the linear term of the equation. The difference is nonzero, since equality of the ratio with the derivative ratio would imply $b\le(k-1)!$, contradicting the last bounds on $H$. As $|P_k'(i)|,|P_k'(j)|\le(k-1)!$, it follows that $G^2\le 12(k-1)!\,y$. Hence $\log b\ge L-\log 2-\log G>.49 L$, and $H>.49kL$.
+
+The simple-prime estimate gives
+\[
+ 3\log R_1(A)>(4\rho-1)H+L-\log(4k^2)-4000 .
+\]
+In all cases this gives $\log R_1(A)>.0115 kL$. For $k=11,13$ use $H\le k(L+2)$, since $(1-(1-4\rho)k)/(3k)\ge .384/33$. For $15\le k<41$ use $(.04\cdot .49+1/39)/3>.015$, and for $k\ge41$ use $.2\cdot.49/3>.032$. The omitted losses are below $.0001kL$ by the stated threshold.
+
+The deletion estimates on pages 6--7 apply with the following larger bounds. There are at most $2(k^2-1)$ ordinary offset or equal-slope factors of magnitude $\le5k^k$, one derivative factor of magnitude $\le5(4(k-1)!)^k$, and at most $k^2-1$ norms. The latter each have log size at most $k(k-1)(\log5+k\log(8k))$, since $|X-\nu Z|,|Y-\nu Z|\le8k$. Including $k\log k$ for small primes gives a total below $3k^5\log k$ for $k\ge11$, using $8k\le k^2$ and $4(k-1)!\le k^k$. This is at most $.001 kL$. The remaining product exceeds $y^{k/100}$ as claimed.
+\end{proof}
+
+There is also a lower bound for the largest prime. Write $p_*$ for the largest prime in the union of these sets. Since the sets are disjoint, $\sum_{p\le p_*}\log p>k^3 L/100$. In particular $p_*>k^3L/400$. Indeed the product of the primes in $(m,2m]$ divides $\binom{2m}{m}\le4^m$, and summing over dyadic intervals up to the next power of two gives $\sum_{p\le n}\log p<4n$. This bound is compatible with the sizes of the $D_{ij}$.
+
+\newpage
+\sect{6. A consequence at growing length}
+The same method also gives a bound using no fixed-length computations from earlier parts. Put $A_0=4y^k-x^k$ and $L=\log y$.
+
+\begin{cor}\label{uniform}
+Assuming the spectral input of Lemma~\ref{power}, for every odd $k\ge41$,
+\[
+ L\ge100k^2\log k\quad\Longrightarrow\quad
+                   S(A_0)> y^{k/32}.
+\]
+\end{cor}
+\begin{proof}
+Write $x=ga,y=gb$ with $(a,b)=1$. Apply the lemma to $a,b$ with $j=2$ and $\rho=.30$. The paired-factor bound above gives balance and $|A|/\exp H\le 2k^3/y^2$. Consequently
+\[
+             3\log R_1(A)>.2H+2L-\log(2k^3)-4000 .
+\]
+The coefficient of $T$ in $P_k$ is $(-1)^h(h!)^2$. Divide $P_k(ga)=4P_k(gb)$ by $g$ and reduce modulo $g^2$ to obtain $g^2\mid (h!)^2(a-4b)$. The last factor is nonzero since $x/y<2$. Thus $g^3\le 4(h!)^2 y$ and
+\[
+ H\ge k\log b\ge \tfrac{k}{3}\big(2L-2\log(h!)-\log4\big)>.65 kL .
+\]
+
+For $p>k$ in a block, outside the central pair the possible prime divisors of $A$ divide one of the $k^2-1$ nonzero integers $i^k-4j^k$ with $|i|,|j|\le h$. At the central pair the slope after cancellation reduces to $4$, giving $4^k-4$. With primes at most $k$, the total deletion costs at most
+\[
+ k\log k+(k^2-1)(k\log k+\log5)+k\log4<1.1 k^3\log k .
+\]
+All remaining primes in $R_1(A)$ occur simply in $A_0$ as well. Since $2L>\log(2k^3)+4000$ under the hypothesis and $.65/15-1.1/100>1/32$, the bound follows.
+\end{proof}
+
+\subh{The first smaller lengths}
+For any odd $k\ge11$ with $y^2\ge4k^3$, the same balance and relative error estimates apply. Since $H\le kL+\log4$, the rows $K=11,13$ give
+\[
+  \log R_1(A)>.46 L-\log k-1400 .
+\]
+Indeed $(2-(1-4\rho)k)/3>.46$ in both cases. For $k\ge15$ the positive coefficient $4\rho-1\ge.04$ gives the same conclusion by dropping that term. Here $R_1$ refers to the primitive difference before deleting block primes.
+
+
+\newpage
+\sect{7. Comparing two lengths by a Wronskian}
+We prove Theorem~\ref{two}. This section is self-contained. Assume the contrary and use the notation
+\[
+ L=\log y,\quad w=\log v/L\ge1000kb,\quad
+ e=7b,\quad d=\lceil we\rceil\ge7000kb^2 .
+\]
+Use the following constants throughout.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+ & $\tau$ & $B$ & $q$ & $C_g$\\
+\midrule
+$g\ge7$ & $9/4$ & 70 & 10 & $30\,000$\\
+$g=3,5$ & $41/20$ & 220 & 50 & $1\,000\,000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write the two integer points as $(x,y)$ and $(u,v)$ and the corresponding variables as $(X,Y)$ and $(U,V)$. The strategy is to find a polynomial $F$ with small coefficients whose restriction $F(X,Y,u,v)$ has many vanishing derivatives at $(x,y)$. The Wronskian uses only the coefficient functions in the first variables. Its height therefore avoids the contribution from $v$ even when $w$ is arbitrarily large.
+
+\subh{Expansions for either length}
+For $n=k,l$ the plane curve $P_n(X)=4P_n(Y)$ is absolutely irreducible. The leading form is irreducible over $\Q$, since $4^{1/n}$ generates the Eisenstein extension generated by $2^{1/n}$ for odd $n$. A smooth rational point $(0,0)$ gives absolute irreducibility, as it would lie on every conjugate component. The positive points are smooth since $P_n'(X)>0$ above the largest root.
+
+At a root $\alpha^n=4$ the branch $X=Y H_\alpha(1/Y)$ satisfies
+\[
+ \prod_i (H_\alpha-iz)=4\prod_i(1-iz),\qquad H_\alpha(0)=\alpha ,
+\]
+using the centred offsets at length $n$. We recall the estimates from \cite[Section 8]{P70}. The series $H_\alpha(4nt)$ has coefficients in $\Z[\alpha]$. Substitute $H_\alpha=\alpha(1+nU)$ and $z=4nt$, divide the difference by $4n^2$, and solve recursively with linear coefficient one. All terms containing $z$ start at degree two in $z$.
+
+For $|z|\le n^{-5}$, on the circle $|H/\alpha-1|=1/(4n)$ the unperturbed modulus is at least $4(1+1/2-\exp(1/4))>.8$ by the binomial expansion. The perturbation is at most $(4\exp(1/4)+4)(\exp(2/n^3)-1)<.1$ using $\sum |i|\le n^2$ and $|H|>1/2$. The circle encloses exactly one simple root by Rouch\'e, and $|H_\alpha|<2$. The positive real point uses the positive root by monotonicity and uniqueness.
+
+\newpage
+\subh{The tensor product of the two coefficient spaces}
+Use monomials of total degree at most $d$ in $(X,Y)$ with $X$-exponent below $k$, and similarly with $e,l$ in $(U,V)$. Their products are a basis of the indicated subspace on the product by monic division. Let $N_1,N_2$ be the two dimensions. We have
+\[
+ N_1=kd-k(k-3)/2>.999kd,\qquad
+ N_2=\sum_{i=0}^{\min(e,l-1)}(e+1-i)\le36b^2 .
+\]
+Since $l=gb$, the lower bounds on $N_2/(be)$ for $g\ge7$, $g=5$, $g=3$ are $7/2$, $45/14$, $33/14$, respectively, by the same sum.
+
+Let $\theta=4^{1/(kb)}$, $\alpha=\theta^b,\ \beta=\theta^{k/g}$. These are the positive roots for $k,l$. In
+\[
+ z^d t^e F\big(H_\alpha(z)/z,1/z,H_\beta(t)/t,1/t\big)
+\]
+kill the coefficients of $z^i t^j$ for $i+wj<\tau we$. For each pair this costs at most $kb$ rational equations because both series lie over $\Q(\theta)$. The common divisor of the lengths saves a factor $g$ here. By placing a unit square at each lattice index, the total number $M_0$ of rows satisfies
+\[
+ M_0\le kb\frac{(\tau we+1+w)^2}{2w}
+ \le kdbe\cdot \tfrac12(\tau+1/e+1/(we))^2 .
+\]
+For $g=3$ one has $b\ge3$. For $N=N_1N_2$ the table and $we\ge49000$ give
+\begin{equation}\label{rows}
+                    (B-1)(N-M_0)>14M_0 .
+\end{equation}
+
+Scale each row by $(4k)^i(4l)^j$ and take power-basis coordinates in $\theta$. The integral entries have absolute value at most
+$2^{k+l}(4k^6)^i(4l^6)^j$ by the series bounds, Cauchy's inequality and Fourier inversion over the conjugates of $\theta$. Indeed the coordinate of $\theta^a$ is a Fourier average divided by $\theta^a\ge1$. Since $i+j\le(9/4)d$, $k+l\le 2kb$ and $N\le 36kdb^2\le d^2$, the log of this bound times $3N$ is below $14dJ$.
+
+Use integer coefficient vectors in $[0,Q-1]^N$ with $Q=\lceil\exp((B-1)dJ)\rceil$. The number of images is at most $(Q\exp(14dJ))^{M_0}<Q^N$ by \eqref{rows}. Taking a nonzero difference gives
+\[
+                              \log\norm F\le B dJ .
+\]
+
+\newpage
+\subh{Specialization and the order at the first point}
+The section $F(X,Y,u,v)$ is nonzero on the first curve. Otherwise any nonzero coefficient $A(U,V)$ in the first reduced basis vanishes at $(u,v)$. Its resultant in $U$ with $P_l(U)-4P_l(V)$ is nonzero since $\deg_U A<l$. The integer root $v$ then gives
+\[
+ wL\le l B dJ+2elJ .
+\]
+Indeed the resultant norm is bounded by the product of the Sylvester row norms, the curve has log norm at most $2lJ$, and a nonzero integral root divides the lowest nonzero coefficient. But $d\le2we$ and $l\le kb$, so $L\le(14B+14)kb^2J$, impossible.
+
+Put $a_0=P_k'(x)$ and $Y=y+a_0^2 s,\ X=x+a_0 Z(s)$. After subtraction and division by $a_0^2$, the curve equation has integral coefficients and linear coefficient one in $Z$ at zero. Thus $Z(s)\in s\Z[[s]]$. This germ is analytic on $|s|\le y/(2a_0^2)$ by the positive branch above. There $|Y|\in[y/2,3y/2]$. Cauchy's estimate at infinity and the vanishing conditions bound the absolute value of the specialized function on that circle by
+\[
+ 2^{k+l}\norm F\,(2y)^d v^e
+          \sum_{i+wj\ge\tau we}
+          (2k^5/y)^i(l^5/v)^j
+ \ \le\ 4\cdot 2^{k+l+d}\norm F\, y^{d+we-(1-1/4000)\tau we}.
+\]
+Indeed $2k^5 y^{-1/4000},l^5v^{-1/4000}\le1/2$ by the lower bound on $L$. Also $2a_0^2/y\le y^{2k}$ since $a_0\le k(3y)^{k-1}$. A second Cauchy estimate bounds the log of the absolute value of a nonzero coefficient of $s^j$, $0\le j\le d/(qk)$, by
+\[
+       (B+2)dJ+\big(2-.999\tau+2/q\big)dL<0.
+\]
+Here $(1-1/4000)we>.999d$, and the last parenthesis is below $-1/200$ in both rows. All coefficients are integers. We obtain the strict order bound
+\begin{equation}\label{mult}
+           \ord_{(x,y)}F(X,Y,u,v)>d/(qk).
+\end{equation}
+Using the integral local parameter avoids a factorial loss when the degree is large.
+
+\newpage
+\subh{A high-multiplicity root of a small integer polynomial}
+Expand $F$ in the second monomial basis. Among its coefficients take a maximal linearly independent list $A_1,\ldots,A_r$ over $\Q$ on the first curve. They remain independent over $\C$ by the reduced monomial basis. Here $1\le r\le36b^2$. Use the tangent derivation
+\[
+ \delta=P_k'(X)\partial_Y+4P_k'(Y)\partial_X,\qquad
+ W=\det(\delta^{i-1}A_j)_{1\le i,j\le r}.
+\]
+This polynomial is nonzero on the curve. Indeed in the analytic germs at $(x,y)$ a constant change of basis gives distinct initial orders $n_j$. The derivation is a unit times differentiation in the local coordinate. The ordinary Wronskian has nonzero leading coefficient by the Vandermonde determinant of the $n_j$ in the falling-factorial basis, and the unit changes the determinant by a unit. Independence of germs follows by irreducibility.
+
+Since the nonzero specialization belongs to this span, it can replace one column up to a nonzero constant factor in the determinant. By \eqref{mult},
+\[
+                   \ord_{(x,y)}W>d/(qk)-r .
+\]
+Set $R(Y)=\Res_X(P_k(X)-4P_k(Y),W)$. The polynomial is nonzero by irreducibility. Its order at $y$ is at least that of $W$ on the branch. Indeed one can factor off the analytic linear factor $X-X(Y)$ from the monic equation and the remaining resultant is analytic.
+
+For clarity, the degree and norm bounds are
+\[
+ \deg W\le2rd,\qquad \log\norm W\le (B+2)rdJ,\qquad
+                     \log\norm R\le (B+6)krdJ .
+\]
+Each differentiation adds at most $k$ in degree and costs a norm factor at most $10d(2k)^{2k}$ while the degree is below $2d$. We have $rk/d\le36/7000$. Also $r\log(10d)\le dJ/2$, by monotonicity of $\log(10d)/d$ and substitution of $d=7000kb^2$, $r\le36b^2$, $b\le l$. This bounds all iterates and allows the additional $\log(r!)$ in the determinant. The resultant again uses the Sylvester row bound.
+
+The factor $(Y-y)^{\ord_y R}$ divides $R$ over $\Z$. After removing any power of $Y$ its constant term therefore has magnitude at least $y^{\ord_y R}$. Hence
+\[
+  \left(\frac1q-\frac{36}{7000}\right)\frac{d}{k}L
+        <(B+6)k\cdot36b^2 dJ .
+\]
+In both rows $36(B+6)< C_g(1/q-36/7000)$. This contradicts the hypothesis of Theorem~\ref{two} and proves it.
+
+\newpage
+\sect{8. Counting and the effect of one solution}
+For counting both parities, take the doubled earlier centre $Y=2n+k+1$. Write $N_\eta(T)$ for the number of triples $(k,m,n)$ with $T\le k<2T$ and $\log Y\ge T^\eta$. We count every representation.
+
+\begin{cor}\label{count}
+Assume the separation, packing and counting estimates of Part LX \cite{P60}. For each fixed $\eta>0$,
+\[
+                N_\eta(T)\ll_\eta T/\log T .
+\]
+Over the full range of heights the number of triples is $O(T/\log\log T)$.
+\end{cor}
+
+\begin{proof}
+Let $C\ge1$ be the exponent in the separation theorem of Part LX. Choose $0<\xi<\min(1/4,\eta/(2C),1/(4(C+1)))$ and $A=\lfloor T^\xi\rfloor$. The packing lemma there assigns each length a factorization $rd$ with $d\le A$ and $O(T/\log A)$ possible values of $r$.
+
+At any fixed $r$, two lengths are $ak,bk$ with $a,b\le A$ coprime and $k\ge T/A$, by taking the gcd of their two multipliers into the base. Remove all lengths that are a multiple by at most $A$ of any of the at most $A^C$ exceptional bases of Part LX, Theorem 1(2). These contribute $O(A^{C+1}\log T)$ triples by the per-length count in that paper. For the rest the ratio of the larger to the smaller log doubled centre exceeds $A$ for any distinct pair in the group. Otherwise Part LX gives $T^\eta\le A^C\log^2(4T)$, impossible for large $T$. The requirement that both lengths be smaller than the first doubled centre holds automatically.
+
+For $\log Y\le T^6$ this permits $O_\eta(1)$ points per group. Larger points occur only at odd lengths by the even Runge bound $\log Y\ll k\log k$ of Part LX. In that range the common divisor is at least $T/A$, and $T^6-\log2$ exceeds the threshold of Theorem~\ref{two} even with $k,l,b\le2T$. Thus the ratio of log centres for any two points in this upper range within the group is at most $4000T^2$, also after doubling the centres. Growth by $A$ again permits $O_\eta(1)$ points per group. Summing proves the first claim. Below $\log Y=T$ use the bounded-height multiplicity estimate of Part LX with $\log\log Y\le\log T$, and above it take $\eta=1$.
+\end{proof}
+
+Part LX gave $O(T(\log\log T)^2/\log T)$ \emph{lengths} with $\log Y\ge T$. Its full-height length count together with the per-length tail of Part LXX already implies the second claim upon using the bounded-height estimate. The improvement here is the first claim, with multiplicity and any fixed positive $\eta$.
+
+
+\newpage
+\subh{What one point does to a second length}
+If there is a representation at $k=7$ or $9$ with earlier centre $y$, then every representation at length $3k$ has earlier centre
+\[
+                          v< y^{3000k}.
+\]
+Indeed $b=3$, $g=k$ and $30\,000k^2\cdot9\log(6k)<2^{27}\log2$, so the earlier finite tests put $y$ above the required threshold. For $v<y$ the claim is immediate. This implication is independent of the spectral inequality.
+
+To make the ceiling independent of the size of the first point, one may use the Alp\"oge--Anonymous--Claude effective Roth theorem \cite{AAC} through the height calculation in Part LXXIII, Section 3. Write
+\[
+ E(k,u)=2^{64}u^6(\lfloor\lgx(ku)\rfloor+2)^5,\qquad
+ B_7=E(7,2)+6,\quad B_9=2E(9,4)+64 .
+\]
+That calculation gives $\log(2y)<2^{B_k}$. Consequently a point at $k$ would lower the available bound for all points at $3k$ to $\log v<3000k\,2^{B_k}$. The effective Roth threshold is still far beyond feasible enumeration. No converse, existence claim or unconditional exclusion of a whole new length follows.
+
+\subh{Checks and scope}
+The companion \texttt{check.py} uses rational arithmetic for the logarithm bounds on page 2. For $1\le x\le5$ it sums the first 30 odd terms in $2\operatorname{arctanh}((x-1)/(x+1))$ and bounds the tail by a geometric series. It also checks the two finite-field products, the numerical margins and the comparison thresholds. The script checks finite steps only. The new work and the earlier project papers used here are unrefereed. The external proofs have not been rebuilt locally. No priority claim is made.
+
+\begin{thebibliography}{99}\small
+\bibitem{S} OpenAI, \oai{Absolute-spectral-height-inequalities-on-the-projective-line}{\emph{Absolute spectral height inequalities on the projective line}}, December 2026, Sections 2--3.
+\bibitem{B} OpenAI, \oai{Beals-conjecture-and-primes-of-order-three}{\emph{Beal's conjecture and primes of order three}}, December 2026, Sections 3--6. We use the cover and local calculations independently of the conclusion on Beal's conjecture.
+\bibitem{AAC} Alp\"oge--Anonymous--Claude, \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/EffectiveRoth.lean}{\emph{Effective Roth} statement}. See \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{A. Sutherland's verification record}, EffectiveRothProved.
+\bibitem{J} T. Julsgaard, \href{https://aixiv.online/pdf/2612.03214}{\emph{Erd\H os's least common multiple problem for block lengths five and six}}, Section 10, preprint 2612.03214.
+\bibitem{P60} Project, \snap{part60/Power-Gaps.tex}{Part LX. A density-one exclusion for ratio four and separation at proportional block lengths}.
+\bibitem{P70} Project, \snap{part70/Erdos686-Septic.tex}{Part LXX. At most one disjoint quotient-four pair at length seven}.
+\bibitem{P72} Project, \snap{part72/Single-Point.tex}{Part LXXII. Arithmetic constraints on a single solution at lengths seven and nine}.
+\bibitem{P73} Project, \snap{part73/Critical-Exponent.tex}{Part LXXIII. A larger exclusion at length nine and the critical approximation exponent}.
+\end{thebibliography}
+\end{document}
